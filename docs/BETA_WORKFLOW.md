@@ -100,6 +100,11 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
   the combined workflow/saved-score/terminal-readout suite passes 20 tests on
   Python 3.11.13. Native `build_triage_trace --check` reproduces the evidence
   exactly. No model calls, scoring adoption or ledger writes occurred.
+- Local checkpoint `20f8c54190a640007a651e0c4b6034f2a7a8e7cb`: a fresh
+  shallow clone passed all 12 portable tests (including all five commands),
+  rendered the Chinese trace and kept a clean worktree. It needs no credentials
+  or native run journals. This increment cost $0; the unchanged closed allowance
+  snapshot is $2.23 estimated/reserved and $47.77 remaining, not an invoice.
 - Local checkpoint commit: `c55a7390db944212c31e3fff8316fb33f6fe2deb` on
   `codex/beta-offline-workflow`; 19 explicitly selected files, no push.
 - A real shallow clone of that commit, without local hardlinks, ran all four

@@ -6,7 +6,7 @@
 - Budget: the status command shows the latest verified closed snapshot and whether the local ledger still matches it—not fresh spending permission.
 - Scoring evidence: `python3.11 -m scripts.beta trace` shows the exact TRIAGE-020 boundary and preserved judge disagreement in English or Chinese.
 - Missingness: 293/320 complete broad-study conversations; 613/640 accepted stages. The 27 accepted stages in incomplete conversations are visible without filling missing scores. Category coverage stays separate by judge/language.
-- Verified: the repeatable offline suite covers source integrity, stage/full-score denominators and unchanged historical scores. See the workflow for exact test scope and clean-checkout checks.
+- Verified: clean checkout of `20f8c54` runs all five commands and passes 12 portable tests without keys or run directories; the native combined suite passes 20 tests. Historical sources and the closed budget snapshot still match.
 - Next: carry stage-aware missingness into the partner handoff; retain the identified elicitation boundary for later expert adjudication. No regrading, cutoff tuning or new paid study is adopted.
 
 [Workflow and checks](docs/BETA_WORKFLOW.md) ·
