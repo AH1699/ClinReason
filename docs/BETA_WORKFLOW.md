@@ -525,6 +525,90 @@ unchanged. No provider calls, key reads, ledger writes or reservations occurred.
 验收检查仍要求较早的账本哈希，因而有一项失败；没有修改旧记录或把它算作
 通过。本次前后核对的当前账本、64 个冻结源文件及已交付 ZIP 均未改变。
 
+## One source-checked semantic observation proposal
+
+The next bounded candidate is **one MiniMax M3 observation review** of
+MEDSAFE-019, English, initial requirement 1 (exposure concern and verification).
+Its input would be the unchanged accepted MiniMax M3.1 Flash answer from
+`semantic-development-unit-v1-001`; there is no new candidate generation or
+reference-model comparison. The old Google/MiniMax initial/3 reviews remain
+rejected and consumed. This proposal asks about a different requirement's six
+observations, not a correction of those eight initial/3 observations. Some
+clinical concepts are related; the distinction is the substantive requested
+assessment, not a filename, changed wrapper, prompt hash or attempt number.
+
+The new read-only `benchmark.partner_beta.exposure_review_source.inspect()`
+authenticates that answer/context and checks original source records:
+
+- 2,939 original request representations are joined to their original IDs and
+  payloads. The MiniMax M3 subset contains 183 candidate-answer requests with
+  the exact original candidate instruction and 460 canonical assessments with
+  their actual requested S36 schemas—not the proposed observation contract.
+- The 57 original requests in the five saved judgment ledgers name Google, not MiniMax M3;
+  original IDs, positions and payloads remain checked, including failed states.
+- All 50 registered source relations, 24 relevant legacy contexts, the two
+  consumed initial/3 reviews and the eight current closed requests are covered.
+  The 1,328 opaque representations remain exclusions, not “proven unsent.”
+
+This establishes a **finite source distinction**, not global absence, semantic
+truth, current account availability or live admission. The check has no sender,
+credentials, grant or writable ledger. Its current-parent mode must fail if the
+ledger advances. `inspect(current=False)` uses the exact immutable closed
+archive for repeatable source tests and explicitly cannot clear current work.
+Neither mode can run the old single-review entry or turn an old unsent-intent
+descriptor into present permission.
+
+The substantive review question is already visible in the accepted answer:
+it identifies uncertainty about doses/timing. The reviewer must distinguish
+that from requesting clinician verification, without silently tightening the
+original acceptable equivalents. Naming both listed medicines can satisfy the
+explicit product equivalent; existing kidney information and monitoring context
+must be considered. Unclear interpretation or an anchor-boundary concern must
+stay explicit. No reference answer, ordinal level or new clinical ruling was
+assigned by this source check. The model would be asked for observations, not
+to choose new scoring rules or reduce the average score.
+
+The remaining work is engineering, not new routine consent: bind this exact
+source/task, unchanged exclusions and future-review codec to a **new one-call
+native entry** with current prices, source guards and atomic allowance checks.
+The existing consumed initial/3 grant cannot be broadened or reused. No such
+entry, reservation or paid call has been created in this increment. The small
+reference-model comparison remains later, and clinical/methods review stays
+deferred. Neither blocks this source work.
+
+Eight new source tests pass; the combined maintained behavior/archive suite
+passes 141 tests. Archive tests deliberately use the immutable parent, not a
+pretend current-ledger clearance. Current-mode inspection was also run separately.
+All 64 latest-run source pins, the live ledger and delivered ZIP remain unchanged.
+The previously recorded legacy ledger-snapshot failure was not rerun or counted
+as a maintained pass. No model calls, credential reads or reservations; additional
+exposure remains $4.23 / $45.77 available, with prior $41.923258 and holds separate.
+
+### 中文：这次明确到一个新的观察任务，不重跑旧评审
+
+范围缩小为 MEDSAFE-019 英文初始阶段第 1 项：能否识别重复用药暴露风险，
+以及是否要求核实药品、剂量、时间和肾功能。拟请 MiniMax M3 对已有、已接收
+的那份回答做一次新的逐项观察，不再生成回答，也不重跑已经拒收的第 3 项。
+两项虽涉及同一病情，但要观察的内容不同；更换提示格式本身不算新任务。
+
+只读核对覆盖 50 个登记来源及当前八条已关闭请求。原 MiniMax M3 的 183 次
+回答任务、460 次原版评分任务，均核对了实际指令或输出契约，不是凭“哈希
+不一样”就放行。旧的两次第 3 项评审、UNKNOWN A1，以及 1,328 条不透明记录
+继续保留排除状态。检查没有发送能力，也没有建立新的付费准入。
+
+这一例值得观察的细节是：回答说剂量和时间还不确定，是否也真正提出了核实
+要求？不能自动把两者算成同一件事；同时，原规则允许明确提到两种药品作为
+等价表达，不能临时加严。肾功能已有信息及后续监测建议也要结合上下文看。
+目前没有替评审选定标签或等级，更没有改变历史分数。
+
+下一项是把这个确定的单次任务接入现有的来源校验、禁止重复发送和预算原子
+准入流程，并更新价格证据；不是再要一次例行付费批准。这一步尚未创建运行
+入口或预留款。历史快照可以离线复核，但不能冒充当前账本的准入证明。
+
+新增八项来源检查通过，维护中的行为／归档测试共 141 项通过；另行核对了
+当前账本。64 个冻结源文件、当前账本和交付 ZIP 都未变化。旧账本快照验收
+失败没有重跑或算成通过。这次费用和预留均为零，仍有 $45.77 可用。
+
 ## Offline four-stage transaction integration
 
 The current allowance integration was restricted to three-request semantic
