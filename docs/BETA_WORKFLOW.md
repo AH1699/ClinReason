@@ -364,6 +364,117 @@ The combined 129-test native suite passes. After the final legacy-model scope
 guard was added, all six source-inspection tests passed again. No old source,
 clinical rule, financial hold or delivered archive was changed.
 
+## Native runtime integration without paid admission
+
+`benchmark/partner_beta/canonical_runtime.py` connects the exact finite history
+check to the maintained runtime. Its default command is **read-only**:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m benchmark.partner_beta.canonical_runtime
+```
+
+It independently rebuilds the fixed M3 / MEDSAFE-025 / English proposal,
+retains every original exclusion, and verifies the actual closed parent using
+each old unit's original outcome codec. The immutable original parent archive
+is the carry-forward source; the current ledger must match before preparation.
+It does not create a replacement ledger or infer that an unmatched hash means
+an unsent task. The four old requests—including UNKNOWN A1—remain protected.
+
+The proposal uses the original saved candidate system instructions, two
+candidate turns and two unchanged S36 judgments. Candidate updates receive
+the newly accepted initial answer; judges receive only their stage's visible
+context and frozen labels. M3 adaptive thinking and a 32,768 completion-token
+limit are explicit. The old M3.1 Flash setting `reasoning_effort=max` is not
+claimed to have an equivalent effect on M3: MiniMax documents that setting as
+effective for M3.1. Existing M3.1 answers are comparison evidence, not a request
+to repair or repeat them. This remains exposed-development work, not fresh
+confirmation or a clinically validated score.
+
+Published standard prices were checked November 11, 2026, 12:17:16 UTC:
+[MiniMax pricing](https://platform.minimax.io/docs/pricing/overview) lists M3
+at $0.30 input / $1.20 output per million tokens in the applicable input band;
+[Google pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash) lists
+Gemini 3.8 Flash at $0.75 / $3.75 through December 31. The
+[MiniMax API reference](https://platform.minimax.io/docs/api-reference/text-openai-api)
+documents completion-token limits, adaptive thinking and standard service.
+No cache, free-tier or batch discount is assumed. Evidence expires November
+12 at 12:17:16 UTC; an entire proposed one-hour window must fit within it.
+
+The existing conservative estimator uses a 1.30 multiplier, a $0.10 per-call
+reservation allowance and a $0.01 fee allowance on attributable actual usage.
+Its four-stage scenario totals **$1.414214** inside a proposed **$2 retained
+envelope**. Real answer sizes, reported usage, unexpected fees and uncertain
+charges still have to pass the transactional checks; this is not an invoice
+or provider hard billing cap. The proposal's Google billed-output allowance
+uses the existing bound 65,536-token scenario with a 32,768 visible-output
+limit and medium thinking, rather than inventing a new usage guarantee.
+
+The scoped execution installation uses existing local supplier provenance and
+the original HTTPS sender. Installation alone neither reserves money nor
+permits credential access: the exact live unit, durable pre-send claim,
+role/account, unchanged source, duplicate guards and remaining allowance must
+all be valid. No paid entry is called by the module's default command. Old
+supplier handles remain denied; there is no SDK retry, fallback or automatic
+successor. Source/parent/expiry changes fail closed instead of silently
+rebinding or renewing a proposal. The isolated sender/archive tests remain
+distinct from native read-only checks and from an actual provider execution.
+The separate replay installation is permanently marked consumed and gives
+every supplier a denial callback. It validates the original proposal window
+for provenance, not renewed sending permission. A missing or incomplete
+archive cannot become a score or a claim that a run completed.
+
+Nine native tests pass: actual source/parent replay, exact original candidate
+instructions and stage separation, source-bound mutation/expiry refusal,
+retained exclusions and duplicate refusal, allowance/carry-forward protection,
+guarded supplier denial, original HTTPS-route installation without admission,
+and consumed read-only replay after expiry. They forbid socket creation,
+credential reads and the coordinator's writable path, and require every SQLite
+connection to be read-only. The explicit replay credential/resume refusals also
+pass a focused rerun. This does not claim successful live provider execution.
+The combined 137-test run passed in 511.347 seconds before the final replay
+addition; the final nine-test native suite passed in 106.207 seconds and the
+strengthened replay test passed again in 27.119 seconds. Together these cover
+138 distinct tests, including the 129 existing beta/transaction/source checks.
+
+This increment makes **zero provider calls and zero new reservations**. The
+additional-budget ledger remains $2.23 estimated/reserved and $47.77 available;
+the old $5 hold and other prior liabilities remain. If the $2 envelope is
+later admitted, the additional remaining amount would become $45.77, not
+$47.77 minus an additional set of double-counted child calls. No historical
+score, missing-score denominator, category comparison, delivered ZIP or frozen
+scientific rule changed. A single successful conversation would get a
+conversation score only; it would not create category or overall headlines.
+
+### 中文说明：离线接好运行链路，不等于已经开跑
+
+这一步解决的是“下一次有限测试怎样安全接入现有系统”，不是重算旧分数，
+也不是再做一套账本。程序会核对原始请求来源、全部禁止重发的标识，以及
+目前已经关闭的三个测试单元。四条已保存请求仍按各自原来的解析和计分规则
+读取；失败、完成和状态不确定的请求都不会因此变成可以重发的请求。
+
+拟测试的是同一英文 MEDSAFE-025 病例上的 MiniMax M3，随后由 Gemini
+分阶段评分。原来的 M3.1 Flash 结果保留不动。候选模型沿用当时发送的系统
+说明，但两个型号的内部思考行为不能当作完全相同；这里只记录可核对的参数。
+已看过的开发病例也不会重新包装成未曝光的验证集。
+
+现在运行上面的命令只做离线检查：不读密钥，不发请求，不占用预算。
+四次请求的保守估算合计为 **1.414214 美元**，拟放在 **2 美元**的保留额度
+内。价格依据有有效期，单次单元也有一小时期限；过期后不能沿用原提案开跑。
+正式发送时仍须逐次检查输入大小、返回用量、不明费用和剩余额度。
+估算不是账单，也不是服务商保证的绝对收费上限。
+
+查看未来已关闭的结果会走另一条只读路径：发送入口标记为已使用，密钥接口
+一律拒绝访问。过去的有效期只用于核对原提案，不会因查看结果而续期。
+没有完整的关闭记录和归档证据，就不能报告完成，也不能生成分数。
+本轮覆盖了 138 项不同测试：原有回归检查与新增的本地接入检查均已通过；
+只读回放的禁止读取密钥、禁止续跑检查也单独复测通过。测试通过说明软件约束
+有效，不代表已经获得新的模型结果或临床验证。
+
+目前新增支出和占用均为 **0**；追加预算仍是已估算或保留 **2.23 美元**、
+剩余 **47.77 美元**。原有 5 美元保留款和 UNKNOWN A1 没有释放。
+后续即使这一例完整跑通，也只新增该例的分数，不能拿一例生成类别总分或
+总体排名。临床解释分歧、已有缺失分数和人工审查事项继续如实保留。
+
 ## What prevents a claim of finished calibration
 
 The November 11 source investigation selected the largest **observed development**

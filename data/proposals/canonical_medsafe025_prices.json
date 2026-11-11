@@ -1,0 +1,28 @@
+{
+  "purpose": "Offline preparation of one M3 MEDSAFE-025 English conversation; not admission or an invoice",
+  "observed_at": "2026-11-11T12:17:16Z",
+  "valid_until": "2026-11-12T12:17:16Z",
+  "published_standard_rates": true,
+  "currency": "USD",
+  "per_tokens": 1000000,
+  "rates": {
+    "candidate": ["0.30", "1.20"],
+    "judge_first": ["0.75", "3.75"]
+  },
+  "models": {
+    "candidate": "MiniMax-M3",
+    "judge_first": "gemini-3.8-flash"
+  },
+  "source_urls": [
+    "https://platform.minimax.io/docs/pricing/overview",
+    "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+    "https://platform.minimax.io/docs/api-reference/text-openai-api"
+  ],
+  "conditions": {
+    "minimax": "Standard service, input at most 512k tokens; input/output 0.30/1.20 USD per million. Completion usage includes thinking. No caching discount assumed.",
+    "google": "Standard text input/output 0.75/3.75 USD per million through December 31, 2026; output price includes thinking. No caching discount, free-tier credit, batch discount or tools assumed.",
+    "estimator": "1.30 multiplier plus 0.10 USD per-request reservation allowance; actual usage estimate keeps the multiplier plus 0.01 USD. Stop on unknown or out-of-scenario usage or fees. Not a hard provider billing ceiling."
+  },
+  "provider_or_account_preflight_calls": 0,
+  "invoice_verified": false
+}

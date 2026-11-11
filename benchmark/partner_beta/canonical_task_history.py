@@ -81,16 +81,18 @@ def judge_cases(inputs):
     return result, pins
 
 
-def closed_overlay(inputs):
+def closed_overlay(inputs, *, current=True):
     closeout = beta.checked(beta.CLOSEOUT, beta.CLOSEOUT_SHA)
     digest = closeout['actual_ledger_sha256_before_and_after']
-    closure.mapping.pinned(LEDGER, digest)
-    with sqlite3.connect((p.ROOT / LEDGER).as_uri() + '?mode=ro&immutable=1', uri=True) as db:
+    ledger_path = LEDGER if current else 'data/fixtures/shared_operator_v1/accepted-source-minimax-review-v1-001/execution.sqlite'
+    p.require(closeout['archive']['artifact_sha256']['execution.sqlite'] == digest, 'Closed parent archive differs')
+    closure.mapping.pinned(ledger_path, digest)
+    with sqlite3.connect((p.ROOT / ledger_path).as_uri() + '?mode=ro&immutable=1', uri=True) as db:
         db.execute('PRAGMA query_only=ON'); db.execute('PRAGMA trusted_schema=OFF')
         units = {uid: json.loads(raw) for uid, raw in db.execute('SELECT id,data FROM units')}
         requests = [json.loads(raw) for raw, in db.execute('SELECT data FROM requests')]
         metadata = json.loads(db.execute("SELECT value FROM meta WHERE key='project'").fetchone()[0])
-    closure.mapping.pinned(LEDGER, digest)
+    closure.mapping.pinned(ledger_path, digest)
     p.require(len(units) == 3 and len(requests) == 4 and
               all(u['state'] in ('closed', 'closed_uncertain') and u['closure'] and
                   p.sha(u['plan']) == u['plan_sha256'] for u in units.values()), 'Closed parent changed')
@@ -114,7 +116,7 @@ def closed_overlay(inputs):
         for k, field in zip(h.BLOCK_KEYS, ('logical', 'payload_sha256', 'semantic')):
             blocked[k].add(r[field])
     exclusions = {k: {'count': len(v), 'sha256': p.sha(sorted(v))} for k, v in blocked.items()}
-    return result, {LEDGER: digest, beta.CLOSEOUT: beta.CLOSEOUT_SHA}, exclusions
+    return result, {ledger_path: digest, beta.CLOSEOUT: beta.CLOSEOUT_SHA}, exclusions
 
 
 def references(inputs, aliases, remaining):
@@ -173,7 +175,7 @@ def references(inputs, aliases, remaining):
     return result
 
 
-def inspect():
+def inspect(*, current=True):
     inputs = h.public_inputs(); records = inputs['register']['records']; entry = preview.catalog()[TASK['family_id']]
     p.require(len(inputs['sources']['sources']) == 50 and len(records) == 8177 and
               len({r['record_id'] for r in records}) == len(records), 'Finite source membership changed')
@@ -203,7 +205,7 @@ def inspect():
             ('local', 'mock-judge'), ('local', 'mock-candidate')} for r in legacy_records),
         'Unresolved legacy model scope')
     p.require(all(not r['case_id'].startswith(TASK['family_id']) for r in legacy['rows']), 'Potential matching legacy judge')
-    overlay, overlay_pins, exclusions = closed_overlay(inputs)
+    overlay, overlay_pins, exclusions = closed_overlay(inputs, current=current)
     # Non-producer accounting/opaque sources are reported, not erased or
     # promoted into proof of absent requests. Runtime still must carry them all.
     checked_sources = {r['source'] for r in records if r['representation'] in
