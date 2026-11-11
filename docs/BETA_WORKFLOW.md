@@ -568,13 +568,11 @@ stay explicit. No reference answer, ordinal level or new clinical ruling was
 assigned by this source check. The model would be asked for observations, not
 to choose new scoring rules or reduce the average score.
 
-The remaining work is engineering, not new routine consent: bind this exact
-source/task, unchanged exclusions and future-review codec to a **new one-call
-native entry** with current prices, source guards and atomic allowance checks.
-The existing consumed initial/3 grant cannot be broadened or reused. No such
-entry, reservation or paid call has been created in this increment. The small
-reference-model comparison remains later, and clinical/methods review stays
-deferred. Neither blocks this source work.
+At this source-check milestone, the remaining work was the exact one-call
+native binding, not new routine consent. That binding is now implemented and
+tested offline below; the consumed initial/3 grant was not broadened or reused.
+No reservation or paid call has been created. The small reference-model
+comparison remains later, and clinical/methods review stays deferred.
 
 Eight new source tests pass; the combined maintained behavior/archive suite
 passes 141 tests. Archive tests deliberately use the immutable parent, not a
@@ -601,13 +599,84 @@ exposure remains $4.23 / $45.77 available, with prior $41.923258 and holds separ
 等价表达，不能临时加严。肾功能已有信息及后续监测建议也要结合上下文看。
 目前没有替评审选定标签或等级，更没有改变历史分数。
 
-下一项是把这个确定的单次任务接入现有的来源校验、禁止重复发送和预算原子
-准入流程，并更新价格证据；不是再要一次例行付费批准。这一步尚未创建运行
-入口或预留款。历史快照可以离线复核，但不能冒充当前账本的准入证明。
+来源核对完成后，单次任务已接入下文说明的原生校验流程，价格证据也已更新。
+仍没有付费准入、预留款或模型调用，也不需要为例行开发再次申请同一项批准。
+历史快照可以离线复核，但不能冒充当前账本的准入证明。
 
 新增八项来源检查通过，维护中的行为／归档测试共 141 项通过；另行核对了
 当前账本。64 个冻结源文件、当前账本和交付 ZIP 都未变化。旧账本快照验收
 失败没有重跑或算成通过。这次费用和预留均为零，仍有 $45.77 可用。
+
+## Exact one-review native binding, offline
+
+`python3.11 -m benchmark.partner_beta.exposure_review` is a **read-only preflight**,
+not a paid command. It rebuilds just the source-checked MiniMax M3 exposure review,
+with the same accepted answer and original six-feature definition. There is no
+candidate stage, automatic retry/fallback, second reviewer, reference model or
+score adoption. The existing strict compiler and proposed ordinal interpreter
+are unchanged. Original contracts still replay with their original codecs.
+
+The current native check passed against the four closed units and eight saved
+requests. The new binding connects the exact source/parent, retained exclusions,
+existing opaque supplier, owned HTTPS capture, strict response decoding and
+authenticated archive seams. A separately invoked dormant execution installation
+still cannot read credentials or send without an exact admitted/reserved claim.
+Actual admission, claim and both send transitions use the existing coordinator's
+atomic allowance and no-resend guards; passing this preflight is not their permit.
+The current ledger must still match before installation; a changed parent fails,
+not automatically rebinds. Closed origins cannot be replaced or resumed.
+
+Public [MiniMax pricing](https://platform.minimax.io/docs/pricing/overview) and
+[request documentation](https://platform.minimax.io/docs/api-reference/text-openai-api)
+were checked on November 11 at 14:52 UTC. Standard M3 prices are $0.30/$1.20 per
+million input/output tokens for the selected input range. The inherited request
+keeps a 32,768 completion-token limit (including thinking), separated reasoning
+and the default standard service. No account/model preflight was sent. Evidence
+expires November 12 at 14:52:45 UTC; each proposal also has a one-hour window.
+
+The conservative 200,000-input/32,768-output scenario, 1.30 multiplier and $0.10
+fee allowance produces **$0.229119**. A possible future unit would retain **$0.23**,
+leaving $45.54 of the additional allowance *if admitted later*. Nothing was
+reserved here: actual estimated/reserved exposure remains **$4.23**, with
+**$45.77 available**. Prior $41.923258, UNKNOWN A1 and the original $5 remain
+separate and retained. Estimates are not invoices or hard billing ceilings.
+Unknown or out-of-scenario usage/fees keep financial uncertainty and stop progress.
+
+All 154 maintained tests pass, including thirteen binding tests. They cover the exact native validation, immutable
+archive replay, old holds/exclusions, duplicate and expiry failures, changed
+settings/route/parent refusal, supplier denial before credential access, and
+the capture seam using an inert connection. Newly authored unfinished/invalid
+response fixtures exercise decoding and cost retention; they are **not clinical
+labels or observed provider results**. An unfinished valid review can be accepted
+as observations while its proposed ordinal level remains absent. Rejected input
+is never repaired; canonical/category scores stay null. No actual admission,
+provider compatibility or scientific validation is claimed by these tests.
+All 64 frozen source hashes, the current ledger and delivered ZIP are unchanged.
+The separate legacy ledger-snapshot acceptance failure was not rerun, repaired
+or included as a passing maintained test.
+
+### 中文：单次评审已接好，但尚未发送
+
+现在可以离线检查这一个确定的任务：让 MiniMax M3 观察已有回答是否识别暴露
+风险、是否提出核实要求。程序不会重新生成回答，不会扩大成多模型测试，也
+不会把第 3 项失败评审换个名称重跑。原来的六项定义、严格解析规则和拟议等级
+解释器都保持不变。
+
+本次检查实际重放了四个已关闭单元、八条请求。来源、父账本、禁止重复发送、
+凭据来源、请求地址、价格和预算控制已连接。默认命令只检查；即使另行安装
+发送入口，也还没有准入或预留，更不能因此读取密钥。真正发送必须经过原有
+事务中的检查。父账本变化、旧任务已消费、窗口过期或预算不满足，都会拒绝。
+
+这一次拟预留 $0.23，保守场景估算约 $0.229119；这只是将来单次调用的准备值，
+不是新增支出。当前仍占用 $4.23、可用 $45.77；若之后准入才会降到 $45.54。
+旧 $5、UNKNOWN A1 和其他历史负债仍在，不会通过这次开发释放或冲抵。
+
+维护中的 154 项测试通过，其中包括 13 项专项检查。64 个冻结文件、账本和
+交付 ZIP 均未改变；旧快照验收失败没有重跑或算成通过。
+测试里的连接与回复是软件夹具，不是实际模型评审。
+“观察记录格式合格”不等于“临床判断正确”，也不保证能给出等级。缺失、含糊、
+拒收状态继续分开显示，不填零、不生成类别分数、不回改历史分数。本轮没有
+模型调用、密钥读取或付费预留，离线开发没有新的阻塞。
 
 ## Offline four-stage transaction integration
 

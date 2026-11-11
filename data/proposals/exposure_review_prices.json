@@ -1,0 +1,23 @@
+{
+  "purpose": "One MEDSAFE-019/en/initial/1 observation review; offline binding evidence, not admission or an invoice",
+  "observed_at": "2026-11-11T14:52:45Z",
+  "valid_until": "2026-11-12T14:52:45Z",
+  "provider": "minimax",
+  "model": "MiniMax-M3",
+  "endpoint": "https://api.minimax.io/v1/chat/completions",
+  "api_shape": "chat_completions",
+  "currency": "USD",
+  "per_tokens": 1000000,
+  "standard_input_output_rates": ["0.30", "1.20"],
+  "source_urls": [
+    "https://platform.minimax.io/docs/pricing/overview",
+    "https://platform.minimax.io/docs/api-reference/text-openai-api"
+  ],
+  "conditions": {
+    "price": "Standard service at no more than 512k input tokens; no cache, batch, subscription or credit discount assumed.",
+    "wire": "The inherited codec uses max_completion_tokens and reasoning_split=true. Omitted service_tier selects standard; thinking is on by default. Completion usage must include thinking.",
+    "estimate": "1.30 multiplier plus USD0.10 reservation allowance; recorded usage estimate keeps the multiplier plus USD0.01. Unknown usage, unexpected fees or out-of-scenario usage stop progress and retain exposure. No invoice or hard provider billing cap is asserted."
+  },
+  "provider_account_or_model_calls": 0,
+  "invoice_verified": false
+}
