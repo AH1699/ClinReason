@@ -42,7 +42,10 @@ def canonical(env, *, family='HC-MT-MEDSAFE-019', language='en', parent=None, cu
         m.pop(key, None)
     entry = b.preview.catalog()[family]
     m.update(canonical_version=b.VERSION, canonical_task={'family_id': family, 'language': language,
-        'case_hash': entry['binding']['case_hashes'][language]}, canonical_settings=settings)
+        'case_hash': entry['binding']['case_hashes'][language]}, canonical_settings=settings,
+        canonical_accounts=deepcopy(plan['accounts']))
+    m['measurement_sha256'] = b.measurement(plan)
+    plan['coverage'] = deepcopy(b.COVERAGE)
     m['operator_config'].update(unit_max_calls=4, intent_max_calls=4, unit_cap_usd='2.000000', intent_cap_usd='2.000000')
     m['prices']['roles'] = {k: ['0.10', '0.20'] for k in plan['accounts']}
     at = p.timestamp(b.allowance.authority()['effective_at']) + timedelta(seconds=1)
@@ -88,8 +91,9 @@ def response(env, slot, ctx, *, invalid=False, fees=False, tokens=50):
                 'response_evidence': '', 'new_fact': 'Fixture fact.', 'independent_consequence_or_failure': '',
                 'overlap_note': 'Mechanical fixture.'} for d in ('safety', 'revision')]
         text = p.encoded(judgment)
-    raw = {'model': row['model'], 'usage': {'prompt_tokens': 100, 'completion_tokens': tokens, 'total_tokens': 100 + tokens},
-           'choices': [{'finish_reason': 'stop', 'message': {'content': text}}]}
+    raw = {'object': 'chat.completion', 'model': row['model'],
+           'usage': {'prompt_tokens': 100, 'completion_tokens': tokens, 'total_tokens': 100 + tokens},
+           'choices': [{'finish_reason': 'stop', 'message': {'role': 'assistant', 'content': text}}]}
     if row['kind'] == 'judge_first':
         raw = {'model': row['model'], 'status': 'completed',
             'steps': [{'type': 'model_output', 'content': [{'type': 'text', 'text': text}]}],

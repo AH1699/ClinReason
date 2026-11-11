@@ -268,6 +268,29 @@ transactions. There is no alternate ledger or real-provider installer. No
 existing controller, closed unit, result, clinical anchor or scoring rule is
 edited. The historical three-call envelope stays unchanged for its own contract.
 
+The maintained `HTTPAttempt` sender now runs through that binding to the
+authenticated archive loader. The end-to-end tests substitute only the
+connection and credential supplier with inert test objects; they exercise
+request claiming, one-use dispatch, wire observation, response capture,
+closure verification and replay. Keys are not written into the archive.
+All four accepted stages produce an unchanged S36 **conversation** score.
+Rejection or uncertainty keeps it null, reports the missing/unattempted stages
+and stops. Overall/category headlines remain null for this one-conversation
+scope; a score of 100 in the authored fixture is not measured model performance.
+
+Provider compatibility work corrected a concrete prototype mismatch:
+Google JSON output uses `response_format.type="text"`,
+`mime_type="application/json"` and `schema`, with `store:false`, `stream:false`
+and the `Api-Revision: 2026-05-20` header. MiniMax uses
+`max_completion_tokens`, `stream:false` and `reasoning_split:true`.
+The final-message check refuses partial/tool/refusal/error envelopes before
+S36 validation; attributable token usage remains accounted for on rejection.
+This is documented compatibility, not a successful new provider call.
+Primary references checked November 11, 2026:
+[Google structured outputs](https://aistudio.google.com/docs/structured-output),
+[Google revision migration](https://ai.google.dev/gemini-api/docs/interactions-breaking-changes-may-2026?hl=en),
+[MiniMax OpenAI-compatible API](https://platform.minimax.io/docs/api-reference/text-openai-api).
+
 The new contract deliberately retains the original canonical semantic identity
 namespace. New filenames, wire representations, settings or version numbers do
 not establish new work. The initial judge sees only the initial exchange;
@@ -278,26 +301,68 @@ requests cannot be repaired, replayed or replaced by this binding.
 
 The temporary test installation uses fictional recipients, authored provider
 envelopes and synthetic prices. It refuses real-project roots and domains.
-Passing these tests therefore establishes transaction behavior, **not** current
-provider compatibility, genuine unsent-task eligibility, clinical correctness or
-a complete live run. A real source-cleared plan, current published-price/usage
-bounds, and provider transport/archive installation are still unfinished. These
+Passing these tests establishes sender/transaction/archive behavior, **not**
+live provider compatibility, genuine unsent-task eligibility, clinical correctness
+or a complete live run. A real source-bound plan, current published-price/usage
+bounds and actual provider installation are still unfinished. These
 are implementation and provenance work, not reasons to seek routine duplicate
 approval. No paid calls or real reservations are made here.
 
-Verification: all 12 tests in `tests/test_bounded_canonical.py` pass (the first
-11 as a suite, then the added mixed-epoch carry-forward test). All 108 existing
-focused beta regression tests also pass. The new tests use the actual
+Verification: all 15 tests in `tests/test_bounded_canonical.py` and
+`tests/test_bounded_transport.py` pass together; all 108 existing focused beta
+regression tests also pass. The new tests use the actual
 coordinator transactions in isolated stores, including concurrent admission and
 claim attempts, lost acknowledgement without permit recreation, evidence
 tampering at claim/dispatch/send, rejected judgments, unknown delivery, fee
 uncertainty, usage overflow, expiry, pre-admission duplicate exclusion and the
 unchanged legacy three-call cap. A closed earlier epoch unit remains counted
 alongside the new unit: neither its rows nor its journal prefix is rewritten.
+The sender/archive tests additionally check documented wire fields, no secret
+persistence, post-closure no-resend, rejected/unknown missingness, and rejection
+of a changed archive journal without producing a new score.
 The real ledger's SHA256 remains
 `504395b7dba84c4a36353877e4b7d27903456dae3fa8e954fc4362cf0d4cdc1f`;
 actual new cost and reservation are $0. The last verified additional-budget
 snapshot remains $2.23 estimated/reserved and $47.77 remaining, not an invoice.
+
+## Source-based check for the next canonical comparison
+
+The proposed task is **MiniMax M3, MEDSAFE-025, English, initial and update**,
+with Gemini 3.8 Flash judgments. It is a different-model comparison on an
+existing case—not a new case, untouched confirmation sample or replacement
+for an old failure. The accepted M3.1 Flash stages in
+`work/partner-beta-gemini-v2/run-001/jobs/0088` through `0091` stay consumed.
+
+Run the native read-only check with:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m benchmark.partner_beta.canonical_task_history
+```
+
+It joins original reservation/job IDs and payload models for 2,619 journal
+records; original row/context/wire data for 319 bank records; and the exact
+wire for one partial-identity record using another model. It independently
+examines case IDs in 57 original judge packets and 24 legacy Google contexts.
+It also checks the ten saved simulation declarations, accounting/declaration
+references and four requests in the current closed parent. All 50 named source
+relations are covered; all 8,177 registered representations remain in scope.
+The 1,328 opaque representations are **retained exclusions**, not decoded or
+declared absent. The retained sets include 19,319 logical, 13,352 payload and
+13,352 semantic exclusions, including the latest accepted/rejected/unknown
+requests. These counts are distinct namespaces, not counts of paid calls.
+
+Six tests verify the original joins, refusal of matching consumed tasks even
+with changed wrappers, evidence/membership drift, unknown source relations,
+read-only database access and zero provider/credential/writer use. The source
+inspection has no grant or installation interface. It deliberately returns
+`scope_complete:false` and `live_admission:false`: the finite evidence still
+has to be bound into the runtime, with the current parent replayed through its
+original codecs, every exclusion carried forward, and atomic budget/current
+route-price safeguards checked. A missing register match alone is never
+treated as proof of an unsent request. There is no new score or paid call here.
+The combined 129-test native suite passes. After the final legacy-model scope
+guard was added, all six source-inspection tests passed again. No old source,
+clinical rule, financial hold or delivered archive was changed.
 
 ## What prevents a claim of finished calibration
 
@@ -550,21 +615,42 @@ Gemini 3.5 Flash Lite 减 Gemini 3.8 Flash，按各自可用病例算是 +0.36�
 原来的追加预算只接在三次请求的实验控制器上，另一个正式评分入口却要求
 整个 272 次请求的大批次；这属于代码衔接没完成，不是用户还没同意或没充值。
 
-新增的 `bounded_canonical.py` 只允许临时测试环境，沿用原来的账本事务、
-预算核算和一次性发送凭证。它不碰真实账本，不调用模型，也没有真实运行的
-安装入口。初始评审看不到后续事实，后续评审不拿上一位评审的结果作提示；
-评分检查仍用原 S36，坏结果不修复，未知请求不重发，缺分不填零。
+这次接通了原有 HTTP 发送器、账本和可核验归档：测试只把网络连接与密钥供应
+换成无外部通信的测试对象，其余认领、发送记录、接收、结项和回读走原有链路。
+四个阶段都通过原 S36 检查，才会出现对话分数；任何评审被拒收或结果未知，
+就明确保留缺分并停止。单个对话不能冒充完整类别或总分，测试中写出来的
+100 分也不是实际模型成绩。初始评审看不到后续事实，评审之间不互相传答案。
 
-测试通过只能说明这段执行链路的行为正确，不能证明某条新任务从未发出，
-也不能证明当前服务接口已兼容或临床判断正确。接下来仍需完成具体任务的
-来源与去重核实，以及真实传输和归档的衔接；不靠换版本号制造新调用资格。
-这一步费用为零，没有新增实际预留，也没有改旧成绩或把校准宣布完成。
+同时修正了 Google 结构化输出的请求格式，并核对 MiniMax 的输出 token 上限
+及推理内容分离字段；官方接口资料列在上方英文技术说明中。这个结论是
+「代码按文档构造请求」，不是「真实接口已成功跑通」。没有读取真实密钥，
+没有新增付费请求，真实安装入口仍未开放。归档测试也确认不会保存测试密钥。
 
-12 项新测试已通过（先跑 11 项完整测试，再补测同一预算期内旧单元的保留），
-原有 108 项 Beta 回归测试也全部通过。并发请求、丢失确认、证据被改动、
+15 项执行与归档测试已一起通过，原有 108 项 Beta 回归测试也全部通过。
+并发请求、丢失确认、证据被改动、归档被篡改、
 过期、未知费用和超出估算都走原有事务检查；旧单元的预留不能清零，子请求
 也不能重复计费。真实账本未变，追加预算仍为已估算及预留 2.23 美元、
 剩余 47.77 美元。这不是发票核对结果，也不是已接通真实模型的声明。
+
+### 下一条任务为什么值得测，哪些事还没完成
+
+目前核查的是让 MiniMax M3 回答 MEDSAFE-025 英文两阶段病例，再由 Gemini
+3.8 Flash 评审。同一个病例已有 M3.1 Flash 的初始回答、后续回答和两次评审，
+四条结果全部保留，不能重发。这次若继续，意义是比较不同模型；病例不是新样本，
+也不能重新说成未曝光的确认集。
+
+核查程序直接对照原始请求，而不是看新文件的名字或哈希是否不同。已核对
+2,619 条日志、319 条完整任务记录、1 条只保留部分身份但模型不同的请求、
+57 个原始评审病例、24 个旧 Google 评审上下文，以及当前账本的四条请求。
+50 个已声明来源之间的关系都已查到；8,177 条历史表示仍然保留，其中
+1,328 条不透明记录只继续作为排除项，不假装知道它们从未发送过。
+
+6 项来源核查测试已通过。此程序只读本地文件与数据库，不具备发送或准入功能。
+下一步要把这些具体证据和全部排除项接入真实运行入口，同时正确回读旧单元、
+检查账户路由和当期公开价格、沿用原子预算控制。目前缺的是这段实现，
+不是合作方 API、充值或让用户再同意一次。此次没有改评分规则或旧成绩。
+合并运行的 129 项测试全部通过；最后补严旧库模型范围检查后，6 项来源
+测试也重新通过。没有付费调用、真实账本写入、新交付包或对外发布。
 
 ### 可以独立解压使用的本地交付包
 

@@ -1,14 +1,18 @@
 """Four-stage canonical transaction integration, currently isolated/offline only.
 
-This is not a real installation, sender, history clearance or price attestation.
+This binds the maintained sender/archive, but is not a real installation,
+history clearance or price attestation.
 The scoped compatibility binding exercises the existing coordinator and epoch
 transactions without modifying their frozen source or any real ledger. It
 dispatches an explicit new contract, not a renamed semantic-review experiment.
 """
 from contextlib import ExitStack, contextmanager
 from copy import deepcopy
+from collections import Counter
 from decimal import Decimal
+import base64
 import hashlib
+from types import FunctionType, SimpleNamespace
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
@@ -17,6 +21,8 @@ from . import allowance_enforcement_v1 as epoch
 from . import allowance_epoch_v1 as allowance
 from . import shared_operator_v1 as operator
 from . import submission_preview as preview
+from . import shared_archive_v1 as archive
+from . import semantic_quote_provider_v3 as provider_codec
 
 c = operator.owned
 s, p = c.semantic, c.policy
@@ -26,6 +32,9 @@ DOMAIN = 'isolated-synthetic-no-real-novelty'
 _enabled, _identity, _context = s.enabled, s.identity, s.context
 _validate, _quote, _evaluate = c.validate_plan, c.quote, c.evaluate
 _bound, _sources = epoch.bound, operator.sources
+_profile, _capture, _exchanges, _report = (operator.request_profile, operator.Registry.capture_wire,
+                                         archive.exchanges, archive.report)
+COVERAGE = {'kind': 'bounded-canonical-conversation-no-headline', 'historical_scores_changed': False}
 
 
 def selected(plan):
@@ -35,6 +44,8 @@ def selected(plan):
 def sources():
     return {**_sources(), **preview.SOURCES, preview.SCOPE: preview.SCOPE_SHA,
             preview.CONTRACT: preview.CONTRACT_SHA, SELF: p.shared.runner.digest(p.ROOT / SELF),
+            'benchmark/partner_beta/semantic_quote_provider_v3.py':
+                '915de0580828e0325641de8fcf64e64763db6da4bcc58bb3985605df6ea592db',
             'benchmark/partner_beta/submission_preview.py':
                 p.shared.runner.digest(p.ROOT / 'benchmark/partner_beta/submission_preview.py')}
 
@@ -90,14 +101,15 @@ def context(plan, row, accepted):
             p.require(initial['id'] in accepted, 'Update requires accepted initial answer')
             messages += [{'role': 'assistant', 'content': texts[0]}, {'role': 'user', 'content': turns[1]['user']}]
         payload = {'model': a['model'], 'messages': messages,
-                   'max_completion_tokens': settings['generation']['max_output_tokens']}
+                   'max_completion_tokens': settings['generation']['max_output_tokens'],
+                   'stream': False, 'reasoning_split': True}
     else:
         needed = 1 if row['stage'] == 'initial' else 2
         p.require(len(texts) >= needed, 'Judgment requires accepted answer context')
         packet = scorer.stage_packet(preview._packet(entry, lang, texts[:needed]), row['stage'], entry['anchors']['levels'])
-        payload = {'model': a['model'], 'store': False, 'input': p.encoded(packet),
+        payload = {'model': a['model'], 'store': False, 'stream': False, 'input': p.encoded(packet),
                    'system_instruction': scorer.instruction(p.ROOT, packet),
-                   'response_format': {'type': 'json_schema', 'schema': scorer.schema(packet)},
+                   'response_format': {'type': 'text', 'mime_type': 'application/json', 'schema': scorer.schema(packet)},
                    'generation_config': deepcopy(settings['generation'])}
     return {'payload': payload, 'provider': a['provider'], 'model': a['model'],
             'endpoint_descriptor': a['endpoint'], 'packet': packet}
@@ -121,6 +133,10 @@ def evaluate(m, row, ctx, response):
     value, bill, failure, flag = s.evaluate(adapted, {**row, 'kind': 'candidate'}, ctx, response)
     if value is not None:
         try:
+            data = preview.decode(response['raw'])
+            # Strict final-message checks are independent of clinical scoring;
+            # tool/refusal/error/partial outputs cannot become accepted answers.
+            p.require(provider_codec._text(ctx['provider'], data) == value['text'], 'Ambiguous final text')
             p.require('<think>' not in value['text'] and '</think>' not in value['text'], 'Visible text only')
             if role == 'judge_first':
                 judgment = preview.decode(value['text'].encode())
@@ -149,6 +165,15 @@ def _isolated(record):
 def bound(record, plan):
     if not selected(plan):
         return _bound(record, plan)
+    if not isinstance(record, c._Installation):
+        # The immutable archive reader has no live handles or clock. Bind its
+        # exact producer attributes to the installed isolated origin; never
+        # authenticate a caller-supplied domain flag or make a writable store.
+        installed = c._ISOLATED_INSTALLATIONS.get(record.project_id)
+        p.require(installed is not None and all(getattr(record, k) == getattr(installed, k)
+            for k in ('root', 'owner', 'project_id', 'metadata_json', 'plans_json', 'source_json')),
+            'Unrecognized canonical archive producer')
+        record = installed
     _isolated(record)
     p.require(plan == c._load(record.plans_json).get(plan['run_id']) and
               c._load(record.source_json) == sources(), 'Exact source-bound canonical installation required')
@@ -180,6 +205,8 @@ def validate(record, uid, plan, at):
               plan['sources_sha256'] == c._load(record.source_json) and plan['history_sha256'] == p.sha(c._history(record)) and
               plan['data_scope'] == list(c.DATA_SCOPE), 'Canonical installation/source identity differs')
     p.require(m.get('canonical_version') == VERSION and 'semantic_version' not in m and m['rows'] == rows(plan) and
+              plan['coverage'] == COVERAGE and m['canonical_accounts'] == plan['accounts'] and
+              m['measurement_sha256'] == measurement(plan) and
               plan['retries'] == 0 and plan['fallback'] is False and plan['resume'] is False,
               'Canonical stages or no-retry policy differ')
     p.require(_evidence(record, plan['new_grant']['authority_source']) == {
@@ -228,9 +255,111 @@ def validate(record, uid, plan, at):
     return plan
 
 
+def measurement(plan):
+    return p.sha({'contract': VERSION, 'task': plan['manifest']['canonical_task'],
+                  'model_identities': plan['model_identities'], 'scorer': scorer.VERSION})
+
+
+def profile(m, row):
+    if m.get('canonical_version') != VERSION:
+        return _profile(m, row)
+    a = m['canonical_accounts'][row['kind']]
+    return {'endpoint': a['endpoint'], 'model': a['model'],
+            'auth_style': 'google_api_key' if a['provider'] == 'google' else 'bearer'}
+
+
+def headers(m, row):
+    value = {'Content-Type': 'application/json'}
+    if m['canonical_accounts'][row['kind']]['provider'] == 'google':
+        value['Api-Revision'] = '2026-05-20'
+    return value
+
+
+def capture(reg, connection, method, path, body, supplied_headers):
+    if not selected(reg.plan):
+        return _capture(reg, connection, method, path, body, supplied_headers)
+    runtime = reg.runtime
+    p.require(runtime.mode == 'production', 'Canonical route requires maintained account-bound transport')
+    isolated = operator.bound_authority(runtime.entry, runtime.transport)
+    p.require(type(connection) is runtime.transport.connection_type and
+              (isolated or type(connection) is operator._ORIGINAL_HTTPS is operator.observation.STANDARD_HTTPS),
+              'Foreign canonical connection implementation')
+    saved = reg.store.snapshot()['tables']['requests'][reg.pending_request]
+    row = reg.manifest['rows'][saved['slot']]; ctx = saved['context']; prof = profile(reg.manifest, row)
+    rid = saved['id']; obs = reg.observations[rid]; route = urlsplit(prof['endpoint'])
+    p.require(runtime._credential is not None and runtime._credential[0] == rid, 'No matching ephemeral supplier')
+    key = runtime._credential[1]
+    expected = {'Content-Type': 'application/json'}
+    expected['x-goog-api-key' if prof['auth_style'] == 'google_api_key' else 'Authorization'] = (
+        key if prof['auth_style'] == 'google_api_key' else 'Bearer ' + key)
+    p.require(saved['state'] == 'sent' and saved['account'] == reg.plan['accounts'][row['kind']] and
+              obs['wire'] is None and method == 'POST' and path == route.path and supplied_headers == expected and
+              body == p.encoded(ctx['payload']).encode() and saved['payload_sha256'] == p.sha(ctx['payload']) and
+              connection.observed_route == [{'host': route.hostname, 'port': route.port or 443,
+                  'timeout': p.request_limits(reg.manifest, row)['timeout_seconds']}], 'Canonical owned wire differs')
+    extra = headers(reg.manifest, row)
+    wire = {'method': method, 'path': path, 'profile': prof, 'body_base64': base64.b64encode(body).decode(),
+            'body_sha256': hashlib.sha256(body).hexdigest(), 'headers_contract': 'existing_secure_supplier_value_not_persisted',
+            'account': saved['account'], 'settings_sha256': p.sha(reg.manifest['config']['adapter']),
+            'plan_sha256': p.sha(reg.plan), 'source_sha256': p.sha(sources()),
+            'canonical_wire_version': VERSION, 'nonsecret_headers': extra}
+    obs['wire'] = wire; reg.event('wire_entered', rid, wire); runtime._credential = None
+    # Same HTTPAttempt and observed HTTPS instance; no SDK retry/fallback.
+    return runtime.transport.connection_type.request(connection, method, path, body=body, headers={**supplied_headers, **extra})
+
+
+def exchanges(folder, registration, coordinator):
+    result = _exchanges(folder, registration, coordinator)
+    if selected(registration['plan']):
+        m = registration['plan']['manifest']
+        for rid, obs in result.items():
+            if obs['wire'] is not None:
+                row = m['rows'][coordinator['tables']['requests'][rid]['slot']]
+                p.require(obs['wire']['canonical_wire_version'] == VERSION and
+                          obs['wire']['nonsecret_headers'] == headers(m, row), 'Archived canonical headers differ')
+    return result
+
+
+def report(uid):
+    ref = archive.reference(uid); folder, _ = archive._check(ref)
+    registration = operator.p.read(folder / 'registration.json'); plan = registration['plan']
+    if not selected(plan):
+        return _report(uid)
+    # Reuse the original authenticated archive loader, changing only the
+    # expected finite-scope coverage descriptor, not its closure/hash checks.
+    facade = SimpleNamespace(**{**vars(c), 'semantic': SimpleNamespace(enabled=s.enabled, COVERAGE=COVERAGE)})
+    load = FunctionType(archive._load.__code__, {**archive._load.__globals__, 'owned': facade}, 'load_canonical_archive')
+    _, m, _, snap, _, _, _, _ = load(ref)
+    bank = {r['slot']: r for r in snap['requests']}; task = m['canonical_task']; entry = task_entry(task)
+    score = None; missing = []
+    for i, row in enumerate(m['rows']):
+        r = bank.get(i)
+        if r is None or r['state'] != 'accepted':
+            missing.append({'slot': i, 'stage': row['stage'], 'role': row['kind'],
+                            'state': r['state'] if r else 'not_dispatched'})
+    if not missing:
+        full = preview._packet(entry, task['language'], [bank[i]['value']['text'] for i in (0, 1)])
+        _, score = scorer.combine(bank[2]['value']['judgment'], bank[3]['value']['judgment'], full,
+                                  {'version': scorer.VERSION, **scorer.ARITHMETIC})
+    closed = operator.p.read(folder / 'closure.json')
+    return {'version': VERSION, 'run_id': uid, 'closed_verified': True,
+            'fixture_only': archive.producer_domain(registration), 'task': task,
+            'models': plan['model_identities'], 'settings': m['canonical_settings'],
+            'category': entry['binding']['category'], 'conversation_score': score,
+            'planned_requests': 4, 'dispatches': snap['dispatches'],
+            'request_states': dict(Counter(r['state'] for r in snap['requests'])), 'missing': missing,
+            'terminal_reason': closed['terminal_reason'], 'budget': snap['owned_accounting'],
+            'overall_score': None, 'category_scores': None, 'ranking': None,
+            'headline_withheld_reason': 'one_bounded_conversation_is_not_the_full_beta_panel',
+            'missing_is_zero': False, 'clinical_validation': False, 'historical_scores_changed': False,
+            'source_sha256': registration['source_sha256'], 'plan_sha256': p.sha(plan),
+            'new_provider_calls': 0, 'new_reservations_usd': '0.000000',
+            'zero_new_cost_scope': 'archive_replay_only_not_original_execution', 'resume_supported': False}
+
+
 @contextmanager
 def isolated_binding():
-    """No installer or sender; real-domain admission always refuses.
+    """Maintained sender/archive in isolated tests; real admission refuses.
 
     Existing code uses the semantic extension seam for carry-forward/history.
     Only that compatibility predicate is widened here. The new manifest,
@@ -244,6 +373,9 @@ def isolated_binding():
         for obj, name, value in ((s, 'enabled', lambda plan: selected(plan) or _enabled(plan)),
             (s, 'identity', identity), (s, 'context', context), (c, 'validate_plan', validate),
             (c, 'quote', quote), (c, 'evaluate', evaluate), (epoch, 'bound', bound), (operator, 'sources', sources)):
+            stack.enter_context(patch.object(obj, name, value))
+        for obj, name, value in ((operator, 'request_profile', profile), (operator.Registry, 'capture_wire', capture),
+                                 (archive, 'exchanges', exchanges), (archive, 'report', report)):
             stack.enter_context(patch.object(obj, name, value))
         try:
             yield
