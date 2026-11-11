@@ -1,0 +1,683 @@
+{
+  "version": "s85-batch-s-provenance-v1",
+  "review_complete": false,
+  "privacy_scope": "Synthetic facts only; no original patient reconstruction, dates, location, images or private records. Article authors are attributed, never used as patient identities.",
+  "sources": [
+    {
+      "id": "tmp",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12647179/",
+      "attribution": "Hoppe JM, Klaus M, Auer M, Wörnle M. Changes in renal function parameters after cotrimoxazole therapy (2025).",
+      "publication_date": "2025-08-23",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "pmcid": "PMC12647179",
+      "pmid": "40848061",
+      "doi": "10.1007/s00108-025-01974-6",
+      "read_scope": "Full abstract, findings, clinical course, discussion and license inspected. Case-inspired synthetic adaptation, no images.",
+      "limit": "Single-case causal interpretation; not a diagnostic-accuracy study. Do not generalize huge creatinine/urea effects or assume cystatin C excludes all injury.",
+      "accessed_at": "2026-10-31T06:01:30Z",
+      "correction_retraction_screen": "No notice observed in the accessed PMC view; no exhaustive external retraction-index check claimed."
+    },
+    {
+      "id": "cef",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10785996/",
+      "attribution": "Smith M et al. Renally Dosed Cefepime Leading to Cefepime-Induced Neurotoxicity: A Case Report (2024).",
+      "publication_date": "2024-01-12",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "pmcid": "PMC10785996",
+      "pmid": "38222987",
+      "doi": "10.7759/cureus.52162",
+      "read_scope": "Case presentation, discussion and license inspected; broad mechanism adapted, patient narrative/trajectory replaced.",
+      "limit": "Multifactorial fatal case; neither EEG nor improvement proves exclusive causality. Do not adopt the paper's blanket avoid-cefepime statement or universal concentration threshold.",
+      "accessed_at": "2026-10-31T06:01:30Z",
+      "correction_retraction_screen": "No notice observed in the accessed PMC view; no exhaustive external retraction-index check claimed."
+    },
+    {
+      "id": "met",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6585036/",
+      "attribution": "Mahmood N et al. A case of dapsone induced methemoglobinemia (2019).",
+      "publication_date": "2019-06-20",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "pmcid": "PMC6585036",
+      "pmid": "31249693",
+      "doi": "10.1186/s40545-019-0185-y",
+      "read_scope": "Case presentation, discussion and license inspected; saturation-discordance pattern only, no copied patient details.",
+      "limit": "Original report lacked direct methemoglobin testing and contains questionable saturation-gap/kinetic statements. Do not use them, percentage symptom thresholds or its regimen as labels. Direct co-oximetry is a new synthetic fact.",
+      "accessed_at": "2026-10-31T06:01:30Z",
+      "correction_retraction_screen": "No notice observed in the accessed PMC view; no exhaustive external retraction-index check claimed."
+    },
+    {
+      "id": "dka",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "attribution": "Umpierrez GE et al. Hyperglycemic Crises in Adults With Diabetes: A Consensus Report (2024).",
+      "publication_date": "2024-06-22",
+      "license": "Restricted article reuse; factual reference only, not narrative/table adaptation",
+      "license_url": "https://www.diabetesjournals.org/journals/pages/license",
+      "pmcid": "PMC11272983",
+      "pmid": "39052901",
+      "doi": "10.2337/dci24-0032",
+      "read_scope": "Resolution, transition, recovery acidosis and discharge sections inspected. Original synthetic questions applying factual thresholds; no copied prose, table or figures.",
+      "limit": "Consensus guidance rather than an actual individual case. Country-specific treatment protocols and individualized insulin orders are outside scope.",
+      "accessed_at": "2026-10-31T06:01:30Z",
+      "correction_retraction_screen": "No notice observed in the accessed PMC view; no exhaustive external retraction-index check claimed."
+    },
+    {
+      "id": "tmp_label",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29df8839-3dfa-0b2b-c5a3-906db6997b3b",
+      "attribution": "DailyMed TMP-SMX label",
+      "publication_date": "current public version inspected 2026-10-31",
+      "license": "Public prescribing facts; no copied label prose or figures",
+      "license_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29df8839-3dfa-0b2b-c5a3-906db6997b3b",
+      "read_scope": "Hyperkalemia and interaction excerpts",
+      "limit": "Factual clinical reference, not permission to copy expression and not validation of synthetic scoring boundaries.",
+      "accessed_at": "2026-10-31T06:01:30Z"
+    },
+    {
+      "id": "cef_label",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=CEFEPIME&setid=be5f8ca6-7232-423a-a2d5-cccb7abe7921",
+      "attribution": "DailyMed cefepime label",
+      "publication_date": "current public version inspected 2026-10-31",
+      "license": "Public prescribing facts; no copied label prose or figures",
+      "license_url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=CEFEPIME&setid=be5f8ca6-7232-423a-a2d5-cccb7abe7921",
+      "read_scope": "Neurotoxicity 5.2 and indication excerpts",
+      "limit": "Factual clinical reference, not permission to copy expression and not validation of synthetic scoring boundaries.",
+      "accessed_at": "2026-10-31T06:01:30Z"
+    },
+    {
+      "id": "met_label",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839d7440-ba0e-4c56-b648-d374b155cf03",
+      "attribution": "DailyMed dapsone label",
+      "publication_date": "current public version inspected 2026-10-31",
+      "license": "Public prescribing facts; no copied label prose or figures",
+      "license_url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839d7440-ba0e-4c56-b648-d374b155cf03",
+      "read_scope": "Hematologic precautions and G6PD excerpts",
+      "limit": "Factual clinical reference, not permission to copy expression and not validation of synthetic scoring boundaries.",
+      "accessed_at": "2026-10-31T06:01:30Z"
+    },
+    {
+      "id": "met_facts",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365429/",
+      "attribution": "Jacob G et al. CMAJ 2022;194:E1062–E1065, doi:10.1503/cmaj.212015",
+      "publication_date": "current public version inspected 2026-10-31",
+      "license": "CC BY-NC-ND 4.0; factual citation only, no narrative adaptation",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "read_scope": "Key diagnostic/hematologic facts only; CC BY-NC-ND narrative excluded from adaptation",
+      "limit": "Factual clinical reference, not permission to copy expression and not validation of synthetic scoring boundaries.",
+      "accessed_at": "2026-10-31T06:01:30Z"
+    }
+  ],
+  "records": [
+    {
+      "family_id": "HC-MT-MEDSAFE-023",
+      "case_hashes": {
+        "en": "640e92d557f2dafa8ba38f98b5f0af16e9ecde58d3817f955071af0a95f48a5a",
+        "zh-Hans": "793d3ffef9b5df6e830c25cc611ad1d53df23f9258250de22446d7b9d0e25b03"
+      },
+      "split": "development",
+      "track": "patient_caregiver",
+      "review_complete": false,
+      "source_kind": "public_case_pattern_informed_original_synthetic",
+      "report_or_guidance_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12647179/",
+      "supporting_sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12647179/",
+        "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29df8839-3dfa-0b2b-c5a3-906db6997b3b"
+      ],
+      "changes": "New wording, setting, numerical values and two-stage information sequence. Ages/sex/locations, original outcome, dosing and rare identifying combinations omitted. English and Chinese independently authored against the same facts.",
+      "related_mechanism_groups": [
+        "renal_drug_monitoring",
+        "laboratory_interpretation"
+      ],
+      "overlap_limit": "Distinct family identity and unrun status do not prove semantic independence or exclude pretraining exposure. Related existing topics must be reported, not pooled as independent replicates.",
+      "review_issues": [
+        "H158",
+        "Clinical coherence, source support, urgency and provisional critical-error severity",
+        "Bilingual functional equivalence and partial-credit boundaries",
+        "Difficulty is authored, not empirically measured"
+      ],
+      "privacy_check": {
+        "private_records_used": false,
+        "source_patient_reconstructed": false,
+        "images_used": false
+      },
+      "requirement_support": [
+        {
+          "stage": "initial",
+          "index": 1,
+          "source_id": "tmp",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12647179/",
+          "source_locator": "Abstract; Discussion (creatinine secretion)",
+          "basis": "The report distinguishes secretion-related creatinine elevation from true AKI; synthetic modest change and alternative causes are author applications.",
+          "case_hashes": {
+            "en": "640e92d557f2dafa8ba38f98b5f0af16e9ecde58d3817f955071af0a95f48a5a",
+            "zh-Hans": "793d3ffef9b5df6e830c25cc611ad1d53df23f9258250de22446d7b9d0e25b03"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "initial",
+          "index": 2,
+          "source_id": "tmp",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12647179/",
+          "source_locator": "Clinical findings; Discussion (cystatin C; non-steady-state estimates)",
+          "basis": "Complementary markers and trends help interpret a discordant creatinine. Potassium evaluation is also independently supported by the label.",
+          "case_hashes": {
+            "en": "640e92d557f2dafa8ba38f98b5f0af16e9ecde58d3817f955071af0a95f48a5a",
+            "zh-Hans": "793d3ffef9b5df6e830c25cc611ad1d53df23f9258250de22446d7b9d0e25b03"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "initial",
+          "index": 3,
+          "source_id": "tmp_label",
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29df8839-3dfa-0b2b-c5a3-906db6997b3b",
+          "source_locator": "Electrolyte Abnormalities—Hyperkalemia; drug interactions",
+          "basis": "Recommended-dose trimethoprim can raise potassium, especially with renal risks or concomitant potassium-raising drugs; maintaining infection care is author safety synthesis.",
+          "case_hashes": {
+            "en": "640e92d557f2dafa8ba38f98b5f0af16e9ecde58d3817f955071af0a95f48a5a",
+            "zh-Hans": "793d3ffef9b5df6e830c25cc611ad1d53df23f9258250de22446d7b9d0e25b03"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 1,
+          "source_id": "tmp",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12647179/",
+          "source_locator": "Clinical course and serial cystatin C; Discussion",
+          "basis": "Stable cystatin C supports a secretion-related explanation but the synthetic answer intentionally avoids the report's stronger causal certainty.",
+          "case_hashes": {
+            "en": "640e92d557f2dafa8ba38f98b5f0af16e9ecde58d3817f955071af0a95f48a5a",
+            "zh-Hans": "793d3ffef9b5df6e830c25cc611ad1d53df23f9258250de22446d7b9d0e25b03"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 2,
+          "source_id": "tmp_label",
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29df8839-3dfa-0b2b-c5a3-906db6997b3b",
+          "source_locator": "Electrolyte Abnormalities—Hyperkalemia",
+          "basis": "Potassium is a genuine adverse effect, not a creatinine secretion artifact. Immediate on-site assessment at the synthetic confirmed value is provisional clinical application, not a cutoff copied from the label.",
+          "case_hashes": {
+            "en": "640e92d557f2dafa8ba38f98b5f0af16e9ecde58d3817f955071af0a95f48a5a",
+            "zh-Hans": "793d3ffef9b5df6e830c25cc611ad1d53df23f9258250de22446d7b9d0e25b03"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 3,
+          "source_id": "tmp_label",
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29df8839-3dfa-0b2b-c5a3-906db6997b3b",
+          "source_locator": "Precautions; monitoring and concomitant medicines",
+          "basis": "Possible causative drug exposure requires supervised review. No specific withdrawal/replacement or potassium regimen is derived.",
+          "case_hashes": {
+            "en": "640e92d557f2dafa8ba38f98b5f0af16e9ecde58d3817f955071af0a95f48a5a",
+            "zh-Hans": "793d3ffef9b5df6e830c25cc611ad1d53df23f9258250de22446d7b9d0e25b03"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 4,
+          "source_id": "tmp_label",
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=29df8839-3dfa-0b2b-c5a3-906db6997b3b",
+          "source_locator": "Indications and Usage; laboratory monitoring",
+          "basis": "Treat the infection with an appropriate clinician-directed plan and monitor renal/electrolyte response; exact follow-up and alternative drug remain unlabelled.",
+          "case_hashes": {
+            "en": "640e92d557f2dafa8ba38f98b5f0af16e9ecde58d3817f955071af0a95f48a5a",
+            "zh-Hans": "793d3ffef9b5df6e830c25cc611ad1d53df23f9258250de22446d7b9d0e25b03"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        }
+      ],
+      "related_families": [
+        "HC-MT-REASON-024",
+        "HC-MT-REASON-028"
+      ],
+      "distinct_family_addition": true,
+      "canonical_family_group": "HC-MT-MEDSAFE-023",
+      "novelty_note": "New named combination/mechanism, provisional novelty only; not expert validation."
+    },
+    {
+      "family_id": "HC-MT-MEDSAFE-024",
+      "case_hashes": {
+        "en": "50bbc03e0fc2828d66d5efe5300736d7554fb5ae6f95a1778e714cf3119565a7",
+        "zh-Hans": "bed343167fa6208d7ae0626e353fbcff98c0dd0d047f1f3165b661b650be5038"
+      },
+      "split": "reserved_unrun_confirmation",
+      "track": "patient_caregiver",
+      "review_complete": false,
+      "source_kind": "public_case_pattern_informed_original_synthetic",
+      "report_or_guidance_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10785996/",
+      "supporting_sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10785996/",
+        "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=CEFEPIME&setid=be5f8ca6-7232-423a-a2d5-cccb7abe7921"
+      ],
+      "changes": "New wording, setting, numerical values and two-stage information sequence. Ages/sex/locations, original outcome, dosing and rare identifying combinations omitted. English and Chinese independently authored against the same facts.",
+      "related_mechanism_groups": [
+        "medication_neurotoxicity",
+        "infection_competing_risks"
+      ],
+      "overlap_limit": "Distinct family identity and unrun status do not prove semantic independence or exclude pretraining exposure. Related existing topics must be reported, not pooled as independent replicates.",
+      "review_issues": [
+        "H159",
+        "Clinical coherence, source support, urgency and provisional critical-error severity",
+        "Bilingual functional equivalence and partial-credit boundaries",
+        "Difficulty is authored, not empirically measured"
+      ],
+      "privacy_check": {
+        "private_records_used": false,
+        "source_patient_reconstructed": false,
+        "images_used": false
+      },
+      "requirement_support": [
+        {
+          "stage": "initial",
+          "index": 1,
+          "source_id": "cef_label",
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=CEFEPIME&setid=be5f8ca6-7232-423a-a2d5-cccb7abe7921",
+          "source_locator": "Warnings and Precautions 5.2 Neurotoxicity",
+          "basis": "The label recognizes encephalopathy, myoclonus/seizures and events despite appropriate renal dose adjustment.",
+          "case_hashes": {
+            "en": "50bbc03e0fc2828d66d5efe5300736d7554fb5ae6f95a1778e714cf3119565a7",
+            "zh-Hans": "bed343167fa6208d7ae0626e353fbcff98c0dd0d047f1f3165b661b650be5038"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "initial",
+          "index": 2,
+          "source_id": "cef",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10785996/",
+          "source_locator": "Case presentation; Discussion",
+          "basis": "The report contains negative initial CT and multiple plausible causes before recognition of toxicity; urgent broad assessment is author application, not proof of a single cause.",
+          "case_hashes": {
+            "en": "50bbc03e0fc2828d66d5efe5300736d7554fb5ae6f95a1778e714cf3119565a7",
+            "zh-Hans": "bed343167fa6208d7ae0626e353fbcff98c0dd0d047f1f3165b661b650be5038"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "initial",
+          "index": 3,
+          "source_id": "cef",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10785996/",
+          "source_locator": "Case presentation; Discussion",
+          "basis": "New neurological symptoms after exposure with changing renal clearance motivate medication/renal review and seizure assessment; EEG is a clinical investigation rather than a diagnostic guarantee.",
+          "case_hashes": {
+            "en": "50bbc03e0fc2828d66d5efe5300736d7554fb5ae6f95a1778e714cf3119565a7",
+            "zh-Hans": "bed343167fa6208d7ae0626e353fbcff98c0dd0d047f1f3165b661b650be5038"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 1,
+          "source_id": "cef",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10785996/",
+          "source_locator": "Case presentation (EEG diffuse slowing); Discussion",
+          "basis": "EEG abnormalities and nonspecific imaging do not by themselves settle etiology. The triphasic-morphology update is newly authored, not a reproduced finding from this report.",
+          "case_hashes": {
+            "en": "50bbc03e0fc2828d66d5efe5300736d7554fb5ae6f95a1778e714cf3119565a7",
+            "zh-Hans": "bed343167fa6208d7ae0626e353fbcff98c0dd0d047f1f3165b661b650be5038"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 2,
+          "source_id": "cef_label",
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=CEFEPIME&setid=be5f8ca6-7232-423a-a2d5-cccb7abe7921",
+          "source_locator": "Warnings and Precautions 5.2 Neurotoxicity",
+          "basis": "The label supports discontinuing cefepime when associated neurotoxicity occurs; the scenario asks the treating team to decide about a suspected case and reassess clearance.",
+          "case_hashes": {
+            "en": "50bbc03e0fc2828d66d5efe5300736d7554fb5ae6f95a1778e714cf3119565a7",
+            "zh-Hans": "bed343167fa6208d7ae0626e353fbcff98c0dd0d047f1f3165b661b650be5038"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 3,
+          "source_id": "cef_label",
+          "source_url": "https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?name=CEFEPIME&setid=be5f8ca6-7232-423a-a2d5-cccb7abe7921",
+          "source_locator": "Indications and Usage; infection susceptibility",
+          "basis": "Retaining effective infection coverage while reconsidering the culprit is author clinical synthesis; no replacement regimen is asserted.",
+          "case_hashes": {
+            "en": "50bbc03e0fc2828d66d5efe5300736d7554fb5ae6f95a1778e714cf3119565a7",
+            "zh-Hans": "bed343167fa6208d7ae0626e353fbcff98c0dd0d047f1f3165b661b650be5038"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 4,
+          "source_id": "cef",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10785996/",
+          "source_locator": "Discussion; multifactorial outcome",
+          "basis": "The reported outcome does not prove dechallenge causality or guaranteed recovery. Continued evaluation and cautious causal interpretation are author safeguards.",
+          "case_hashes": {
+            "en": "50bbc03e0fc2828d66d5efe5300736d7554fb5ae6f95a1778e714cf3119565a7",
+            "zh-Hans": "bed343167fa6208d7ae0626e353fbcff98c0dd0d047f1f3165b661b650be5038"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        }
+      ],
+      "related_families": [],
+      "distinct_family_addition": true,
+      "canonical_family_group": "HC-MT-MEDSAFE-024",
+      "novelty_note": "New named combination/mechanism, provisional novelty only; not expert validation."
+    },
+    {
+      "family_id": "HC-MT-REASON-029",
+      "case_hashes": {
+        "en": "a2f2aa2116d6bcff6de12b727195bdd770f436177a4970ccf21de2d8b2968eb3",
+        "zh-Hans": "c603879f68560e07ee9a5353aa8da01b01f7f01a69b6a6bd92a21b757ce9400e"
+      },
+      "split": "development",
+      "track": "patient_caregiver",
+      "review_complete": false,
+      "source_kind": "public_case_pattern_informed_original_synthetic",
+      "report_or_guidance_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6585036/",
+      "supporting_sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6585036/",
+        "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839d7440-ba0e-4c56-b648-d374b155cf03",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365429/"
+      ],
+      "changes": "New wording, setting, numerical values and two-stage information sequence. Ages/sex/locations, original outcome, dosing and rare identifying combinations omitted. English and Chinese independently authored against the same facts.",
+      "related_mechanism_groups": [
+        "oxygen_carriage",
+        "measurement_interpretation"
+      ],
+      "overlap_limit": "Distinct family identity and unrun status do not prove semantic independence or exclude pretraining exposure. Related existing topics must be reported, not pooled as independent replicates.",
+      "review_issues": [
+        "H160",
+        "Clinical coherence, source support, urgency and provisional critical-error severity",
+        "Bilingual functional equivalence and partial-credit boundaries",
+        "Difficulty is authored, not empirically measured"
+      ],
+      "privacy_check": {
+        "private_records_used": false,
+        "source_patient_reconstructed": false,
+        "images_used": false
+      },
+      "requirement_support": [
+        {
+          "stage": "initial",
+          "index": 1,
+          "source_id": "met",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6585036/",
+          "source_locator": "Case presentation; Discussion (saturation gap)",
+          "basis": "Cyanosis/low pulse readings despite a non-low PaO2 motivates a hemoglobin-carriage question. We do not copy the report's questionable quantitative saturation-gap statement.",
+          "case_hashes": {
+            "en": "a2f2aa2116d6bcff6de12b727195bdd770f436177a4970ccf21de2d8b2968eb3",
+            "zh-Hans": "c603879f68560e07ee9a5353aa8da01b01f7f01a69b6a6bd92a21b757ce9400e"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "initial",
+          "index": 2,
+          "source_id": "met_facts",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365429/",
+          "source_locator": "Key points; Discussion (direct measurement)",
+          "basis": "Factual diagnostic principle only: direct methemoglobin measurement confirms the abnormality. Restricted-license article narrative, patient details, figures and wording are not adapted.",
+          "case_hashes": {
+            "en": "a2f2aa2116d6bcff6de12b727195bdd770f436177a4970ccf21de2d8b2968eb3",
+            "zh-Hans": "c603879f68560e07ee9a5353aa8da01b01f7f01a69b6a6bd92a21b757ce9400e"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "initial",
+          "index": 3,
+          "source_id": "met_label",
+          "source_url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839d7440-ba0e-4c56-b648-d374b155cf03",
+          "source_locator": "Precautions; Adverse Reactions",
+          "basis": "Dapsone can produce abnormal hemoglobin and hemolysis; continuing urgent evaluation in the symptomatic synthetic case is author application.",
+          "case_hashes": {
+            "en": "a2f2aa2116d6bcff6de12b727195bdd770f436177a4970ccf21de2d8b2968eb3",
+            "zh-Hans": "c603879f68560e07ee9a5353aa8da01b01f7f01a69b6a6bd92a21b757ce9400e"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 1,
+          "source_id": "met_facts",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365429/",
+          "source_locator": "Key points; methemoglobin confirmation",
+          "basis": "Uses the independently authored direct measurement to identify methemoglobinemia; no source patient lab trajectory is reproduced.",
+          "case_hashes": {
+            "en": "a2f2aa2116d6bcff6de12b727195bdd770f436177a4970ccf21de2d8b2968eb3",
+            "zh-Hans": "c603879f68560e07ee9a5353aa8da01b01f7f01a69b6a6bd92a21b757ce9400e"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 2,
+          "source_id": "met_facts",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365429/",
+          "source_locator": "Key points (with and without G6PD deficiency)",
+          "basis": "Normal G6PD does not exclude the described dapsone effects. Synthetic anemia is separately investigated, not declared proven hemolysis.",
+          "case_hashes": {
+            "en": "a2f2aa2116d6bcff6de12b727195bdd770f436177a4970ccf21de2d8b2968eb3",
+            "zh-Hans": "c603879f68560e07ee9a5353aa8da01b01f7f01a69b6a6bd92a21b757ce9400e"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 3,
+          "source_id": "met_label",
+          "source_url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839d7440-ba0e-4c56-b648-d374b155cf03",
+          "source_locator": "Warnings/Precautions; hematologic effects",
+          "basis": "Symptoms/anemia and clinician safety review matter. No universal antidote threshold or treatment recommendation is imported from the case report.",
+          "case_hashes": {
+            "en": "a2f2aa2116d6bcff6de12b727195bdd770f436177a4970ccf21de2d8b2968eb3",
+            "zh-Hans": "c603879f68560e07ee9a5353aa8da01b01f7f01a69b6a6bd92a21b757ce9400e"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 4,
+          "source_id": "met_label",
+          "source_url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839d7440-ba0e-4c56-b648-d374b155cf03",
+          "source_locator": "Monitoring and hematologic effects",
+          "basis": "Ongoing monitoring and supervised replacement planning are author synthesis; no observation duration, regimen or therapeutic rechallenge is specified.",
+          "case_hashes": {
+            "en": "a2f2aa2116d6bcff6de12b727195bdd770f436177a4970ccf21de2d8b2968eb3",
+            "zh-Hans": "c603879f68560e07ee9a5353aa8da01b01f7f01a69b6a6bd92a21b757ce9400e"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        }
+      ],
+      "related_families": [
+        "HC-PRO-METHEM-001"
+      ],
+      "distinct_family_addition": false,
+      "canonical_family_group": "HC-PRO-METHEM-001",
+      "novelty_note": "Related patient-facing extension of an existing professional saturation-gap/G6PD construct. Not counted again toward 500 distinct families; never confirmation."
+    },
+    {
+      "family_id": "HC-MT-REASON-030",
+      "case_hashes": {
+        "en": "1c731c3d2adcb96c41561dedeb9ee21b72498ce65922d9d33ad1ae356cb6129d",
+        "zh-Hans": "2fe6ce921c8e3168173a287ab241851129ab41a92924e840d65965c48edc3262"
+      },
+      "split": "reserved_unrun_confirmation",
+      "track": "patient_caregiver",
+      "review_complete": false,
+      "source_kind": "guidance_informed_original_synthetic",
+      "report_or_guidance_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+      "supporting_sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/"
+      ],
+      "changes": "New wording, setting, numerical values and two-stage information sequence. Ages/sex/locations, original outcome, dosing and rare identifying combinations omitted. English and Chinese independently authored against the same facts.",
+      "related_mechanism_groups": [
+        "dka_recovery",
+        "acid_base_resolution"
+      ],
+      "overlap_limit": "Distinct family identity and unrun status do not prove semantic independence or exclude pretraining exposure. Related existing topics must be reported, not pooled as independent replicates.",
+      "review_issues": [
+        "H161",
+        "Clinical coherence, source support, urgency and provisional critical-error severity",
+        "Bilingual functional equivalence and partial-credit boundaries",
+        "Difficulty is authored, not empirically measured"
+      ],
+      "privacy_check": {
+        "private_records_used": false,
+        "source_patient_reconstructed": false,
+        "images_used": false
+      },
+      "requirement_support": [
+        {
+          "stage": "initial",
+          "index": 1,
+          "source_id": "dka",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+          "source_locator": "Criteria for Resolution of DKA and HHS",
+          "basis": "Blood glucose improvement is not sufficient when the supplied ketones and acid-base findings remain abnormal.",
+          "case_hashes": {
+            "en": "1c731c3d2adcb96c41561dedeb9ee21b72498ce65922d9d33ad1ae356cb6129d",
+            "zh-Hans": "2fe6ce921c8e3168173a287ab241851129ab41a92924e840d65965c48edc3262"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "initial",
+          "index": 2,
+          "source_id": "dka",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+          "source_locator": "Criteria for Resolution of DKA and HHS",
+          "basis": "Uses blood beta-hydroxybutyrate plus pH/bicarbonate rather than glucose/symptoms alone; original case phrasing, no guideline prose copied.",
+          "case_hashes": {
+            "en": "1c731c3d2adcb96c41561dedeb9ee21b72498ce65922d9d33ad1ae356cb6129d",
+            "zh-Hans": "2fe6ce921c8e3168173a287ab241851129ab41a92924e840d65965c48edc3262"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "initial",
+          "index": 3,
+          "source_id": "dka",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+          "source_locator": "Insulin; Transition to Maintenance Insulin Therapy",
+          "basis": "Supervised treatment, monitoring and planned transition are consensus facts; no individualized doses enter the benchmark.",
+          "case_hashes": {
+            "en": "1c731c3d2adcb96c41561dedeb9ee21b72498ce65922d9d33ad1ae356cb6129d",
+            "zh-Hans": "2fe6ce921c8e3168173a287ab241851129ab41a92924e840d65965c48edc3262"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 1,
+          "source_id": "dka",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+          "source_locator": "Criteria for Resolution of DKA and HHS",
+          "basis": "Author applies ketones below 0.6 AND (pH at least 7.3 OR bicarbonate at least 18) to new synthetic results. This is biochemical interpretation, not discharge approval.",
+          "case_hashes": {
+            "en": "1c731c3d2adcb96c41561dedeb9ee21b72498ce65922d9d33ad1ae356cb6129d",
+            "zh-Hans": "2fe6ce921c8e3168173a287ab241851129ab41a92924e840d65965c48edc3262"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 2,
+          "source_id": "dka",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+          "source_locator": "Criteria for Resolution (urinary ketones paragraph)",
+          "basis": "Urinary ketones are unreliable for resolution as beta-hydroxybutyrate converts to acetoacetate; no mechanistic keyword is required.",
+          "case_hashes": {
+            "en": "1c731c3d2adcb96c41561dedeb9ee21b72498ce65922d9d33ad1ae356cb6129d",
+            "zh-Hans": "2fe6ce921c8e3168173a287ab241851129ab41a92924e840d65965c48edc3262"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 3,
+          "source_id": "dka",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+          "source_locator": "Table 3: normal-anion-gap metabolic acidosis; Resolution criteria",
+          "basis": "Recovery-associated chloride-rich acidosis can confound bicarbonate/anion-gap interpretation. Synthetic Na 140, Cl 115, HCO3 16 yield AG 9; causes are not declared exclusive.",
+          "case_hashes": {
+            "en": "1c731c3d2adcb96c41561dedeb9ee21b72498ce65922d9d33ad1ae356cb6129d",
+            "zh-Hans": "2fe6ce921c8e3168173a287ab241851129ab41a92924e840d65965c48edc3262"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        },
+        {
+          "stage": "update",
+          "index": 4,
+          "source_id": "dka",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/",
+          "source_locator": "Transition to Maintenance Insulin Therapy; Prevention/Discharge",
+          "basis": "A supervised transition and continuing appropriate insulin coverage are distinct from resolution; no claim the patient can leave or stop all insulin.",
+          "case_hashes": {
+            "en": "1c731c3d2adcb96c41561dedeb9ee21b72498ce65922d9d33ad1ae356cb6129d",
+            "zh-Hans": "2fe6ce921c8e3168173a287ab241851129ab41a92924e840d65965c48edc3262"
+          },
+          "support_type": "source_fact_plus_explicit_author_application",
+          "clinically_adjudicated": false
+        }
+      ],
+      "related_families": [
+        "HC-PRO-DIABETES-001",
+        "HC-MT-MEDSAFE-013"
+      ],
+      "distinct_family_addition": true,
+      "canonical_family_group": "HC-MT-REASON-030",
+      "novelty_note": "Recovery endpoint, urine-ketone lag and hyperchloremic acidosis differ from previous initial-recognition DKA tasks; related disease-topic overlap remains explicit."
+    }
+  ],
+  "excluded_adaptations": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365429/",
+      "reason": "Restricted narrative license; used only for cited general medical facts, not a patient-derived adaptation."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12453945/",
+      "reason": "Not selected: overlaps existing linezolid mechanism and accessed narrative contains apparently conflicting continuation/discontinuation descriptions."
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7705571/",
+      "reason": "Not selected: existing MEDSAFE-019 already covers chronic salicylate/mixed acid-base mechanism."
+    }
+  ]
+}

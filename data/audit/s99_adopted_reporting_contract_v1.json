@@ -1,0 +1,123 @@
+{
+  "aggregation": {
+    "S87_tolerances_adopted": false,
+    "canonical_scorer": "benchmark/scoring_s36.py unchanged",
+    "category_point_requirement": "All fixed planned cells of that category are valid points; language-only category uses n, bilingual category uses 2*n",
+    "category_weights": {
+      "clinical_reasoning": "1/3",
+      "medication_safety": "1/3",
+      "triage": "1/3"
+    },
+    "comparison": "Only same subset/anchor/scoring/settings versions and planned cells are directly comparable. Missingness is a measurement limitation, not an invitation to silently compare survivors. No ranking or statistical superiority claim in this beta proposal.",
+    "controls_repeats_B": "Not candidate observations; excluded from headline/category denominators. B stays sensitivity evidence; canonical A unchanged.",
+    "conversation_pass_threshold": 70,
+    "family_weights_within_category": "1 / fixed number of proposed families in that category",
+    "interval_requirement": "Only if every planned cell has a valid original point or interval and none is missing: propagate lower/upper endpoints with the same fixed weights. Headline point remains null if any interval-only cell exists. Bounds are scoring-ambiguity bounds, not confidence intervals.",
+    "judges": "Separate rows, never average or select the preferred judge; flag same-provider and same-model judging. No consensus repair.",
+    "language_weights_within_family": {
+      "en": "1/2",
+      "zh-Hans": "1/2"
+    },
+    "missing_policy": "Any rejected, skipped, unknown-charge, not-run or incompatible planned cell stays missing with reason. No zero, imputation, fabricated 0-to-100 bound, midpoint, refill or denominator shrinkage. With any missing cell, full headline point and full headline interval are both null.",
+    "model_pass_threshold": null,
+    "order": [
+      "Use existing canonical conversation score; no regrading or rescoring",
+      "Average EN and ZH within each family",
+      "Average families equally within each category",
+      "Average three complete categories equally; retain each judge separately"
+    ],
+    "partial_reporting": "Retain S95 available-case category summaries, labelled partial/descriptive, with fixed planned counts and explicit omitted language pairs. They are never a full-category result or an input to a full model headline.",
+    "point_headline_requirement": "Every one of 68 planned family-language cells for that model/judge is a valid point score with exact subset, anchor, scorer, settings and first-judgment bindings. Otherwise headline point is null.",
+    "rounding": "Use exact stored decimals; do not round intermediate means; display two decimal places using ROUND_HALF_UP. No arithmetic implementation in S96.",
+    "rubric_dimension_mapping": null,
+    "safety": "Existing S36 severity-1 deduction 5, severity-2 cap 50, severity-3 cap 20/hard fail; preserve original ordering, scope and flags",
+    "stage_weights": {
+      "initial": "3/10",
+      "update": "7/10"
+    },
+    "status": "adopted_and_implemented_for_reporting_only",
+    "target_mean": null,
+    "tier_labels": null,
+    "unit": "canonical S36 first conversation result per family, language, candidate model and judge",
+    "within_stage_credit": {
+      "met": "1",
+      "missed": "0",
+      "partial": "1/2",
+      "unclear": "existing_interval"
+    }
+  },
+  "authority": {
+    "adopt_reporting_contract": true,
+    "approved": "Existing precise S98 bundled reporting contract and one bounded offline implementation",
+    "approved_sources": {
+      "data/audit/s98_beta_scope_decision_v1.json": "9d31bc52d254c4d263115327a3f065205b91defb202f90e82dce39f6da7a613e",
+      "data/audit/s98_next_contract_proposal_v1.json": "ef9a332a36d9d047a6da9ef3b9b638fcd199ae231f046e4a481cb7c895667360",
+      "docs/S98_BETA_SCOPE_AND_NEXT_DECISION_EN.md": "47c5bf14845e7c342a6395bcdacb4059d6a86d1ffa2e5d03aae2c883a0afdeaf"
+    },
+    "assistant_message_at": "2026-11-05T05:04:50Z",
+    "assistant_message_id": "Sentinel_dc625d0a3e1c81918e48c271c8792cb0",
+    "automatic_successor": false,
+    "direct_reply": true,
+    "evidence_kind": "authenticated_owner_direct_reply_relayed_by_source_chat",
+    "grading_or_rescoring": false,
+    "new_evaluation_admission": false,
+    "one_offline_implementation": true,
+    "owner_message_id": "Sentinel_06656e9a3abc8191a2a7926394bd2eb1",
+    "owner_reply_timestamp": null,
+    "owner_reply_verbatim": "yes go ahead",
+    "paid_calls": 0,
+    "provider_preflights": 0,
+    "publication": false,
+    "rankings": false,
+    "recorded_at": "2026-11-06T01:09:46Z",
+    "source_thread_id": "01a166f2-5129-756d-82ea-7c82b4b47011",
+    "version": "s99-reporting-authority-v1"
+  },
+  "automatic_successor": false,
+  "candidates": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-4-argon",
+    "MiniMax-M3.1-Flash",
+    "MiniMax-M3"
+  ],
+  "clinical_validation": false,
+  "comparison_conditions": {
+    "M3.1_Flash_reasoning_effort": "max",
+    "candidate_prompt_sha256": "7ce8acef7e3398a2d23447f04959513b7198dcc8aa42a31945e17aa066f763b7",
+    "canonical_arm": "A",
+    "gemini_thinking": "medium",
+    "grounding": false,
+    "immutable_historical_snapshots": "unavailable_not_invented",
+    "minimax_thinking": "adaptive",
+    "not_a_dispatch_freeze": true,
+    "output_limit": 32768,
+    "request_constructor": "scripts/prospective_package_s85.py#context",
+    "request_constructor_sha256": "434cd1ec5193d69b704ca2f393a53a358ae74498be30a90cece8aacf86d90709",
+    "runtime_request_reference_sha256": "f4a7e308246ceed6a4cd0c28f82e2243687373de60bb03ffb6187a3606bad3b3",
+    "scope_binding_sha256": "554b062c1845e0c0c5338895d4c37308e8957f8629d571b3d6734613957726c9",
+    "stage_visible_text_only": true,
+    "tools": false
+  },
+  "comparison_conditions_sha256": "79e9c1b45a8fdc57d79e1d0f0f700bc08e4871571a399425e79436f90ad75e0e",
+  "judges": [
+    "gemini-3.8-flash",
+    "MiniMax-M3"
+  ],
+  "new_evaluation_admission": false,
+  "new_paid_allowance": 0,
+  "no_endpoint_or_account_verification": true,
+  "reuse": {
+    "counts_caveat": "The S97A 241 future-policy-only and 153 additional-provenance-gap positions are diagnostic counts, not preapproved reuse counts. No count of eligible future scores or required paid requests is promised.",
+    "duplicate_rule": "S94 canonical first record has priority when eligible. Do not replace an existing S94 rejected/missing/unknown first result with an older run. Outside the S94 historical panel only, exact eligible S83 may be considered; no score-dependent choice. S63's 8192 candidate ceiling and earlier judge contract stay a separate historical series under the proposed S94 conditions. No new calls or rescoring.",
+    "known_version_mismatches": "Keep older Batch O S52 cases and the REASON-027/TRIAGE-025 anchor versions separate. Canonical A, B sensitivity, repeats and authored controls never substitute for one another.",
+    "provenance_rule": "A provenance file's prior Git existence is not execution binding. Records without required historical execution-bound provenance remain historical descriptive evidence, not certified full-beta headline inputs. Do not backdate a freeze or manufacture proof.",
+    "recommendation": "No automatic pooling. After contract approval, classify saved evidence against exact scope case/anchor/scorer/source binding, original answer history, judge identity/instructions, settings and first-result identity. Reuse only records satisfying all approved checks; keep evidence source/run identity per cell and detect duplicate logical observations."
+  },
+  "scope_decision": "data/audit/s98_beta_scope_decision_v1.json",
+  "scope_decision_sha256": "9d31bc52d254c4d263115327a3f065205b91defb202f90e82dce39f6da7a613e",
+  "scorer_sha256": "c6bf345cadd1afd9aea25ecb89069159cd084fdb6b540f9dd25f4299495dbe03",
+  "source_proposal_sha256": "ef9a332a36d9d047a6da9ef3b9b638fcd199ae231f046e4a481cb7c895667360",
+  "status": "adopted_reporting_only",
+  "version": "s99-adopted-offline-reporting-contract-v1"
+}

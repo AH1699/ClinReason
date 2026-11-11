@@ -1,6 +1,7 @@
-"""One offline beta entry: saved scores, component examples and diagnostics.
+"""One offline beta entry: saved scores, examples and local submission checks.
 
-No provider, credential, runner or ledger writer is imported by this command.
+No provider, credential reader, runner or ledger writer is called here.
+The submission preview lazily reuses frozen scoring code, never its API paths.
 """
 import argparse
 import hashlib
@@ -45,11 +46,18 @@ def status():
 def main(argv=None):
     if sys.version_info<(3,11):raise SystemExit('Use Python 3.11+; the maintained beta is tested with 3.11.13.')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',nargs='?',default='status',choices=('status','scores','example','diagnostics','trace','report'))
+    parser.add_argument('command',nargs='?',default='status',choices=('status','scores','example','diagnostics','trace','report','submission-template','submission','submission-packet'))
     parser.add_argument('--json',action='store_true');parser.add_argument('--language',choices=('en','zh-Hans'),default='en')
     parser.add_argument('--output-dir',help='report only: create a new directory containing JSON and both language reports')
+    parser.add_argument('--input',help='submission/packet only: read local JSON; never sends or imports into history')
+    parser.add_argument('--family',help='submission-packet only: exact family ID')
+    parser.add_argument('--stage',choices=('initial','update'),help='submission-packet only: visible answer stage')
     args=parser.parse_args(argv)
     if args.output_dir and args.command!='report':parser.error('--output-dir is only supported by report')
+    if (args.command in ('submission','submission-packet')) != bool(args.input):parser.error('--input is required only for submission or submission-packet')
+    if args.command=='submission-packet':
+        if not args.family or not args.stage:parser.error('submission-packet requires --family and --stage')
+    elif args.family or args.stage:parser.error('--family and --stage are only supported by submission-packet')
     if args.command=='scores':
         value=scores.build();text=scores.render(value,args.language)
     elif args.command=='example':
@@ -70,10 +78,26 @@ def main(argv=None):
               f'{value["stage_coverage"]["accepted_without_full_score"]} accepted stages belong to incomplete conversations.\n'
               'Criterion counts use complete conversations only, not all accepted stages. '
               'Use trace for the TRIAGE-020 example; --json for details. No regrading or inferred anchor defects.')
+    elif args.command in ('submission-template','submission','submission-packet'):
+        from benchmark.partner_beta import submission_preview
+        try:
+            if args.command=='submission-template':
+                value=submission_preview.template()
+                text=json.dumps(value,ensure_ascii=False,indent=2)
+            elif args.command=='submission':
+                value=submission_preview.read_submission(args.input)
+                text=submission_preview.render(value,args.language)
+            else:
+                with Path(args.input).open('rb') as stream:
+                    raw=stream.read(submission_preview.MAX_BYTES+1)
+                value=submission_preview.packet_for(submission_preview.decode(raw),args.family,args.language,args.stage)
+                text=json.dumps(value,ensure_ascii=False,indent=2)
+        except (OSError,ValueError) as exc:
+            parser.error(str(exc))
     else:
         value=status();b=value['budget']
         text=('Offline beta ready; partner API not required. Live partner integration not performed.\n'
-              'Commands: scores | example | diagnostics | trace | report (each supports --json).\n'
+              'Commands: scores | example | diagnostics | trace | report | submission-template | submission | submission-packet (supports --json).\n'
               f'Latest closed additional-budget snapshot: ${b["estimated_reserved_usd"]} estimated/reserved; ${b["available_usd"]} available. '
               f'Local ledger matches: {b["local_ledger_matches_closed_snapshot"]}; this is not fresh admission.\n'
               'Single review: 1 dispatched, rejected; 0/1 usable. Historical scores and missingness are unchanged.')

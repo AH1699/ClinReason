@@ -12,7 +12,8 @@ python3.11 -m scripts.beta diagnostics --json
 python3.11 -m scripts.beta trace
 python3.11 -m scripts.beta trace --language zh-Hans
 python3.11 -m scripts.beta report
-python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report -v
+python3.11 -m scripts.beta submission-template --json
+python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview -v
 ```
 
 `scores` displays the frozen overall/category cards and planned/missing counts.
@@ -63,6 +64,64 @@ pointers. Missing pairs are neither agreement nor zero.
 No provider calls or ledger writes occur. Clinical holds, the exposed-status of
 confirmation and completed/uncertain request exclusions remain unchanged. This
 is a report from selected snapshots, not a full raw-journal archive.
+
+## Check a new local submission without a partner API
+
+The maintained CLI now accepts local answers and judge JSON, not only the
+historical snapshots. This is explicitly an **unverified calculation preview**:
+it checks the frozen contract and quoted evidence, not whether a provider really
+produced the material or whether the judge's medical interpretation is correct.
+It never enrolls a run, dispatches requests, imports into historical results,
+repairs a rejected review, or certifies benchmark performance.
+
+1. Run `python3.11 -m scripts.beta submission-template --json` and save the
+   printed JSON as a new local file. It contains the existing 34-family,
+   68-conversation plan and exact scripted prompts. No answers are invented.
+2. Record candidate/judge model names and settings under `declared`. These are
+   displayed as unverified declarations, not authenticated model identities.
+   For each available stage, set `answer.state` to `provided` and `answer.text`
+   to the saved visible answer. Keep missing, rejected, unknown or not-dispatched
+   material explicitly in that state, with a null payload. Do not paste keys.
+3. Inspect the original judge contract locally, for example:
+
+   ```sh
+   python3.11 -m scripts.beta submission-packet --input /absolute/path/submission.json --family HC-MT-MEDSAFE-013 --language en --stage initial
+   ```
+
+   This prints the frozen instructions, stage-visible packet and JSON Schema.
+   It does **not** send them. Initial packets cannot see the later answer or
+   requirements; update packets require both saved answers. A judge output,
+   if already available, goes into `judgment.value` with `state: provided`.
+4. Run `python3.11 -m scripts.beta submission --input /absolute/path/submission.json`.
+   Add `--json` for per-stage validation/missing reasons and safety flags, or
+   `--language zh-Hans` for the Chinese summary. The input and history remain
+   untouched; output is printed, not silently written into a results archive.
+
+The input cannot supply replacement prompts, anchors, case versions or scores.
+Malformed evidence is locally invalid, not silently fixed. A valid initial
+judgment stays visible even if an update is missing; no full conversation score
+is fabricated. Deleting rows does not reduce the original 68-cell denominator.
+
+The unchanged S36 scorer supplies provisional conversation points or ambiguity
+bounds, including critical-error caps and review flags. The preview mirrors the
+existing S99 **full-coverage**, equal-category/family/language arithmetic. Categories
+with all required cells may show a preview even when another category is missing;
+the overall stays withheld until all required cells are usable. It does not
+activate the separate 90% policy, which requires an authenticated future-run
+binding. This choice does not change either historical policy. Category topics
+are not new quality-dimension subscores. No ranking or clinical validation follows.
+
+The source checks bind the existing S98 scope, S99 reporting reference, case and
+anchor files, scorer and evidence contract. Importing the original scorer also
+imports legacy provider symbols; none of their network/credential paths are
+called. Repeatable tests deny sockets, credential reads and SQL connections.
+Authored fixture scores (including a mechanical 100) test software behavior only,
+not model quality or semantic calibration.
+
+Native regression checked 24 category/language combinations against the unchanged
+S99 aggregation function, including point, interval and missing results. Exact
+bounds, point fractions and missing counts matched. Historical results, frozen
+rules, exposed confirmation and financial holds were not modified. Cost: $0.
 
 ## What prevents a claim of finished calibration
 
@@ -194,6 +253,12 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
 
 ## Checks completed
 
+- The local submission increment passes 15 new behavior tests and all 63 focused
+  native submission/workflow/report/saved-score/terminal-readout/S36 tests. A
+  native comparison also matches 24 unchanged S99 aggregate combinations.
+  No whole historical-suite or clinical-validation claim is made. The actual
+  allowance ledger still matches the closed $2.23 exposure / $47.77 remaining
+  snapshot; no new reservation or provider charge was created.
 - Report checkpoint `7a8747bf1944650d652c2cfcdb2fbaa41b1bf458`: a fresh
   shallow clone passes all 20 portable tests (including all six commands),
   exports English/Chinese/JSON into a new directory without credentials or
@@ -237,6 +302,33 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
 统一从 `python3.11 -m scripts.beta` 进入。看历史总分和分类分数用 `scores`；
 看可观察组件的离线例子用 `example --json`；看题目分布用 `diagnostics --json`。
 这些命令都不需要密钥、合作方接口或付费调用。
+
+### 自己准备一份本地提交，检查能不能正确出分
+
+现在不只能看旧报表，也能检查自己保存的回答和评审 JSON。先用
+`submission-template --json` 打印模板，另存为一个新文件。模板固定了现有
+34 个病例族、68 个中英文对话；问题和病例版本不能随意改，空缺也不能删掉
+后就缩小分母。模型名和参数填在 `declared`，只表示提交者的声明。
+
+把已保存的回答填进对应阶段的 `answer.text`，状态改成 `provided`。
+缺失、拒收、未知和未发出分别保留 `missing`、`rejected`、`unknown`、
+`not_dispatched`，内容为 null；不要把旧的拒收记录改个状态再冒充可用结果。
+文件里也不放密钥。
+
+想看评审应该收到什么，就用上面的 `submission-packet` 示例，指定本地文件、
+病例族、语言和阶段。它只打印原评审指令、评分要求和 JSON 格式，不会发给
+任何服务。初始阶段看不到后续内容，后续阶段则必须有完整的回答上下文。
+已有评审结果放入 `judgment.value`，并标记为 `provided`。
+
+最后运行 `submission --input /绝对路径/submission.json --language zh-Hans`。
+要查每个阶段为什么缺分、是否有严重错误或需复核的标记，加 `--json`。
+程序只读取文件，不修改输入，不写入历史成绩，也不访问付费接口。
+
+这里的“格式检查通过”不等于“模型来源已核实”，更不等于“医学判断正确”。
+分数是按原 S36 规则计算的本地预览；分类汇总沿用 S99 的完整覆盖规则。
+某一类别资料齐全可以显示该类预览，另一个类别缺失仍会挡住总分。
+不填零、不猜分、不把区间换成中点，也不临时套用需要正式运行绑定的
+90% 覆盖率政策。它是离线工作流的检查工具，不是绕过运行准入的认证入口。
 
 现在可直接用 `python3.11 -m scripts.beta report --language zh-Hans` 阅读一份
 完整说明，不必自己拼几个文件。报表把旧的总分卡、五模型广测分类均值、
