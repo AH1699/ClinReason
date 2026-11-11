@@ -45,7 +45,8 @@ MATERIAL = (
     'reports/beta_handoff/report.json', 'reports/beta_handoff/REPORT_EN.md', 'reports/beta_handoff/REPORT_ZH.md',
     'reports/beta_observations_v2/report.json', 'reports/offline_component_contrasts_v1/report.json',
     'data/audit/s95_case_category_report.json', 'data/examples/triage_020_trace.json',
-    'data/audit/accepted_review_v1_closeout.json', submission.SCOPE, submission.CONTRACT,
+    'data/audit/accepted_review_v1_closeout.json', 'data/audit/canonical_medsafe025_closeout.json',
+    submission.SCOPE, submission.CONTRACT,
     'tests/__init__.py', 'tests/test_beta_workflow.py', 'tests/test_evidence_report.py',
     'tests/test_submission_preview.py', 'tests/test_offline_bundle.py', 'tests/test_category_comparisons.py',
 )
@@ -101,6 +102,7 @@ def collect():
     from scripts import beta
     beta.checked(beta.EXAMPLE, beta.EXAMPLE_SHA)
     beta.checked(beta.CLOSEOUT, beta.CLOSEOUT_SHA)
+    beta.checked(beta.CANONICAL_CLOSEOUT, beta.CANONICAL_CLOSEOUT_SHA)
     beta.scores.build(); beta.evidence_report.build()
     for name, raw in cache.items():
         require(sha((ROOT / name).read_bytes()) == sha(raw), 'Source changed while collecting: ' + name)

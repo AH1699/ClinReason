@@ -40,6 +40,36 @@ class BetaWorkflowTests(unittest.TestCase):
                 self.assertEqual(json.loads(capture.getvalue()),value)
             self.assertEqual(denied.call_count,0)
 
+    def test_native_closeout_updates_budget_without_merging_scores(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            for relative in (beta.CLOSEOUT,beta.CANONICAL_CLOSEOUT):
+                path=root/relative;path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes((beta.ROOT/relative).read_bytes())
+            with patch.object(beta,'ROOT',root):value=beta.status()
+        self.assertEqual(value['budget']['estimated_reserved_usd'],'4.230000')
+        self.assertEqual(value['budget']['available_usd'],'45.770000')
+        self.assertFalse(value['budget']['local_ledger_matches_closed_snapshot'])
+        self.assertFalse(value['budget']['fresh_admission_check'])
+        latest=value['latest_bounded_conversation']
+        self.assertEqual((latest['planned'],latest['dispatches'],latest['missing']),(4,4,[]))
+        self.assertEqual(latest['states'],{'accepted':4})
+        self.assertEqual(latest['score']['conversation_score'],100)
+        self.assertIsNone(latest['score']['overall_score']);self.assertIsNone(latest['score']['category_scores'])
+        self.assertFalse(latest['included_in_historical_category_means'])
+        self.assertEqual(latest['cost']['conservative_usage_estimate_usd'],'0.074088')
+        self.assertEqual(latest['cost']['retained_unit_envelope_usd'],'2.000000')
+        self.assertFalse(latest['cost']['outer_plus_children_double_counted'])
+        self.assertEqual(value['latest_bounded_review']['states'],{'rejected':1})
+
+    def test_changed_native_closeout_never_silently_falls_back(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);path=root/beta.CLOSEOUT;path.parent.mkdir(parents=True)
+            path.write_bytes((beta.ROOT/beta.CLOSEOUT).read_bytes())
+            (root/beta.CANONICAL_CLOSEOUT).write_text('{}')
+            with patch.object(beta,'ROOT',root),self.assertRaisesRegex(ValueError,'Saved source hash mismatch'):
+                beta.status()
+
     def test_diagnostics_preserve_strata_and_planned_missing_counts(self):
         value=diagnostic.build()
         self.assertEqual((value['planned'],value['usable'],value['missing']),(320,293,27))

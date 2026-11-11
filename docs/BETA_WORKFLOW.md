@@ -436,7 +436,8 @@ addition; the final nine-test native suite passed in 106.207 seconds and the
 strengthened replay test passed again in 27.119 seconds. Together these cover
 138 distinct tests, including the 129 existing beta/transaction/source checks.
 
-This increment makes **zero provider calls and zero new reservations**. The
+At the offline checkpoint `2f2dd9f`, this increment made **zero provider calls
+and zero new reservations**. The then-current
 additional-budget ledger remains $2.23 estimated/reserved and $47.77 available;
 the old $5 hold and other prior liabilities remain. If the $2 envelope is
 later admitted, the additional remaining amount would become $45.77, not
@@ -470,10 +471,84 @@ conversation score only; it would not create category or overall headlines.
 只读回放的禁止读取密钥、禁止续跑检查也单独复测通过。测试通过说明软件约束
 有效，不代表已经获得新的模型结果或临床验证。
 
-目前新增支出和占用均为 **0**；追加预算仍是已估算或保留 **2.23 美元**、
+在离线检查点 `2f2dd9f` 时，新增支出和占用均为 **0**；当时追加预算为已估算或保留 **2.23 美元**、
 剩余 **47.77 美元**。原有 5 美元保留款和 UNKNOWN A1 没有释放。
 后续即使这一例完整跑通，也只新增该例的分数，不能拿一例生成类别总分或
 总体排名。临床解释分歧、已有缺失分数和人工审查事项继续如实保留。
+
+## Completed fixed M3 conversation: actual execution, separate from old scores
+
+On November 11, the prepared `canonical-m3-medsafe025-en` unit passed fresh
+source/history/parent/price/route/supplier checks and was actually admitted
+under the standing authorization. It closed with `complete_intent`:
+**4 planned, 4 dispatched, 4 accepted; 0 rejected, uncertain or missing**.
+No retry, fallback, resume, replacement or successor was used. The original
+candidate instructions and S36 stage visibility/scoring were unchanged.
+
+The two MiniMax M3 answers received **100/100 provisionally** from Gemini 3.8
+Flash: all three initial and four update criteria were met, with no hard-fail,
+unclear-criterion or independent-dimension review flag. This is one preselected,
+exposed-development conversation. It reached the rubric ceiling; it does
+**not** show that calibration is finished, that average models score near 80,
+or that M3 has an overall/category score of 100. No clinical reviewer has
+validated it. Historical category means and missing-score denominators are
+not changed or backfilled, and this result is not merged into those cohorts.
+
+The [pinned closeout](../data/audit/canonical_medsafe025_closeout.json) records
+attributable usage, request IDs, archive hashes and the unchanged parent rows.
+Independent read-only replay verified all three parent units, four parent
+requests and the original 75-event prefix. The new unit is closed and consumed;
+its read-only replay route denies all suppliers. No further calls were made
+by verification.
+
+| Stage | Input tokens | Billed output, including thinking | Token-price estimate | Conservative usage estimate |
+|---|---:|---:|---:|---:|
+| M3 initial | 416 | 663 | $0.000921 | $0.011197 |
+| M3 update | 750 | 1,190 | $0.001653 | $0.012149 |
+| Gemini initial judgment | 1,515 | 3,082 | $0.012694 | $0.026502 |
+| Gemini update judgment | 2,235 | 2,474 | $0.010954 | $0.024240 |
+| Total | 4,916 | 7,409 | **$0.026222** | **$0.074088** |
+
+These are rounded token estimates, not invoices. No cache discount was used.
+The **$2 outer envelope remains held**; its children are not counted again.
+Additional exposure is now **$4.23 of $50**, leaving **$45.77**. Prior liabilities
+remain separately preserved at $41.923258, including the old $5 hold and
+UNKNOWN A1; combined monitoring is $46.153258. There are no new unknown-charge
+attempts or financial-uncertainty flags. No old hold has been released.
+
+Native `python3.11 -m scripts.beta status` now reads this pinned summary and
+checks the current ledger hash without calling a provider or opening writable
+storage. It still reports the earlier rejected feature review separately.
+Old portable packages can continue to show their explicitly dated older
+snapshot; the delivered ZIP was not replaced. A future bundle includes this
+public summary only, not the raw run or financial ledger.
+All 41 focused workflow/comparison/report/bundle tests pass. Authenticated
+replay still matches the pinned closeout after the status-display update;
+request identities, usage and exposure totals were checked against the
+original archive. These checks made no new model calls or reservations.
+
+### 中文结项：这次是真实跑通，不代表校准已经完成
+
+这次四步测试已经实际执行并关闭：M3 回答初始问题和后续问题，Gemini 分别
+对两个阶段评分，**4 次请求全部通过，缺失为 0**。没有重试、补发或续跑，
+也没有开启下一批。只读回放再次核对了归档和原有记录。
+
+这一例得到 **100 分**，但它只是提前选定、已经曝光的开发病例。这个结果
+说明本次调用、校验、计分和归档链路跑通了；它不能证明题目整体难度足够，
+不能证明模型平均分已校准到 80，也不能当作 M3 的类别总分或综合排名。
+原来的分数、缺失项和各组统计都没有因此调整，专业临床审查仍未完成。
+
+按返回用量计算，基础价格估算合计 **0.026222 美元**；加上现有保守余量后
+为 **0.074088 美元**。账上仍保留本单元的 **2 美元**额度，不把子请求费用
+重复加一次。追加预算已估算或保留 **4.23 美元**，剩余 **45.77 美元**。
+旧的 5 美元保留款、UNKNOWN A1 和其他原有责任全部保留；没有新增不明费用
+请求。这些数值是估算和保留额度，不是服务商账单。
+
+现在本地 `status` 会显示这份新的结项摘要；此前交付的 ZIP 没有替换。
+41 项相关离线测试已通过；更新显示后再次回放归档，摘要、请求标识和费用
+合计均能与原记录对应。这些核对没有产生新的模型调用或预算占用。
+下一步应利用已保存结果推进 beta 的证据展示和后续研究设计，不能为了改变
+这次的 100 分而调整旧规则、重新打分或重发已完成请求。
 
 ## What prevents a claim of finished calibration
 
