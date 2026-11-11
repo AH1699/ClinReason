@@ -160,3 +160,26 @@ a calculation preview, not provenance authentication or historical admission.
         out.update(failure_layer=layer,
             reason='Response failed the strict review contract; no repair, retry or fallback.')
     return out
+
+
+def evaluate(request, item, reviewer_id, http_status, raw):
+    """Interpret NEW compiled observations with the existing proposed anchors.
+
+    An opt-in, single-criterion calculation, not adoption or authentication.
+    ``decode`` stays unchanged: observation completeness and ordinal availability
+    are different facts. Unclear observations can span levels (or reach one
+    common level), while determinate observations can expose an unranked anchor
+    boundary. Neither is repaired, averaged or promoted to a canonical score.
+    No historical response is fetched as a grading target, repaired or retried.
+    """
+    out = decode(request, item, reviewer_id, http_status, raw)
+    out['finer_evaluation'] = None
+    out['finer_scope'] = 'one_criterion_existing_proposed_anchors_not_adopted'
+    out['provenance_authenticated'] = False
+    if out['compiled_review'] is not None:
+        reviewed = deepcopy(item)
+        reviewed['review'] = deepcopy(out['compiled_review'])
+        # The same pinned interpreter used by the offline reviewer workflow;
+        # no feature-count ladder, new weights, midpoint or 0–100 conversion.
+        out['finer_evaluation'] = q.anchors.evaluate(reviewed)
+    return out

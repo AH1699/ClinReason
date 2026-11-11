@@ -466,6 +466,65 @@ any of those. Routine human reapproval is not the missing prerequisite. No
 fresh study is adopted here, and this change does not settle the scientific
 boundaries described below.
 
+### From checked observations to an existing proposed ordinal result
+
+`prospective_review.evaluate(request, item, reviewer_id, http_status, raw)` now
+connects the strict future-response decoder to `anchored_components_v2.evaluate`.
+It removes manual transfer of compiled annotations between those two existing
+interfaces. The decoder, compiler, five proposed rubrics and source/context
+checks are unchanged; the other 15 pilot criteria remain unresolved. It is an
+explicit, **unadopted single-criterion preview**, not a clinical validation,
+0–100 conversion, category/overall score or installed live path.
+
+The returned original review `state` and new `finer_evaluation.state` answer
+different questions. A malformed/rejected response has `finer_evaluation: null`.
+A valid but unfinished review has an explicit missing/unresolved result, not
+zero. A genuine existing level 0 stays 0. Alternatives yielding levels 0 and 4
+retain `possible_levels: [0, 4]` and interval `[0, 4]`, not level 2 or a claim
+that intermediate levels are possible. If every stated alternative reaches the
+same level, the ordinal result can be a point **while the observations remain
+unclear**. Conversely, determinate observations may contradict an existing
+dependency and leave the ordinal boundary unresolved.
+
+Only the supplied new response and exact input are interpreted. No historical
+response is substituted or repaired and no score is imported into the beta. Inputs remain
+unchanged; quotes, usage, rejected states and source bindings remain intact.
+All provenance/clinical/adoption/admission flags remain false. This is useful
+engineering integration, not evidence that a model follows the instructions or
+that the five-level rubric is scientifically validated. No additional grading
+rule, component-count formula or lower-score target was introduced.
+
+Run its repeatable native checks with `python3.11 -m unittest
+tests.test_prospective_ordinal tests.test_prospective_review`. The inputs are
+authored structural tests, not new clinical gold or repaired provider outputs.
+
+Verification: 13 new integration tests and 133 maintained tests in the combined
+suite passed. A separate broader 147-test attempt had one legacy receipt-guard
+failure: the old anchored-components acceptance expects ledger hash `b2347019…`,
+while the unchanged current closed ledger is `c25acc19…`. That test and receipt
+remain untouched and failed, not counted as renewed historical certification.
+All 64 latest-run frozen source pins, the current ledger and delivered ZIP are
+unchanged. No provider calls, key reads, ledger writes or reservations occurred.
+
+### 中文：格式通过和能够细分等级是两回事
+
+现在同一个离线接口可以先严格检查新评审响应，再交给已经存在的五项等级
+解释器，不必手工搬运评审 JSON。原来的观察状态与新增的等级解释分别保留：
+格式合格、每项都有明确标注，也可能因为标注之间矛盾而不能定级；反过来，
+不同解释恰好落在同一级，并不代表原观察中的不确定性消失了。
+
+真正的 0 级仍是 0；只有 0 或 4 两种可能时就保留 `[0, 4]` 两个候选等级，
+不取中点、不推定 1、2、3 也可能。拒收响应没有等级解释，未完成的评审仍
+明确缺失。接口不修改输入、引用、旧响应或历史分数，不会补发请求。
+
+这一步只是接通已有功能，不是正式采用新评分规则：仅支持已提出的五项
+细则，其余十五项继续未决；没有总分、分类分数或百分制转换。临床与语言
+复核仍后置，未来小规模参考模型比较也没有因此自动启动。
+
+新增 13 项集成测试、合计 133 项维护中测试通过。另一次 147 项测试里，旧
+验收检查仍要求较早的账本哈希，因而有一项失败；没有修改旧记录或把它算作
+通过。本次前后核对的当前账本、64 个冻结源文件及已交付 ZIP 均未改变。
+
 ## Offline four-stage transaction integration
 
 The current allowance integration was restricted to three-request semantic
@@ -763,71 +822,32 @@ original archive. These checks made no new model calls or reservations.
 下一步应利用已保存结果推进 beta 的证据展示和后续研究设计，不能为了改变
 这次的 100 分而调整旧规则、重新打分或重发已完成请求。
 
-## Next evidence boundary: a separate reference cohort
+## Reference comparison scope correction
 
-November 11 feasibility check, **not a new run**: the existing `runner.panel()`
-and `runner.schedule()` produce 34 families (7 triage, 13 medication safety,
-14 reasoning), 68 bilingual conversations and 408 ordered jobs for a proposed
-`gemini-4-carbon` candidate: 136 answer stages, 136 Gemini 3.8 Flash judgments
-and 136 MiniMax M3 judgments. Every dependency precedes its dependent job.
-This check did not create files, reserve money or contact a model.
+The 408-job Carbon idea from checkpoint `e90b046` was an offline feasibility
+calculation only. **It is not the agreed next step, is not adopted, and does not
+block the beta.** No new model, cohort, full-panel runtime binding or spending
+reservation was selected. That checkpoint preserves the superseded suggestion;
+it is not a queued study or permission to reuse the consumed four-call grant.
 
-The substantive choice is whether to collect this **new reference cohort**.
-Recommendation: use it to obtain one complete current reference profile under
-the existing S36/S99 rules, not to repair historical results or claim a new
-calibration/holdout study. Its two judge profiles must stay separate. It would
-not by itself create a matched full-panel multi-model ranking or resolve the
-REASON-022 construct question. The original reference configuration is still
-MiniMax M3.1 Flash; no replacement has been adopted.
+The agreed sequence is usable finer grading first, then a **small**, bounded
+reference-model comparison if useful. No lower target average is sought. Work
+continues on existing scoring and category/missing-score behavior independently
+of that later comparison, the partner API and deferred clinical review. The
+unscored REASON-022 draft and all historical results, exclusions and holds stay
+unchanged. Additional exposure remains $4.23, headroom $45.77; old $41.923258 is
+held separately. Billing exports are not a prerequisite for approved work.
 
-Provider identity matters. Google's [Gemini 3.7 documentation](https://aistudio.google.com/docs/models/gemini-3.7-flash)
-says that API name routes to Gemini 3.8, so it cannot supply independent new-model
-evidence. Google documents [Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon)
-as a separate stable model. That establishes public product identity, **not**
-account access, local unsent status, request eligibility or a runtime grant.
-Changed payload hashes, dates and unit IDs establish none of those either.
+### 中文：纠正下一步范围
 
-The actual engineering boundary is a source-bound full-panel runtime with both
-judges, current semantic no-resend exclusions and atomic allowance enforcement.
-The existing full-panel scheduler is not that runtime, and the verified native
-four-stage M3/MEDSAFE-025/en route is fixed and already consumed. Do not generalize
-its grant, rerun its admission or discard opaque/uncertain exclusions.
+此前提出的 408 次 Carbon 整批测试超出了约定的下一步，现在明确不采用、
+不接通对应运行入口，也不把它当作 Beta 的阻塞项。原检查点保留那次离线
+可行性计算，但它不是待执行计划，更没有选定新模型或预留新预算。
 
-This is not a request for routine spending consent or billing exports. Current
-additional exposure remains $4.23 and headroom $45.77; old $41.923258, UNKNOWN A1,
-the original $5 and all retained holds remain separate. Current published
-[Carbon standard prices](https://aistudio.google.com/docs/pricing#gemini-4-carbon)
-are $2/input-million and $10/output-million including thinking through November
-30. At 32,768 output tokens for each of 136 candidate stages, candidate output
-alone would cost $44.564480, before input, judges or allowances. This is a
-high-output scenario, **not an expected bill or a required upfront reserve**.
-Completion of all 408 jobs therefore cannot be promised within the remaining
-budget. Any later binding must use conservative token-priced estimates, reserve
-room before dispatch and stop rather than exceed the cap; no invoice is needed
-to continue. No monetary reservation or study configuration was changed here.
-
-### 中文：下一步缺的是新的完整证据，不是再加一层报表
-
-离线排程已核对：现有 34 个病例族组成 68 个中英文对话。若另选 Gemini 4
-Carbon 作参考模型，需要 136 次回答和两位评审各 136 次判断，共 408 次；
-前后依赖顺序正确。但这只是可行性检查，不代表模型已换、任务已登记或允许
-发出这些请求。原配置仍是 MiniMax M3.1 Flash，旧请求不能改名重跑。
-
-建议把它定位为一批独立的、按现有规则评出的完整参考画像。两位评审各自出
-结果，不拼接旧数据，也不能拿这一批就宣布难度校准完成或给多个模型重新
-排总榜。是否选择这批新参考证据，需要明确决定；REASON-022 的新提问仍只
-是未评分草案，临床复核继续后置。
-
-另一个实质限制是执行链路：当前真正核验跑通的原生入口只绑定那条已经结束
-的四次请求，不能直接把它当成 408 次运行的通行证。下一步须接通整批的来源
-核对、两位评审、禁止重复发送和同一本预算账本的原子准入，而不是复制旧
-批准记录。Google 文档还确认 3.7 名称会转到 3.8，不能把改名当成新模型。
-
-现在没有新增费用或预留，仍可用 $45.77。Carbon 若每次回答都用满 32,768
-输出 token，仅回答输出就约 $44.56，尚未算输入和评审；这不是预测账单，
-也不意味着必须先锁住这个最坏情景的金额。后续应按实际 token 和公开价格
-保守记账、发送前留足余量，预算不足就停，不能承诺这笔钱一定跑完所有项。
-不要求先拿到账单导出，也不释放旧的未知费用及保留款。
+按原计划，先把细粒度评审做得可用，再考虑小规模参考模型比较。不是先跑
+一轮新的广测，也不是为了把平均分压低。现有评分、分类及缺分工作继续推进；
+临床复核后置，REASON-022 仍是未评分草案。旧成绩、未知请求和所有保留款
+都不动；这次也不要求账单导出或新的例行付费批准。
 
 ## What prevents a claim of finished calibration
 
