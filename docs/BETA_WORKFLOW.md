@@ -12,8 +12,10 @@ python3.11 -m scripts.beta diagnostics --json
 python3.11 -m scripts.beta trace
 python3.11 -m scripts.beta trace --language zh-Hans
 python3.11 -m scripts.beta report
+python3.11 -m scripts.beta comparisons
+python3.11 -m scripts.beta comparisons --language zh-Hans
 python3.11 -m scripts.beta submission-template --json
-python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_offline_bundle -v
+python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_offline_bundle tests.test_category_comparisons -v
 ```
 
 `scores` displays the frozen overall/category cards and planned/missing counts.
@@ -64,6 +66,49 @@ pointers. Missing pairs are neither agreement nor zero.
 No provider calls or ledger writes occur. Clinical holds, the exposed-status of
 confirmation and completed/uncertain request exclusions remain unchanged. This
 is a report from selected snapshots, not a full raw-journal archive.
+
+## What missing scores do to category comparisons
+
+`python3.11 -m scripts.beta comparisons` answers a specific question about the
+saved broad study: does a category difference survive unequal coverage? It
+compares each candidate pair **within the same category, language and judge**.
+`--json` exposes every original point, missing reason, historical split and
+source pointer. There is no new overall score or change to the 60 saved means.
+
+There are 120 overlapping comparisons from the same 320 planned score cells:
+68 have complete paired coverage and 52 have missing scores. For **38 of those
+52 incomplete comparisons**, the sign of a full-planned-cohort difference is
+not determined if each missing outcome may take any value in the original
+0–100 range. Fourteen retain a definite sign under these conservative bounds;
+that does not establish clinical superiority or matched model settings.
+
+Using only families with usable scores for both candidates changes the sign
+relative to their separate available-case means in 12 comparisons, including
+five strict positive/negative reversals. This is a selection warning, not an
+instruction to replace the historical aggregation with a favorable subset.
+
+For example, in English triage under the MiniMax M3 judge, the stored-point
+available-case difference for Gemini 3.5 Flash Lite minus Gemini 3.8 Flash is
+**+0.36**, using 5/5 versus 4/5 families. On the four common families it is
+**−1.25**. Across the full five-family plan, the missing-score sensitivity
+bounds are **[−2.00, +18.01]** (displayed outward). The missing judgment remains
+null and its original rejection reason stays visible. Neither calculation
+changes a saved score or establishes which model is better.
+
+Implementation uses exact fractions of the stored point values; no intermediate
+rounding or midpoint imputation. For each family, a missing side contributes a
+hypothetical range, never a replacement record. Differences use the original
+planned denominator, and bound displays round outward. These are **finite-cohort
+worst-case bounds**, not confidence intervals, probability statements, or
+estimates of judge/clinical uncertainty. Candidate settings differ, and repeated
+use of the same records makes the 120 comparisons dependent. Exposed historical
+confirmation stays exposed. The unresolved certainty/qualifier/equivalence
+questions are untouched.
+
+Repeatable tests check all 256 two-family point/missing patterns against direct
+enumeration of every missing endpoint, swapped-model symmetry, exact ties,
+outward rounding, source preservation and invalid denominator/score rejection.
+No provider, credential or ledger access is involved.
 
 ## Check a new local submission without a partner API
 
@@ -130,7 +175,7 @@ creates `clinreason-offline-beta.zip` and prints its SHA256. The destination mus
 be new; existing files are never overwritten. This command only creates local
 files. It does not publish, upload, email or send anything to a partner.
 
-The explicit allowlist contains 99 payload files: the maintained CLI, its frozen
+The explicit allowlist contains the maintained CLI, its frozen
 scorer import dependencies, the source-bound synthetic case/anchor inputs,
 selected saved evidence, bilingual reports/instructions and repeatable portable
 tests. It does not recursively copy the repository. Credentials, `.env` files,
@@ -403,6 +448,33 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
 看可观察组件的离线例子用 `example --json`；看题目分布用 `diagnostics --json`。
 这些命令都不需要密钥、合作方接口或付费调用。
 
+### 缺分会让模型之间的比较产生多大变化？
+
+现在运行 `python3.11 -m scripts.beta comparisons --language zh-Hans`，可以
+看到一项与实际使用直接相关的检查：两款模型都显示分类均分，但它们的有效
+病例不一样时，直接比较会不会误导？这里始终按同一类别、语言和评审模型
+分开计算，不跨组凑总分，也不覆盖历史成绩。
+
+120 组模型配对里，有 52 组至少缺一个分数。如果允许这些未知成绩在原来的
+0–100 分范围内变化，38 组比较不能确定差值的正负。另有 14 组即使按最不利
+情况考虑缺分，仍保留确定方向；这只是对缺分的敏感性，不等于临床能力排名。
+
+还有一个直观发现：只比较两款模型都有有效成绩的病例，12 组差值的符号会
+变化，其中 5 组直接从正变负或从负变正。例如英文分诊、MiniMax M3 评审下，
+Gemini 3.5 Flash Lite 减 Gemini 3.8 Flash，按各自可用病例算是 +0.36，
+只看共同的四个病例则是 −1.25。原计划五个病例的缺分影响范围为
+[−2.00, +18.01]。这说明不能只看均分高低而忽略覆盖率。
+
+这些上下界是把未知分数放到极端值后的范围，不是置信区间，更不是把缺失
+补成零。加 `--json` 可查每一个原始分数、缺失原因、来源位置和精确分数差。
+程序用精确分数计算，上下界显示时向外取两位小数；没有中间四舍五入或补中点。
+256 种两病例的完整/缺失组合都与逐一枚举的结果核对过。
+
+两款模型的设置仍可能不同，同一批记录也被多个配对重复使用；因此不能把
+120 组当成独立实验，不能借这些数字宣布谁的医学判断更好。已暴露的验证
+病例没有变成新盲测；诊断肯定程度、共享限定条件和专科等价性仍留待明确。
+此次没有付费调用、重评历史结果或修改保留预算。
+
 ### 后续评审的格式规则已经说清楚，但没有重跑旧请求
 
 这次处理的是一个具体的程序使用问题：旧提示没有明确说明
@@ -429,7 +501,7 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
 ### 可以独立解压使用的本地交付包
 
 用 `bundle --output-dir /绝对路径/一个新目录` 可以生成 ZIP 和校验值。
-这是本地打包，不会上传或发送给合作方。程序只取明确列出的 99 个文件，
+这是本地打包，不会上传或发送给合作方。程序只取明确列出的文件，
 包括所需代码、已有合成病例和锚点、选定历史结果、中英文说明和可重复测试；
 不会把整个仓库、密钥、账本、购买资料或原始运行日志一起复制进去。
 

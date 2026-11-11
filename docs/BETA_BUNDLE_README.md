@@ -13,14 +13,19 @@ python3.11 -m scripts.beta report
 python3.11 -m scripts.beta report --language zh-Hans
 python3.11 -m scripts.beta example --json
 python3.11 -m scripts.beta diagnostics --json
+python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta trace
-python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_offline_bundle -q
+python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_offline_bundle tests.test_category_comparisons -q
 ```
 
 The ready-to-read reports are in `reports/beta_handoff/`. Exact category scores,
 planned/usable counts and unresolved judge differences stay in their original
 cohorts. Missing scores are not zero. No scores or labels are revised by this
 package. All results remain provisional and clinically unvalidated.
+
+`comparisons` shows common-case differences and worst-case missing-score bounds
+within each category/language/judge. It does not fill missing scores, replace
+saved category means, or rank models. Bounds are not confidence intervals.
 
 For your own saved answers/judgments, use `submission-template`,
 `submission-packet` and `submission --input FILE`. Follow
@@ -62,6 +67,10 @@ Python 3.11.13。中英文现成报表都在 `reports/beta_handoff/`。
 这里保留的是已有分数和案例材料，不是重新评审。分类分数带原来的计划量、
 可用量和缺失情况；两批历史样本、两位评审不会合并，缺失不填零。观察组件
 示例用于解释可见行为，不能把组件数量当成质量分数。临床校准并未因此完成。
+
+`comparisons --language zh-Hans` 检查缺分是否影响两款模型的分类比较，
+同时展示共同病例与原计划分母的区别。范围不是置信区间，也不是新成绩；
+不填缺分、不替换旧均分、不据此排名。
 
 如果想检查自己保存的模型回答，可先打印提交模板，再用本地 packet 命令看
 评审格式，最后读取自己的提交文件得到预览。具体步骤见工作流文档。通过

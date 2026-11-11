@@ -99,7 +99,7 @@ class OfflineBundleTests(unittest.TestCase):
             status = run('status')
             self.assertFalse(status['budget']['local_ledger_matches_closed_snapshot'])
             self.assertFalse(status['budget']['fresh_admission_check'])
-            for command in ('scores', 'example', 'diagnostics', 'trace', 'report'):
+            for command in ('scores', 'example', 'diagnostics', 'trace', 'report', 'comparisons'):
                 self.assertIsInstance(run(command), dict)
             value = run('submission-template')
             local = root/'submission.json'; local.write_text(json.dumps(value))

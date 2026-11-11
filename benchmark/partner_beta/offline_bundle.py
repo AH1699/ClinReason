@@ -29,6 +29,7 @@ CODE = (
     'benchmark/minimax_s34.py', 'benchmark/multiturn.py', 'benchmark/multiturn_diagnostics.py',
     'benchmark/multiturn_judging.py', 'benchmark/partner_beta/__init__.py',
     'benchmark/partner_beta/criterion_trace.py', 'benchmark/partner_beta/evidence_report.py',
+    'benchmark/partner_beta/category_comparisons.py',
     'benchmark/partner_beta/item_diagnostics.py', 'benchmark/partner_beta/submission_preview.py',
     'benchmark/partner_beta/offline_bundle.py', 'benchmark/pipeline.py', 'benchmark/provenance.py',
     'benchmark/providers/__init__.py', 'benchmark/providers/base.py', 'benchmark/providers/gemini.py',
@@ -46,7 +47,7 @@ MATERIAL = (
     'data/audit/s95_case_category_report.json', 'data/examples/triage_020_trace.json',
     'data/audit/accepted_review_v1_closeout.json', submission.SCOPE, submission.CONTRACT,
     'tests/__init__.py', 'tests/test_beta_workflow.py', 'tests/test_evidence_report.py',
-    'tests/test_submission_preview.py', 'tests/test_offline_bundle.py',
+    'tests/test_submission_preview.py', 'tests/test_offline_bundle.py', 'tests/test_category_comparisons.py',
 )
 
 

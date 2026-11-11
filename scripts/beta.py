@@ -46,7 +46,7 @@ def status():
 def main(argv=None):
     if sys.version_info<(3,11):raise SystemExit('Use Python 3.11+; the maintained beta is tested with 3.11.13.')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',nargs='?',default='status',choices=('status','scores','example','diagnostics','trace','report','submission-template','submission','submission-packet','bundle'))
+    parser.add_argument('command',nargs='?',default='status',choices=('status','scores','example','diagnostics','trace','report','comparisons','submission-template','submission','submission-packet','bundle'))
     parser.add_argument('--json',action='store_true');parser.add_argument('--language',choices=('en','zh-Hans'),default='en')
     parser.add_argument('--output-dir',help='report/bundle: create a new local output directory; never overwrite')
     parser.add_argument('--input',help='submission/packet only: read local JSON; never sends or imports into history')
@@ -66,6 +66,9 @@ def main(argv=None):
         text='Offline authored examples only; no clinical validation, score adoption or provider calls. Use --json to inspect observable components.'
     elif args.command=='trace':
         value=criterion_trace.build();text=criterion_trace.render(value,args.language)
+    elif args.command=='comparisons':
+        from benchmark.partner_beta import category_comparisons
+        value=category_comparisons.build();text=category_comparisons.render(value,args.language)
     elif args.command=='report':
         value=evidence_report.build();text=evidence_report.render(value,args.language)
         if args.output_dir:
@@ -107,7 +110,7 @@ def main(argv=None):
     else:
         value=status();b=value['budget']
         text=('Offline beta ready; partner API not required. Live partner integration not performed.\n'
-              'Commands: scores | example | diagnostics | trace | report | submission-template | submission | submission-packet | bundle (supports --json).\n'
+              'Commands: scores | example | diagnostics | trace | report | comparisons | submission-template | submission | submission-packet | bundle (supports --json).\n'
               f'Latest closed additional-budget snapshot: ${b["estimated_reserved_usd"]} estimated/reserved; ${b["available_usd"]} available. '
               f'Local ledger matches: {b["local_ledger_matches_closed_snapshot"]}; this is not fresh admission.\n'
               'Single review: 1 dispatched, rejected; 0/1 usable. Historical scores and missingness are unchanged.')
