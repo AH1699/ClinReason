@@ -7,6 +7,7 @@ from copy import deepcopy
 from fractions import Fraction
 import hashlib
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,8 +53,12 @@ def decode(raw):
     require(len(raw) <= MAX_BYTES, 'Submission exceeds 16 MiB')
     def invalid(_):
         raise ValueError('Non-finite JSON number')
+    def finite_number(text):
+        value = float(text)
+        require(math.isfinite(value), 'Non-finite JSON number')
+        return value
     try:
-        return json.loads(raw, object_pairs_hook=_pairs, parse_constant=invalid)
+        return json.loads(raw, object_pairs_hook=_pairs, parse_constant=invalid, parse_float=finite_number)
     except (UnicodeError, json.JSONDecodeError, RecursionError):
         raise ValueError('Invalid submission JSON') from None
 

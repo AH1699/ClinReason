@@ -145,7 +145,7 @@ class SubmissionPreviewTests(unittest.TestCase):
             with self.assertRaises(ValueError): p.analyze(value)
 
     def test_strict_json_and_size(self):
-        for raw in (b'{"a":1,"a":2}', b'{"a":NaN}', b'{"a":Infinity}', b'{', b'\xff'):
+        for raw in (b'{"a":1,"a":2}', b'{"a":NaN}', b'{"a":Infinity}', b'{"a":1e999}', b'{', b'\xff'):
             with self.assertRaises(ValueError): p.decode(raw)
         with patch.object(p, 'MAX_BYTES', 5), self.assertRaisesRegex(ValueError, 'exceeds'): p.decode(b'{"a":1}')
 

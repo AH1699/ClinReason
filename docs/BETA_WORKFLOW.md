@@ -253,6 +253,13 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
 
 ## Checks completed
 
+- Local checkpoint `36d7094b547b457235f94fa18943807890ddfd2a` passes all
+  35 portable workflow/report/submission tests in a fresh shallow clone without
+  `.env.local` or native work journals. All nine CLI paths are exercised across
+  the tests, and the clone remains clean. Its absent ledger correctly prevents
+  a claim of current financial verification. No push was made. A subsequent
+  input-parser hardening also rejects numeric overflow such as `1e999` rather
+  than emitting nonstandard Infinity in JSON; this changes no scoring rule.
 - The local submission increment passes 15 new behavior tests and all 63 focused
   native submission/workflow/report/saved-score/terminal-readout/S36 tests. A
   native comparison also matches 24 unchanged S99 aggregate combinations.
