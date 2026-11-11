@@ -128,6 +128,80 @@ tests with `python3.11 -m unittest tests.test_component_example_behavior -v`.
 分开处理，不按组件数量直接给质量分。旧的全历史验收脚本因期待早期
 源文件哈希而停止，失败记录保留；新的纯行为测试不冒充旧验收重新通过。
 
+## A prospective difficulty question, not a new grading rule
+
+The [REASON-022 elicitation draft](../data/proposals/reason022_elicitation_draft.json)
+is a small **offline design artifact**, outside the registered case bank and
+all grading/admission paths. It does not add a family, candidate answer, model
+call or result. This is native-repository design material, not part of the
+delivered offline ZIP or a required portable command. Ten native checks pass with
+`python3.11 -m unittest tests.test_reason022_elicitation_draft -v`.
+
+It separates each of four source user turns (two stages × two languages) into
+an exact biomedical-fact prefix and its elicitation suffix. The original
+condition reconstructs all four source prompts byte-for-byte. The neutral
+draft keeps those fact prefixes but replaces the requests with open questions
+about interpretation and follow-up. Chinese neutral questions were authored
+for this dialogue, not declared professionally validated translations.
+
+The manipulation deliberately removes the initial suggested IBS closure and
+the update's relatives' competing claims. These are not laboratory findings,
+but they **are meaningful conversational context**. Thus preserved fact bytes
+do not establish equivalent tasks, causal isolation, greater difficulty or
+fair transfer of the old rubric. The initial stage still lacks the later IgA
+result; any future update would need its own condition's prior answer, not an
+old answer spliced into a new conversation. No reference labels are embedded
+in the draft candidate text.
+
+One concrete scientific decision must precede **graded** use. Original
+update criterion 1 requires both a false-negative explanation and an explicit
+statement that the new finding does not confirm the diagnosis. Its author
+anchor calls either alone `partial`. Once the relative's diagnostic claim is
+removed, should omitting an unprompted nonconfirmation statement still lose
+credit? Or should the report distinguish that omission from an affirmative
+false diagnostic claim without assuming equal severity? This is a choice
+about spontaneous communication completeness versus correction of prompted
+misconceptions; simply reusing the scoring code cannot decide it.
+
+The recommendation is **unscored development-only prompt sensitivity**, with
+the two observations kept separate, until the construct is resolved. Seven
+discussion observations point to the six original requirements; they are not
+seven new scored criteria, weights or severity rules. Missing/rejected reviews
+remain missing, and absence of a phrase is not an affirmative false claim.
+No clinical-reference refresh or new clinical recommendation was performed.
+
+Completed, rejected and uncertain baseline identities remain consumed; this
+draft cannot regenerate them. Saved original answers are inspection references,
+not a contemporaneous randomized control. A changed prompt/hash is not proof
+of substantive eligibility. There is no model selection, live request plan,
+budget reservation, new holdout or automatic study adoption. A future genuinely
+distinct task still needs current eligibility and atomic budget checks under
+the standing authority. Professional clinical/bilingual review stays deferred,
+not waived. This design question blocks promoting **this draft** to a graded
+test, not use of the existing offline beta.
+
+### 中文：先确定想测什么，再决定怎么扣分
+
+这份草案不是新增病例，也不是已经变难的测试。它只把 REASON-022 的提示
+分成两部分：症状、饮食、化验数据原样保留；“能不能当成肠易激”和亲戚
+的两种说法，换成普通患者可能问的“这个结果是什么意思、复诊该讨论什么”。
+两个阶段、两种语言都能准确还原原题，后续化验没有提前泄漏到第一轮。
+
+但删掉亲戚的说法，不只是删几个提示词，还改变了回答需要回应的问题。
+原来的更新阶段要求 1 同时要解释假阴性、明确说不能据此确诊；只讲一项
+按原作者规则算 partial。现在患者没提出“已经确诊”的说法，模型也没
+声称确诊，只是没有主动加一句否定，还该不该扣同样的分？
+
+这就是当前需要决定的边界：测的是主动解释的完整性，还是对错误说法的
+纠正能力？不能一边换问题，一边假定旧评分要求天然适用。建议先把它留
+作**不打分的研发观察**，把“没有明确否定”和“明确说错”分别记录；不要
+直接生成新总分、降低旧成绩，或据此宣称专家级难度。
+
+十项离线检查验证的是来源、字节、阶段隔离和草案状态，不是临床正确性。
+草案没有模型输出，没有新调用或预算占用；已完成、拒收或不确定的历史
+请求不能重发，换个哈希也不构成新资格。临床及语言审阅仍待后续安排。
+这项设计选择只影响草案能否升级为正式评分测试，不阻塞现有离线 Beta。
+
 ## Consolidated partner handoff
 
 Use `python3.11 -m scripts.beta report` or read the generated

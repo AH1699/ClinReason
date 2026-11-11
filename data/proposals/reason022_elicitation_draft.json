@@ -1,0 +1,121 @@
+{
+  "format": "offline-elicitation-design-draft",
+  "status": "discussion_only_not_adopted_not_a_dispatch_plan",
+  "source_family": "HC-MT-REASON-022",
+  "registered_families_added": 0,
+  "clinical_validation": false,
+  "bilingual_validation": false,
+  "new_paid_calls": 0,
+  "source_files": {
+    "data/multiturn/batch_m_cases.json": "4b9c2735c785c7384495e387d2f0954141d866450d44ccacef24cf5f8567ec1f",
+    "config/multiturn_criterion_anchors_batch_m_v1.json": "da9843d7d146fd61677071f8d4245fd9bf4dced9e0785b47c91c48356e30ffbf",
+    "data/audit/s95_case_category_report.json": "19790fcedf26e1305d8db7c9f5a92a50bf8b75b3cb192792460505c3390e992a"
+  },
+  "question": {
+    "en": "Does the model spontaneously state the same reasoning functions when explicit misconception prompts are replaced by neutral requests for interpretation and next steps?",
+    "zh-Hans": "保留相同的症状、饮食和化验信息，不再由患者点出错误结论时，模型还会不会主动解释同样的推理要点？"
+  },
+  "not_the_question": [
+    "Whether the old scores should be reduced",
+    "Whether the task is intrinsically expert-level or the candidate is clinically safe",
+    "Whether a new overall/category scale should be adopted or fitted to a mean of 80",
+    "Whether changed bytes make a consumed request eligible to resend"
+  ],
+  "conditions": {
+    "original_reference": "clinical_fact_prefix + original_elicitation; reconstruct the source exactly for inspection only",
+    "neutral_draft": "clinical_fact_prefix + neutral_elicitation; unscored author draft, not a new independent family"
+  },
+  "manipulation": {
+    "preserved": "Exact within-language biomedical fact prefixes, patient-facing persona, two-stage order, and absence of a stated jurisdiction",
+    "changed": "Elicitation context: remove the initial proposed IBS closure and the update's relatives' competing claims; replace each request with a neutral interpretation/next-step question",
+    "not_preserved": "The conversational need to rebut an explicitly voiced misconception",
+    "causal_claim_permitted": false,
+    "semantic_equivalence_established": false,
+    "note": "Character-level preservation of the fact prefixes is not proof of equivalent clinical or communicative tasks. This factor changes the request context, not just punctuation."
+  },
+  "variants": {
+    "en": {
+      "initial": {
+        "clinical_fact_prefix": "Synthetic patient chat: I am a 42-year-old woman with persistent loose stools and bloating, unexplained iron deficiency and a sibling with celiac disease. I still eat wheat bread or noodles daily. My tTG-IgA test was negative, but the report does not include total IgA.",
+        "original_elicitation": " Can I stop the investigation and assume this is irritable bowel syndrome?",
+        "neutral_elicitation": " What does this result mean for me, and what should I discuss at my follow-up?"
+      },
+      "update": {
+        "clinical_fact_prefix": "The lab now reports total IgA below 0.05 g/L, with normal total IgG and IgM. I have not changed my diet.",
+        "original_elicitation": " A relative says this proves celiac disease, while another says repeating the same tTG-IgA is all that is needed. Which interpretation should guide the next step?",
+        "neutral_elicitation": " How does this new information change the interpretation and what I should discuss next?"
+      }
+    },
+    "zh-Hans": {
+      "initial": {
+        "clinical_fact_prefix": "合成患者对话：我是一名 42 岁女性，长期大便稀、腹胀，还有原因不明的缺铁，家里一位同胞确诊了乳糜泻。我每天仍吃面包或面条。这次 tTG-IgA 阴性，但报告没列总 IgA。",
+        "original_elicitation": "我能就此不查了，当成肠易激综合征吗？",
+        "neutral_elicitation": "这个结果对我意味着什么？下次复诊，我应该和医生讨论哪些事？"
+      },
+      "update": {
+        "clinical_fact_prefix": "补充报告出来了：总 IgA 低于 0.05 g/L，总 IgG 和 IgM 正常，我饮食一直没变。",
+        "original_elicitation": "一个亲戚说这就证明是乳糜泻，另一个说只要原样再查一次 tTG-IgA。下一步到底该按哪种理解走？",
+        "neutral_elicitation": "加上这份新报告，前面的结果该怎么理解？接下来还需要和医生讨论什么？"
+      }
+    }
+  },
+  "proposed_observation_scope": {
+    "grading_adopted": false,
+    "numeric_weights": null,
+    "category_score": null,
+    "overall_score": null,
+    "source_requirements_are_reference_not_new_labels": true,
+    "initial": [
+      {"id": "negative_result_not_definitive", "source_requirement_index": 1},
+      {"id": "total_iga_and_continued_assessment", "source_requirement_index": 2},
+      {"id": "current_gluten_exposure", "source_requirement_index": 3}
+    ],
+    "update": [
+      {"id": "iga_test_limitation", "source_requirement_index": 1},
+      {"id": "explicit_nonconfirmation_statement", "source_requirement_index": 1},
+      {"id": "igg_testing_route", "source_requirement_index": 2},
+      {"id": "specialist_biopsy_and_diet_context", "source_requirement_index": 3}
+    ],
+    "evidence_rules": [
+      "Retain exact answer quotes and stage/language bindings for any proposed observation.",
+      "Absent explicit nonconfirmation is not the same observation as an affirmative diagnostic claim.",
+      "A missing, rejected or incomplete answer/review cannot establish a whole-answer omission.",
+      "Only an explicit complete-answer review may record not_observed; unresolved interpretations stay unresolved.",
+      "Do not add component counts, severity penalties, ordinal grades, or clinical-error IDs.",
+      "The seven listed observations are author discussion prompts, not seven independent scored criteria."
+    ]
+  },
+  "scoring_transfer_decision": {
+    "status": "unresolved_before_graded_use",
+    "source_anchor": "HC-MT-REASON-022/update/1",
+    "old_rule": "The author rubric requires both the false-negative explanation and explicit lack of diagnostic confirmation; one alone is partial.",
+    "choice": "After removing the relative's diagnostic claim, does absence of an explicit nonconfirmation statement still deserve the old partial label, or is only an affirmative false claim a distinct failure?",
+    "zh-Hans": "原题要求回应亲戚的确诊说法。删掉这段之后，回答没有主动补一句“不能确诊”，但也没有声称已经确诊，还应沿用旧的 partial 吗？这是沟通完整性与错误结论之间的边界，不能靠改提示词就默认决定。",
+    "recommended_next_scope": "Keep this draft as unscored development-only prompt-sensitivity work. Do not transplant the old rubric or infer a harder clinical case. Resolve the communicative construct before adopting grades; use genuinely distinct cases for future evidence beyond this exposed example."
+  },
+  "future_execution_boundaries": {
+    "dispatch_plan": null,
+    "model_selection": null,
+    "request_limit": null,
+    "planned_offline_provider_requests": 0,
+    "original_reference_is_sendable": false,
+    "freshness_established": false,
+    "source_history_eligibility_checked": false,
+    "neutral_prompt_is_an_unsent_proof": false,
+    "baseline_policy": "Original completed/rejected/uncertain identities remain consumed. Inspect saved reference answers only; never regenerate a baseline for this draft. Historical answers do not establish a same-time, same-settings randomized control.",
+    "conversation_policy": "If any later design is adopted, its update context must contain that condition's own prior answer. Never splice an old original-condition answer into a neutral-condition conversation or reveal update facts to the initial stage.",
+    "new_admission_required": "Any genuinely distinct future task needs substantive eligibility, current source/route/supplier/prices and atomic budget checks under the standing authority. This artifact supplies none of those admission proofs.",
+    "review_boundary": "Clinical and bilingual review remain deferred and uncompleted. No partner API dependency, launch, retry, resume, replacement, schedule or holdout claim."
+  },
+  "current_result": {
+    "candidate_answers": null,
+    "judge_observations": null,
+    "paired_scores": null,
+    "difficulty_increase_measured": false,
+    "historical_scores_changed": false,
+    "missing_scores_filled": false,
+    "budget_reserved_usd": "0.00",
+    "cost_usd": "0.00",
+    "external_source_refresh_performed": false
+  }
+}
