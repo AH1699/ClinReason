@@ -22,6 +22,8 @@ CLOSEOUT_SHA='bfbe0187b99d3982fbfcccefb9fcd5594de5225b3975f053d6142e2aeee53321'
 # status evidence is optional in older portable packages, never a send permit.
 CANONICAL_CLOSEOUT='data/audit/canonical_medsafe025_closeout.json'
 CANONICAL_CLOSEOUT_SHA='1a82808093cf03f4286eb1b2c0b0dbf52894735ee86b835f44b7da481a89575c'
+EXPOSURE_CLOSEOUT='data/audit/exposure_observation_closeout.json'
+EXPOSURE_CLOSEOUT_SHA='fbac6399527989d7a1b195abcbc89a44ad78acde120fcc4871d7b7caa1f6dda4'
 
 
 def checked(path,want):
@@ -38,6 +40,11 @@ def status():
         if not latest['closed_verified'] or latest['execution']['dispatches']!=4:
             raise ValueError('Canonical closeout is not the verified bounded run')
         budget=latest['allowance']
+    exposure=checked(EXPOSURE_CLOSEOUT,EXPOSURE_CLOSEOUT_SHA) if (ROOT/EXPOSURE_CLOSEOUT).exists() else None
+    if exposure:
+        if not exposure['closed_verified'] or exposure['execution']['request_states']!={'unknown':1} or exposure['execution']['observed_http_dispatches']!=0:
+            raise ValueError('Exposure closeout is not the preserved closed-uncertain unit')
+        financial=exposure;budget=exposure['allowance']
     ledger=ROOT/'work/partner-beta-project-ledger-v3/aggregate.sqlite'
     matches=ledger.is_file() and hashlib.sha256(ledger.read_bytes()).hexdigest()==financial['actual_ledger_sha256_before_and_after']
     value={'offline_beta':True,'partner_api_required':False,'partner_live_integration_performed':False,
@@ -48,6 +55,7 @@ def status():
         'budget':{'recorded_at':financial['verified_at'],'estimated_reserved_usd':budget['new_estimated_reserved_usd'],
             'available_usd':budget['new_remaining_usd'],'additional_allowance_usd':budget['new_allowance_usd'],
             'local_ledger_matches_closed_snapshot':matches,'fresh_admission_check':False,'invoice_verified':False,
+            'new_financial_uncertainty':budget.get('new_financial_uncertainty',False),
             'interpretation':'Latest verified closed snapshot; not spending authority. No live/account check.'},
         'links':{'scores':scores.SOURCE,'example':EXAMPLE,'criterion_trace':criterion_trace.SOURCE,
                  'review_closeout':CLOSEOUT,'workflow':'docs/BETA_WORKFLOW.md'},
@@ -59,6 +67,13 @@ def status():
             'missing':latest['execution']['missing'],'score':latest['score'],'cost':latest['cost'],
             'historical_scores_changed':False,'included_in_historical_category_means':False}
         value['links']['canonical_closeout']=CANONICAL_CLOSEOUT
+    if exposure:
+        value['latest_exposure_observation']={
+            'run_id':exposure['run_id'],'task':exposure['task'],'execution':exposure['execution'],
+            'observations':exposure['observations'],'cost':exposure['cost'],
+            'retry_allowed':False,'current_financial_guard_blocks_new_admission':True,
+            'included_in_historical_category_means':False}
+        value['links']['exposure_closeout']=EXPOSURE_CLOSEOUT
     return value
 
 
@@ -218,6 +233,10 @@ def main(argv=None):
               f'provisional conversation score {bounded["score"]["conversation_score"]:g}/100. '
               'No overall/category score or ranking; historical scores and missingness are unchanged.' if bounded else
               'Single review: 1 dispatched, rejected; 0/1 usable. Historical scores and missingness are unchanged.')
+        if value.get('latest_exposure_observation'):
+            last=('Latest observation attempt: admitted, closed uncertain; 1 consumed send token, '
+                  '0 recorded HTTP sends, 1 missing review. No response or ordinal/category score. '
+                  '$0.23 retained; charge unknown, not verified zero. No retry; current financial guard blocks new admission.\n'+last)
         text=('Offline beta ready; partner API not required. Live partner integration not performed.\n'
               'Commands: scores | example | diagnostics | trace | report | comparisons | submission-template | submission | submission-packet | bundle (supports --json).\n'
               f'Latest closed additional-budget snapshot: ${b["estimated_reserved_usd"]} estimated/reserved; ${b["available_usd"]} available. '

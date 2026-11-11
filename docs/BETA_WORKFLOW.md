@@ -607,7 +607,77 @@ exposure remains $4.23 / $45.77 available, with prior $41.923258 and holds separ
 当前账本。64 个冻结源文件、当前账本和交付 ZIP 都未变化。旧账本快照验收
 失败没有重跑或算成通过。这次费用和预留均为零，仍有 $45.77 可用。
 
+## Exposure observation closed uncertain
+
+The exact `medsafe019-en-exposure-observation-m3` unit was genuinely admitted
+under the standing allowance, then closed as **closed_uncertain** with terminal
+reason `guard_or_transport_stop`. Independent read-only replay matches the saved
+archive and [closeout summary](../data/audit/exposure_observation_closeout.json).
+This is an execution outcome, not another passing offline test.
+
+- Planned reviews: 1; usable reviews: **0**; missing reviews: **1**, not zero credit.
+- The request was claimed and its single-use send token consumed. No
+  `wire_entered` event exists: **zero observed HTTP dispatches**, no HTTP status,
+  zero captured response bytes and no token usage. Its identity stays consumed
+  and excluded regardless; this is not a new unsent opportunity.
+- The saved reason is `transport_or_capture_uncertain`. The frozen handler does
+  not retain the underlying exception, so the precise failing guard/constructor/
+  capture step cannot be established from this archive. No MiniMax rejection,
+  successful delivery, account failure or confirmed zero charge is inferred.
+- No response contract, semantic observation or proposed ordinal level exists.
+  Canonical/category scores are null; historical labels, scores, missing counts
+  and exposed-confirmation restrictions remain unchanged.
+
+The request retains $0.229119 exposure within the **$0.23 outer hold**, not added
+twice. Token-cost estimate and actual charge are unknown, not recorded as $0.
+Additional estimated/reserved exposure is **$4.46**, leaving **$45.54** from the
+$50 allowance. Prior $41.923258, the original $5 and UNKNOWN A1 remain separate.
+All four inherited units/eight requests and their 132-event prefix are unchanged.
+All 71 frozen execution source hashes and the delivered ZIP remain unchanged.
+
+The current new-unknown financial guard blocks further paid admission even
+though the dollar allowance is not exhausted. This exact identity cannot be
+retried, resumed, repaired or replaced. No second sender or paid successor was
+used. A future offline investigation may inspect the pre-wire path and evidence
+gap without changing this closed unit or inferring that it was never sent.
+No billing export is being imposed as a prerequisite for offline beta work.
+
+After closeout/status integration, 156 maintained tests pass. The CLI matches
+the current closed ledger while preserving all historical means and missing
+denominators. Only the non-secret closeout summary was added to the future
+offline-bundle allowlist; no replacement delivery ZIP or publication was made.
+The earlier legacy snapshot failure remains separate, not repaired or counted
+as a passing maintained test.
+
+### 中文：本次已关闭，结果未知，不能重发
+
+这次确实完成了准入，并占用了 $0.23，但没有拿到评审结果。账本记录了请求
+及一次性发送令牌的消费；没有留下 HTTP 发送记录，也没有状态码、响应正文
+或 token 用量。因此，一项计划评审中可用的是 0 项，缺失的是 1 项，不能填零分。
+
+保存的原因只有 `transport_or_capture_uncertain`。原处理器没有保留底层异常，
+无法据此断言是 MiniMax 拒绝、账户有问题或哪条本地校验失败。没有观察到发送
+也不能把这条已消费的身份重新当成“从未发送”，所以没有重试、替换或换发送器。
+
+新增 $0.23 继续保留；当前额外预算已占用 $4.46，还剩 $45.54。$0.229119 的
+请求风险已包含在外层预留中，不重复相加；实际费用未知，不写成零费用。
+旧 $5、UNKNOWN A1 和之前的负债仍在。原四个单元、八条请求、132 条历史事件，
+以及 71 个冻结源文件均保持原样。
+
+真正的阻塞是：本次没有观察结果，且“新未知请求”触发了现有财务安全停止。
+这不是预算用完，也不是临床评分结论。付费工作停在这里；离线 beta 工作可以
+继续。后续只能在不动这条关闭记录、不重发的前提下检查发送前路径和诊断信息
+缺口。本次没有调整旧分数、类别权重、拟议等级或历史缺分。
+
+结项信息接入后，156 项维护测试通过。CLI 已显示最新预留和未知状态，历史
+均值与缺分分母不变。仅把公开结项摘要加入未来离线包的清单，没有重新打包
+交付或发布；旧快照验收失败也没有被修复或算成通过。
+
 ## Exact one-review native binding, offline
+
+**Historical preparation checkpoint `9b99a08`, before the execution above.**
+The exact identity is now consumed; this preflight is not a renewal instruction.
+Preparation-time balances and test results below are retained as history.
 
 `python3.11 -m benchmark.partner_beta.exposure_review` is a **read-only preflight**,
 not a paid command. It rebuilds just the source-checked MiniMax M3 exposure review,

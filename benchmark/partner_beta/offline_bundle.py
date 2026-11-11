@@ -46,6 +46,7 @@ MATERIAL = (
     'reports/beta_observations_v2/report.json', 'reports/offline_component_contrasts_v1/report.json',
     'data/audit/s95_case_category_report.json', 'data/examples/triage_020_trace.json',
     'data/audit/accepted_review_v1_closeout.json', 'data/audit/canonical_medsafe025_closeout.json',
+    'data/audit/exposure_observation_closeout.json',
     submission.SCOPE, submission.CONTRACT,
     'tests/__init__.py', 'tests/test_beta_workflow.py', 'tests/test_evidence_report.py',
     'tests/test_submission_preview.py', 'tests/test_offline_bundle.py', 'tests/test_category_comparisons.py',

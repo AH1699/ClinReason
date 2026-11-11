@@ -70,6 +70,41 @@ class BetaWorkflowTests(unittest.TestCase):
             with patch.object(beta,'ROOT',root),self.assertRaisesRegex(ValueError,'Saved source hash mismatch'):
                 beta.status()
 
+    def test_unknown_observation_updates_hold_not_historical_scores_or_missingness(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            for relative in (beta.CLOSEOUT,beta.CANONICAL_CLOSEOUT,beta.EXPOSURE_CLOSEOUT):
+                path=root/relative;path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes((beta.ROOT/relative).read_bytes())
+            with patch.object(beta,'ROOT',root):value=beta.status()
+        self.assertEqual(value['budget']['estimated_reserved_usd'],'4.460000')
+        self.assertEqual(value['budget']['available_usd'],'45.540000')
+        self.assertTrue(value['budget']['new_financial_uncertainty'])
+        self.assertFalse(value['budget']['fresh_admission_check'])
+        latest=value['latest_exposure_observation']
+        self.assertEqual(latest['execution']['request_states'],{'unknown':1})
+        self.assertEqual(latest['execution']['single_use_send_consumed'],1)
+        self.assertEqual(latest['execution']['observed_http_dispatches'],0)
+        self.assertEqual(latest['execution']['missing_reviews'],1)
+        self.assertIsNone(latest['cost']['known_token_usage'])
+        self.assertIsNone(latest['cost']['known_token_cost_estimate_usd'])
+        self.assertEqual(latest['cost']['retained_unit_envelope_usd'],'0.230000')
+        self.assertFalse(latest['retry_allowed'] or latest['included_in_historical_category_means'])
+        self.assertIsNone(latest['observations']['proposed_ordinal_level'])
+        self.assertIsNone(latest['observations']['category_scores'])
+        self.assertEqual(value['latest_bounded_conversation']['score']['conversation_score'],100)
+        original=beta.scores.build()
+        self.assertEqual(value['historical_scores'],original['historical'])
+        self.assertEqual(value['missing_scores'],original['missing_scores'])
+
+    def test_changed_unknown_closeout_never_falls_back_to_more_available_budget(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);path=root/beta.CLOSEOUT;path.parent.mkdir(parents=True)
+            path.write_bytes((beta.ROOT/beta.CLOSEOUT).read_bytes())
+            (root/beta.EXPOSURE_CLOSEOUT).write_text('{}')
+            with patch.object(beta,'ROOT',root),self.assertRaisesRegex(ValueError,'Saved source hash mismatch'):
+                beta.status()
+
     def test_diagnostics_preserve_strata_and_planned_missing_counts(self):
         value=diagnostic.build()
         self.assertEqual((value['planned'],value['usable'],value['missing']),(320,293,27))
