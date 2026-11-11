@@ -673,6 +673,98 @@ as a passing maintained test.
 均值与缺分分母不变。仅把公开结项摘要加入未来离线包的清单，没有重新打包
 交付或发布；旧快照验收失败也没有被修复或算成通过。
 
+## Offline exception-evidence follow-up
+
+The November 11 follow-up inspected saved metadata and source only. The pinned
+exchange journal has exactly `claimed → single_use_send_consumed → unknown`.
+The frozen `HTTPAttempt.exchange` catches the original exception, records only
+`transport_or_capture_uncertain`, and raises a generic exception with suppressed
+context. The controller then records `guard_or_transport_stop`. No original
+exception class, phase marker or traceback was retained. The normal closeout is
+not evidence that the missing review succeeded.
+
+Source order shows the unobserved interval includes connection construction,
+observation attachment/admission checks, payload serialization and request-capture
+checks. The capture method records `wire_entered` before invoking the underlying
+HTTPS request. This narrows the evidence gap; it **does not identify the original
+failure, prove non-delivery or establish zero charge**. A future isolated example
+could show a compatible mechanism only. We did not rerun this request, install a
+runtime, invoke a supplier/account, or manufacture such a reconstruction.
+
+An older `failure_phase_v1` adapter already has a fixed-vocabulary trace, but it
+belongs to a different disabled runtime. It was not active here and cannot supply
+missing historical evidence. No second adapter or sender was added. The new
+`benchmark/partner_beta/failure_evidence.py` is a small, transport-independent
+formatter: it returns an allowlisted caller phase and exact built-in exception
+kind, with unknown labels for everything else. It does not inspect exception
+messages, arguments, custom class names, attributes, chains, tracebacks, request
+bodies, headers or clinical text. It performs no I/O and is **not installed** in
+any runtime, archive decoder or scoring path.
+
+The minimal future integration is explicit boundary markers in a **separately
+source-bound future handler**, followed by formatting inside that handler's
+existing exception branch before its one existing failure write. Keep the legacy
+unknown outcome and retained liability; optional diagnostics must never introduce
+a second transition, retry a failed journal write, grant resend permission or
+release a hold. Marker placement must distinguish constructor, observer, capture
+validation, wire-event recording and the underlying request. This increment does
+not implement or authorize that runtime change. The formatter is diagnostic data,
+not proof of transport delivery or root cause.
+
+Six focused tests verify the saved event/hash and source-order evidence, all
+154 fixed phase/type combinations, malicious exception/type/phase text, absent
+exceptions, and no I/O or exception mutation. These are privacy/behavior checks,
+not a mock execution success or proof of provider compatibility. Frozen sources,
+closed records, the delivered ZIP, scores and missing-score denominators stay
+unchanged. New spending/reservation: **$0**; additional exposure stays **$4.46**,
+with **$45.54** monetary headroom and the **$0.23 hold retained**.
+
+The combined offline regression selection passes **141 tests in 13.049 seconds**:
+six new evidence/privacy checks plus 135 existing scoring, category-comparison,
+missing-score, CLI and packaging checks. Supplier/native-installation tests and
+sealed historical acceptance tests were deliberately not invoked; this is not a
+claim that the entire historical test inventory was rerun or passed. Temporary
+packaging tests did not replace the delivered ZIP.
+
+The actual blocker remains the missing original exception/response plus the
+existing new-unknown financial stop. The formatter cannot resolve either. An
+original retained external trace or independently attributable existing outcome/
+usage evidence, if available, would be substantive new evidence; another fake
+run would not. Any financial resolution requires separate review under the
+existing safeguards, without reopening or relabeling this consumed unit. No
+billing export is required for continued offline scoring/category/missing-score
+work, and monetary headroom alone does not override the guard.
+
+### 中文：查到了信息丢失的位置，但没有补造原因
+
+这次只检查了原日志和冻结代码。原日志只有三步：领取请求、消费一次性发送
+令牌、结果未知。底层异常被处理器统一换成了 `transport_or_capture_uncertain`，
+没有保存具体异常类型或执行到哪一步。之后正常结项，不代表评审成功。
+
+代码表明，缺口可能位于连接构造、观察器及其准入检查、正文序列化、发送前
+核对或发送标记写入处；真正的 HTTPS 请求在标记之后。这个顺序只能说明
+哪里缺证据，不能倒推出本次一定没有发送、一定没有收费，更不能认定是
+MiniMax 拒绝。我们没有重跑请求，也没有调用供应器、账户或接口。
+
+已有的旧版诊断适配器没有用于这次执行，所以不能拿它补历史。本次只新增
+一个无副作用的小函数：把未来处理器明确标记的阶段和内置异常类型转成固定
+标签。不读取异常正文、参数、堆栈、嵌套异常、请求内容或密钥；自定义名称
+也不输出。它没有接入运行器，不写日志、不计分、不释放预留。
+
+将来真正接入时，应在新的源文件绑定下标记具体边界，并在原有的一次失败
+写入之前生成安全标签；不能因此多写一次状态、重试失败的日志写入或改变
+未知结果。此处只是已测试的诊断组件，不是一次成功执行的模拟证明。
+
+六项专项测试通过，覆盖 154 种阶段／异常类型组合及敏感文本防泄漏。花费和
+新增预留均为零：额外预算占用仍是 $4.46，余额 $45.54，$0.23 继续保留。
+旧记录、冻结代码、交付包、评分和缺分分母都没动。真正要解决阻塞，需要
+原本就存在、可归属到本次请求的新证据，并按现有安全规则单独审查；再做
+一个假运行不能消除未知。离线 beta 不受阻，也不要求先提供账单导出。
+
+连同已有的评分、类别比较、缺分、CLI 和打包检查，本轮共通过 141 项测试，
+用时 13.049 秒。没有调用供应器／原生安装测试，也没有重跑封存验收；不把
+这次结果说成“全部历史测试通过”。临时打包测试没有替换已交付的 ZIP。
+
 ## Exact one-review native binding, offline
 
 **Historical preparation checkpoint `9b99a08`, before the execution above.**
