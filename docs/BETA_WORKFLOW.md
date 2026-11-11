@@ -253,6 +253,52 @@ any of those. Routine human reapproval is not the missing prerequisite. No
 fresh study is adopted here, and this change does not settle the scientific
 boundaries described below.
 
+## Offline four-stage transaction integration
+
+The current allowance integration was restricted to three-request semantic
+experiments; the separate canonical controller expected a full 272-request
+panel. Neither could simply admit one new two-turn canonical conversation.
+This is a runtime integration issue, not missing owner consent or funding.
+
+`benchmark/partner_beta/bounded_canonical.py` now provides an explicit **offline,
+isolated-only** four-stage binding: initial answer, update answer, initial
+judgment, update judgment. It exercises the existing owned coordinator's
+admission, claim, dispatch, one-use send permission, outcome replay and allowance
+transactions. There is no alternate ledger or real-provider installer. No
+existing controller, closed unit, result, clinical anchor or scoring rule is
+edited. The historical three-call envelope stays unchanged for its own contract.
+
+The new contract deliberately retains the original canonical semantic identity
+namespace. New filenames, wire representations, settings or version numbers do
+not establish new work. The initial judge sees only the initial exchange;
+the update judge gets both answers and update labels, but no previous judgment.
+Canonical judgments use the unchanged S36 validator; malformed judgments retain
+their known usage liability and have no usable score. Rejected or uncertain
+requests cannot be repaired, replayed or replaced by this binding.
+
+The temporary test installation uses fictional recipients, authored provider
+envelopes and synthetic prices. It refuses real-project roots and domains.
+Passing these tests therefore establishes transaction behavior, **not** current
+provider compatibility, genuine unsent-task eligibility, clinical correctness or
+a complete live run. A real source-cleared plan, current published-price/usage
+bounds, and provider transport/archive installation are still unfinished. These
+are implementation and provenance work, not reasons to seek routine duplicate
+approval. No paid calls or real reservations are made here.
+
+Verification: all 12 tests in `tests/test_bounded_canonical.py` pass (the first
+11 as a suite, then the added mixed-epoch carry-forward test). All 108 existing
+focused beta regression tests also pass. The new tests use the actual
+coordinator transactions in isolated stores, including concurrent admission and
+claim attempts, lost acknowledgement without permit recreation, evidence
+tampering at claim/dispatch/send, rejected judgments, unknown delivery, fee
+uncertainty, usage overflow, expiry, pre-admission duplicate exclusion and the
+unchanged legacy three-call cap. A closed earlier epoch unit remains counted
+alongside the new unit: neither its rows nor its journal prefix is rewritten.
+The real ledger's SHA256 remains
+`504395b7dba84c4a36353877e4b7d27903456dae3fa8e954fc4362cf0d4cdc1f`;
+actual new cost and reservation are $0. The last verified additional-budget
+snapshot remains $2.23 estimated/reserved and $47.77 remaining, not an invoice.
+
 ## What prevents a claim of finished calibration
 
 The November 11 source investigation selected the largest **observed development**
@@ -497,6 +543,28 @@ Gemini 3.5 Flash Lite 减 Gemini 3.8 Flash，按各自可用病例算是 +0.36�
 给提示换个版本号也不会产生新的调用资格。后续若测试另一项真正不同的任务，
 仍要先把来源、历史覆盖、去重和预算准入绑定好；缺的不是让用户再点一次同意。
 此次只完成前向接口改进，没有借此新建研究或宣布语义校准完成。
+
+### 四次请求的执行链路正在离线接通
+
+一个新对话要先生成初始回答和后续回答，再分别评审两个阶段，共四次请求。
+原来的追加预算只接在三次请求的实验控制器上，另一个正式评分入口却要求
+整个 272 次请求的大批次；这属于代码衔接没完成，不是用户还没同意或没充值。
+
+新增的 `bounded_canonical.py` 只允许临时测试环境，沿用原来的账本事务、
+预算核算和一次性发送凭证。它不碰真实账本，不调用模型，也没有真实运行的
+安装入口。初始评审看不到后续事实，后续评审不拿上一位评审的结果作提示；
+评分检查仍用原 S36，坏结果不修复，未知请求不重发，缺分不填零。
+
+测试通过只能说明这段执行链路的行为正确，不能证明某条新任务从未发出，
+也不能证明当前服务接口已兼容或临床判断正确。接下来仍需完成具体任务的
+来源与去重核实，以及真实传输和归档的衔接；不靠换版本号制造新调用资格。
+这一步费用为零，没有新增实际预留，也没有改旧成绩或把校准宣布完成。
+
+12 项新测试已通过（先跑 11 项完整测试，再补测同一预算期内旧单元的保留），
+原有 108 项 Beta 回归测试也全部通过。并发请求、丢失确认、证据被改动、
+过期、未知费用和超出估算都走原有事务检查；旧单元的预留不能清零，子请求
+也不能重复计费。真实账本未变，追加预算仍为已估算及预留 2.23 美元、
+剩余 47.77 美元。这不是发票核对结果，也不是已接通真实模型的声明。
 
 ### 可以独立解压使用的本地交付包
 
