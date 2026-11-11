@@ -11,7 +11,8 @@ python3.11 -m scripts.beta example --json
 python3.11 -m scripts.beta diagnostics --json
 python3.11 -m scripts.beta trace
 python3.11 -m scripts.beta trace --language zh-Hans
-python3.11 -m unittest tests.test_beta_workflow -v
+python3.11 -m scripts.beta report
+python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report -v
 ```
 
 `scores` displays the frozen overall/category cards and planned/missing counts.
@@ -30,6 +31,38 @@ retain their original language and judge; they do not create category scores
 from incomplete conversations. Per-criterion counts still use complete-score
 cells and now say so explicitly. These broad-study diagnostics and the older
 `scores` cards are different snapshots, not interchangeable populations.
+
+## Consolidated partner handoff
+
+Use `python3.11 -m scripts.beta report` or read the generated
+[English report](../reports/beta_handoff/REPORT_EN.md),
+[中文报告](../reports/beta_handoff/REPORT_ZH.md) and
+[JSON](../reports/beta_handoff/report.json).
+`report --language zh-Hans` renders the Chinese version. To write a fresh copy,
+use `report --output-dir /absolute/path/to/a/new-directory`; existing directories
+are refused so prior artifacts are not overwritten.
+
+The report exposes all 60 existing S95 category means (five candidates × three
+categories × two languages × two judges), directly copied with their original
+planned/usable counts. It does not recompute or adopt a new category aggregation.
+Partial available-case means are explicitly marked—even 100.00 with only 3/5
+usable cases. The older fixed-coverage overall cards remain a separate cohort;
+their withheld scores stay withheld. The broad protocol defines no overall
+score, so the report does not manufacture one.
+
+A new descriptive comparison uses the unchanged saved first judgments on the
+same cells. Of 160 planned pairs, 133 have two usable scores and 27 are
+unavailable. Among the usable pairs, 36 totals differ and 37 criterion vectors
+differ. One Chinese MEDSAFE-019 conversation by Gemini 3.5 Flash Lite receives 77.5
+from both judges despite different update-3 and update-4 labels: met/missed
+versus partial/partial. This is an unresolved original-label difference, not
+an adjudication, new score or estimate of judge accuracy. JSON keeps each
+candidate, language and historical split, plus original and portable source
+pointers. Missing pairs are neither agreement nor zero.
+
+No provider calls or ledger writes occur. Clinical holds, the exposed-status of
+confirmation and completed/uncertain request exclusions remain unchanged. This
+is a report from selected snapshots, not a full raw-journal archive.
 
 ## A concrete scoring boundary, not another score adjustment
 
@@ -96,6 +129,13 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
 
 ## Checks completed
 
+- The report/workflow suite additionally checks exact saved-category copies,
+  unavailable pairs, the equal-total/different-label example, bilingual partial
+  coverage warnings, source integrity and non-overwriting export. The delivered
+  JSON and both report files are compared against regenerated in-memory output.
+  All 20 portable report/workflow tests and the 28-test combined native suite
+  pass on Python 3.11.13. This report increment cost $0; no financial controls or
+  reservations were changed.
 - Current trace/missingness increment: 12 repeatable workflow tests pass;
   the combined workflow/saved-score/terminal-readout suite passes 20 tests on
   Python 3.11.13. Native `build_triage_trace --check` reproduces the evidence
@@ -128,6 +168,21 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
 统一从 `python3.11 -m scripts.beta` 进入。看历史总分和分类分数用 `scores`；
 看可观察组件的离线例子用 `example --json`；看题目分布用 `diagnostics --json`。
 这些命令都不需要密钥、合作方接口或付费调用。
+
+现在可直接用 `python3.11 -m scripts.beta report --language zh-Hans` 阅读一份
+完整说明，不必自己拼几个文件。报表把旧的总分卡、五模型广测分类均值、
+缺失情况和评审分歧分成四部分；两批样本绝不混在一起。
+
+广测分类均值有 60 格，每格都带“可用/计划”数量。不足计划数量就标“部分”，
+即使显示 100 分也不会掩盖只有 3/5 可用。旧卡里暂不显示的总分仍不补；
+广测原方案没定义总分，也不临时编一个。需要文件时可用 `--output-dir`
+指定一个新目录，程序会生成中英文和 JSON，拒绝覆盖已有目录。
+
+这次另一个实质发现是：133 对可比较的双评审里，36 对总分不同，37 对
+细项判断不同。MEDSAFE-019 的一段中文对话两边都是 77.5，但一边对两个
+要求判“满足/未满足”，另一边判“部分/部分”。因此同分不能当成评审完全
+一致；我们保留两套原判断，不悄悄选边。还有 27 对因缺分不可比较，不计成
+“一致”或零分。后续可直接从 JSON 的来源指针查看这些具体分歧。
 
 这次新增 `trace`，可加 `--language zh-Hans`。它不是重新打分，而是把一道题
 的原始回答、评审理由和评分锚点放在一起，让人看懂分歧到底在哪里。

@@ -34,7 +34,7 @@ class BetaWorkflowTests(unittest.TestCase):
 
     def test_all_commands_are_offline(self):
         with patch('socket.socket',side_effect=AssertionError('No sockets')) as denied:
-            for command in ('status','scores','example','diagnostics','trace'):
+            for command in ('status','scores','example','diagnostics','trace','report'):
                 capture=io.StringIO()
                 with redirect_stdout(capture):value=beta.main([command,'--json'])
                 self.assertEqual(json.loads(capture.getvalue()),value)

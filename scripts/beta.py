@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 
 from scripts import beta_saved_scores_v1 as scores
-from benchmark.partner_beta import item_diagnostics, criterion_trace
+from benchmark.partner_beta import item_diagnostics, criterion_trace, evidence_report
 
 ROOT=Path(__file__).resolve().parents[1]
 EXAMPLE='reports/offline_component_contrasts_v1/report.json'
@@ -45,9 +45,11 @@ def status():
 def main(argv=None):
     if sys.version_info<(3,11):raise SystemExit('Use Python 3.11+; the maintained beta is tested with 3.11.13.')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',nargs='?',default='status',choices=('status','scores','example','diagnostics','trace'))
+    parser.add_argument('command',nargs='?',default='status',choices=('status','scores','example','diagnostics','trace','report'))
     parser.add_argument('--json',action='store_true');parser.add_argument('--language',choices=('en','zh-Hans'),default='en')
+    parser.add_argument('--output-dir',help='report only: create a new directory containing JSON and both language reports')
     args=parser.parse_args(argv)
+    if args.output_dir and args.command!='report':parser.error('--output-dir is only supported by report')
     if args.command=='scores':
         value=scores.build();text=scores.render(value,args.language)
     elif args.command=='example':
@@ -55,6 +57,11 @@ def main(argv=None):
         text='Offline authored examples only; no clinical validation, score adoption or provider calls. Use --json to inspect observable components.'
     elif args.command=='trace':
         value=criterion_trace.build();text=criterion_trace.render(value,args.language)
+    elif args.command=='report':
+        value=evidence_report.build();text=evidence_report.render(value,args.language)
+        if args.output_dir:
+            evidence_report.export(value,args.output_dir)
+            text='Created offline report.json, REPORT_EN.md and REPORT_ZH.md in '+str(Path(args.output_dir).resolve())
     elif args.command=='diagnostics':
         value=item_diagnostics.build()
         text=(f'Saved first-score cells: {value["usable"]}/{value["planned"]}; missing {value["missing"]}. '
@@ -66,7 +73,7 @@ def main(argv=None):
     else:
         value=status();b=value['budget']
         text=('Offline beta ready; partner API not required. Live partner integration not performed.\n'
-              'Commands: scores | example | diagnostics | trace (each supports --json).\n'
+              'Commands: scores | example | diagnostics | trace | report (each supports --json).\n'
               f'Latest closed additional-budget snapshot: ${b["estimated_reserved_usd"]} estimated/reserved; ${b["available_usd"]} available. '
               f'Local ledger matches: {b["local_ledger_matches_closed_snapshot"]}; this is not fresh admission.\n'
               'Single review: 1 dispatched, rejected; 0/1 usable. Historical scores and missingness are unchanged.')
