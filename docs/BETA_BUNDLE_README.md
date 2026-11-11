@@ -8,14 +8,16 @@ Use Python 3.11.13 (the tested runtime). Open a terminal in the extracted folder
 
 ```sh
 python3.11 -m scripts.beta
+python3.11 -m scripts.beta check
 python3.11 -m scripts.beta scores
 python3.11 -m scripts.beta report
 python3.11 -m scripts.beta report --language zh-Hans
 python3.11 -m scripts.beta example --json
+python3.11 -m scripts.beta example --language zh-Hans
 python3.11 -m scripts.beta diagnostics --json
+python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020 --language zh-Hans
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta trace
-python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_submission_details tests.test_offline_bundle tests.test_category_comparisons tests.test_paired_ceilings -q
 ```
 
 The ready-to-read reports are in `reports/beta_handoff/`. Exact category scores,
@@ -30,6 +32,14 @@ saved category means, or rank models. Bounds are not confidence intervals.
 `diagnostics` separates both-judge perfect scores from one-judge ceilings and
 unpaired judgments, with category/language/split denominators. Its logical
 missing-outcome bounds do not fill scores or establish clinical calibration.
+Use `diagnostics --family EXACT_ID` to inspect original item means/spread,
+criterion labels, same-answer judge gaps and incomplete stages. Only the text
+is focused; JSON and denominators stay full-scope. Equal totals need not mean
+equal criterion labels. No anchor changes or prospective grading rule is implied.
+
+`check` runs an explicit portable behavior suite, not whole-repository discovery
+or the sealed/native execution suites. Missing modules, errors and skipped or
+expected-failure tests return failure rather than silently passing.
 
 For your own saved answers/judgments, use `submission-template`,
 `submission-packet` and `submission --input FILE`. Follow
@@ -81,6 +91,10 @@ Python 3.11.13。中英文现成报表都在 `reports/beta_handoff/`。
 
 `diagnostics --language zh-Hans` 区分双方满分、仅一方满分以及缺少配对评审。
 分类、语言和历史分组分别保留计划分母；缺失范围不是补分或临床校准结论。
+加 `--family 病例族ID` 可直接看该病例已有均分、离散度、要求标签、评审差异
+和缺失阶段。仅缩小文字显示；JSON 与分母不缩小，同分也不代表标签一致。
+`check` 是可重复的离线测试入口，不扫描封存验收或原生交易测试；报错、缺少
+模块、跳过或预期失败均不算通过。
 
 如果想检查自己保存的模型回答，可先打印提交模板，再用本地 packet 命令看
 评审格式，最后读取自己的提交文件得到预览。具体步骤见工作流文档。通过

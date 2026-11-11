@@ -18,6 +18,8 @@
   meaningful failure behind blanket skips. Distinguish runnable behavior tests
   from historical, one-time acceptance records.
 - Use `python3.11 -m scripts.beta` as the user-facing offline entry point.
+  Run `python3.11 -m scripts.beta check` for portable behavior tests; native
+  transaction tests and sealed acceptance records are separate, explicit lanes.
   Keep `STATUS.md` current; link older documents in place. No new root status
   file or bilingual document pair for each typo.
 - Preserve unrelated changes. Make recoverable, allowlisted local checkpoints;

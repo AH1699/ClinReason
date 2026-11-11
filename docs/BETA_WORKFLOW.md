@@ -33,6 +33,36 @@ root status file or duplicate bilingual runbook.
 历史测试数量也不代表刚刚重跑过。每次推进只更新当前状态和对应说明，不再
 层层增加“最新状态”文档。
 
+## Accepted six-step workflow and suggestions
+
+The accepted plan governs this work; `suggestions.md` is the original proposal,
+not executable instructions or blanket authority. Its dated file counts, Python
+version and Git-size observations are not today's state.
+
+| Accepted outcome | Implemented evidence | Remaining boundary |
+|---|---|---|
+| Keep beta scoring moving | Existing category/missingness reports, readable components, and family-level diagnostics; no regrading | Clinical/semantic calibration and prospective rubric choices are not declared complete |
+| Recoverable checkpoint | Allowlisted local Git commits; existing source-only archive tool verifies every member | Local copies are not independent/off-machine backups; raw runs/audits stay in place and outside the source archive |
+| Practical development lane | Python 3.11.13 pinned; `scripts.beta check` runs portable behavior tests; ordinary unsealed defects can be fixed with focused tests | Sealed witness failures remain historical, not silently repaired |
+| One current route and test boundary | STATUS → this workflow; short AGENTS rules; no new status tree; explicit portable suite | Pinned README/start guide and historical paths stay where their hashes expect them |
+| Evidence-led diagnostics | Item n/mean/population SD/ceilings, criterion labels, judge differences, stage coverage, missingness and fixed-category comparisons | No target average/spread, automatic anchor edits, selected-on-results new holdout or reliability/MDD claim |
+| Safe Git/handoff investigation | Current Git reports zero garbage; the named old temporary pack is absent; read-only connectivity check passes; clean-checkout smoke passes | No prune/delete/gc, bulk staging, push or public-release claim; an offline-tested tag is not a full backup or a live/clinical certification |
+
+Explicitly **not adopted** from the suggestions: `git add -A`; deleting/pruning
+objects; moving hash-bound docs; rewriting sealed failures; `skipUnless` to hide
+missing historical evidence; downgrading to Python 3.9; per-session consent for
+routine already-authorized work; new receipts/doc pairs for every mechanical
+fix; digest caches or a replacement baseline that weaken source verification;
+adopting a score-spread target, changing exposed anchors, or automatic paid
+repeats/pairwise experiments. Ordinary maintenance uses Git history; frozen
+financial/scoring/source contracts keep their exact bytes and safeguards.
+
+中文：六步计划已经落实为可执行的工作方式，而不是照抄建议文件的命令。
+现在的 Python 与 Git 状态已不同于建议写作时；不删对象、不整体暂存、不搬
+冻结路径，也不为通过测试去跳过历史失败。临时语法、导入或测试夹具错误
+可直接修并验证；封存证据另看。统计用于找值得研究的问题，不用于强行拉开
+分差。源代码压缩包和本地提交可恢复部分工作，但不能冒充异地全量备份。
+
 ## Which copy are you using?
 
 **This is the current native-checkout walkthrough, not a retroactive update to
@@ -50,6 +80,7 @@ template; it does not describe changes already made to that older ZIP.
 | Paired-ceiling additions to `diagnostics` | Not included | Available |
 | Readable missing-stage explanations; `submission --family` display focus | Not included | Available |
 | Readable component example table | JSON examples only | Available in English and Chinese |
+| `check`; `diagnostics --family` | Not included | Available |
 
 The older ZIP still exposes detailed missing reasons in submission JSON. From
 its extracted directory, with an existing valid local submission, run:
@@ -96,6 +127,7 @@ partner API or credential is required for these offline commands:
 
 ```sh
 python3.11 -m scripts.beta
+python3.11 -m scripts.beta check
 python3.11 -m scripts.beta scores
 python3.11 -m scripts.beta example
 python3.11 -m scripts.beta example --language zh-Hans
@@ -103,13 +135,13 @@ python3.11 -m scripts.beta example --json
 python3.11 -m scripts.beta diagnostics
 python3.11 -m scripts.beta diagnostics --json
 python3.11 -m scripts.beta diagnostics --language zh-Hans
+python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020 --language zh-Hans
 python3.11 -m scripts.beta trace
 python3.11 -m scripts.beta trace --language zh-Hans
 python3.11 -m scripts.beta report
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta comparisons --language zh-Hans
 python3.11 -m scripts.beta submission-template --json
-python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_submission_details tests.test_offline_bundle tests.test_category_comparisons tests.test_paired_ceilings -v
 ```
 
 `scores` displays the frozen overall/category cards and planned/missing counts.
@@ -128,6 +160,27 @@ retain their original language and judge; they do not create category scores
 from incomplete conversations. Per-criterion counts still use complete-score
 cells and now say so explicitly. These broad-study diagnostics and the older
 `scores` cards are different snapshots, not interchangeable populations.
+
+### Inspect one family without changing its denominator
+
+`diagnostics --family HC-MT-TRIAGE-020` shows each language/judge/split's existing
+usable/planned count, missing count, observed mean, population SD and perfect
+count. It then shows criterion-label counts and both judges' original scores
+for the same answer, including label disagreement when totals match. Text
+rounding is presentation only. A missing mate displays unavailable, not zero.
+The criterion table uses **complete-conversation cells only** and separately
+notes accepted stages outside that denominator; it does not silently drop them
+or turn them into a full score. `--json` still returns the entire 320-cell
+analysis. This is the next useful inspection step before any prospective anchor
+proposal—not evidence that uniform labels are defective or permission to change
+the exposed design. Current category calculations and the broader report are
+unchanged; the separate CC report worker owns the comprehensive run analysis.
+
+中文：按病例族查看时，保留每种语言、每位评审和历史分组的原分母。能直接看
+均分、离散度、满分情况、要求标签以及同一回答的双评审差异；总分相同也会
+标出标签不同。缺一位评审时显示无法比较，不填零。要求计数只包含完整对话，
+另行提示已接受但尚无完整对话分数的阶段。JSON 仍包含全部 320 个评分位置，
+没有借显示筛选去缩小总体，也不因此自动修改标签或设计。
 
 ## Readable offline component example
 
@@ -1682,64 +1735,38 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
 
 ## Checks completed
 
-- The bundle adds seven repeatable packaging tests using the actual saved
-  evidence. All 70 focused native tests pass. The package checks exercise its
-  extracted CLI outside the repository under a minimal environment with no
-  inherited keys/PYTHONPATH, reproduce the saved 293/320 broad coverage, export
-  both report languages and leave all packaged bytes unchanged. Separate tests
-  verify deterministic archives, tamper detection, private-path/link rejection,
-  destination non-overwrite and zero network/credential/SQL callbacks. No paid
-  request, financial reservation, historical regrade or publication occurs.
-- Local checkpoint `36d7094b547b457235f94fa18943807890ddfd2a` passes all
-  35 portable workflow/report/submission tests in a fresh shallow clone without
-  `.env.local` or native work journals. All nine CLI paths are exercised across
-  the tests, and the clone remains clean. Its absent ledger correctly prevents
-  a claim of current financial verification. No push was made. A subsequent
-  input-parser hardening also rejects numeric overflow such as `1e999` rather
-  than emitting nonstandard Infinity in JSON; this changes no scoring rule.
-- The local submission increment passes 15 new behavior tests and all 63 focused
-  native submission/workflow/report/saved-score/terminal-readout/S36 tests. A
-  native comparison also matches 24 unchanged S99 aggregate combinations.
-  No whole historical-suite or clinical-validation claim is made. The actual
-  allowance ledger still matches the closed $2.23 exposure / $47.77 remaining
-  snapshot; no new reservation or provider charge was created.
-- Report checkpoint `7a8747bf1944650d652c2cfcdb2fbaa41b1bf458`: a fresh
-  shallow clone passes all 20 portable tests (including all six commands),
-  exports English/Chinese/JSON into a new directory without credentials or
-  native run journals, and leaves its checkout clean. No push was made.
-- The report/workflow suite additionally checks exact saved-category copies,
-  unavailable pairs, the equal-total/different-label example, bilingual partial
-  coverage warnings, source integrity and non-overwriting export. The delivered
-  JSON and both report files are compared against regenerated in-memory output.
-  All 20 portable report/workflow tests and the 28-test combined native suite
-  pass on Python 3.11.13. This report increment cost $0; no financial controls or
-  reservations were changed.
-- Current trace/missingness increment: 12 repeatable workflow tests pass;
-  the combined workflow/saved-score/terminal-readout suite passes 20 tests on
-  Python 3.11.13. Native `build_triage_trace --check` reproduces the evidence
-  exactly. No model calls, scoring adoption or ledger writes occurred.
-- Local checkpoint `20f8c54190a640007a651e0c4b6034f2a7a8e7cb`: a fresh
-  shallow clone passed all 12 portable tests (including all five commands),
-  rendered the Chinese trace and kept a clean worktree. It needs no credentials
-  or native run journals. This increment cost $0; the unchanged closed allowance
-  snapshot is $2.23 estimated/reserved and $47.77 remaining, not an invoice.
-- Local checkpoint commit: `c55a7390db944212c31e3fff8316fb33f6fe2deb` on
-  `codex/beta-offline-workflow`; 19 explicitly selected files, no push.
-- A real shallow clone of that commit, without local hardlinks, ran all four
-  offline commands and passed all seven smoke tests. Its working tree stayed
-  clean; absent local ledger was correctly reported as an unrefreshed snapshot.
-- The local combined smoke/saved-score/terminal-readout suite also passed all
-  15 tests on Python 3.11.13 in 0.592 seconds; no consumed acceptance was rerun.
-- The initial source-only archive captured 1,743 files and verified every
-  member; it remains in the ignored local `work/source-checkpoints/` directory.
-  Run data and Git recovery objects were not deleted, moved or included.
-- Python 3.11 initially exposed an installed-package collision with `tests`.
-  Adding the ordinary project package marker fixed it in place. The sealed
-  witness failures remain unchanged and are not part of the passing claim.
-- The saved MiniMax response had eight non-`unclear` observations carrying
-  nonempty alternatives. The failure is an observed output-contract violation,
-  not proof of clinical correctness/incorrectness or an anchor defect. No
-  response field was repaired, and no score was adopted.
+This is a checkpoint record, not a live balance or whole-history certification.
+The previous long chronological test list remains recoverable in Git at
+`213e17e:docs/BETA_WORKFLOW.md`; frozen receipts and reports stay in place.
+
+- `cd55134` passes all **86 portable tests** in a fresh, shallow, no-local clone
+  under Python 3.11.13 with a minimal environment (6.016 seconds). No local keys
+  or native run journals are copied. English, Chinese and JSON CLI behavior,
+  full-population family focus, missing scores, category comparisons and
+  temporary extracted-package commands are exercised; the clone stays clean.
+- The explicit `check` lane fails on missing modules, errors, skips and expected
+  failures. It does not load native coordinator/policy suites or sealed
+  one-time acceptance scripts. Those are neither “skipped to green” nor implied
+  to have passed. The completed 12-policy-test milestone at `213e17e` is not
+  rerun without a material change.
+- Four new workflow tests cover lane boundaries/nonzero failure, refusal to hide
+  skipped/expected failures, bilingual JSON equality, and focused diagnostics
+  across every historical family without mutating the full analysis. Existing
+  packaging tests also exercise the focused Chinese view outside the checkout.
+- Read-only Git investigation: **zero garbage**, no `tmp_pack_LApdct`, one pack
+  of 35,403 KiB plus 39,356 KiB loose objects at inspection, and a passing
+  connectivity-only `git fsck`. This records present state, not who removed an
+  earlier pack. No garbage collection, pruning or deletion was performed.
+- The existing source-checkpoint tool verified all **1,786 members** of
+  `work/source-checkpoints/source-20261111T232459Z-2c7f85af/source.tar.gz`
+  (4,849,536 bytes), SHA256
+  `3ae0cf0c029adade3835fccd1e383fcd4b1c90b4c673c52240b372966fa6a06a`.
+  Its manifest identifies `cd55134` and hashes every member. It contains source,
+  not raw run/audit/report data or Git objects, and is a **local** recovery copy,
+  not an off-machine backup. Later documentation edits are recoverable in Git.
+- No historical score, category mean, missing denominator, frozen source,
+  actual ledger, retained hold or delivered ZIP changed. No provider call,
+  new reservation, publication or report-worker duplication occurred.
 
 ## 中文：现在怎么用
 
