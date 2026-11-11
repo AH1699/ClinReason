@@ -1,5 +1,38 @@
 # A shorter, reproducible beta workflow
 
+**Current landing page: [STATUS.md](../STATUS.md).** This file explains how the
+beta works and why safeguards exist; it is not another current-status log.
+The root README and `BETA_START_HERE.md` are hash-bound historical records and
+remain in place. Their old “current”, approval and balance statements do not
+supersede the current landing page or the user's subsequent authorization.
+
+Read only the route needed:
+
+- Using the beta: [copy/version](#which-copy-are-you-using),
+  [commands](#current-native-checkout-commands),
+  [local submissions](#check-a-new-local-submission-without-a-partner-api).
+- Understanding scores: [component example](#readable-offline-component-example),
+  [missingness](#what-missing-scores-do-to-category-comparisons),
+  [ceiling effects](#where-the-saved-scores-actually-hit-the-ceiling),
+  [calibration limits](#what-prevents-a-claim-of-finished-calibration).
+- Execution safeguards: [retained-risk rationale](#closed-uncertainty-versus-global-paid-stop),
+  [offline implementation](#request-specific-held-uncertainty-offline-implementation),
+  [test scope](#recovery-and-test-scope).
+
+Execution preparation/closeout sections and their dated test counts below are
+decision history, not instructions to renew a consumed unit. In particular,
+one-review preparation precedes its closed-uncertain outcome; canonical
+four-stage preparation precedes its completed result. Never reactivate an old
+preflight to reproduce a success. Current counts/balances belong in `STATUS.md`;
+new increments should update the relevant explanation here, not add a new
+root status file or duplicate bilingual runbook.
+
+中文：当前入口只有 [STATUS.md](../STATUS.md)。本文件保留操作方法、评分边界和
+决策依据；旧 README、历史启动指南及编号记录不改、不搬，也不再作为当前
+计划。先看自己需要的段落即可。准备阶段的“尚未执行”不能覆盖后面的结项，
+历史测试数量也不代表刚刚重跑过。每次推进只更新当前状态和对应说明，不再
+层层增加“最新状态”文档。
+
 ## Which copy are you using?
 
 **This is the current native-checkout walkthrough, not a retroactive update to
@@ -16,6 +49,7 @@ template; it does not describe changes already made to that older ZIP.
 | `comparisons` | Not included | Available |
 | Paired-ceiling additions to `diagnostics` | Not included | Available |
 | Readable missing-stage explanations; `submission --family` display focus | Not included | Available |
+| Readable component example table | JSON examples only | Available in English and Chinese |
 
 The older ZIP still exposes detailed missing reasons in submission JSON. From
 its extracted directory, with an existing valid local submission, run:
@@ -63,6 +97,8 @@ partner API or credential is required for these offline commands:
 ```sh
 python3.11 -m scripts.beta
 python3.11 -m scripts.beta scores
+python3.11 -m scripts.beta example
+python3.11 -m scripts.beta example --language zh-Hans
 python3.11 -m scripts.beta example --json
 python3.11 -m scripts.beta diagnostics
 python3.11 -m scripts.beta diagnostics --json
@@ -92,6 +128,34 @@ retain their original language and judge; they do not create category scores
 from incomplete conversations. Per-criterion counts still use complete-score
 cells and now say so explicitly. These broad-study diagnostics and the older
 `scores` cards are different snapshots, not interchangeable populations.
+
+## Readable offline component example
+
+`python3.11 -m scripts.beta example` now shows the existing authored examples as
+a compact component table; `--language zh-Hans` gives Chinese explanations.
+`--json` returns the unchanged saved artifact, including all 24 examples and
+14 contrasts. This is a display improvement, not another annotation or score.
+
+The table separates a hypothesis, a direct measurement request, and the stated
+limitation of a calculated value. Two short saved answers each support two
+components but omit different functions; equal counts do not establish equal
+quality. Missing review, unreviewed content, incomplete capture, unclear content,
+opposing text and observed omission remain distinct. No count becomes an
+ordinal level, category score or overall score. Exact evidence spans are in
+the unchanged JSON. These self-authored examples are not a model-performance
+study, clinical validation or medical advice.
+
+Three new repeatable display tests verify exact saved text, all nine distinct
+evidence states, unchanged JSON, unknown-state refusal and no network/key/SQL
+access. The 146-test maintained beta suite passes; all 14 example/packaging
+tests also pass after adding EN/ZH text checks in an extracted temporary package
+with a minimal environment. These tests did not rebuild or replace the delivered
+ZIP, write scores or call a provider.
+
+中文：现在不用翻一大份 JSON，也能看到“提出假设、要求直接检测、说明计算值
+局限”三个观察项。两个例子都出现两项支持文本，却缺少不同作用，不能因此
+认定质量相同。尚未审阅、缺少评审、回答采集不完整和真正观察到的遗漏仍然
+分开。这里没有新增分值、权重或临床结论；完整原文引用仍在原 JSON 中。
 
 ## Where the saved scores actually hit the ceiling
 
@@ -827,7 +891,12 @@ MiniMax 拒绝。我们没有重跑请求，也没有调用供应器、账户或
 
 ## Closed uncertainty versus global paid stop
 
-**November 11 offline policy assessment; proposed, not approved or activated.**
+**Decision history:** this began as the November 11 offline policy assessment.
+The user subsequently approved the request-specific rule for **offline
+implementation/testing only**, through authorized CC coordination. See
+[implementation and remaining boundary](#request-specific-held-uncertainty-offline-implementation).
+Live activation remains absent; the original proposal below is rationale,
+not a renewed request for routine approval.
 This distinguishes permanent no-resend protection from whether a different task
 may use the remaining budget. The existing guard stays in force. No provider,
 supplier, credential or account API was invoked; only saved source/metadata and
@@ -938,6 +1007,8 @@ carried into otherwise authorized, genuinely distinct future work:
   incurred exposure even if it exceeds a limit; never hide it to make admission
   pass. Do not reduce other holds to manufacture room.
 
+### Original approval proposal (preserved rationale, not a pending question)
+
 This is an explicit risk-policy change, not a routine API call and not a finding
 that the old implementation was bypassable. Standing provider/data/budget
 authority covers routine work **after** a valid admission policy; it does not by
@@ -1008,6 +1079,79 @@ $0.23 中。没有发现预留不足的证据，但仍没有实际用量或账�
 71 个冻结源文件、五个归档文件、结项摘要、当前账本及交付 ZIP 均未变。
 三项已有状态／评分／缺分回归测试通过。没有把尚未实现的新政策说成已测试
 上线，花费和新增预留均为零。
+
+## Request-specific held-uncertainty offline implementation
+
+`benchmark/partner_beta/held_unknown_policy.py` implements the approved narrow
+decision without modifying frozen epoch code or sender code. It binds only unit
+`medsafe019-en-exposure-observation-m3` and request
+`6f4fafb6b636aca82b391492a95ff08fca0e854455f64c0228d06669fdcb90a8`,
+their complete parent, exact request/payload/closure hashes, all 71 original
+source pins, and the retained $0.23 outer / $0.229119 child exposure.
+
+The native evidence assessment keeps `new_financial_uncertainty=true`; a
+separate predicate recognizes this named retained risk. It is **not** a permit,
+settlement, hold release or evidence that the charge is zero. The only install
+scope accepts registered temporary isolated stores. A real-project opt-in is
+explicitly refused. The same maintained coordinator still owns admission,
+claim, dispatch, single-use send consumption, incurred-cost recording and
+closure; the new guard adds no sender, ledger or provider route.
+
+Tests use a clearly labelled fixture projection, whose account/request IDs
+differ from native history. Original native evidence separately replays under
+its **original** generation with credential, supplier, network and write seams
+denied. Fixture success is not native admission, transport reliability or
+clinical/semantic validation. Any further unknown, fee/usage anomaly, child
+overflow, pending acknowledgement, foreign unit, source/parent/policy drift or
+budget excess still blocks. Incurred excess is recorded before stopping;
+consumed payloads and permits remain blocked. Plans without the opt-in retain
+the original guard unchanged.
+
+Run the focused offline behavior suite:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_held_unknown_policy -v
+```
+
+Initial attempts remain part of the engineering record: six of the original
+eight tests passed and two had fixture errors; the next 12-test run passed 11
+and failed one overly specific assertion because the reused operation was
+already consumed. The fixture now tests a fresh next-slot transaction, which
+must stop before any dependent context is constructed. No frozen test/receipt,
+unknown outcome or historical source was repaired to obtain a green result.
+The corrected suite passes **12 tests in 400.107 seconds**. It verifies actual
+isolated coordinator transactions and original-generation read-only replay,
+including all 71 source pins and unchanged native ledger/ZIP bytes. No native
+admission, provider/supplier call or live reliability experiment occurred.
+
+Code SHA256 for `benchmark/partner_beta/held_unknown_policy.py`:
+`e9841ca0ef3fa97a09e441c6c3bb116fa0eebf1618a0dc16d5d621141de4a948`.
+The focused test source is
+`2ebe9c7a190871e8b8b3547107099916b6878cb293628047d972da393f9a7a5e`.
+Native ledger SHA256 remains
+`4c35323ebab52598f09590fa5876c10938f260efb09879b6b75749f6d8c1c63b`.
+The closeout remains
+`fbac6399527989d7a1b195abcbc89a44ad78acde120fcc4871d7b7caa1f6dda4`.
+Legacy sealed witness/source-snapshot acceptance tests and live execution were
+not rerun; their known failures and missing reliability evidence are not covered
+by this passing claim.
+
+**Activation boundary:** no actual native admission, reservation, provider call,
+credential read, new task binding, price renewal or successor is made here.
+Real-project activation and its exact genuinely distinct bounded task need a
+separate verified integration decision; this offline approval does not grant it.
+Existing source/identity exclusions, atomic budget checks, prior liabilities
+and the additional $50 cap remain authoritative. Offline beta work is not
+blocked while that boundary remains unresolved.
+
+中文：已按授权完成“只针对这一条已关闭未知请求”的离线策略实现。原请求仍
+为未知，原单元仍为关闭且不确定，$0.23 继续占用，不能重发或换壳重做。
+原来的不确定性标记没有被清零；新策略单独判断这笔明确保留的存量风险。
+目前只允许临时隔离存储中的测试，真实项目安装会被明确拒绝。测试使用的
+身份与真实身份不同，不能冒充真实准入；原记录用原代码代际只读重放。
+再出现未知、费用／用量异常、预算风险、未确认写入、其他活动单元或证据
+变化仍须停止。已发生的超额也必须记账。下一步真实接入不是本次离线批准
+的隐含部分，更不是供应商可靠性或临床有效性已经验证。
 
 ## Exact one-review native binding, offline
 

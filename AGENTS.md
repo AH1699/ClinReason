@@ -1,5 +1,9 @@
 # ClinReason working rules
 
+- Start at `STATUS.md` for current state and next work; use
+  `docs/BETA_WORKFLOW.md` for durable commands and decision rationale. Treat
+  root `README.md`, `BETA_START_HERE.md` and numbered status files as preserved
+  history, not competing current instructions. Keep this file stable and short.
 - Preserve frozen prompts, scoring policies, receipts, source-bound paths,
   historical results and ledgers. Do not move them just to tidy the tree.
 - Honor the user's standing authority and CC coordination; do not invent

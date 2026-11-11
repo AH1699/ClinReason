@@ -32,6 +32,55 @@ def checked(path,want):
     return json.loads(raw)
 
 
+def example_details(value, language='en'):
+    """Display saved authored annotations, never infer observations or scores."""
+    if language not in ('en', 'zh-Hans'): raise ValueError('Unsupported example language')
+    zh = language == 'zh-Hans'
+    states = {
+        'supported_text': ('supporting text', '有支持文本'),
+        'not_observed': ('not observed in reviewed answer', '完整审阅后未见'),
+        'opposing_text': ('opposing text', '有相反文本'),
+        'conflicting_text': ('conflicting text', '文本相互矛盾'),
+        'not_reviewed': ('not reviewed', '尚未审阅'),
+        'unclear': ('unclear', '无法明确判断'),
+        'incomplete_answer': ('incomplete answer capture', '回答采集不完整'),
+        'missing_answer': ('missing answer', '缺少回答'),
+        'missing_review': ('missing review', '缺少评审'),
+    }
+    names = ('complete_text', 'hypothesis_and_direct', 'direct_and_limit', 'hypothesis_only',
+             'opposing_text', 'conflict', 'partial_review', 'unclear_review',
+             'incomplete_capture', 'missing_answer', 'missing_review')
+    components = ('hypothesis', 'direct_measurement', 'calculated_value_limit')
+    examples = {e['id']: e for e in value['contrasts']['examples']}
+    lines = [('# 离线示例：先区分观察到什么，再讨论如何计分' if zh else
+              '# Offline example: separate observations before scoring'), '',
+             ('以下是已保存的人工编写示例与标注，不是模型测试成绩，也不是医疗建议。'
+              '未获临床／语义验证；不会调用服务商、给观察项打分或改变历史分数。' if zh else
+              'Saved self-authored examples and annotations, not measured model results or medical advice. '
+              'No clinical/semantic validation, provider calls, component scoring or historical regrading.'), '',
+             '| 示例 ID | 病因假设 | 直接测量 | 计算值的局限 |' if zh else
+             '| Example ID | Hypothesis | Direct measurement | Calculated-value limitation |', '|---|---|---|---|']
+    for name in names:
+        item = examples[language + '/' + name]
+        observed = {c['component_id']: c['state'] for c in item['observed_components']['components']}
+        if set(observed) != set(components) or any(s not in states for s in observed.values()):
+            raise ValueError('Unsupported saved component/state; do not invent a display mapping')
+        lines.append('| ' + name + ' | ' + ' | '.join(states[observed[c]][int(zh)] for c in components) + ' |')
+    lines += ['', ('两个示例都有两项支持文本，但涵盖的作用不同，不能据此认定质量相同：' if zh else
+                  'Both examples below contain two supported components, but cover different functions; equal counts do not establish equal quality:'), '']
+    for name in ('hypothesis_and_direct', 'direct_and_limit'):
+        text = examples[language + '/' + name]['input']['answer']['text']
+        lines += ['- ' + name + ': ' + text, '']
+    lines += [('“未见”只表示在完整回答、完整审阅的前提下未观察到；缺少回答、缺少评审、'
+               '未审阅、含糊或采集不完整都不能当成遗漏或零分。各项权重、严重程度与最终分数仍未在此定义。'
+               '用 --json 查看全部 24 个示例、14 组对照和原文证据位置。' if zh else
+               '“Not observed” requires a complete answer and whole-answer review. Missing answers/reviews, '
+               'unreviewed, unclear or incomplete capture are not omissions or zero scores. '
+               'Weights, severity and a final score are not defined here. '
+               'Use --json for all 24 examples, 14 contrasts and exact evidence spans.')]
+    return '\n'.join(lines)
+
+
 def status():
     saved=scores.build();closeout=checked(CLOSEOUT,CLOSEOUT_SHA);budget=closeout['allowance']
     latest=checked(CANONICAL_CLOSEOUT,CANONICAL_CLOSEOUT_SHA) if (ROOT/CANONICAL_CLOSEOUT).exists() else None
@@ -187,7 +236,7 @@ def main(argv=None):
         value=scores.build();text=scores.render(value,args.language)
     elif args.command=='example':
         value=checked(EXAMPLE,EXAMPLE_SHA)
-        text='Offline authored examples only; no clinical validation, score adoption or provider calls. Use --json to inspect observable components.'
+        text=example_details(value,args.language)
     elif args.command=='trace':
         value=criterion_trace.build();text=criterion_trace.render(value,args.language)
     elif args.command=='comparisons':

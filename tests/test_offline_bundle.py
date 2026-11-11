@@ -101,6 +101,14 @@ class OfflineBundleTests(unittest.TestCase):
             self.assertFalse(status['budget']['fresh_admission_check'])
             for command in ('scores', 'example', 'diagnostics', 'trace', 'report', 'comparisons'):
                 self.assertIsInstance(run(command), dict)
+            for language, label in (('en', 'separate observations before scoring'),
+                                    ('zh-Hans', '先区分观察到什么')):
+                example = subprocess.run([sys.executable, '-m', 'scripts.beta', 'example', '--language', language],
+                    cwd=extracted, env=env, capture_output=True, text=True, timeout=30, check=True)
+                self.assertIn(label, example.stdout)
+                self.assertIn('hypothesis_and_direct', example.stdout)
+                self.assertIn('missing_review', example.stdout)
+            self.assertEqual(run('example', '--language', 'zh-Hans'), run('example'))
             value = run('submission-template')
             local = root/'submission.json'; local.write_text(json.dumps(value))
             preview = run('submission', '--input', str(local))
