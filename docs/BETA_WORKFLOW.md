@@ -8,14 +8,16 @@ partner API or credential is required for these offline commands:
 python3.11 -m scripts.beta
 python3.11 -m scripts.beta scores
 python3.11 -m scripts.beta example --json
+python3.11 -m scripts.beta diagnostics
 python3.11 -m scripts.beta diagnostics --json
+python3.11 -m scripts.beta diagnostics --language zh-Hans
 python3.11 -m scripts.beta trace
 python3.11 -m scripts.beta trace --language zh-Hans
 python3.11 -m scripts.beta report
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta comparisons --language zh-Hans
 python3.11 -m scripts.beta submission-template --json
-python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_offline_bundle tests.test_category_comparisons -v
+python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_offline_bundle tests.test_category_comparisons tests.test_paired_ceilings -v
 ```
 
 `scores` displays the frozen overall/category cards and planned/missing counts.
@@ -34,6 +36,97 @@ retain their original language and judge; they do not create category scores
 from incomplete conversations. Per-criterion counts still use complete-score
 cells and now say so explicitly. These broad-study diagnostics and the older
 `scores` cards are different snapshots, not interchangeable populations.
+
+## Where the saved scores actually hit the ceiling
+
+The November 11 saved-data check extends **the existing `diagnostics` command**,
+not the rubric or historical exports. It reuses the report's established
+same-answer first-judgment pairing. Of 160 planned candidate-answer pairs,
+133 have both judge scores: 48 are 100 from both judges, 13 are 100 from only
+one, and 72 are below 100 from both. The other 27 pairs lack a comparable
+mate. They contain 13 observed perfect scores; those are not agreement.
+
+The jointly perfect count over the **full 160-pair plan** is logically bounded
+by **48–61**. An observed non-perfect score already rules out a joint ceiling,
+even if its mate is missing; an observed 100 with a missing mate leaves it
+possible. No missing value is assigned a score. The bounds are not confidence
+intervals, population estimates, a judge-reliability estimate or a new grade.
+
+The clearest completely observed concentration is **REASON-022**: every one
+of five candidates received 100 from both judges in English and Chinese
+(5/5 paired answers per language). This is an observed absence of score
+separation under the existing task, settings and rubric. It does **not** prove
+the answers are clinically complete, the case is inherently too easy or a
+particular judge is correct. **REASON-014** is different: 4/5 pairs in each
+language are observed, all at 100, with one missing mate per language. It
+must not be described as a completely observed five-model ceiling.
+
+The readable command shows category/language/historical-split coverage; JSON
+also retains candidate-specific strata, each original score and criterion
+vector difference, and original/portable source pointers. Aggregate counts
+are inventory descriptions, not pooled model performance. Same-model/provider
+judging and different candidate settings remain visible. Repeated judgments,
+controls, the B arm and the later single-case M3/MEDSAFE-025 result are excluded.
+Previously exposed confirmation stays exposed.
+
+This gives a concrete next design question: can a **future, distinct** difficulty
+panel distinguish models on the reasoning functions that saturated here, while
+retaining separately reported missingness and judge disagreement? It does not
+authorize removing a case, adding a clinical label, changing weights or targeting
+an average of 80. The current work does not adopt or run that future panel.
+Clinical/semantic adjudication remains deferred, but it does not block these
+offline descriptive checks or the existing beta score/category displays.
+
+Ten repeatable tests preserve all 60 original category means and 27 missing
+scores; exhaust 256 two-pair observation patterns and every possible missing
+ceiling assignment; reject duplicate/missing judge rows and invalid numbers;
+and run both CLI languages with network, credentials, SQL and scorer calls
+denied. Neither the frozen sources nor the delivered ZIP is rewritten.
+
+The component example is also reproducible independently of historical
+all-tree sealing: `tests.test_component_example_behavior` rechecks the exact
+24 authored examples and 14 bilingual contrasts, evidence binding and the
+distinction between missing review and absent behavior. It never converts
+component counts into quality scores. The old
+`tests.test_offline_component_contrasts_v1` acceptance harness was attempted
+and stops at its inherited `Protected history changed` guard: that old receipt
+expects earlier hashes of `archived_operator_report_v1.py` and
+`gated_http_v1.py`. The failure is retained, not bypassed or advertised as a
+passing suite; the current pure behavior tests do not claim to renew its
+historical full-tree or financial certification. Run the four native behavior
+tests with `python3.11 -m unittest tests.test_component_example_behavior -v`.
+
+### 中文：哪些满分确实缺乏区分度，哪些还不能下结论
+
+这次没有调分，而是把已有结果配对核对：同一模型的同一份两阶段回答，
+两位评审是否都给了 100？160 对中，133 对有完整的双评审分数；其中
+48 对双方满分、13 对只有一方满分、72 对双方都未满分。另有 27 对缺少
+可比较的分数，其中虽然还能看到 13 条满分记录，却不能算作双方一致。
+
+不缩小原来的 160 对分母，双方满分的可能数量是 **48–61**。如果已经看到
+一方不是满分，另一方即使缺失，也不可能形成“双方满分”；若已知一方
+满分、另一方缺失，才保留这种可能。这不是补分，也不是置信区间。
+
+**REASON-022** 的信号比较明确：中英文各五个模型，双方评审均给 100，
+覆盖完整。在本次设置和评分要求下，它没有拉开这些回答的分数。但这
+不能证明回答在临床上毫无遗漏，也不能直接认定病例太简单或标签有错。
+**REASON-014** 不能照此描述：每种语言只观察到四对，虽都满分，仍有一对
+缺少评审；不能说五个模型已经全部核实。
+
+运行 `python3.11 -m scripts.beta diagnostics --language zh-Hans` 可看各类别、
+语言和历史分组；加 `--json` 可看逐模型分层、原分数、缺失原因和来源。
+这只是记录诊断，不把两位评审合成一个分数，也不按这个结果给模型排名。
+旧均分、缺分、历史验证组及后来那次单病例测试都保持原状，不混为一批。
+
+下一步真正值得研究的是：未来的新难度样本，能否在这些已达到满分的
+推理要求上观察到差异，同时保留评审分歧和缺分说明？不能为此偷偷降低
+旧分数，也不能为了“平均 80”倒推权重。本次没有采纳新量表或发起调用。
+临床与语义争议仍待后续专家讨论，但并不妨碍现有离线 Beta 继续完善。
+
+已有组件示例也已独立复核：24 个自编示例、14 组中英文对照与保存版本
+完全一致。“没看到”“说反了”“不确定”“还没审”和“回答不完整”继续
+分开处理，不按组件数量直接给质量分。旧的全历史验收脚本因期待早期
+源文件哈希而停止，失败记录保留；新的纯行为测试不冒充旧验收重新通过。
 
 ## Consolidated partner handoff
 

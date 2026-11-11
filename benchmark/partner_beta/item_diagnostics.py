@@ -94,6 +94,123 @@ def analyze(source):
 def build():
     raw=(ROOT/SOURCE).read_bytes()
     if hashlib.sha256(raw).hexdigest()!=SOURCE_SHA:raise ValueError('Saved diagnostic source changed')
-    value=analyze(json.loads(raw));value.update(source=SOURCE,source_sha256=SOURCE_SHA)
+    source=json.loads(raw)
+    value=analyze(source);value.update(source=SOURCE,source_sha256=SOURCE_SHA)
     if (value['planned'],value['usable'],value['missing'])!=(320,293,27):raise ValueError('Saved coverage changed')
+    value['paired_ceilings']=analyze_ceilings(source)
     return value
+
+
+def ceiling_counts(rows):
+    """Inventory counts and logical missing-outcome bounds, not new scores."""
+    counts=Counter(row['ceiling_status'] for row in rows)
+    both=counts['both_judges_100']
+    possible=sum(row['unpaired_could_be_both_100'] for row in rows)
+    paired=len(rows)-counts['unpaired']
+    return {'planned_pairs':len(rows),'comparable_pairs':paired,
+        **{state:counts[state] for state in ('both_judges_100','one_judge_100','neither_judge_100','unpaired')},
+        'usable_scores_in_unpaired':sum(sum(p is not None for p in row['original_points'].values())
+                                       for row in rows if row['ceiling_status']=='unpaired'),
+        'perfect_scores_in_unpaired':sum(sum(p==100 for p in row['original_points'].values())
+                                        for row in rows if row['ceiling_status']=='unpaired'),
+        'observed_both_ceiling_fraction':{'numerator':both,'denominator':paired} if paired else None,
+        'full_planned_both_ceiling_bounds':{
+            'lower_count':both,'upper_count':both+possible,'denominator':len(rows)},
+        'all_planned_both_100':bool(rows) and both==len(rows),
+        'all_comparable_both_100':bool(paired) and both==paired}
+
+
+def analyze_ceilings(source):
+    """Use the existing same-answer pairing, keeping unpaired scores visible.
+
+    A missing mate of a known score below 100 cannot make a *joint* ceiling.
+    A missing mate of 100 (or two missing scores) leaves that event unresolved.
+    These bounds never fill either missing score or change category means.
+    """
+    # Lazy reuse avoids a module initialization cycle. The saved report keeps
+    # its existing analyze() output and historical export byte contract.
+    from .evidence_report import paired_judgments
+    paired=paired_judgments(source['cells'])
+    records=[]
+    for row in paired['records']:
+        points=list(row['original_points'].values())
+        if any(p is not None and (type(p) not in (int,float) or not 0<=p<=100) for p in points):
+            raise ValueError('Invalid original ceiling point')
+        if row['both_usable'] != all(p is not None for p in points):
+            raise ValueError('Ceiling availability differs from original points')
+        perfect=sum(p==100 for p in points)
+        state=('unpaired' if not row['both_usable'] else
+               'both_judges_100' if perfect==2 else 'one_judge_100' if perfect==1 else 'neither_judge_100')
+        records.append({**row,'ceiling_status':state,
+            'perfect_judges':[judge for judge,p in row['original_points'].items() if p==100],
+            'unpaired_could_be_both_100':state=='unpaired' and all(p is None or p==100 for p in points)})
+
+    def grouped(fields):
+        groups=defaultdict(list)
+        for row in records:groups[tuple(row[f] for f in fields)].append(row)
+        return [{**dict(zip(fields,key)),**ceiling_counts(rows)} for key,rows in sorted(groups.items())]
+
+    return {'judges':paired['judges'],'summary':ceiling_counts(records),'records':records,
+        'strata':grouped(('category','language','candidate_model','historical_split')),
+        'category_coverage':grouped(('category','language','historical_split')),
+        'family_coverage':grouped(('category','family_id','language','historical_split')),
+        'same_answer_pairing':'existing canonical first-score cell identity; no new answer/judgment joins',
+        'scoring_version':source['source']['scoring_version'],
+        'source_protocol':source['source'],
+        'candidate_settings_matched':False,'new_category_score':None,'ranking':None,
+        'clinical_validation':False,'scores_changed':False,'missing_scores_filled':False,
+        'new_paid_calls':0,'reliability_estimate':None,
+        'limitations':[
+            'Counts describe exposed saved first-score cells, not independent trials or clinical judge accuracy.',
+            'A joint ceiling is an observed lack of score separation, not proof of an easy case or defective rubric.',
+            'Missing-outcome bounds are logical counts over the full planned inventory, not confidence intervals.',
+            'Known non-ceiling scores exclude a joint ceiling even when the other judgment is missing.',
+            'Category/language/split/candidate strata remain explicit. No judge averaging or model ranking.',
+            'Candidates and judges may share providers/models. Candidate settings differ.',
+            'No repeats, control arms or later one-case results are merged. Exposed confirmation is not a new holdout.']}
+
+
+def render(value,language='en'):
+    if language not in ('en','zh-Hans'):raise ValueError('Unsupported diagnostic language')
+    zh=language=='zh-Hans';p=value['paired_ceilings'];s=p['summary'];b=s['full_planned_both_ceiling_bounds']
+    lines=[('已有首轮评分的离线诊断' if zh else 'Offline diagnostics of saved first scores'),'',
+        (f"对话分数可用 {value['usable']}/{value['planned']}，缺失 {value['missing']}。阶段评审可用 "
+         f"{value['stage_coverage']['status_counts']['accepted']}/{value['stage_coverage']['planned']}；"
+         f"其中 {value['stage_coverage']['accepted_without_full_score']} 条属于尚不完整的对话，不能据此补分。" if zh else
+         f"Usable scores: {value['usable']}/{value['planned']}; {value['missing']} missing. Accepted stages: "
+         f"{value['stage_coverage']['status_counts']['accepted']}/{value['stage_coverage']['planned']}; "
+         f"{value['stage_coverage']['accepted_without_full_score']} are in incomplete conversations and do not fill missing scores."),'',
+        (f"同一回答的双评审配对可比较 {s['comparable_pairs']}/{s['planned_pairs']}：双方满分 {s['both_judges_100']}，"
+         f"仅一方满分 {s['one_judge_100']}，双方均非满分 {s['neither_judge_100']}。另有 {s['unpaired']} 对因缺分无法比较；"
+         f"这些不完整配对中仍有 {s['perfect_scores_in_unpaired']} 条已保存的满分，但不能算双方一致。" if zh else
+         f"Same-answer judge pairs: {s['comparable_pairs']}/{s['planned_pairs']} comparable: "
+         f"{s['both_judges_100']} both 100, {s['one_judge_100']} only one 100, {s['neither_judge_100']} neither 100. "
+         f"{s['unpaired']} pairs are unpaired; their {s['perfect_scores_in_unpaired']} observed perfect scores are not joint agreement."),'',
+        (f"保持全部 {b['denominator']} 对的计划分母，双方满分的可能数量为 {b['lower_count']}–{b['upper_count']}。"
+         '这只是缺失结果的逻辑范围，不是置信区间，也不是新分数。' if zh else
+         f"Across all {b['denominator']} planned pairs, the joint-ceiling count is bounded by "
+         f"{b['lower_count']}–{b['upper_count']}. These are missing-outcome bounds, not confidence intervals or new scores."),'',
+        ('满分集中在哪些类别（两位评审共同达到 100）：' if zh else 'Joint ceilings by category, language and historical split:'),'',
+        '| 类别 / 语言 / 历史分组 | 双方满分 / 可比较 / 计划 |' if zh else
+        '| Category / language / historical split | Both 100 / comparable / planned |','|---|---:|']
+    for row in p['category_coverage']:
+        lines.append(f"| {row['category']} / {row['language']} / {row['historical_split']} | "
+                     f"{row['both_judges_100']} / {row['comparable_pairs']} / {row['planned_pairs']} |")
+    lines+=['',('完整覆盖且全部双方满分的病例族：' if zh else 'Fully observed family/language panels with every pair at 100:')]
+    complete=[r for r in p['family_coverage'] if r['all_planned_both_100']]
+    for row in complete:
+        lines.append(f"- {row['family_id']} / {row['language']} / {row['historical_split']}: "
+                     f"{row['both_judges_100']}/{row['planned_pairs']}")
+    if not complete:lines.append('无。' if zh else 'None.')
+    lines+=['',('不完整但已观察配对全部双方满分的病例族（不能当作全覆盖）：' if zh else
+                'Incomplete panels with every observed pair at 100 (not complete coverage):')]
+    for row in p['family_coverage']:
+        if row['all_comparable_both_100'] and not row['all_planned_both_100']:
+            lines.append(f"- {row['family_id']} / {row['language']} / {row['historical_split']}: "
+                         f"{row['both_judges_100']}/{row['planned_pairs']}")
+    lines+=['',('这里只说明当前评分在这些回答上未拉开差距，不能断言病例太简单、评审正确或模型更强。'
+                '没有更改旧分数、标签或缺失值。模型设置不同；验证组已暴露。逐模型分层及原始标签见 --json。' if zh else
+                'Observed score saturation does not establish easy cases, correct judges or model superiority. '
+                'No scores, labels or missing values changed. Candidate settings differ; confirmation is exposed. '
+                'Use --json for candidate strata, original labels and source pointers.')]
+    return '\n'.join(lines)

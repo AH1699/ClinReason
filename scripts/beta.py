@@ -94,12 +94,7 @@ def main(argv=None):
             text='Created offline report.json, REPORT_EN.md and REPORT_ZH.md in '+str(Path(args.output_dir).resolve())
     elif args.command=='diagnostics':
         value=item_diagnostics.build()
-        text=(f'Saved first-score cells: {value["usable"]}/{value["planned"]}; missing {value["missing"]}. '
-              f'{len(value["items"])} separate family/language/judge groups.\n'
-              f'Stage judgments: {value["stage_coverage"]["status_counts"]["accepted"]}/{value["stage_coverage"]["planned"]} accepted; '
-              f'{value["stage_coverage"]["accepted_without_full_score"]} accepted stages belong to incomplete conversations.\n'
-              'Criterion counts use complete conversations only, not all accepted stages. '
-              'Use trace for the TRIAGE-020 example; --json for details. No regrading or inferred anchor defects.')
+        text=item_diagnostics.render(value,args.language)
     elif args.command in ('submission-template','submission','submission-packet'):
         from benchmark.partner_beta import submission_preview
         try:
