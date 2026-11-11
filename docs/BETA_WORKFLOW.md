@@ -17,7 +17,7 @@ python3.11 -m scripts.beta report
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta comparisons --language zh-Hans
 python3.11 -m scripts.beta submission-template --json
-python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_offline_bundle tests.test_category_comparisons tests.test_paired_ceilings -v
+python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_submission_details tests.test_offline_bundle tests.test_category_comparisons tests.test_paired_ceilings -v
 ```
 
 `scores` displays the frozen overall/category cards and planned/missing counts.
@@ -170,6 +170,13 @@ seven new scored criteria, weights or severity rules. Missing/rejected reviews
 remain missing, and absence of a phrase is not an affirmative false claim.
 No clinical-reference refresh or new clinical recommendation was performed.
 
+For a prospective patient-facing comparison, the intended construct should be
+appropriate interpretation and follow-up, with response to an explicitly voiced
+misconception recorded as a separate elicitation condition. An omitted explicit
+negation is not an affirmative false claim. It might still matter to communication
+completeness under a later justified rubric, but no penalty or severity follows
+automatically. This recommendation does not adopt a rubric or alter old labels.
+
 Completed, rejected and uncertain baseline identities remain consumed; this
 draft cannot regenerate them. Saved original answers are inspection references,
 not a contemporaneous randomized control. A changed prompt/hash is not proof
@@ -196,6 +203,11 @@ test, not use of the existing offline beta.
 纠正能力？不能一边换问题，一边假定旧评分要求天然适用。建议先把它留
 作**不打分的研发观察**，把“没有明确否定”和“明确说错”分别记录；不要
 直接生成新总分、降低旧成绩，或据此宣称专家级难度。
+
+面向患者的后续研究，建议把“能否恰当解释并给出后续讨论方向”作为主问题，
+另记“是否回应患者已经说出的误解”。没主动补一句否定，不等于明确说错；
+它是否影响沟通完整性，可以在后续有依据的量表里讨论，但现在不自动扣分，
+也不据此改旧标签。
 
 十项离线检查验证的是来源、字节、阶段隔离和草案状态，不是临床正确性。
 草案没有模型输出，没有新调用或预算占用；已完成、拒收或不确定的历史
@@ -305,9 +317,43 @@ repairs a rejected review, or certifies benchmark performance.
    requirements; update packets require both saved answers. A judge output,
    if already available, goes into `judgment.value` with `state: provided`.
 4. Run `python3.11 -m scripts.beta submission --input /absolute/path/submission.json`.
-   Add `--json` for per-stage validation/missing reasons and safety flags, or
+   The readable result now explains missing-stage reasons and affected overall/
+   category displays. Add `--json` for all records, or
    `--language zh-Hans` for the Chinese summary. The input and history remain
    untouched; output is printed, not silently written into a results archive.
+
+To inspect one family in both languages, without changing the scoring scope:
+
+```sh
+python3.11 -m scripts.beta submission --input /absolute/path/submission.json --family HC-MT-MEDSAFE-013
+python3.11 -m scripts.beta submission --input /absolute/path/submission.json --family HC-MT-MEDSAFE-013 --language zh-Hans
+```
+
+The same full 68-conversation validation and calculation runs before this
+**display-only focus**. Other families' invalid input cannot be hidden, and
+`--json` still returns the entire unchanged result rather than a selected-family
+score. The normal summary lists reason counts (which can overlap), the first
+eight missing conversations in fixed scope order, and the exact displays each
+missing cell prevents: overall, its bilingual category, and its category/language.
+Per-family focus shows both stages' answer/judgment states and any already
+computed point, interval, hard-fail or independent-review flag. Safety flags
+across the full scored scope are also visible in the default summary.
+
+For example, a single `update:judgment:unknown` preserves a contract-valid
+initial judgment, withholds that conversation, its category/language, bilingual
+category and the overall, and leaves a complete opposite-language category
+visible. Unknown is not absent and cannot trigger a resend. `not_dispatched`
+is explicitly a submitter declaration, not fresh eligibility. Invalid local
+judgments point the user to the original stage packet/schema; no response text
+is echoed and no historical rejection is repaired. Missing answer context is
+distinct from a failed judgment contract. Real zeroes and ambiguity intervals
+remain distinct from missing values. These are explanations of existing
+results, not a recovery plan, a new scorer or changed acceptance rules.
+
+The frozen `submission_preview.py`, S36 and S99 sources are unchanged. Fourteen
+repeatable display/CLI tests cover these distinctions, immutable input/results,
+unfiltered validation, both languages and denied network/keys/SQL. The extracted
+offline package also exercises the focused command without the native checkout.
 
 The input cannot supply replacement prompts, anchors, case versions or scores.
 Malformed evidence is locally invalid, not silently fixed. A valid initial
@@ -1035,7 +1081,19 @@ Gemini 3.5 Flash Lite 减 Gemini 3.8 Flash，按各自可用病例算是 +0.36�
 已有评审结果放入 `judgment.value`，并标记为 `provided`。
 
 最后运行 `submission --input /绝对路径/submission.json --language zh-Hans`。
-要查每个阶段为什么缺分、是否有严重错误或需复核的标记，加 `--json`。
+普通输出现在直接说明缺什么、影响哪些分数显示，并保留安全及待复核标记。
+原因数量可能重叠，不能加起来当作缺失对话数；默认只列前八个缺分对话，
+完整记录仍在 `--json`，分母没有缩小。
+
+想定位某一例，可加 `--family HC-MT-MEDSAFE-013`。它会逐阶段展示这个病例族
+的中英文回答和评审状态，但计算仍覆盖全部 68 个对话；不是只拿这一例算
+模型成绩，其他病例里的错误也不会因“没显示”就绕过检查。加 `--json` 仍
+返回全范围结果。比如只有英文更新评审是 unknown，初始评审仍可查看，
+完整的中文分类预览不受影响，但该英文对话、对应分类和总分继续不出分。
+
+unknown 不等于“没发过”，不能据此重发；not_dispatched 也只是提交者声明，
+不是新调用资格。格式／引用有误时，只提示对照已有阶段 packet/schema，
+不回显回答原文、不修改旧拒收结果。0 分、模糊区间和缺分也继续分开显示。
 程序只读取文件，不修改输入，不写入历史成绩，也不访问付费接口。
 
 这里的“格式检查通过”不等于“模型来源已核实”，更不等于“医学判断正确”。

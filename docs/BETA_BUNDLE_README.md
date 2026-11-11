@@ -15,7 +15,7 @@ python3.11 -m scripts.beta example --json
 python3.11 -m scripts.beta diagnostics --json
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta trace
-python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_offline_bundle tests.test_category_comparisons tests.test_paired_ceilings -q
+python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_submission_details tests.test_offline_bundle tests.test_category_comparisons tests.test_paired_ceilings -q
 ```
 
 The ready-to-read reports are in `reports/beta_handoff/`. Exact category scores,
@@ -34,6 +34,9 @@ missing-outcome bounds do not fill scores or establish clinical calibration.
 For your own saved answers/judgments, use `submission-template`,
 `submission-packet` and `submission --input FILE`. Follow
 [the bilingual workflow](docs/BETA_WORKFLOW.md#check-a-new-local-submission-without-a-partner-api).
+The submission output explains missing-stage causes and affected score displays.
+Add `--family EXACT_ID` to inspect both languages of one family without changing
+the 68-conversation calculation or full JSON. This is display focus, not recovery.
 These are **unverified local calculations**, not authenticated provider results,
 live-run admission, clinical validation or permission to repair an old rejection.
 No supported command sends model requests. Legacy provider symbols are included
@@ -83,6 +86,9 @@ Python 3.11.13。中英文现成报表都在 `reports/beta_handoff/`。
 评审格式，最后读取自己的提交文件得到预览。具体步骤见工作流文档。通过
 格式检查不代表模型身份或评审正确性已经核实，也不能把过去的拒收或未知
 调用改成成功。所有这些命令都不会调用付费服务。
+
+提交预览会直接解释缺分原因和受影响的分数显示。加 `--family 病例族ID`
+可定位两种语言的逐阶段状态；计算和 JSON 仍保留全部 68 个对话，不缩分母。
 
 包内没有密钥、账本数据库、购买的原始资料、私人病历、Git 历史或完整运行
 日志。启动时看到的预算只是旧的结项快照；本地账本缺席是预期状态，不是

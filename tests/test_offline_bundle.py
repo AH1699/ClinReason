@@ -106,6 +106,8 @@ class OfflineBundleTests(unittest.TestCase):
             preview = run('submission', '--input', str(local))
             self.assertEqual(preview['overall']['missing'], 68)
             self.assertFalse(preview['measured_model_performance'])
+            focused = run('submission', '--input', str(local), '--family', value['records'][0]['family_id'])
+            self.assertEqual(focused, preview)  # Display focus cannot change scoring/JSON scope.
             report = run('report', '--output-dir', str(root/'report'))
             self.assertEqual(report['broad_study']['coverage']['usable'], 293)
             self.assertTrue((root/'report/REPORT_ZH.md').is_file())

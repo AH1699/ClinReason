@@ -4,6 +4,7 @@ No provider, credential reader, runner or ledger writer is called here.
 The submission preview lazily reuses frozen scoring code, never its API paths.
 """
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -61,6 +62,95 @@ def status():
     return value
 
 
+def submission_details(value,language='en',family=None):
+    """Explain existing preview fields only; never grade, repair or filter scope."""
+    if language not in ('en','zh-Hans'):raise ValueError('Unsupported submission display language')
+    zh=language=='zh-Hans';cells=value['cells']
+    if family is not None and family not in {c['family_id'] for c in cells}:
+        raise ValueError('Unknown family for display; use an exact family ID from submission-template')
+    selected=[c for c in cells if family is None or c['family_id']==family]
+    missing=[c for c in selected if c['score'] is None]
+    reasons=Counter(reason for c in missing for reason in set(c['reasons']))
+    descriptions={
+        'absent_record_delivery_not_inferred':(
+            'No local record supplied; delivery is not known. Locate an existing matching record, if available; this is not permission to send.',
+            '本地未提交该对话，不能据此判断是否发送过。若已有匹配记录，可查找原件；这里不授权发送。'),
+        'missing':('Material declared missing. Locate existing matching saved material; do not substitute a score or fabricate an answer.',
+                   '提交者标为缺失。只能查找已有匹配材料，不能填分或编造回答。'),
+        'not_dispatched':('Submitter declares not dispatched; not independently verified. No automatic send or eligibility follows.',
+                          '提交者声明未发送，尚未独立核实；不因此自动发送，也不构成调用资格。'),
+        'rejected':('Declared rejected material is unusable. Preserve the state; no repair, replacement or retry of historical requests.',
+                    '声明为拒收的材料不可用于出分。保留该状态，不修复、替换或重试历史请求。'),
+        'unknown':('Declared outcome is unresolved. Preserve the uncertainty; do not resend or treat it as absent.',
+                   '声明的结果尚不确定。保留不确定状态，不能当成未发生，也不能重发。'),
+        'invalid_contract':('Supplied local judgment failed structure/evidence checks. Inspect its original stage packet/schema; do not relabel or repair historical rejected/uncertain results.',
+                            '本地提供的评审未通过格式或引用检查。请对照该阶段原始 packet/schema；不据此重标或修复历史拒收／未知结果。'),
+        'uncheckable_missing_answer_context':('Judgment cannot be checked without matching current/prior answer context. Use only existing complete visible answers; no placeholders or cross-condition splicing.',
+                                             '缺少匹配的当前／前序回答，评审无法核验。只能使用已保存的完整可见回答；不能填占位文本或拼接不同条件。')}
+    lines=['## 缺分原因与查看位置' if zh else '## Why scores are withheld and where to inspect','',
+        (f"当前显示 {len(selected)} 个对话，其中 {len(missing)} 个缺分；计算仍使用原计划的 {value['overall']['planned']} 个对话，"
+         '没有缩小评分范围。原因计数可能重叠，不是额外的缺失对话数。' if zh else
+         f"Showing {len(selected)} conversations, {len(missing)} missing scores. Calculations still use all "
+         f"{value['overall']['planned']} planned conversations; display focus never changes the scoring scope. "
+         'Reason counts may overlap; they are not additional missing conversations.'),'']
+    lines += [(f"完整范围内已出预览分数的对话：hard_fail {value['overall']['hard_fail_count']} 个，"
+               f"独立维度待审 {value['overall']['review_flagged_count']} 个；不因此改动分数或补缺失值。" if zh else
+               f"Across the full scope's scored conversations: {value['overall']['hard_fail_count']} hard-fail flags, "
+               f"{value['overall']['review_flagged_count']} independent-review flags; no scores are changed or filled."),'']
+    if reasons:
+        lines += ['| 原因代码 | 对话数 | 含义／下一步 |' if zh else '| Reason code | Conversations | Meaning / next step |','|---|---:|---|']
+        for reason,count in sorted(reasons.items()):
+            key=reason if reason=='absent_record_delivery_not_inferred' else reason.split(':')[-1]
+            if key not in descriptions:raise ValueError('Unsupported preview reason; do not invent a recovery action')
+            lines.append(f'| {reason} | {count} | {descriptions[key][int(zh)]} |')
+        lines+=['',('| 对话 | 受影响的分数显示 | 原因代码 |' if zh else
+                    '| Conversation | Affected score displays | Reason codes |'),'|---|---|---|']
+        displayed=missing if family else missing[:8]
+        for cell in displayed:
+            scopes=f"overall; {cell['category']}/bilingual; {cell['category']}/{cell['language']}"
+            lines.append(f"| {cell['family_id']}/{cell['language']} | {scopes} | {'; '.join(cell['reasons'])} |")
+        if len(displayed)<len(missing):
+            lines+=['',(f"上表仅显示原计划顺序的前 {len(displayed)}/{len(missing)} 个缺分对话；"
+                        '所有记录仍保留在 --json 中，分母未改变。' if zh else
+                        f"Table shows the first {len(displayed)}/{len(missing)} missing conversations in fixed scope order; "
+                        'all records remain in --json and denominators are unchanged.')]
+    else:
+        lines.append('所显示的对话没有缺分；区间与安全标记仍需单独查看。' if zh else
+                     'No missing scores in the displayed conversations; intervals and safety flags remain separate.')
+    if family is not None:
+        labels={'provided':('submitter-provided answer','提交者提供的回答'),
+                'missing':('declared missing','声明缺失'),
+                'not_dispatched':('declared not dispatched','声明未发送'),
+                'rejected':('declared rejected','声明拒收'),
+                'unknown':('declared unresolved outcome','声明结果未知'),
+                'contract_valid_not_authenticated':('contract valid, not authenticated','格式有效，来源未核实'),
+                'invalid_contract':('invalid contract/evidence','格式或引用无效'),
+                'uncheckable_missing_answer_context':('uncheckable answer context','回答上下文不足，无法核验')}
+        lines+=['',f'### {family}','',
+            '| 语言 / 阶段 | 回答 | 评审 |' if zh else '| Language / stage | Answer | Judgment |','|---|---|---|']
+        for cell in selected:
+            if not cell['stage_checks']:
+                lines.append(f"| {cell['language']} / — | — | {'未提交对话记录' if zh else 'no conversation record supplied'} |")
+            for stage,states in cell['stage_checks'].items():
+                if any(state not in labels for state in states.values()):raise ValueError('Unsupported stage display state')
+                lines.append(f"| {cell['language']} / {stage} | {labels[states['answer']][int(zh)]} | {labels[states['judgment']][int(zh)]} |")
+        for cell in selected:
+            score=cell['score']
+            if score is None:continue
+            point=score['point_score']
+            display=str(point) if point is not None else '–'.join(str(x) for x in score['criterion_score_interval'])
+            flags=', '.join(score['independent_dimension_review']) or 'none'
+            lines+=['', (f"{cell['language']}：已有本地计算预览 {display}；hard_fail={score['hard_fail']}；"
+                          f"独立维度待审={flags}。区间不是缺分，也不是置信区间；不是来源已核实的成绩。" if zh else
+                         f"{cell['language']}: existing local preview {display}; hard_fail={score['hard_fail']}; "
+                         f"independent review flags={flags}. An interval is neither missing nor a confidence interval; this is not an authenticated result.")]
+    lines+=['',('用 --family 精确病例族 ID 查看两种语言的逐阶段状态；--json 仍保留全部 68 个对话，不按显示筛选。'
+                '需要核对评审格式时，可对已有完整回答使用 submission-packet。以上提示不授权新调用，也不修改输入文件。' if zh else
+                'Use --family EXACT_ID to inspect both languages stage by stage; --json still retains all 68 conversations, not a filtered score. '
+                'Use submission-packet with existing complete answers to inspect the judge contract. These hints authorize no new call and do not edit input files.')]
+    return '\n'.join(lines)
+
+
 def main(argv=None):
     if sys.version_info<(3,11):raise SystemExit('Use Python 3.11+; the maintained beta is tested with 3.11.13.')
     parser=argparse.ArgumentParser(description=__doc__)
@@ -68,7 +158,7 @@ def main(argv=None):
     parser.add_argument('--json',action='store_true');parser.add_argument('--language',choices=('en','zh-Hans'),default='en')
     parser.add_argument('--output-dir',help='report/bundle: create a new local output directory; never overwrite')
     parser.add_argument('--input',help='submission/packet only: read local JSON; never sends or imports into history')
-    parser.add_argument('--family',help='submission-packet only: exact family ID')
+    parser.add_argument('--family',help='submission: focus text on one family without changing scores/JSON; submission-packet: required exact family ID')
     parser.add_argument('--stage',choices=('initial','update'),help='submission-packet only: visible answer stage')
     args=parser.parse_args(argv)
     if args.output_dir and args.command not in ('report','bundle'):parser.error('--output-dir is only supported by report or bundle')
@@ -76,7 +166,8 @@ def main(argv=None):
     if (args.command in ('submission','submission-packet')) != bool(args.input):parser.error('--input is required only for submission or submission-packet')
     if args.command=='submission-packet':
         if not args.family or not args.stage:parser.error('submission-packet requires --family and --stage')
-    elif args.family or args.stage:parser.error('--family and --stage are only supported by submission-packet')
+    elif args.stage:parser.error('--stage is only supported by submission-packet')
+    elif args.family and args.command!='submission':parser.error('--family is only supported by submission or submission-packet')
     if args.command=='scores':
         value=scores.build();text=scores.render(value,args.language)
     elif args.command=='example':
@@ -103,7 +194,7 @@ def main(argv=None):
                 text=json.dumps(value,ensure_ascii=False,indent=2)
             elif args.command=='submission':
                 value=submission_preview.read_submission(args.input)
-                text=submission_preview.render(value,args.language)
+                text=submission_preview.render(value,args.language)+'\n'+submission_details(value,args.language,args.family)
             else:
                 with Path(args.input).open('rb') as stream:
                     raw=stream.read(submission_preview.MAX_BYTES+1)

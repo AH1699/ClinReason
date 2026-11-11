@@ -50,6 +50,7 @@ MATERIAL = (
     'tests/__init__.py', 'tests/test_beta_workflow.py', 'tests/test_evidence_report.py',
     'tests/test_submission_preview.py', 'tests/test_offline_bundle.py', 'tests/test_category_comparisons.py',
     'tests/test_paired_ceilings.py',
+    'tests/test_submission_details.py',
 )
 
 
