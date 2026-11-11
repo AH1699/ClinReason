@@ -13,7 +13,7 @@ python3.11 -m scripts.beta trace
 python3.11 -m scripts.beta trace --language zh-Hans
 python3.11 -m scripts.beta report
 python3.11 -m scripts.beta submission-template --json
-python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview -v
+python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_offline_bundle -v
 ```
 
 `scores` displays the frozen overall/category cards and planned/missing counts.
@@ -122,6 +122,37 @@ Native regression checked 24 category/language combinations against the unchange
 S99 aggregation function, including point, interval and missing results. Exact
 bounds, point fractions and missing counts matched. Historical results, frozen
 rules, exposed confirmation and financial holds were not modified. Cost: $0.
+
+## Self-contained local handoff
+
+`python3.11 -m scripts.beta bundle --output-dir /absolute/path/to/a/new-directory`
+creates `clinreason-offline-beta.zip` and prints its SHA256. The destination must
+be new; existing files are never overwritten. This command only creates local
+files. It does not publish, upload, email or send anything to a partner.
+
+The explicit allowlist contains 99 payload files: the maintained CLI, its frozen
+scorer import dependencies, the source-bound synthetic case/anchor inputs,
+selected saved evidence, bilingual reports/instructions and repeatable portable
+tests. It does not recursively copy the repository. Credentials, `.env` files,
+Git objects, purchased assets, raw run journals and financial databases are
+excluded. Linked files, oversized input, known credential patterns, unsafe
+archive paths and overwriting an old destination are rejected.
+
+Every payload byte is retained under its original relative path, except that
+the bundle-specific bilingual introduction is also copied to `README.md`.
+`MANIFEST.json` records member hashes. Deterministic archive metadata means
+identical source bytes produce identical archives. These are integrity checks,
+not a signature, provider-provenance certification, clinical review or new
+authority to distribute source material externally. Some longer-workflow links
+intentionally still require the native historical repository.
+
+The extracted package runs without the original checkout, native run directories,
+API keys or a package installation. Its status command correctly reports the
+local ledger as absent and the balance as a closed historical snapshot. It is
+an offline engineering handoff only; the real partner endpoint is still untested,
+submission previews remain unverified, and clinical/language and required
+external-distribution reviews remain outstanding. Do not use the legacy helper
+modules as a live API installation merely because S36 imports their symbols.
 
 ## What prevents a claim of finished calibration
 
@@ -253,6 +284,14 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
 
 ## Checks completed
 
+- The bundle adds seven repeatable packaging tests using the actual saved
+  evidence. All 70 focused native tests pass. The package checks exercise its
+  extracted CLI outside the repository under a minimal environment with no
+  inherited keys/PYTHONPATH, reproduce the saved 293/320 broad coverage, export
+  both report languages and leave all packaged bytes unchanged. Separate tests
+  verify deterministic archives, tamper detection, private-path/link rejection,
+  destination non-overwrite and zero network/credential/SQL callbacks. No paid
+  request, financial reservation, historical regrade or publication occurs.
 - Local checkpoint `36d7094b547b457235f94fa18943807890ddfd2a` passes all
   35 portable workflow/report/submission tests in a fresh shallow clone without
   `.env.local` or native work journals. All nine CLI paths are exercised across
@@ -309,6 +348,18 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
 统一从 `python3.11 -m scripts.beta` 进入。看历史总分和分类分数用 `scores`；
 看可观察组件的离线例子用 `example --json`；看题目分布用 `diagnostics --json`。
 这些命令都不需要密钥、合作方接口或付费调用。
+
+### 可以独立解压使用的本地交付包
+
+用 `bundle --output-dir /绝对路径/一个新目录` 可以生成 ZIP 和校验值。
+这是本地打包，不会上传或发送给合作方。程序只取明确列出的 99 个文件，
+包括所需代码、已有合成病例和锚点、选定历史结果、中英文说明和可重复测试；
+不会把整个仓库、密钥、账本、购买资料或原始运行日志一起复制进去。
+
+解压后从包内的 `README.md` 开始，不需要原来的 Git 仓库或 `.env.local`。
+账本缺席是预期情况，因此启动页只能显示旧结项快照，不能宣称核实了当前
+余额。文件清单和 SHA256 只证明内容一致，不是临床认证或资料再分发许可。
+先保留在本地；真实接口联调、临床/语言复核以及必要的外发审查并未完成。
 
 ### 自己准备一份本地提交，检查能不能正确出分
 

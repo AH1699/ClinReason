@@ -1,0 +1,120 @@
+"""Packaging checks over real saved beta material, not a model simulation."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+from benchmark.partner_beta import offline_bundle as bundle
+
+
+class OfflineBundleTests(unittest.TestCase):
+    def test_allowlist_excludes_native_runtime_and_credentials(self):
+        selected = bundle.members()
+        self.assertIn('scripts/beta.py', selected)
+        self.assertIn('reports/beta_handoff/report.json', selected)
+        self.assertIn('data/authoring/batch_s_cases.json', selected)
+        self.assertEqual(selected['README.md'], 'docs/BETA_BUNDLE_README.md')
+        self.assertNotIn('benchmark/partner_beta/runner.py', selected)
+        for name in selected:
+            bundle.safe_name(name)
+            self.assertNotIn('data/fixtures/', name)
+            self.assertFalse(name.endswith(('.sqlite', '.sqlite3')))
+
+    def test_private_or_escaping_paths_are_rejected(self):
+        for name in ('../secret', '/secret', './script.py', 'a/../b', 'a\\b', '.env.local',
+                     'nested/.env', 'work/results.json', '.git/config', 'purchasedAssets/data.json'):
+            with self.subTest(name=name), self.assertRaises(ValueError): bundle.safe_name(name)
+
+    def test_linked_changed_or_credential_like_source_is_refused(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve(); source = root/'source.py'
+            source.write_text('safe')
+            (root/'linked.py').symlink_to(source)
+            with patch.object(bundle, 'ROOT', root):
+                self.assertEqual(bundle._read_source('source.py'), b'safe')
+                with self.assertRaisesRegex(ValueError, 'linked'): bundle._read_source('linked.py')
+                source.write_text('key = "' + 'sk-' + 'a'*30 + '"')
+                with self.assertRaisesRegex(ValueError, 'credential pattern'): bundle._read_source('source.py')
+                source.write_text('safe')
+                with patch.object(bundle, 'MAX_FILE_BYTES', 2), self.assertRaisesRegex(ValueError, 'oversized'):
+                    bundle._read_source('source.py')
+
+    def test_bundle_is_deterministic_preserves_bytes_and_never_overwrites(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            first = bundle.build(root/'first'); second = bundle.build(root/'second')
+            self.assertEqual(first['archive_sha256'], second['archive_sha256'])
+            verified = bundle.verify(first['archive'])
+            self.assertEqual(first['payload_files'], verified['files'])
+            self.assertFalse(verified['manifest']['redistribution_cleared'])
+            self.assertFalse(verified['manifest']['provider_provenance_authenticated_by_manifest'])
+            self.assertFalse(verified['manifest']['financial_ledgers_included'])
+            with zipfile.ZipFile(first['archive']) as archive:
+                for name, entry in verified['manifest']['members'].items():
+                    self.assertEqual(archive.read(name), (bundle.ROOT/entry['source_path']).read_bytes())
+            before = Path(first['archive']).read_bytes()
+            with self.assertRaisesRegex(ValueError, 'already exists'): bundle.build(root/'first')
+            self.assertEqual(Path(first['archive']).read_bytes(), before)
+
+    def test_modified_archive_fails_integrity(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve(); result = bundle.build(root/'original')
+            modified = root/'modified.zip'
+            with zipfile.ZipFile(result['archive']) as source, zipfile.ZipFile(modified, 'x') as target:
+                for info in source.infolist():
+                    raw = source.read(info.filename)
+                    if info.filename == 'README.md': raw += b'changed'
+                    target.writestr(info, raw)
+            with self.assertRaisesRegex(ValueError, 'integrity mismatch'): bundle.verify(modified)
+
+    def test_build_never_calls_network_credentials_or_sql(self):
+        # Test is repeatable both natively and inside the self-contained bundle.
+        import benchmark.local_settings
+        with tempfile.TemporaryDirectory() as temporary, \
+             patch('socket.socket', side_effect=AssertionError('No network')) as network, \
+             patch('benchmark.local_settings.read_setting', side_effect=AssertionError('No credentials')) as keys, \
+             patch('sqlite3.connect', side_effect=AssertionError('No SQL')) as sql:
+            value = bundle.build(Path(temporary).resolve()/'offline')
+            self.assertEqual(value['new_paid_calls'], 0)
+            self.assertEqual((network.call_count, keys.call_count, sql.call_count), (0, 0, 0))
+
+    def test_extracted_package_runs_real_saved_commands_outside_repository(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve(); result = bundle.build(root/'output')
+            extracted = root/'extracted'; extracted.mkdir()
+            with zipfile.ZipFile(result['archive']) as archive:
+                archive.extractall(extracted)  # Builder output was verified: no links/absolute/.. members.
+            env = {'PATH': os.defpath, 'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONUTF8': '1'}
+            # No inherited API credentials, PYTHONPATH, checkout or native journal dependency.
+            def run(*args):
+                completed = subprocess.run([sys.executable, '-m', 'scripts.beta', *args, '--json'],
+                    cwd=extracted, env=env, capture_output=True, text=True, timeout=30, check=True)
+                return json.loads(completed.stdout)
+            status = run('status')
+            self.assertFalse(status['budget']['local_ledger_matches_closed_snapshot'])
+            self.assertFalse(status['budget']['fresh_admission_check'])
+            for command in ('scores', 'example', 'diagnostics', 'trace', 'report'):
+                self.assertIsInstance(run(command), dict)
+            value = run('submission-template')
+            local = root/'submission.json'; local.write_text(json.dumps(value))
+            preview = run('submission', '--input', str(local))
+            self.assertEqual(preview['overall']['missing'], 68)
+            self.assertFalse(preview['measured_model_performance'])
+            report = run('report', '--output-dir', str(root/'report'))
+            self.assertEqual(report['broad_study']['coverage']['usable'], 293)
+            self.assertTrue((root/'report/REPORT_ZH.md').is_file())
+            # Commands do not create credentials, runtime data or cached bytecode.
+            self.assertFalse((extracted/'work').exists())
+            self.assertFalse((extracted/'.env.local').exists())
+            self.assertFalse(list(extracted.rglob('__pycache__')))
+            for name, item in bundle.verify(result['archive'])['manifest']['members'].items():
+                self.assertEqual(hashlib.sha256((extracted/name).read_bytes()).hexdigest(), item['sha256'])
+
+
+if __name__ == '__main__': unittest.main()

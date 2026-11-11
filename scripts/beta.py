@@ -46,14 +46,15 @@ def status():
 def main(argv=None):
     if sys.version_info<(3,11):raise SystemExit('Use Python 3.11+; the maintained beta is tested with 3.11.13.')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',nargs='?',default='status',choices=('status','scores','example','diagnostics','trace','report','submission-template','submission','submission-packet'))
+    parser.add_argument('command',nargs='?',default='status',choices=('status','scores','example','diagnostics','trace','report','submission-template','submission','submission-packet','bundle'))
     parser.add_argument('--json',action='store_true');parser.add_argument('--language',choices=('en','zh-Hans'),default='en')
-    parser.add_argument('--output-dir',help='report only: create a new directory containing JSON and both language reports')
+    parser.add_argument('--output-dir',help='report/bundle: create a new local output directory; never overwrite')
     parser.add_argument('--input',help='submission/packet only: read local JSON; never sends or imports into history')
     parser.add_argument('--family',help='submission-packet only: exact family ID')
     parser.add_argument('--stage',choices=('initial','update'),help='submission-packet only: visible answer stage')
     args=parser.parse_args(argv)
-    if args.output_dir and args.command!='report':parser.error('--output-dir is only supported by report')
+    if args.output_dir and args.command not in ('report','bundle'):parser.error('--output-dir is only supported by report or bundle')
+    if args.command=='bundle' and not args.output_dir:parser.error('bundle requires --output-dir')
     if (args.command in ('submission','submission-packet')) != bool(args.input):parser.error('--input is required only for submission or submission-packet')
     if args.command=='submission-packet':
         if not args.family or not args.stage:parser.error('submission-packet requires --family and --stage')
@@ -94,10 +95,19 @@ def main(argv=None):
                 text=json.dumps(value,ensure_ascii=False,indent=2)
         except (OSError,ValueError) as exc:
             parser.error(str(exc))
+    elif args.command=='bundle':
+        from benchmark.partner_beta import offline_bundle
+        try:
+            value=offline_bundle.build(args.output_dir)
+        except (OSError,ValueError) as exc:
+            parser.error(str(exc))
+        text=(f'Created local-only offline bundle: {value["archive"]}\n'
+              f'SHA256: {value["archive_sha256"]}\n'
+              'No publication, provider calls or redistribution clearance. See the bundled bilingual README.')
     else:
         value=status();b=value['budget']
         text=('Offline beta ready; partner API not required. Live partner integration not performed.\n'
-              'Commands: scores | example | diagnostics | trace | report | submission-template | submission | submission-packet (supports --json).\n'
+              'Commands: scores | example | diagnostics | trace | report | submission-template | submission | submission-packet | bundle (supports --json).\n'
               f'Latest closed additional-budget snapshot: ${b["estimated_reserved_usd"]} estimated/reserved; ${b["available_usd"]} available. '
               f'Local ledger matches: {b["local_ledger_matches_closed_snapshot"]}; this is not fresh admission.\n'
               'Single review: 1 dispatched, rejected; 0/1 usable. Historical scores and missingness are unchanged.')

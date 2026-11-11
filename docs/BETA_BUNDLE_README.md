@@ -1,0 +1,77 @@
+# ClinReason offline beta — local evaluation copy
+
+This package runs without a partner API, API keys, package installation or native
+run journals. It contains selected saved results and the frozen synthetic
+34-family bilingual case scope, not a complete audit-history backup.
+
+Use Python 3.11.13 (the tested runtime). Open a terminal in the extracted folder:
+
+```sh
+python3.11 -m scripts.beta
+python3.11 -m scripts.beta scores
+python3.11 -m scripts.beta report
+python3.11 -m scripts.beta report --language zh-Hans
+python3.11 -m scripts.beta example --json
+python3.11 -m scripts.beta diagnostics --json
+python3.11 -m scripts.beta trace
+python3.11 -m unittest tests.test_beta_workflow tests.test_evidence_report tests.test_submission_preview tests.test_offline_bundle -q
+```
+
+The ready-to-read reports are in `reports/beta_handoff/`. Exact category scores,
+planned/usable counts and unresolved judge differences stay in their original
+cohorts. Missing scores are not zero. No scores or labels are revised by this
+package. All results remain provisional and clinically unvalidated.
+
+For your own saved answers/judgments, use `submission-template`,
+`submission-packet` and `submission --input FILE`. Follow
+[the bilingual workflow](docs/BETA_WORKFLOW.md#check-a-new-local-submission-without-a-partner-api).
+These are **unverified local calculations**, not authenticated provider results,
+live-run admission, clinical validation or permission to repair an old rejection.
+No supported command sends model requests. Legacy provider symbols are included
+only because the frozen scorer imports them; this is not a network sandbox or a
+supported live API installation. Do not invoke unrelated legacy modules.
+
+`MANIFEST.json` lists exact member hashes and source paths. The ZIP hash supplied
+at build time can be compared using `shasum -a 256 clinreason-offline-beta.zip`.
+These checks detect changed bytes; they are not signatures, provider-provenance
+attestations or clinical/source-redistribution clearance.
+
+No `.env` files, credentials, financial databases, purchased assets, private
+patient records, Git history or raw run directories are included. The status
+command shows an **old closed financial snapshot** and should report that the
+local ledger does not match because that ledger is absent. It does not establish
+today's balance, current process status or new spending authority.
+
+Some historical links in the longer workflow point to native-repository audit
+material deliberately not included here. The supported commands and portable
+tests require only this package. Do not run historical one-time sealing scripts
+or infer that the package is the complete clinical/evidence archive.
+
+This is a **local engineering handoff**, not a public release. Nothing was uploaded
+or sent to a partner. Clinical/bilingual review and any required source-reuse or
+external-distribution review remain outstanding. Keep the bundle local unless a
+separate sharing/release decision is made. Do not represent exposed cases as a
+new untouched holdout.
+
+## 中文：解压后就能用，但它不是正式发布版
+
+这个包是便于本地演示和验收的工程交付件。它不依赖合作方接口，不用填 API
+密钥，也不需要安装第三方库。请在解压目录运行上面的命令，使用已测试的
+Python 3.11.13。中英文现成报表都在 `reports/beta_handoff/`。
+
+这里保留的是已有分数和案例材料，不是重新评审。分类分数带原来的计划量、
+可用量和缺失情况；两批历史样本、两位评审不会合并，缺失不填零。观察组件
+示例用于解释可见行为，不能把组件数量当成质量分数。临床校准并未因此完成。
+
+如果想检查自己保存的模型回答，可先打印提交模板，再用本地 packet 命令看
+评审格式，最后读取自己的提交文件得到预览。具体步骤见工作流文档。通过
+格式检查不代表模型身份或评审正确性已经核实，也不能把过去的拒收或未知
+调用改成成功。所有这些命令都不会调用付费服务。
+
+包内没有密钥、账本数据库、购买的原始资料、私人病历、Git 历史或完整运行
+日志。启动时看到的预算只是旧的结项快照；本地账本缺席是预期状态，不是
+资金已重新核实，更不是新的消费权限。部分旧审计链接需要回到原仓库查看。
+
+清单和 SHA256 用于检查文件有没有变，不等于签名认证或临床背书。本次只
+生成本地文件，没有对外发送，也没有公开发布。临床、语言和必要的资料
+再分发审查仍保留；不要把这个工程包直接当成已获准公开传播的产品。
