@@ -129,6 +129,10 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
 
 ## Checks completed
 
+- Report checkpoint `7a8747bf1944650d652c2cfcdb2fbaa41b1bf458`: a fresh
+  shallow clone passes all 20 portable tests (including all six commands),
+  exports English/Chinese/JSON into a new directory without credentials or
+  native run journals, and leaves its checkout clean. No push was made.
 - The report/workflow suite additionally checks exact saved-category copies,
   unavailable pairs, the equal-total/different-label example, bilingual partial
   coverage warnings, source integrity and non-overwriting export. The delivered

@@ -7,7 +7,7 @@
 - Budget: the status command shows the latest verified closed snapshot and whether the local ledger still matches it—not fresh spending permission.
 - Scoring evidence: `python3.11 -m scripts.beta trace` shows the exact TRIAGE-020 boundary and preserved judge disagreement in English or Chinese.
 - Missingness: 293/320 complete broad-study conversations; 613/640 accepted stages. The 27 accepted stages in incomplete conversations are visible without filling missing scores. Category coverage stays separate by judge/language.
-- Verified: the report/workflow tests preserve the 60 original category means and all missing denominators; delivered reports reproduce from the saved sources. Historical sources and the closed budget snapshot still match. Exact test/checkout results are in the workflow.
+- Verified: clean checkout of `7a8747b` passes 20 portable tests, runs all six commands and exports both report languages without keys/run journals; the native combined suite passes 28 tests. The 60 original category means, missing denominators, historical sources and closed budget snapshot remain unchanged.
 - Next: inspect the saved development disagreements with the largest scoring impact, using the report's source pointers. TRIAGE-020 elicitation and MEDSAFE-019 equal-total/different-label boundaries remain unresolved; neither judge is adopted. No regrading, cutoff tuning or new paid study is adopted.
 
 [Workflow and checks](docs/BETA_WORKFLOW.md) ·
