@@ -1,5 +1,61 @@
 # A shorter, reproducible beta workflow
 
+## Which copy are you using?
+
+**This is the current native-checkout walkthrough, not a retroactive update to
+the delivered ZIP.** The already-delivered local package is
+`work/offline-beta-deliveries/2026-11-11/clinreason-offline-beta.zip`, SHA256
+`2eb934181e9ab5c4e9ed92a622ffb793f960184807ace472b79b8c869287e2e5`.
+When using that extracted package, follow **its own bundled `README.md`** and
+command help. The repository's `docs/BETA_BUNDLE_README.md` is the current build
+template; it does not describe changes already made to that older ZIP.
+
+| Capability | Delivered ZIP above | Current native checkout |
+|---|---|---|
+| Saved score/report views; local submission scoring preview | Available | Available |
+| `comparisons` | Not included | Available |
+| Paired-ceiling additions to `diagnostics` | Not included | Available |
+| Readable missing-stage explanations; `submission --family` display focus | Not included | Available |
+
+The older ZIP still exposes detailed missing reasons in submission JSON. From
+its extracted directory, with an existing valid local submission, run:
+
+```sh
+python3.11 -m scripts.beta submission --input /absolute/path/submission.json --json
+```
+
+Do not add `--family` to that older `submission` command. This distinction does
+not remove the older `submission-packet --family` option used to select a packet.
+Missing/unknown/rejected records remain distinct; JSON output neither fills
+missing scores nor authorizes another model call.
+
+Both copies are offline tools: neither automatically generates model answers or
+calls a judge. New submission scores require supplied saved answers/judgments
+that pass the local contract checks, and remain unverified local previews.
+The ZIP's budget is a historical closed snapshot, not today's balance or paid
+admission. This documentation clarification adds no capability to the ZIP;
+the original package and its history remain unchanged. No repackaging is needed
+for its advertised saved-report/local-submission workflow.
+
+### 中文：先确认用的是解压包，还是当前仓库
+
+上面 SHA256 对应的已交付 ZIP 没有被替换。用解压包时，请按**包内的 README**
+操作；当前仓库的这份工作流、以及用于未来打包的 README 模板，已经写入了
+后续新增功能，不能直接当成旧包的功能清单。
+
+旧包仍能查看已有成绩和报表、生成评审 packet、检查本地提交。它还没有
+`comparisons`、新增的双评审满分配对诊断，也没有易读缺分说明和
+`submission --family`。在旧包里看详细缺分原因，用上面的
+`submission --input FILE --json`；不要给这个命令加 `--family`。原来用于选择 packet 的
+`submission-packet --family` 不受影响。
+
+两种版本都不会自动找模型作答或调用评审。提交预览读取的是已有本地材料，
+不是经过认证的服务商结果；缺分不填零。旧包显示的预算只是历史快照，不能
+据此消费。本次只纠正文档的版本边界，没有重打包，也没有把当前新增功能
+宣称已经交付给旧包用户。
+
+## Current native-checkout commands
+
 Use Python 3.11.13 (`python3.11` on this machine). It is already installed and
 matches the project's declared Python 3.11 minimum. No package installation,
 partner API or credential is required for these offline commands:
@@ -290,6 +346,10 @@ outward rounding, source preservation and invalid denominator/score rejection.
 No provider, credential or ledger access is involved.
 
 ## Check a new local submission without a partner API
+
+The readable missing-stage explanations and `submission --family` examples in
+this section require the current native checkout. For the already-delivered ZIP,
+use its bundled README and the JSON command in the [version note](#which-copy-are-you-using).
 
 The maintained CLI now accepts local answers and judge JSON, not only the
 historical snapshots. This is explicitly an **unverified calculation preview**:
