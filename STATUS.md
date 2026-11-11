@@ -4,8 +4,10 @@
 - Start: `python3.11 -m scripts.beta` (tested runtime: Python 3.11.13; no API key required).
 - Scores: `python3.11 -m scripts.beta scores`; missing scores stay withheld and incompatible conditions are not ranked.
 - Budget: the status command shows the latest verified closed snapshot and whether the local ledger still matches it—not fresh spending permission.
-- Verified: clean shallow checkout of local commit `c55a739` runs all four offline commands and passes seven smoke tests without credentials or a work directory.
-- Next: review the saved structured-observation failure; no new paid study, historical regrading or anchor tuning.
+- Scoring evidence: `python3.11 -m scripts.beta trace` shows the exact TRIAGE-020 boundary and preserved judge disagreement in English or Chinese.
+- Missingness: 293/320 complete broad-study conversations; 613/640 accepted stages. The 27 accepted stages in incomplete conversations are visible without filling missing scores. Category coverage stays separate by judge/language.
+- Verified: the repeatable offline suite covers source integrity, stage/full-score denominators and unchanged historical scores. See the workflow for exact test scope and clean-checkout checks.
+- Next: carry stage-aware missingness into the partner handoff; retain the identified elicitation boundary for later expert adjudication. No regrading, cutoff tuning or new paid study is adopted.
 
 [Workflow and checks](docs/BETA_WORKFLOW.md) ·
 [Original beta guide](BETA_START_HERE.md) ·

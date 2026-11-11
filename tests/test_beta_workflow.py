@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 from scripts import beta
 from benchmark.partner_beta import item_diagnostics as diagnostic
+from benchmark.partner_beta import criterion_trace as trace
 
 
 class BetaWorkflowTests(unittest.TestCase):
@@ -33,7 +34,7 @@ class BetaWorkflowTests(unittest.TestCase):
 
     def test_all_commands_are_offline(self):
         with patch('socket.socket',side_effect=AssertionError('No sockets')) as denied:
-            for command in ('status','scores','example','diagnostics'):
+            for command in ('status','scores','example','diagnostics','trace'):
                 capture=io.StringIO()
                 with redirect_stdout(capture):value=beta.main([command,'--json'])
                 self.assertEqual(json.loads(capture.getvalue()),value)
@@ -49,6 +50,30 @@ class BetaWorkflowTests(unittest.TestCase):
             for row in item['criteria']:self.assertEqual(row['observed']+row['missing'],row['planned_cells'])
         self.assertFalse(value['anchor_defects_inferred']);self.assertIsNone(value['minimum_detectable_difference'])
         self.assertIsNone(value['ranking']);self.assertFalse(value['scores_changed'])
+        self.assertEqual(value['stage_coverage'],{'planned':640,
+            'status_counts':{'accepted':613,'rejected':26,'excluded':1},'accepted_without_full_score':27})
+        for item in value['items']:
+            for stage in item['stage_coverage'].values():
+                self.assertEqual(sum(stage['status_counts'].values()),stage['planned'])
+        categories=value['category_coverage']
+        self.assertEqual(sum(c['planned_conversations'] for c in categories),320)
+        self.assertEqual(sum(c['complete_conversations'] for c in categories),293)
+        self.assertEqual(sum(c['missing_conversation_scores'] for c in categories),27)
+        self.assertEqual(sum(c['accepted_stages_without_full_score'] for c in categories),27)
+        for category in categories:
+            self.assertEqual(category['planned_stage_judgments'],2*category['planned_conversations'])
+            self.assertIsNone(category['new_category_score'])
+
+    def test_item_partial_cell_is_not_a_missing_initial_judgment(self):
+        value=diagnostic.build()
+        item=next(i for i in value['items'] if i['family_id']=='HC-MT-TRIAGE-020'
+                  and i['language']=='zh-Hans' and i['judge']=='MiniMax-M3')
+        self.assertEqual((item['planned'],item['usable'],item['missing']),(5,4,1))
+        self.assertEqual(item['stage_coverage']['initial']['status_counts'],{'accepted':5})
+        self.assertEqual(item['stage_coverage']['initial']['accepted_without_full_score'],1)
+        criterion=next(c for c in item['criteria'] if c['stage']=='initial' and c['criterion']==2)
+        self.assertEqual(criterion['counts'],{'partial':4})
+        self.assertEqual(criterion['coverage_basis'],'complete_conversation_cells_only_not_all_accepted_stages')
 
     def test_uniform_observations_do_not_infer_anchor_failure(self):
         source=json.loads((diagnostic.ROOT/diagnostic.SOURCE).read_text());original=deepcopy(source)
@@ -64,6 +89,42 @@ class BetaWorkflowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             root=Path(root);path=root/diagnostic.SOURCE;path.parent.mkdir(parents=True);path.write_text('{}')
             with patch.object(diagnostic,'ROOT',root),self.assertRaisesRegex(ValueError,'source changed'):diagnostic.build()
+
+    def test_partial_conversation_keeps_accepted_initial_without_backfill(self):
+        value=trace.build()
+        self.assertEqual(value['planned_initial_judgments'],20)
+        self.assertEqual(value['accepted_initial_judgments'],20)
+        self.assertEqual(value['complete_conversations'],19)
+        self.assertEqual(value['missing_initial_judgments'],0)
+        missing,=value['missing_conversation_scores']
+        self.assertEqual(missing['retained_initial_label'],'met')
+        self.assertEqual(missing['update_status'],'rejected')
+        self.assertIsNone(missing['full_conversation_score'])
+        self.assertFalse(value['historical_scores_changed']);self.assertFalse(value['scores_recomputed'])
+        self.assertEqual(len(value['strata']),4);self.assertFalse(value['judge_and_language_pooled'])
+
+    def test_same_answer_disagreement_remains_unadjudicated(self):
+        value=trace.build();disagreement,=value['same_answer_disagreements']
+        self.assertEqual(disagreement['language'],'zh-Hans')
+        self.assertEqual(disagreement['original_labels'],{'gemini-3.8-flash':'partial','MiniMax-M3':'met'})
+        self.assertIsNone(disagreement['adjudicated_label']);self.assertFalse(value['anchor_defect_inferred'])
+        self.assertIsNone(value['adopted_component_scores']);self.assertIsNone(value['ranking'])
+        for language in ('en','zh-Hans'):
+            self.assertIn('20/20',trace.render(value,language));self.assertIn('19/20',trace.render(value,language))
+
+    def test_trace_does_not_mutate_sources_and_rejects_false_evidence(self):
+        source=json.loads((trace.ROOT/trace.SOURCE).read_bytes());before=deepcopy(source)
+        trace.analyze(source);self.assertEqual(source,before)
+        source['judgments'][0]['original_assessment']['response_evidence']='invented evidence'
+        with self.assertRaisesRegex(ValueError,'binding differs'):trace.analyze(source)
+
+    def test_trace_rejects_duplicate_judgments_and_changed_source(self):
+        source=json.loads((trace.ROOT/trace.SOURCE).read_bytes())
+        source['judgments'].append(deepcopy(source['judgments'][0]))
+        with self.assertRaisesRegex(ValueError,'Duplicate'):trace.analyze(source)
+        with tempfile.TemporaryDirectory() as root:
+            root=Path(root);path=root/trace.SOURCE;path.parent.mkdir(parents=True);path.write_text('{}')
+            with patch.object(trace,'ROOT',root),self.assertRaisesRegex(ValueError,'evidence changed'):trace.build()
 
 
 if __name__=='__main__':unittest.main()
