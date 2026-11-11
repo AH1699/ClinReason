@@ -24,6 +24,36 @@ CANONICAL_CLOSEOUT='data/audit/canonical_medsafe025_closeout.json'
 CANONICAL_CLOSEOUT_SHA='1a82808093cf03f4286eb1b2c0b0dbf52894735ee86b835f44b7da481a89575c'
 EXPOSURE_CLOSEOUT='data/audit/exposure_observation_closeout.json'
 EXPOSURE_CLOSEOUT_SHA='fbac6399527989d7a1b195abcbc89a44ad78acde120fcc4871d7b7caa1f6dda4'
+# Repeatable, portable behavior only. Native transaction/replay and sealed
+# historical acceptance suites are intentionally NOT discovered here.
+PORTABLE_TEST_MODULES = (
+    'tests.test_beta_workflow', 'tests.test_evidence_report', 'tests.test_submission_preview',
+    'tests.test_submission_details', 'tests.test_offline_bundle',
+    'tests.test_category_comparisons', 'tests.test_paired_ceilings',
+)
+
+
+def run_checks():
+    """One explicit portable test lane; missing modules/errors/skips fail."""
+    from contextlib import ExitStack
+    import unittest
+    from unittest.mock import patch
+    with ExitStack() as stack:
+        for name in ('socket.socket', 'socket.create_connection', 'benchmark.local_settings.read_setting',
+                     'sqlite3.connect'):
+            stack.enter_context(patch(name, side_effect=AssertionError('Portable checks are offline')))
+        suite = unittest.defaultTestLoader.loadTestsFromNames(PORTABLE_TEST_MODULES)
+        result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)
+    issues = {'failures': [t.id() for t, _ in result.failures],
+              'errors': [t.id() for t, _ in result.errors],
+              'skipped': [t.id() for t, _ in result.skipped],
+              'expected_failures': [t.id() for t, _ in result.expectedFailures],
+              'unexpected_successes': [t.id() for t in result.unexpectedSuccesses]}
+    return {'suite': 'maintained-portable-beta', 'modules': list(PORTABLE_TEST_MODULES),
+            'tests_run': result.testsRun, **issues,
+            'success': result.testsRun > 0 and result.wasSuccessful() and not any(issues.values()),
+            'native_transaction_tests_included': False, 'sealed_acceptance_tests_included': False,
+            'provider_calls_authorized': False, 'fresh_financial_verification': False}
 
 
 def checked(path,want):
@@ -218,11 +248,11 @@ def submission_details(value,language='en',family=None):
 def main(argv=None):
     if sys.version_info<(3,11):raise SystemExit('Use Python 3.11+; the maintained beta is tested with 3.11.13.')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',nargs='?',default='status',choices=('status','scores','example','diagnostics','trace','report','comparisons','submission-template','submission','submission-packet','bundle'))
+    parser.add_argument('command',nargs='?',default='status',choices=('status','check','scores','example','diagnostics','trace','report','comparisons','submission-template','submission','submission-packet','bundle'))
     parser.add_argument('--json',action='store_true');parser.add_argument('--language',choices=('en','zh-Hans'),default='en')
     parser.add_argument('--output-dir',help='report/bundle: create a new local output directory; never overwrite')
     parser.add_argument('--input',help='submission/packet only: read local JSON; never sends or imports into history')
-    parser.add_argument('--family',help='submission: focus text on one family without changing scores/JSON; submission-packet: required exact family ID')
+    parser.add_argument('--family',help='diagnostics/submission: focus text without changing scores/JSON; submission-packet: required exact family ID')
     parser.add_argument('--stage',choices=('initial','update'),help='submission-packet only: visible answer stage')
     args=parser.parse_args(argv)
     if args.output_dir and args.command not in ('report','bundle'):parser.error('--output-dir is only supported by report or bundle')
@@ -231,8 +261,14 @@ def main(argv=None):
     if args.command=='submission-packet':
         if not args.family or not args.stage:parser.error('submission-packet requires --family and --stage')
     elif args.stage:parser.error('--stage is only supported by submission-packet')
-    elif args.family and args.command!='submission':parser.error('--family is only supported by submission or submission-packet')
-    if args.command=='scores':
+    elif args.family and args.command not in ('submission','diagnostics'):parser.error('--family is only supported by diagnostics, submission or submission-packet')
+    if args.command=='check':
+        value=run_checks()
+        text=(f"离线便携测试：{value['tests_run']} 项，{'通过' if value['success'] else '失败'}。"
+              '不包括原生交易测试或历史封存验收；不授权付费执行。' if args.language=='zh-Hans' else
+              f"Portable offline tests: {value['tests_run']}; {'PASS' if value['success'] else 'FAIL'}. "
+              'Native transaction and sealed historical acceptance suites are not included. No paid authority.')
+    elif args.command=='scores':
         value=scores.build();text=scores.render(value,args.language)
     elif args.command=='example':
         value=checked(EXAMPLE,EXAMPLE_SHA)
@@ -249,7 +285,8 @@ def main(argv=None):
             text='Created offline report.json, REPORT_EN.md and REPORT_ZH.md in '+str(Path(args.output_dir).resolve())
     elif args.command=='diagnostics':
         value=item_diagnostics.build()
-        text=item_diagnostics.render(value,args.language)
+        try:text=item_diagnostics.render(value,args.language,family=args.family)
+        except ValueError as exc:parser.error(str(exc))
     elif args.command in ('submission-template','submission','submission-packet'):
         from benchmark.partner_beta import submission_preview
         try:
@@ -287,11 +324,25 @@ def main(argv=None):
                   '0 recorded HTTP sends, 1 missing review. No response or ordinal/category score. '
                   '$0.23 retained; charge unknown, not verified zero. No retry; current financial guard blocks new admission.\n'+last)
         text=('Offline beta ready; partner API not required. Live partner integration not performed.\n'
-              'Commands: scores | example | diagnostics | trace | report | comparisons | submission-template | submission | submission-packet | bundle (supports --json).\n'
+              'Commands: check | scores | example | diagnostics | trace | report | comparisons | submission-template | submission | submission-packet | bundle (supports --json).\n'
               f'Latest closed additional-budget snapshot: ${b["estimated_reserved_usd"]} estimated/reserved; ${b["available_usd"]} available. '
               f'Local ledger matches: {b["local_ledger_matches_closed_snapshot"]}; this is not fresh admission.\n'
               +last)
+        if args.language=='zh-Hans':
+            text=('离线 beta 可用，不需要合作方 API；尚未完成合作方实时接入。\n'
+                  '命令：check | scores | example | diagnostics | trace | report | comparisons | '
+                  'submission-template | submission | submission-packet | bundle（支持 --json）。\n'
+                  f"最近结项预算快照：额外预算估计／预留 ${b['estimated_reserved_usd']}，剩余 ${b['available_usd']}。"
+                  f"本地账本与快照匹配：{b['local_ledger_matches_closed_snapshot']}；这不是新的准入检查。\n")
+            if value.get('latest_exposure_observation'):
+                text+=('最近观察请求已经准入并关闭为未知：消费一次发送令牌，记录到的 HTTP 发送为 0，缺 1 条评审。'
+                       '没有回答或序数／类别分数，保留 $0.23；未知费用不等于零，不能重试，原财务规则仍阻止新准入。\n')
+            text+=(f"独立单对话测试：{bounded['dispatches']}/{bounded['planned']} 次请求被接受，"
+                   f"该对话临时分数 {bounded['score']['conversation_score']:g}/100；没有总体／类别成绩或排名。"
+                   if bounded else '独立单评审已发送 1 次、拒收 1 次，可用 0/1。')
+            text+='历史评分与缺分保持不变。'
     print(json.dumps(value,ensure_ascii=False,indent=2) if args.json else text)
+    if args.command=='check' and not value['success']:raise SystemExit(1)
     return value
 
 

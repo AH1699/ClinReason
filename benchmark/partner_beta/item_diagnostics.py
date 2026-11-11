@@ -170,8 +170,71 @@ def analyze_ceilings(source):
             'No repeats, control arms or later one-case results are merged. Exposed confirmation is not a new holdout.']}
 
 
-def render(value,language='en'):
+def family_detail(value, family, language='en'):
+    """Display existing strata only; focus never changes analysis or JSON."""
+    if language not in ('en', 'zh-Hans'):raise ValueError('Unsupported diagnostic language')
+    items=[i for i in value['items'] if i['family_id']==family]
+    if not items:raise ValueError('Unknown diagnostic family: '+str(family))
+    zh=language=='zh-Hans'
+    number=lambda n:'—' if n is None else f'{n:.2f}'
+    lines=[f'## {family}', '',
+        ('只缩小文字显示，不改分析范围或 JSON。以下均为已有首轮分数；按类别、语言、评审与历史分组分别列出。'
+         '不同候选模型的设置可能不同，不把观察到的离散度当成评审可靠性或模型排名。' if zh else
+         'Display focus only; full analysis and JSON are unchanged. Saved first scores remain separated by '
+         'category, language, judge and historical split. Candidate settings may differ; observed spread '
+         'is not judge reliability or a model ranking.'), '',
+        f"S36: {value['source_protocol']['scoring_version']}; source: {value['source']}", '',
+        '| 类别 / 语言 / 评审 / 分组 | 可用 / 计划 | 缺分 | 观察均分 | 观察总体标准差 | 满分 / 可用 |' if zh else
+        '| Category / language / judge / split | Usable / planned | Missing | Observed mean | Observed population SD | Perfect / usable |',
+        '|---|---:|---:|---:|---:|---:|']
+    notes=[]
+    for i in items:
+        lines.append(f"| {i['category']} / {i['language']} / {i['judge']} / {i['historical_split']} | "
+                     f"{i['usable']}/{i['planned']} | {i['missing']} | {number(i['mean_of_observed'])} | "
+                     f"{number(i['population_sd_of_observed'])} | {i['perfect_observed']}/{i['usable']} |")
+    lines+=['', ('逐条要求的状态计数，仅来自完整对话分数。缺失评审不是 missed；已接受但属于不完整对话的阶段不在下表内。'
+                '状态单一不证明规则有缺陷；先查看原回答和引用依据。' if zh else
+                'Criterion counts use complete-conversation scores only. Missing judgments are not missed labels; '
+                'accepted stages in incomplete conversations are outside this table. Uniform labels do not prove '
+                'a defective anchor; inspect the original answer and evidence first.'), '',
+            '| 语言 / 评审 / 阶段 / 要求 | met | partial | missed | 未进入计数 / 计划 |' if zh else
+            '| Language / judge / stage / criterion | met | partial | missed | Unobserved here / planned |',
+            '|---|---:|---:|---:|---:|']
+    for i in items:
+        for c in i['criteria']:
+            counts=c['counts']
+            lines.append(f"| {i['language']} / {i['judge']} / {c['stage']} / {c['criterion']} | "
+                         f"{counts.get('met',0)} | {counts.get('partial',0)} | {counts.get('missed',0)} | {c['missing']}/{c['planned_cells']} |")
+        for stage, coverage in i['stage_coverage'].items():
+            if coverage['accepted_without_full_score']:
+                notes+=['', (f"{i['language']} / {i['judge']} / {stage}：另有 {coverage['accepted_without_full_score']} 条阶段评审已接受，"
+                             '但对话还没有完整分数；缺分仍不填补。' if zh else
+                             f"{i['language']} / {i['judge']} / {stage}: {coverage['accepted_without_full_score']} accepted stage(s) "
+                             'remain outside complete-conversation counts; missing scores stay missing.')]
+    lines+=notes
+    judges=value['paired_ceilings']['judges'];left,right=judges
+    lines+=['',('同一回答、两位评审的原分数（不平均、不重新判定）：' if zh else
+                'Original scores from two judges of the same answer (no averaging or adjudication):'), '',
+            f"| {'语言 / 候选模型' if zh else 'Language / candidate'} | {left} | {right} | "
+            f"{'绝对差 / 可比性' if zh else 'Absolute gap / comparability'} | "
+            f"{'要求标签不同数' if zh else 'Different criterion labels'} |", '|---|---:|---:|---|---:|']
+    for row in value['paired_ceilings']['records']:
+        if row['family_id']!=family:continue
+        a,b=(row['original_points'][j] for j in judges)
+        gap=number(abs(a-b)) if row['both_usable'] else ('缺少配对，无法比较' if zh else 'unpaired; unavailable')
+        differences=str(len(row['criterion_differences'])) if row['both_usable'] else '—'
+        lines.append(f"| {row['language']} / {row['candidate_model']} | {number(a)} | {number(b)} | {gap} | {differences} |")
+    lines+=['', ('— 表示缺分，不是零。同分不一定代表要求标签一致。使用 --json 查看精确数值、缺分原因、来源指针与协议绑定；'
+                '文字小数只用于展示，不改原分。历史验证组已经暴露，不能当成新的留出集。' if zh else
+                '— means missing, not zero. Equal totals need not mean equal criterion labels. Use --json for exact values, '
+                'missing reasons, source pointers and protocol bindings; text rounding changes no stored score. '
+                'Historical confirmation is already exposed, not a new holdout.')]
+    return '\n'.join(lines)
+
+
+def render(value,language='en',*,family=None):
     if language not in ('en','zh-Hans'):raise ValueError('Unsupported diagnostic language')
+    if family is not None:return family_detail(value,family,language)
     zh=language=='zh-Hans';p=value['paired_ceilings'];s=p['summary'];b=s['full_planned_both_ceiling_bounds']
     lines=[('已有首轮评分的离线诊断' if zh else 'Offline diagnostics of saved first scores'),'',
         (f"对话分数可用 {value['usable']}/{value['planned']}，缺失 {value['missing']}。阶段评审可用 "

@@ -109,6 +109,11 @@ class OfflineBundleTests(unittest.TestCase):
                 self.assertIn('hypothesis_and_direct', example.stdout)
                 self.assertIn('missing_review', example.stdout)
             self.assertEqual(run('example', '--language', 'zh-Hans'), run('example'))
+            self.assertEqual(run('diagnostics', '--family', 'HC-MT-TRIAGE-020'), run('diagnostics'))
+            detail = subprocess.run([sys.executable, '-m', 'scripts.beta', 'diagnostics',
+                '--family', 'HC-MT-TRIAGE-020', '--language', 'zh-Hans'],
+                cwd=extracted, env=env, capture_output=True, text=True, timeout=30, check=True)
+            self.assertIn('缺少配对，无法比较', detail.stdout)
             value = run('submission-template')
             local = root/'submission.json'; local.write_text(json.dumps(value))
             preview = run('submission', '--input', str(local))

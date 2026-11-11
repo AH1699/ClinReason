@@ -1,10 +1,11 @@
 """Repeatable portable beta behavior tests; no consumed acceptance scripts."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, redirect_stderr
 from copy import deepcopy
 import io
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -14,6 +15,65 @@ from benchmark.partner_beta import criterion_trace as trace
 
 
 class BetaWorkflowTests(unittest.TestCase):
+    def test_portable_lane_is_explicit_and_failed_checks_return_nonzero(self):
+        self.assertEqual(len(beta.PORTABLE_TEST_MODULES), 7)
+        self.assertTrue(all(name.startswith('tests.test_') for name in beta.PORTABLE_TEST_MODULES))
+        self.assertNotIn('tests.test_held_unknown_policy', beta.PORTABLE_TEST_MODULES)
+        for language in ('en', 'zh-Hans'):
+            with patch.object(beta, 'run_checks', return_value={'tests_run': 1, 'success': False}), \
+                 redirect_stdout(io.StringIO()) as output, self.assertRaises(SystemExit) as stopped:
+                beta.main(['check', '--json', '--language', language])
+            self.assertEqual(stopped.exception.code, 1)
+            self.assertFalse(json.loads(output.getvalue())['success'])
+
+    def test_portable_lane_never_reports_skipped_or_expected_failure_as_green(self):
+        case=SimpleNamespace(id=lambda:'fixture.check')
+        for field in ('skipped', 'expectedFailures', 'unexpectedSuccesses', 'failures', 'errors'):
+            attrs={k:[] for k in ('skipped','expectedFailures','unexpectedSuccesses','failures','errors')}
+            attrs[field]=[case] if field=='unexpectedSuccesses' else [(case,'fixture reason')]
+            result=SimpleNamespace(testsRun=1, wasSuccessful=lambda:True, **attrs)
+            with patch('unittest.defaultTestLoader.loadTestsFromNames', return_value=object()) as loader, \
+                 patch('unittest.TextTestRunner') as runner:
+                runner.return_value.run.return_value=result
+                value=beta.run_checks()
+            self.assertFalse(value['success']);loader.assert_called_once_with(beta.PORTABLE_TEST_MODULES)
+            self.assertFalse(value['sealed_acceptance_tests_included'] or value['native_transaction_tests_included'])
+
+    def test_bilingual_commands_keep_json_and_score_provenance(self):
+        for command in ('status','scores','example','diagnostics','trace','report','comparisons','submission-template'):
+            results=[]
+            for language in ('en','zh-Hans'):
+                with redirect_stdout(io.StringIO()) as output:
+                    value=beta.main([command,'--json','--language',language])
+                self.assertEqual(json.loads(output.getvalue()),value);results.append(value)
+                with redirect_stdout(io.StringIO()) as rendered:
+                    beta.main([command,'--language',language])
+                if command!='submission-template' and language=='zh-Hans':
+                    self.assertTrue(any('\u4e00'<=c<='\u9fff' for c in rendered.getvalue()))
+            self.assertEqual(results[0],results[1])
+
+    def test_focused_diagnostics_preserve_full_population_and_missing_states(self):
+        value=diagnostic.build();before=deepcopy(value)
+        for family in sorted({i['family_id'] for i in value['items']}):
+            for language in ('en','zh-Hans'):
+                text=diagnostic.render(value,language,family=family)
+                self.assertIn(family,text)
+                for row in value['items']:
+                    if row['family_id']!=family:continue
+                    self.assertIn(row['judge'],text);self.assertIn(f"{row['usable']}/{row['planned']}",text)
+                    for criterion in row['criteria']:
+                        self.assertIn(f"{criterion['missing']}/{criterion['planned_cells']}",text)
+        self.assertEqual(value,before)
+        text=diagnostic.render(value,family='HC-MT-TRIAGE-020')
+        self.assertIn('accepted stage(s)',text);self.assertIn('unpaired; unavailable',text)
+        self.assertIn('Different criterion labels',text)
+        for language in ('en','zh-Hans'):
+            with redirect_stdout(io.StringIO()) as output:
+                focused=beta.main(['diagnostics','--family','HC-MT-TRIAGE-020','--language',language,'--json'])
+            self.assertEqual(json.loads(output.getvalue()),value);self.assertEqual(focused,value)
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            beta.main(['diagnostics','--family','not-a-family'])
+
     def test_saved_scores_and_missingness_are_unchanged(self):
         value=beta.scores.build()
         self.assertFalse(value['scores_recomputed']);self.assertFalse(value['missing_is_zero'])
