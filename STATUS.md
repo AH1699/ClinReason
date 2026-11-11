@@ -4,7 +4,8 @@
 - Start: `python3.11 -m scripts.beta` (tested runtime: Python 3.11.13; no API key required).
 - Scores: `python3.11 -m scripts.beta scores`; missing scores stay withheld and incompatible conditions are not ranked.
 - Budget: the status command shows the latest verified closed snapshot and whether the local ledger still matches it—not fresh spending permission.
-- Next: portable checkout checks and descriptive item diagnostics; no new paid study, historical regrading or anchor tuning.
+- Verified: clean shallow checkout of local commit `c55a739` runs all four offline commands and passes seven smoke tests without credentials or a work directory.
+- Next: review the saved structured-observation failure; no new paid study, historical regrading or anchor tuning.
 
 [Workflow and checks](docs/BETA_WORKFLOW.md) ·
 [Original beta guide](BETA_START_HERE.md) ·

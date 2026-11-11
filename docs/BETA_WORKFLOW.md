@@ -43,6 +43,26 @@ They are retained, not silently repaired, skipped or called green. Fix ordinary
 unsealed mechanical defects in place with focused tests; do not rerun consumed
 sealing scripts. No new version/doc pair/receipt is required for every typo.
 
+## Checks completed
+
+- Local checkpoint commit: `c55a7390db944212c31e3fff8316fb33f6fe2deb` on
+  `codex/beta-offline-workflow`; 19 explicitly selected files, no push.
+- A real shallow clone of that commit, without local hardlinks, ran all four
+  offline commands and passed all seven smoke tests. Its working tree stayed
+  clean; absent local ledger was correctly reported as an unrefreshed snapshot.
+- The local combined smoke/saved-score/terminal-readout suite also passed all
+  15 tests on Python 3.11.13 in 0.592 seconds; no consumed acceptance was rerun.
+- The initial source-only archive captured 1,743 files and verified every
+  member; it remains in the ignored local `work/source-checkpoints/` directory.
+  Run data and Git recovery objects were not deleted, moved or included.
+- Python 3.11 initially exposed an installed-package collision with `tests`.
+  Adding the ordinary project package marker fixed it in place. The sealed
+  witness failures remain unchanged and are not part of the passing claim.
+- The saved MiniMax response had eight non-`unclear` observations carrying
+  nonempty alternatives. The failure is an observed output-contract violation,
+  not proof of clinical correctness/incorrectness or an anchor defect. No
+  response field was repaired, and no score was adopted.
+
 ## 中文：现在怎么用
 
 统一从 `python3.11 -m scripts.beta` 进入。看历史总分和分类分数用 `scores`；
