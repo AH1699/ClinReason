@@ -763,6 +763,72 @@ original archive. These checks made no new model calls or reservations.
 下一步应利用已保存结果推进 beta 的证据展示和后续研究设计，不能为了改变
 这次的 100 分而调整旧规则、重新打分或重发已完成请求。
 
+## Next evidence boundary: a separate reference cohort
+
+November 11 feasibility check, **not a new run**: the existing `runner.panel()`
+and `runner.schedule()` produce 34 families (7 triage, 13 medication safety,
+14 reasoning), 68 bilingual conversations and 408 ordered jobs for a proposed
+`gemini-4-carbon` candidate: 136 answer stages, 136 Gemini 3.8 Flash judgments
+and 136 MiniMax M3 judgments. Every dependency precedes its dependent job.
+This check did not create files, reserve money or contact a model.
+
+The substantive choice is whether to collect this **new reference cohort**.
+Recommendation: use it to obtain one complete current reference profile under
+the existing S36/S99 rules, not to repair historical results or claim a new
+calibration/holdout study. Its two judge profiles must stay separate. It would
+not by itself create a matched full-panel multi-model ranking or resolve the
+REASON-022 construct question. The original reference configuration is still
+MiniMax M3.1 Flash; no replacement has been adopted.
+
+Provider identity matters. Google's [Gemini 3.7 documentation](https://aistudio.google.com/docs/models/gemini-3.7-flash)
+says that API name routes to Gemini 3.8, so it cannot supply independent new-model
+evidence. Google documents [Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon)
+as a separate stable model. That establishes public product identity, **not**
+account access, local unsent status, request eligibility or a runtime grant.
+Changed payload hashes, dates and unit IDs establish none of those either.
+
+The actual engineering boundary is a source-bound full-panel runtime with both
+judges, current semantic no-resend exclusions and atomic allowance enforcement.
+The existing full-panel scheduler is not that runtime, and the verified native
+four-stage M3/MEDSAFE-025/en route is fixed and already consumed. Do not generalize
+its grant, rerun its admission or discard opaque/uncertain exclusions.
+
+This is not a request for routine spending consent or billing exports. Current
+additional exposure remains $4.23 and headroom $45.77; old $41.923258, UNKNOWN A1,
+the original $5 and all retained holds remain separate. Current published
+[Carbon standard prices](https://aistudio.google.com/docs/pricing#gemini-4-carbon)
+are $2/input-million and $10/output-million including thinking through November
+30. At 32,768 output tokens for each of 136 candidate stages, candidate output
+alone would cost $44.564480, before input, judges or allowances. This is a
+high-output scenario, **not an expected bill or a required upfront reserve**.
+Completion of all 408 jobs therefore cannot be promised within the remaining
+budget. Any later binding must use conservative token-priced estimates, reserve
+room before dispatch and stop rather than exceed the cap; no invoice is needed
+to continue. No monetary reservation or study configuration was changed here.
+
+### 中文：下一步缺的是新的完整证据，不是再加一层报表
+
+离线排程已核对：现有 34 个病例族组成 68 个中英文对话。若另选 Gemini 4
+Carbon 作参考模型，需要 136 次回答和两位评审各 136 次判断，共 408 次；
+前后依赖顺序正确。但这只是可行性检查，不代表模型已换、任务已登记或允许
+发出这些请求。原配置仍是 MiniMax M3.1 Flash，旧请求不能改名重跑。
+
+建议把它定位为一批独立的、按现有规则评出的完整参考画像。两位评审各自出
+结果，不拼接旧数据，也不能拿这一批就宣布难度校准完成或给多个模型重新
+排总榜。是否选择这批新参考证据，需要明确决定；REASON-022 的新提问仍只
+是未评分草案，临床复核继续后置。
+
+另一个实质限制是执行链路：当前真正核验跑通的原生入口只绑定那条已经结束
+的四次请求，不能直接把它当成 408 次运行的通行证。下一步须接通整批的来源
+核对、两位评审、禁止重复发送和同一本预算账本的原子准入，而不是复制旧
+批准记录。Google 文档还确认 3.7 名称会转到 3.8，不能把改名当成新模型。
+
+现在没有新增费用或预留，仍可用 $45.77。Carbon 若每次回答都用满 32,768
+输出 token，仅回答输出就约 $44.56，尚未算输入和评审；这不是预测账单，
+也不意味着必须先锁住这个最坏情景的金额。后续应按实际 token 和公开价格
+保守记账、发送前留足余量，预算不足就停，不能承诺这笔钱一定跑完所有项。
+不要求先拿到账单导出，也不释放旧的未知费用及保留款。
+
 ## What prevents a claim of finished calibration
 
 The November 11 source investigation selected the largest **observed development**
