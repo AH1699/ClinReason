@@ -765,6 +765,190 @@ MiniMax 拒绝。我们没有重跑请求，也没有调用供应器、账户或
 用时 13.049 秒。没有调用供应器／原生安装测试，也没有重跑封存验收；不把
 这次结果说成“全部历史测试通过”。临时打包测试没有替换已交付的 ZIP。
 
+## Closed uncertainty versus global paid stop
+
+**November 11 offline policy assessment; proposed, not approved or activated.**
+This distinguishes permanent no-resend protection from whether a different task
+may use the remaining budget. The existing guard stays in force. No provider,
+supplier, credential or account API was invoked; only saved source/metadata and
+public documentation were read. This did not investigate the lost exception by
+mock reconstruction or attempt financial settlement.
+
+### What actually causes the stop
+
+`allowance_epoch_v1._assess` counts each new unit as the greater of its outer
+reserve and summed child exposure. It flags excess children, pending journal
+acknowledgements and unattributable/unexpected recorded usage. Separately,
+`allowance_enforcement_v1.assessment` finds **every `unknown` request after the
+unchanged cutover**, then ORs that list into `new_financial_uncertainty`.
+`guard` rejects that flag at admission, claim, dispatch and send consumption,
+inside the existing atomic transaction. It does not ask whether that particular
+unknown is closed, fully held or inexpensive.
+
+Thus the present global stop is a deliberately conservative **policy condition**,
+not evidence that this request's charge is unbounded or that $45.54 is exhausted.
+The same project already preserves the earlier closed uncertainty in its fixed
+pre-cutover parent. That is a precedent for retained-risk accounting, not
+permission to move the cutover or silently whitelist a new unknown.
+
+No-resend is independent: the coordinator checks consumed request, logical,
+semantic and payload identities, immutable source exclusions, single-use permits
+and closed-unit state. Those protections must remain unconditional. A new wrapper,
+prompt version, provider path or replacement unit cannot make an old request new.
+
+### Finite exposure check
+
+Read-only inspection of the exact closed archive agrees with the current ledger
+hash `4c35323ebab52598f09590fa5876c10938f260efb09879b6b75749f6d8c1c63b`.
+All five units are closed; all nine requests are terminal; there are no pending
+operation acknowledgements. No unit's recorded children exceed its outer hold.
+
+| Additional-allowance unit | Retained outer hold | Child exposure | Outcome |
+|---|---:|---:|---|
+| semantic-development-unit-v1-001 | $2.000000 | $0.074197 | Closed; one accepted, one rejected |
+| accepted-source-minimax-review-v1-001 | $0.230000 | $0.018892 | Closed; rejected |
+| canonical-m3-medsafe025-en | $2.000000 | $0.074088 | Closed; four accepted |
+| medsafe019-en-exposure-observation-m3 | $0.230000 | $0.229119 | Closed uncertain; one unknown |
+| **Total counted, without double counting children** | **$4.460000** | | **$45.540000 remaining** |
+
+Prior exposure **$41.923258** remains separate, including the older $2 unit hold,
+its $0.469206 unknown child, UNKNOWN A1 and the original $5 reservation. None is
+released, recharged to the new allowance, or omitted. Combined monitoring is
+$46.383258; the additional allowance is still $50, not a reset of prior charges.
+
+For the current unknown specifically:
+
+- The frozen contract permits **one physical request**, no retries/fallback,
+  with a one-hour unit window and a 240-second request timeout. Neither timeout
+  nor the 2 MiB response-capture limit is a provider billing cap.
+- Its saved text-only payload is **17,107 UTF-8 bytes**, with no tools, media or
+  batch work. It requests `max_completion_tokens=32768`, `reasoning_split=true`
+  and non-streaming output. The estimate uses a conservative **200,000 input
+  tokens** and **32,768 billed output tokens**, including thinking under the
+  frozen usage convention. The input scenario is a local estimate/check, not a
+  provider-enforced input-token limit or measured usage.
+- The frozen M3 standard rates are $0.30 input / $1.20 output per million tokens.
+  The public [price table](https://platform.minimax.io/docs/pricing/overview),
+  checked again November 11 for this assessment, agrees. No cache, subscription,
+  credit discount or priority service is assumed. The public
+  [request documentation](https://platform.minimax.io/docs/api-reference/text-openai-api)
+  documents the generation-length parameter and standard service when the tier
+  is omitted. This public check does not renew the consumed grant or replace its
+  frozen price evidence.
+- Arithmetic: `(200000 × 0.30 + 32768 × 1.20) / 1000000 = $0.0993216`;
+  `ceil_to_microdollar($0.0993216 × 1.30 + $0.10) = $0.229119`.
+  The $0.23 outer hold covers that padded estimate, with $0.000881 remaining
+  **after** the 30% and ten-cent cushions. It is not merely an unpadded token-cost
+  hold. The outer plus contained child must not be counted twice.
+
+**Assessment:** no inadequately reserved exposure is evidenced by these records.
+The request has a finite, conservatively priced scenario; “unknown outcome” is
+not the same as “unbounded charge.” However, no response/usage/invoice exists,
+and the estimate depends on ordinary published pricing, provider compliance with
+the generation limit and reasonable fee assumptions. A provider anomaly or
+out-of-scenario charge remains possible. We cannot certify an absolute maximum,
+zero charge, actual token count or financial settlement. The user's practical
+estimate policy does not require an invoice to make this distinction.
+
+### Recommended narrow decision, before implementation
+
+Approve **only this named closed uncertainty** as retained risk that may be
+carried into otherwise authorized, genuinely distinct future work:
+
+- Unit: `medsafe019-en-exposure-observation-m3`.
+- Request: `6f4fafb6b636aca82b391492a95ff08fca0e854455f64c0228d06669fdcb90a8`.
+- Retain `closed_uncertain` / `unknown`, all original rows/events/source hashes,
+  $0.230000 outer hold and $0.229119 child exposure. Keep reporting the uncertainty
+  as true. **Do not reinterpret it as sent, unsent, settled, forgiven or usable.**
+- A separately versioned, source-bound future admission policy may distinguish
+  this specifically reviewed, closed, fully held uncertainty from **blocking
+  uncertainty**. It must bind the exact closure, request, payload, sources and
+  retained exposure; a generic `ignore_unknown` option is not acceptable.
+- Every admission/claim/send transaction must still verify the original history
+  and identity exclusions; the complete retained parent; no foreign in-flight
+  unit or pending acknowledgement; no uncovered liability; current price/token/
+  request/time limits; and total estimated/reserved exposure at or below $50.
+  Old codecs/guards and source bytes must remain available unchanged for old
+  records. Use the same maintained coordinator and sender, not a new ledger or
+  alternate sender. No cutover reset, financial replay or manufactured settlement.
+- **Any additional unknown is not automatically covered by this decision.** It
+  stops its unit and further paid admission. Unexpected fees, unattributable
+  recorded usage, price/model drift, reserve overflow, broken source/closure
+  evidence or accounting inconsistency also remain blocking. Record increased
+  incurred exposure even if it exceeds a limit; never hide it to make admission
+  pass. Do not reduce other holds to manufacture room.
+
+This is an explicit risk-policy change, not a routine API call and not a finding
+that the old implementation was bypassable. Standing provider/data/budget
+authority covers routine work **after** a valid admission policy; it does not by
+itself adopt this exception. Request explicit adoption from the user or an
+explicit authorized CC decision before implementing/activating it. Suggested
+decision wording:
+
+> Approve prospective admission of genuinely distinct authorized work while
+> retaining the exact named closed-uncertain request, its full $0.23 hold and
+> every no-resend exclusion. Keep the $50 additional estimated/reserved cap,
+> old liabilities, atomic checks and current request limits. This does not
+> settle, retry or replace that request. Any further unknown or inadequately
+> contained charge risk stops again and is not automatically covered.
+
+If adopted, first integrate and verify the policy **offline**, including proving
+that changed/active/unfunded/unnamed uncertainty still refuses admission and
+that old evidence replays under its original source generation. Only afterward
+select one independently useful, source-proven distinct task for a small bounded
+test under the standing authority. No task, new live reserve or sender is
+installed by this proposal. An unresolved repeatable pre-send engineering defect
+would still be a reason not to spend; policy adoption is not proof that the sender
+will work. If the policy is not adopted, continue offline beta work with the
+current stop; an attributable existing outcome record is an alternative source
+of new evidence, **not the sole mandatory route to progress**.
+
+Verification for this assessment: the immutable archive's actual rows reproduce
+the four additional-unit holds, exact payload hash/byte count and rounded quote;
+the one post-cutover unknown is closed and fully held, with no pending operation
+acknowledgements or child overflow. All 71 frozen sources, five archive artifacts,
+closeout summary, current ledger and delivered ZIP retain their hashes. Three
+existing status/scoring/missing-score regression tests pass unchanged. No policy
+implementation was tested or claimed active; new spending and reservations are
+both zero.
+
+### 中文：不能重发，与能否做新任务，是两个决定
+
+现在的实现把本轮预算启用之后的所有 `unknown` 都设为全局停止条件，不区分
+它是否已经关闭、是否完整保留费用预估。所以这次停住，并不等于发现费用
+失控或余额耗尽。旧未知请求在原切分点以前已被单独保留，但不能据此偷偷
+移动切分点，也不能把新未知请求自动变成例外。
+
+本次请求只有一次调用资格，正文 17,107 字节，输出上限 32,768 token；没有
+工具调用、媒体或批处理。按冻结的 200,000 输入／32,768 输出场景和标准价，
+token 费用为 $0.0993216，加 30% 与 $0.10 后向上取整为 $0.229119，已包含在
+$0.23 中。没有发现预留不足的证据，但仍没有实际用量或账单；输入场景不是
+服务商强制上限，超时也不是收费上限。结论是“有合理垫付的有限估算”，不是
+“保证最多收费这么多”，更不是“确认没收费”。
+
+我建议单独批准一个很窄的政策：只允许上述这一条**已关闭且完整保留估算**
+的未知请求作为存量风险，继续占用 $0.23，同时让真正不同、已获授权的新
+任务按原有原子预算和身份排除规则申请准入。原请求仍为 `unknown`，单元仍为
+`closed_uncertain`；不改记录、不释放钱、不清除标记、不重试，也不能换个壳
+重新发同一任务。额外预算仍占用 $4.46、剩余 $45.54，原 $41.923258 单独保留。
+
+这不是“忽略所有未知”。以后再出现新的未知、异常费用／用量、预留溢出、
+在途单元、未确认账本写入或证据变动，仍然停止；不能自动扩大例外名单。
+新政策必须固定绑定本次具体身份、关闭记录、源文件与完整预留，并保持每次
+准入／发送的历史核查和 $50 总预算约束。旧代码和历史记录均不改，不换发送器。
+
+这需要明确的政策采纳决定，不能把“允许例行调用”解释成已经批准改安全规则。
+批准后也应先离线接入和验证，再挑选一个确有新增价值、身份未消费的小任务。
+若仍有可重复的发送前缺陷，应先解决工程问题，不能靠改预算政策去试运气。
+本次只有评估和建议，没有修改 guard、创建实时预留或调用账户。账单导出不是
+继续离线 beta 的前提；在完整保留风险的条件下批准前瞻性政策，也是一条可选
+路径，不应把“查回旧请求实际费用”说成唯一出路。
+
+本轮已用只读原件核对四项新增预算占用、请求正文哈希／字节数和费用计算；
+71 个冻结源文件、五个归档文件、结项摘要、当前账本及交付 ZIP 均未变。
+三项已有状态／评分／缺分回归测试通过。没有把尚未实现的新政策说成已测试
+上线，花费和新增预留均为零。
+
 ## Exact one-review native binding, offline
 
 **Historical preparation checkpoint `9b99a08`, before the execution above.**
