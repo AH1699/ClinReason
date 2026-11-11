@@ -154,6 +154,60 @@ submission previews remain unverified, and clinical/language and required
 external-distribution reviews remain outstanding. Do not use the legacy helper
 modules as a live API installation merely because S36 imports their symbols.
 
+## Future review requests: explicit state rules, unchanged grading
+
+The native repository now has a small, unsealed development interface in
+`benchmark.partner_beta.prospective_review`: `compose(...)` returns inert request
+data and `decode(...)` checks a supplied response. Neither function sends calls,
+reads keys, touches a financial ledger or admits a study. It is not installed
+into any existing run or included in the already-delivered ZIP.
+
+This addresses an actual instruction gap. The old generic schema permits an
+alternatives list for any state, while the strict compiler accepts alternatives
+**only for `unclear`**. The new request explicitly explains that distinction,
+the evidence stances for all six states, whole-answer review before inferring
+an omission, and exact quotes. It retains the original schema, feature
+definitions, acceptable equivalents, ordinal rules and provider settings.
+It does not add a clinical rule or weaken the validator.
+
+| Observation | `possible_states` | Exact evidence stance set |
+|---|---|---|
+| supported | empty | support |
+| opposed | empty | oppose |
+| not_observed | empty | empty; whole-answer review required |
+| not_reviewed | empty | empty |
+| conflicting | empty | support and oppose |
+| unclear | 2–4 distinct existing alternatives | unclear |
+
+The new path still rejects the singleton-alternatives failure. It never removes
+fences, fixes quotes, changes states, converts an old response, or retries.
+Missing/unresolved/rejected reviews have no canonical or category score; valid
+token usage can remain visible even when a review fails. JSON, provider-envelope,
+token-usage and review-contract failures are distinguished without echoing
+opaque response text. Historical scores and closed failures remain unchanged.
+
+Run the repeatable native checks with:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_prospective_review tests.test_semantic_quote_provider_v3
+```
+
+All 26 tests passed, including 1,536 formatting/state combinations checked
+against the unchanged compiler and request checks for all five existing rubric
+definitions in both languages. Together with the maintained beta, score and
+closeout tests, 96 focused tests passed. These are authored software fixtures,
+not new model observations or evidence of medical correctness. No paid calls
+were made; provider compatibility was not freshly verified.
+
+The live boundary is specific: all three latest admitted units are closed.
+The accepted candidate, rejected reviews and UNKNOWN A1 cannot be reused as
+retry targets. A different prompt/body/version is not semantic novelty. A
+future distinct task still needs source-bound history coverage, the substantive
+no-resend checks and atomic budget admission; the pure codec cannot establish
+any of those. Routine human reapproval is not the missing prerequisite. No
+fresh study is adopted here, and this change does not settle the scientific
+boundaries described below.
+
 ## What prevents a claim of finished calibration
 
 The November 11 source investigation selected the largest **observed development**
@@ -348,6 +402,29 @@ sealing scripts. No new version/doc pair/receipt is required for every typo.
 统一从 `python3.11 -m scripts.beta` 进入。看历史总分和分类分数用 `scores`；
 看可观察组件的离线例子用 `example --json`；看题目分布用 `diagnostics --json`。
 这些命令都不需要密钥、合作方接口或付费调用。
+
+### 后续评审的格式规则已经说清楚，但没有重跑旧请求
+
+这次处理的是一个具体的程序使用问题：旧提示没有明确说明
+`possible_states` 什么时候必须为空，但校验器一直在严格检查它。
+例如，已经选择“支持”的观察项不能再把“支持”填进备选列表；只有“无法确定”
+才需要填写 2–4 个不同的可能状态。新的开发接口把这条规则以及引用证据、
+完整阅读后才能判断遗漏等要求直接写进请求。评分标准和校验器都没有放宽。
+
+代码位于 `benchmark.partner_beta.prospective_review`，`compose` 只准备请求，
+`decode` 只检查传入的返回值。没有发送功能，也不读取密钥或修改账本。
+它尚未接入任何正式运行，已经交付的 ZIP 也没有改。旧拒收记录不会经过
+“整理格式”变成成功；无法确定、未评审或拒收仍然缺分，不填零。
+若格式失败但用量字段有效，会把用量留下，不能因为没得到分数就认为没花钱。
+
+相关 26 项测试通过；其中用 1,536 组状态、备选项和证据组合对照了原校验器。
+连同 Beta 原有检查，共 96 项通过。这证明软件规则一致，不能证明模型一定
+遵守新提示，更不能代替临床判断。此次没有付费调用，也没有新的模型测量。
+
+目前最近的三个执行单元都已关闭，已完成、已拒收和未知结果的请求都不能重发。
+给提示换个版本号也不会产生新的调用资格。后续若测试另一项真正不同的任务，
+仍要先把来源、历史覆盖、去重和预算准入绑定好；缺的不是让用户再点一次同意。
+此次只完成前向接口改进，没有借此新建研究或宣布语义校准完成。
 
 ### 可以独立解压使用的本地交付包
 
