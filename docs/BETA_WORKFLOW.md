@@ -1943,8 +1943,7 @@ remains, keeping current-allowance exposure **$38.61 / $50**, with **$11.39**
 remaining. The old $30.87 hold, original $5, retained unknown and earlier
 $41.923258 liabilities remain protected. These estimates are not invoices.
 
-The next useful work is offline execution profiling and exact stop diagnostics,
-without modifying this consumed unit. One profiled cold replay took 34.2 seconds,
+The initial offline profile did not modify this consumed unit. One profiled cold replay took 34.2 seconds,
 including 8.2 seconds in two filesystem inventories and 10.1 seconds decoding
 JSON. These single-process observations identify costs to investigate; they do
 not establish a safe optimization or the full live delay's cause. No performance
@@ -1960,6 +1959,57 @@ patch, follow-up paid run, retry, refill, resume or successor was adopted.
 旧错误、原始文件和历史成绩都保留，没有重新发送请求。估算费用约0.08美元，
 但2.56美元预留暂不释放；当前50美元额度还余11.39美元。下一步先离线查清
 执行耗时和停止原因的记录问题，不继续追加小批付费诊断。
+
+#### Bounded execution diagnosis — complete
+
+The separately authorized offline follow-up made **three serial fresh-process
+reads of the same authenticated archive**, using the maintained read-only reader
+and the same source generation. Each reproduced the identical report and ledger
+hash. No provider, supplier, key, account, writer or reservation was invoked.
+
+| Sample | Total seconds | Inventory only | JSON decoding only | Other archive work | Remaining work |
+|---|---:|---:|---:|---:|---:|
+| 1 | 30.799 | 7.054 | 9.130 | 5.575 | 9.040 |
+| 2 | 29.040 | 6.853 | 8.674 | 5.623 | 7.890 |
+| 3 | 28.985 | 6.795 | 8.738 | 5.480 | 7.971 |
+
+The buckets partition each sample's wall time; nested costs are not added twice.
+Each read makes two unchanged inventory passes, totaling **68,492 directory
+visits and 350,072 file entries**, and **8,291 JSON decodes**. The nested-timing
+accounting passed a deterministic fixture. These measurements establish costs
+on this saved-data path. They are not live-request timings, a comparison with
+an optimized implementation, or proof of the original delay's cause. OS caches
+were not cleared. The earlier cProfile timings use different instrumentation
+and must not be treated as a before/after speed comparison.
+
+Two different **fabricated** exceptions, `ValueError` and `KeyError`, passed
+through the unchanged controller with an inert registry. Both produced only
+`guard_or_transport_stop`; the HTTP constructor was never called. This confirms
+the diagnostic information loss. It does not recover the historical exception
+or prove the earlier deadline hypothesis.
+
+**Smallest prospective correction:** in a future unsealed path, assign explicit
+fixed stop codes at guard sites and retain the code, phase enum, original slot,
+builtin exception-type enum and monotonic stage duration before normal closure.
+Unknown sites stay `unclassified`. Never log exception messages, traceback locals,
+keys, headers, raw prompts or responses. Measure verification/claim/send/outcome/
+closure durations without changing the decisions. This correction is specified,
+**not installed**; no cache, narrowed inventory or weakened safeguard is adopted.
+This finite diagnosis is finished, with no successor experiment opened.
+
+[Evidence and source pins](../data/audit/source_fidelity_execution_diagnosis_v1.json) ·
+[One-time audit source](../scripts/audit_source_fidelity_execution.py).
+The audit refuses to overwrite its existing record and is not part of the
+portable behavior-test command. Both closed cycles, failures, scores, remaining
+jobs and all holds are preserved. New calls/reservations/releases: **0/0/0**;
+estimated/reserved exposure **$38.61**, remaining **$11.39**.
+
+这轮离线排查已经结束。对同一份封存记录做了三次相同读取，耗时约29至31秒；
+其中目录遍历和JSON解析占有可重复测出的时间。各项计时互不重叠，但这只能
+说明读取路径的开销，不能把整小时运行慢的原因直接归到其中某一项。
+另外，两种人为构造的错误都会被旧控制器记成同一个停止标签，原始异常因此
+无法从标签反推。下一版最小改动是记录固定原因码、所在阶段和耗时，不记录
+错误原文或请求内容。本轮没有安装这项改动，也没有删减检查或追加付费请求。
 
 ### Prepare another local input
 

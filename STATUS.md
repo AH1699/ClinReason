@@ -197,12 +197,19 @@ All 154 production source pins, 145 historical files and three delivered ZIPs
 remain byte-identical. The authorized ledger addition preserves every old row
 and the entire old event prefix. No retry, resume, refill or successor is authorized.
 
-**Next offline work:** reduce execution overhead only after bounded profiling
-and preserve exact stop causes in a future unsealed path. One cold saved-data
-replay spent 8.2 seconds in two filesystem inventories and 10.1 seconds decoding
-JSON; these are measured components, not proof of the full run's bottleneck.
-The partner API does not block the offline beta, existing category reports or
-missing-score handling. Keep S36 and historical scores unchanged.
+**Bounded offline diagnosis complete:** three identical saved-archive reads in
+fresh processes took **28.98–30.80 seconds**, median **29.04**. Non-overlapping
+timing buckets measured median **6.85 seconds** in inventory traversal and
+**8.74 seconds** decoding JSON. This establishes read-path overhead, not the
+cause of the entire live delay or a safe optimization. Two inert exception
+fixtures confirmed that different errors collapse to the same stop label;
+the original exception cannot be recovered from that label.
+[Finite evidence and limits](data/audit/source_fidelity_execution_diagnosis_v1.json).
+The smallest prospective change is structured, fixed-code stop diagnostics and
+stage durations in an unsealed path, without raw exception/content logging.
+No runtime patch, weakened check, paid call or further experiment was adopted.
+Budget remains **$38.61 retained / $11.39 remaining**. The partner API does not
+block the offline beta or existing category/missing-score reports.
 
 **New calibration finding — score gaps under identical-request repeats:** all
 four original repeat families were examined, preserving languages, judges,
