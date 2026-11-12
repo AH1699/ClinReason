@@ -120,6 +120,28 @@ report data field, historical score, category mean and missing record is unchang
 **Decision:** retain S36 for engineering beta. The finer calibration remains
 inconclusive; no target-mean fitting, regrading or finer-derived category/overall score.
 
+**New calibration finding — score gaps under identical-request repeats:** all
+four original repeat families were examined, preserving languages, judges,
+settings and exposed historical splits. Of **160 planned configuration-pair
+comparisons**, **115** have all four first/repeat scores; **45** remain
+unassessable. Among the 72 assessable first-round strict differences, **58**
+remain strictly separated across both observed scores per answer; **4 reverse**,
+**9 become ties**, and one keeps its direction but has touching score ranges.
+These comparisons share answers and are not independent trials.
+
+| Judge | Assessable/planned comparisons | First-round gaps | Strictly separated across observed repeats | Reversals |
+|---|---:|---:|---:|---:|
+| Gemini 3.8 Flash | 72/80 | 37 | 31 | 0 |
+| MiniMax M3 | 43/80 | 35 | 27 | 4 |
+
+This identifies an actual source of fine-score instability, beyond the ceiling
+problem: identical judging inputs can reverse an apparent configuration gap.
+It does not establish which judgment is correct or a universal reliable gap.
+No rubric, threshold, historical score or model ranking was adopted.
+[Source-bound result](data/audit/saved_repeat_separation_v1.json) ·
+[Method, concrete reversals and limits](docs/BETA_WORKFLOW.md#score-separation-under-saved-identical-request-repeats).
+The bounded saved-data analysis is complete; no new calls or financial changes.
+
 **Complete saved profile now usable locally:** MiniMax M3.1 Flash / Gemini 3.8
 Flash covers **68/68 conversations**, with **136/136 answers and 136/136 accepted
 judgments; no missing canonical score**. The [full input](reports/m31_full_saved_submission/submission.json)

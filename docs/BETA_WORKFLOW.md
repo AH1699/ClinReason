@@ -1606,6 +1606,89 @@ remaining headroom **$13.95**, including the intact $30.87 stopped-cycle hold.
 校准完成。更细的评审仍缺失；后续若改评分设计，必须前瞻规划，不能把已暴露
 材料当成新验证集。无新增费用，所有保留额度不变。
 
+### Score separation under saved identical-request repeats
+
+The [finite saved-data analysis](../data/audit/saved_repeat_separation_v1.json)
+answers a different calibration question from a scorecard: **does an observed
+configuration gap survive repeating the same judging request?** It uses every
+original S85 repeat family (TRIAGE-019, MEDSAFE-018, MEDSAFE-024, REASON-030),
+all five configurations, both languages and both judges. The method is post-hoc
+descriptive analysis of an existing fixed panel, not a preregistered new study.
+
+The original plan contains 80 first/repeat conversation pairs; 67 have both
+scores and 13 do not. Comparing each pair of configurations within the same
+family, language and judge gives **160 planned comparisons: 115 assessable,
+45 unassessable**. Each assessable comparison needs four actual scores. No
+incomplete comparison receives an estimated score or a zero. Every source score
+and missing stage status remains in the JSON with its original source pointer.
+
+For each answer, take the minimum and maximum of its two observed scores. The
+descriptive difference range is `[min(left)-max(right), max(left)-min(right)]`.
+It covers four combinations of already observed scores, not a confidence
+interval, a bound on future judges or a replacement score. Strict separation
+requires disjoint ranges; touching is not strict separation. A round reversal
+means the first-first and repeat-repeat differences have opposite nonzero signs.
+
+| Judge | Four scores available / planned | Missing comparison | First-round strict gaps | Remain strictly separated | Reverse | Become tied |
+|---|---:|---:|---:|---:|---:|---:|
+| Gemini 3.8 Flash | 72/80 | 8 | 37 | 31 | 0 | 6 |
+| MiniMax M3 | 43/80 | 37 | 35 | 27 | 4 | 3 |
+
+Across the 115 assessable comparisons, 42 are tied in both rounds; one first-round
+tie separates in the repeat. The remaining 72 have an initial strict gap:
+58 retain strict separation across the observed ranges, four reverse, nine
+become tied, and one retains its direction but the ranges touch. Counts overlap
+in their underlying answers and are an inventory, not independent trials.
+
+All four strict reversals occur under the original MiniMax M3 judge:
+
+| Family / language | Left minus right configuration | First gap | Repeat gap |
+|---|---|---:|---:|
+| MEDSAFE-024 / EN | Gemini 4 Argon minus M3.1 Flash | +8.75 | −8.75 |
+| MEDSAFE-024 / EN | M3.1 Flash minus M3 | −3.75 | +8.75 |
+| REASON-030 / EN | Gemini Flash Lite minus Gemini 3.8 Flash | −5.00 | +3.75 |
+| REASON-030 / ZH | Gemini Flash Lite minus M3 | +8.75 | −5.00 |
+
+For example, on MEDSAFE-024 English the two unchanged answers receive
+100→91.25 and 91.25→100 respectively. The saved criterion vectors change at
+update requirement 4 (`met`↔`partial`); this identifies the recorded scoring
+boundary, not the clinically correct label. Both reversal families are exposed
+historical confirmation. They cannot be tuned and reused as fresh confirmation.
+MiniMax's Chinese MEDSAFE-024 and REASON-030 groups each have only **1/10**
+assessable comparisons; their observed reversals/stability must not be extended
+to their missing comparisons.
+
+**Calibration conclusion:** a first-round difference as large as 8.75 points
+reverses in this saved panel. Decimal precision and a complete scorecard do not
+establish reliable fine discrimination. This neither supplies a universal
+minimum meaningful gap nor proves one judge is more accurate. Only two judgments
+per answer are available, settings differ across candidates, and some judging
+uses the same model/provider. No category/overall score, threshold, finer label
+or clinical conclusion was added. The existing scorecard remains valid as a
+description of its original judgments; comparative claims need these limitations.
+The next scientific design must distinguish evaluator variability from genuine
+answer differences before using finer grades to claim model separation. No new
+experiment or stopped-job eligibility was created by this result.
+
+Source validation uses the hash-verified S94 closed readout and its prior replay
+receipt, original S85 plan and S95 case catalogue. This is not a new raw-journal
+replay. All 67 complete score/vector pairs match the prior saved repeat audit;
+147 accepted-stage records retain its identical-payload and answer/reference
+bindings. Exact arithmetic was checked over 2,401 finite missing/score patterns,
+including reversal, touching and left/right symmetry. Network, credential and
+SQL access were disabled. The result was read back and source/protected hashes
+checked again. An independent Decimal calculation checked every comparison
+against its source pointers. The exact derivation is preserved as
+`scripts/audit_saved_repeat_separation.py`, matching the result's script hash;
+it is a one-time analysis record, not a beta command or a repeatable acceptance
+lane. Its existing output must not be overwritten. No runtime or portable test
+lane changed or reran.
+
+This finite question is answered without partner APIs or paid admission. New
+calls/cost/releases: **0/$0/$0**; retained exposure **$36.05**, headroom **$13.95**.
+The stopped calibration and its full $30.87 hold, original unknowns/liabilities,
+all prior score/report files and three delivered ZIPs remain untouched.
+
 ### Prepare another local input
 
 1. Run `python3.11 -m scripts.beta submission-template --json` and save the
