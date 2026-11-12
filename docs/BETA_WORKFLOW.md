@@ -2028,6 +2028,12 @@ The previous long chronological test list remains recoverable in Git at
   These are proposal checks, not native admission or independent review results.
   The preserved 78 source pins, real ledger, older ZIP and old example are
   unchanged. No new call, hold, historical grading or live activation occurred.
+- The first clean-checkout proposal check at `329c0db` exposed a missing tracked
+  dependency: the existing `semantic_quote_provider_v3.py` was present locally
+  but absent from Git. The exact frozen bytes (`915de058…592db`) are now included
+  in the allowlisted checkpoint; the codec, policy and sealed results are not
+  rewritten. This native proposal dependency is separate from the verified
+  offline delivery's 121-file closure.
 - Code checkpoint `e1b3047` also passes all 102 tests in a fresh shallow,
   no-local clone at `/private/tmp/clinreason-report-check-jemfpftn/repo`
   (11.218 seconds, Python 3.11.13, minimal environment, no local keys/journals).
