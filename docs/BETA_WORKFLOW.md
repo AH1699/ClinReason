@@ -65,15 +65,27 @@ financial/scoring/source contracts keep their exact bytes and safeguards.
 
 ## Which copy are you using?
 
-**This is the current native-checkout walkthrough, not a retroactive update to
-the delivered ZIP.** The already-delivered local package is
+**The new coverage/report edition and the current checkout support the commands
+below.** The new package is
+`work/offline-beta-deliveries/2026-11-11-coverage/clinreason-offline-beta.zip`.
+Its external `receipt.json` records the ZIP hash and extracted-package checks;
+the internal manifest binds its build snapshot. Later native-only notes or
+receipts do not retroactively change packaged documentation.
+
+Verified ZIP SHA256:
+`a9aec0cac2ed63d163cddc1755994d4edf4e1fa0d03d0be829244e3c1331efcd`.
+It contains 121 payload files (776,825 ZIP bytes). The actual extracted copy
+passes all 117 portable tests and the blank-submission bilingual export,
+Chinese contrast/comparison, family diagnostic and absent-native-ledger checks.
+
+The preserved **older** local package is
 `work/offline-beta-deliveries/2026-11-11/clinreason-offline-beta.zip`, SHA256
 `2eb934181e9ab5c4e9ed92a622ffb793f960184807ace472b79b8c869287e2e5`.
 When using that extracted package, follow **its own bundled `README.md`** and
 command help. The repository's `docs/BETA_BUNDLE_README.md` is the current build
 template; it does not describe changes already made to that older ZIP.
 
-| Capability | Delivered ZIP above | Current native checkout |
+| Capability | Older ZIP (`2026-11-11`) | New coverage/report ZIP and current checkout |
 |---|---|---|
 | Saved score/report views; local submission scoring preview | Available | Available |
 | `comparisons` | Not included | Available |
@@ -96,7 +108,7 @@ not remove the older `submission-packet --family` option used to select a packet
 Missing/unknown/rejected records remain distinct; JSON output neither fills
 missing scores nor authorizes another model call.
 
-Both copies are offline tools: neither automatically generates model answers or
+All copies are offline tools: none automatically generates model answers or
 calls a judge. New submission scores require supplied saved answers/judgments
 that pass the local contract checks, and remain unverified local previews.
 The ZIP's budget is a historical closed snapshot, not today's balance or paid
@@ -262,19 +274,79 @@ advice is correct. Preserve quotes, alternatives, rejection and missing states.
 Read the four results against the frozen author hypotheses only after capture;
 do not use disagreement to tune these exposed examples or claim accuracy.
 
-This produces genuinely independent interpretation evidence, not clinical
-validation or reliability estimates. It needs no expert clinical reviewer or
-partner API. **Activation remains blocked by the current offline-only boundary**:
-the real runtime still refuses the named held-risk exception. Before any send,
-verify/install a task-specific live integration, authenticate substantive new
-identities against all completed/rejected/unknown exclusions, verify the exact
-supported model and current published pricing, and atomically reserve bounded
-token/cost exposure within the existing $45.54 headroom. The explicit offline-only
-restriction on that held-risk integration must be lifted before real activation.
-Standing budget authority already covers routine provider work after valid
-admission; this is not invented per-call consent or a demand for billing exports.
-No such integration, reservation or call is made
-here; prior liabilities, UNKNOWN A1 and the later unknown remain untouched.
+If executed, this would supply independent interpretation evidence, not clinical
+validation or reliability estimates. It needs no partner API or clinical reviewer.
+The exact inert payloads are now in
+[`independent_text_reviews_v1.json`](../data/proposals/independent_text_reviews_v1.json).
+Native-repository-only reproducibility commands (not shipped as a live runner):
+
+```sh
+python3.11 -m scripts.prepare_text_review_plan --check data/proposals/independent_text_reviews_v1.json
+python3.11 -m unittest tests.test_text_review_plan
+```
+
+The requested model is **`google::gemini-3.8-flash`**, Standard Interactions API,
+revision `2026-05-20`, low thinking, structured JSON, `store:false`, `stream:false`,
+8,192 output tokens including thinking, no tools/grounding/prior interaction or
+fallback. Official [model documentation](https://aistudio.google.com/docs/models/gemini-3.8-flash)
+supports that model/setting; [thinking documentation](https://aistudio.google.com/docs/thinking#token-limits)
+confirms the combined output/thinking cap. This verifies public support, not
+account availability or live compatibility.
+
+[Published Standard pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash),
+checked November 12 UTC: **$0.75/M input and $3.75/M output including thinking**
+through December 31, 2026. Prices then become $1.50/$7.50; refresh evidence before
+activation. Each payload fits the existing conservative 32,768 input-token
+scenario (checked against full UTF-8 request bytes; not a tokenizer proof).
+Using the existing 1.30 reserve multiplier and $0.10/request fee room gives
+**$0.171885/request**, $0.687540 for four. The proposed **$0.72 outer envelope**
+adds remaining room: $4.46 existing exposure would become $5.18, leaving $44.82
+of $50. Child estimates remain inside that envelope. Actual attributable input,
+output and thought usage would use the existing 1.30 multiplier plus $0.01 fee
+estimate; unknown/extra-fee/out-of-scenario outcomes retain exposure and stop.
+This is a conservative estimate, not an invoice or guaranteed billing cap.
+**No reservation has been made; all four reviews remain missing.**
+
+The remaining real-path work is specific:
+
+1. Bind these four exact answer/context/feature/reviewer descriptors to finite
+   original request history, retaining every logical, payload and semantic
+   exclusion. The current `semantic_unit_v1.identity` assumes a candidate model;
+   it must not silently treat authored answer names as candidate models. A
+   task-specific resolver must bind actual answer bytes and substantive task,
+   independent of UID, nonce, price or prompt version, and check old actual
+   tasks even if their hashes differ. The proposed keys are not clearance.
+2. Add an exact installed task adapter for those identities, saved-answer
+   contexts, current provider settings and the existing prospective decoder.
+   Reuse the current supplier/owned coordinator; do not add a new sender or
+   reopen an old unit. The inherited single-review adapter cannot simply accept
+   four rows by renaming its UID.
+3. At the existing epoch hook, install the narrowly named retained-risk
+   assessment only after the **explicit offline-only boundary is lifted**.
+   Admission must check all four identities and the unchanged parent/holds in
+   the same `BEGIN IMMEDIATE` transaction that reserves $0.72. The existing
+   coordinator already joins no-resend plus child exposure at `claim`, and
+   checks again at `dispatch` and `consume_send`; the new route must retain
+   those calls using that transaction's fresh snapshot, not a stale preflight.
+4. Verify this exact route offline for concurrent duplicate claims, changed
+   parent/hold, any new unknown, fee/budget anomaly and crash after commit.
+   Reuse the existing native transaction/12-test held-rule fixtures selectively;
+   a consumed send token can never be recreated. Close on rejection/unknown,
+   retain its hold, and leave unsent rows missing. No retry/refill/resume.
+
+The six new proposal tests verify payload blinding, scope, deterministic binding,
+settings and envelope math with network/keys/SQLite denied. They do **not** prove
+native admission or semantic novelty. Public pricing and the proposal are ready;
+native activation is not. Standing provider budget authority remains intact;
+this is not per-call reconsent or a billing-export prerequisite. Prior liabilities,
+UNKNOWN A1, the later unknown and frozen scoring stay untouched.
+
+中文：四份请求已在本地准备好，只评文字是否表达既有要求，不新增病例、
+不让模型补写回答，也不把作者的标注或预期等级发给评审。拟用 Gemini 3.8
+Flash，四次合计预留上限0.72美元；目前没有预留或发送。真正还没接通的是
+原生执行入口：要把这四个具体任务与旧请求逐一对照，并在同一数据库事务里
+检查不可重发身份和保留风险、再记预算预留。现有“仅离线实现”的限制也需
+解除。合作方接口不是障碍；已有预算授权不需要每次重问。
 
 ## Where the saved scores actually hit the ceiling
 
@@ -611,7 +683,7 @@ locally; it does not establish that scientific calibration is finished.
 ## Check a new local submission without a partner API
 
 The readable missing-stage explanations and `submission --family` examples in
-this section require the current native checkout. For the already-delivered ZIP,
+this section work in the coverage/report edition and current checkout. For the older ZIP,
 use its bundled README and the JSON command in the [version note](#which-copy-are-you-using).
 
 The maintained CLI now accepts local answers and judge JSON, not only the
@@ -1940,6 +2012,22 @@ The previous long chronological test list remains recoverable in Git at
   (14.173 seconds). The checkout stays clean; native journals/keys are absent.
   Read-only checks preserve all 78 held-request source pins and the real ledger,
   delivered ZIP, old example and root guides. New cost/reservations remain $0.
+- Coverage/report delivery: the actual new ZIP passes **117 tests in 14.156
+  seconds** after extraction with a minimal environment, no keys or native
+  journals. The blank export preserves 0/68 complete and 68 null scores.
+  An initial smoke invocation used macOS's `/var` temporary-path alias; the
+  exporter correctly rejected that linked output parent. Using its resolved
+  `/private/var` path passed, without changing product guards or scores.
+  The new ZIP/receipt are separate from the preserved old delivery.
+- Four-review offline proposal: **6 focused tests pass**, including blinded
+  payload composition, fixed source binding, exact settings, fee-room arithmetic,
+  tamper refusal and oversized-input refusal. The first test iteration wrongly
+  treated the ordinary word “complete” as an author-label leak; the assertion
+  now checks the actual selected contrast identifiers and all author notes.
+  All four quotes also match the existing `semantic_unit_v1.quote` calculation.
+  These are proposal checks, not native admission or independent review results.
+  The preserved 78 source pins, real ledger, older ZIP and old example are
+  unchanged. No new call, hold, historical grading or live activation occurred.
 - Code checkpoint `e1b3047` also passes all 102 tests in a fresh shallow,
   no-local clone at `/private/tmp/clinreason-report-check-jemfpftn/repo`
   (11.218 seconds, Python 3.11.13, minimal environment, no local keys/journals).

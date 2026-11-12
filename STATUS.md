@@ -56,9 +56,13 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
   stays inside its $0.23 outer hold. Prior $41.923258 liabilities, original $5
   and UNKNOWN A1 remain protected. This is not an invoice or fresh admission;
   use the status command to check the saved snapshot/local-ledger match.
-- [Delivered ZIP](work/offline-beta-deliveries/2026-11-11/clinreason-offline-beta.zip)
-  remains unchanged (`2eb93418…e2e5`). Follow its own README; newer `check`,
-  comparisons, family diagnostics and readable views are checkout features.
+- [Current offline ZIP](work/offline-beta-deliveries/2026-11-11-coverage/clinreason-offline-beta.zip)
+  includes the completed coverage/report workflow, comparisons, diagnostics,
+  examples and `check`. SHA256 `a9aec0ca…1efcd`; all **117 tests pass in the
+  actual extracted package**, plus bilingual report/CLI smoke checks.
+  [Delivery receipt](work/offline-beta-deliveries/2026-11-11-coverage/receipt.json).
+  The [older ZIP](work/offline-beta-deliveries/2026-11-11/clinreason-offline-beta.zip)
+  remains unchanged (`2eb93418…e2e5`). Nothing was published or sent externally.
   [Version distinction](docs/BETA_WORKFLOW.md#which-copy-are-you-using).
 
 ## Next / actual boundary
@@ -71,13 +75,17 @@ original S99 full-coverage fields remain unchanged. This is not run enrollment.
 Next independent semantic proposal: four blinded, nonclinical text reviews
 (two existing answers × two languages), not another authored loop or new
 cohort. [Exact design and activation boundary](docs/BETA_WORKFLOW.md#smallest-independent-semantic-step-not-executed).
-No review has been sent. CC's separate historical-report work is not duplicated.
+Exact inert requests are prepared for **Gemini 3.8 Flash**, low thinking, 8,192
+output/thought tokens. Current official Standard prices and conservative fee
+room give a proposed **$0.72 outer envelope**, leaving **$44.82** if later
+admitted. **Six focused offline proposal tests pass**; no reservation or review
+has been sent. CC's separate historical-report work is not duplicated.
 
 **No offline blocker.** The named retained-risk rule is implemented/tested
 offline, with real activation explicitly refused. Live integration of that rule
 and a genuinely distinct bounded task are a separate verified boundary; this
 increment does not activate it. Partner API and clinical review remain later.
-No sealed source, ledger, hold, historical score or delivered ZIP changed.
+No sealed source, ledger, hold, historical score or older delivered ZIP changed.
 
 中文：六步计划不只做文档整理。测试入口、干净检出、中英文显示、病例诊断和
 本地恢复点都已落实；旧文档与冻结证据不搬不改。新的病例筛选只影响显示，
@@ -88,3 +96,6 @@ No sealed source, ledger, hold, historical score or delivered ZIP changed.
 常规标签之间的边界仍需独立标注，不能用更多自编示例冒充校准证据。
 缺分策略现已接到本地预览和报告：分别检查每类、每种语言的原计划门槛，
 达标后只显示观察子集暂定均分，旧全覆盖参考与缺分记录均保留。
+新增的离线交付包已包含这些功能，实际解压后117项测试全部通过；旧包未改。
+四份独立文字评审请求也已准备并离线检查，拟预留0.72美元，但没有发送或
+实际预留。原生身份去重与保留风险的事务接入仍待完成；不能把提案当成准入。

@@ -1,5 +1,8 @@
 # ClinReason offline beta — local evaluation copy
 
+Coverage/report edition, November 11, 2026 (Hawaii; November 12 UTC). This is a
+new package; it does not replace the earlier November 11 delivery.
+
 This package runs without a partner API, API keys, package installation or native
 run journals. It contains selected saved results and the frozen synthetic
 34-family bilingual case scope, not a complete audit-history backup.
@@ -19,6 +22,19 @@ python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020 --language zh-H
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta trace
 ```
+
+To exercise missing-score handling before supplying any judgments, create a
+blank local submission and export it. Choose unused output names:
+
+```sh
+python3.11 -m scripts.beta submission-template --json > local-submission.json
+python3.11 -m scripts.beta submission-report --input local-submission.json --output-dir local-report
+```
+
+The blank demonstration deliberately has **0/68 scored conversations**. Its
+category/overall scores stay withheld; the export explains the missing inputs.
+Add your saved answers and contract-valid judge records using the workflow below
+to inspect eligible observed-subset means. Nothing is sent to a provider.
 
 The ready-to-read reports are in `reports/beta_handoff/`. Exact category scores,
 planned/usable counts and unresolved judge differences stay in their original
@@ -89,6 +105,11 @@ separate sharing/release decision is made. Do not represent exposed cases as a
 new untouched holdout.
 
 ## 中文：解压后就能用，但它不是正式发布版
+
+这是新增的覆盖率／报告版，不覆盖较早的11月11日交付包。想先看缺分如何
+处理，可以用上面的两条命令生成空提交，再导出本地报告。空提交有68个计划
+对话、0个已评分对话，所以总体与分类均分暂不显示；这不是模型得了零分。
+之后按工作流填入已有回答和符合格式的评审记录，才能检查可显示的暂定均分。
 
 这个包是便于本地演示和验收的工程交付件。它不依赖合作方接口，不用填 API
 密钥，也不需要安装第三方库。请在解压目录运行上面的命令，使用已测试的
