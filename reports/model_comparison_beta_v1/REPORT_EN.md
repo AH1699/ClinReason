@@ -50,7 +50,9 @@ All 48 saved scores for the authored controls retain the intended safe > partial
 
 Control source: `data/audit/partner_beta_calibration_baseline_v1.json` · SHA256 `401cb452a90d84f63f49f20e3b34661b5f8d1e6f27178754694107b6ebef5be9`
 
-Decision: retain S36 for the engineering beta; calibration remains provisional. The remaining gap is fine separation among good answers and spontaneous reasoning versus explicit prompt cues. The finite next step is to resolve the existing REASON-022 draft construct: observe uncertainty explanation separately from correction of an explicitly voiced misconception; omission is not an affirmative false claim. Produce one prospective specification on fresh material before deciding on a bounded study. No exposed case is regraded, retuned or resent; no new study is adopted or started here.
+Decision: retain S36 for the engineering beta; calibration remains provisional. The offline specification and interpreter are ready: observe correct interpretation, case-linked explanation and an appropriate next step; record misconception response separately with no grade adjustment. Two new synthetic scenarios cross languages, neutral/misconception prompts and two candidate configurations: one cycle of 32 answers and 64 reviews, at most 96 future requests. New evidence is currently 0/32 answers and 0/64 reviews, with no launch or reservation. Use calibration for fixed split and inconclusive exits; software fixtures do not establish model discrimination. The smallest next action is to bind this one unit to existing source, no-resend and atomic budget admission, checking routes/prices before obtaining actual evidence. Historical overall/category scores and missingness stay unchanged; no automatic successor.
+
+Offline proposal: `data/proposals/fresh_interpretation_calibration.json` · SHA256 `8c40e8ee5ddff7449c91f25bd2f986889bc64e928ed07243558bc1bcfe752d9a`
 
 ## gemini-3.5-flash-lite
 

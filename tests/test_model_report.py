@@ -127,6 +127,10 @@ class ModelReportTests(unittest.TestCase):
             self.assertEqual({k:x for k,x in row.items() if k!='comparison_index'},report.orient(pair,'gemini-4-argon'))
         self.assertEqual(f['controls']['summary']['strictly_ordered_triplets'],16)
         self.assertFalse(f['new_study_adopted']);self.assertFalse(f['scores_changed'])
+        p=f['prospective_calibration']
+        self.assertEqual((p['candidate_stages'],p['stage_reviews'],p['future_request_maximum']),(32,64,96))
+        self.assertFalse(p['live_admission'] or p['canonical_scores_affected'])
+        self.assertEqual(p['answers_collected_this_increment']+p['reviews_collected_this_increment'],0)
         self.assertIn('20.42',report.render(v));self.assertIn('86.25',report.render(v))
         with patch.object(report,'CONTROL_SHA','0'*64),self.assertRaisesRegex(ValueError,'control baseline changed'):
             report.build()

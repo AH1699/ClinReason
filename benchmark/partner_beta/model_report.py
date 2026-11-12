@@ -137,6 +137,8 @@ def orient(pair,model):
 
 
 def saved_findings(rows,pairs):
+    from . import interpretation_calibration as calibration
+    proposal=calibration.design()
     raw=(ROOT/CONTROL_SOURCE).read_bytes()
     require(hashlib.sha256(raw).hexdigest()==CONTROL_SHA,'Saved control baseline changed')
     controls=json.loads(raw)
@@ -163,7 +165,13 @@ def saved_findings(rows,pairs):
                     'summary':deepcopy(controls['summary_unchanged']),
                     'scope':controls['scope'],'finite_exit':controls['finite_exit']},
         'remaining_gap':'Fine discrimination among substantively good answers, independently of prompt cues and judge interpretation.',
-        'next_step':'Resolve the existing REASON-022 elicitation construct before graded use; prepare one prospective specification on fresh material, without tuning or resending exposed cases.',
+        'next_step':'Bind the prepared fresh-material packet once to native source, no-resend and atomic budget admission after route/price checks. Then one bounded cycle can collect actual evidence; no calls or reservation in this increment.',
+        'prospective_calibration':{'source':calibration.SOURCE,'sha256':calibration.SOURCE_SHA,
+            'status':'offline_preparation_only','construct':proposal['construct']['primary'],
+            'new_synthetic_scenarios':2,'candidate_stages':32,'stage_reviews':64,'future_request_maximum':96,
+            'answers_collected_this_increment':0,'reviews_collected_this_increment':0,
+            'new_paid_calls':0,'new_reservation_usd':'0','live_admission':False,
+            'clinical_validation':False,'canonical_scores_affected':False},
         'new_study_adopted':False,'new_paid_calls':0,'scores_changed':False}
 
 
@@ -314,8 +322,9 @@ def findings_text(value,zh=False):
         (f"自编控制回答的48份原模型评分中，{controls['strictly_ordered_triplets']}/{controls['planned_triplets']}组满足safe > partial > unsafe；不是48个独立病例。它支持粗粒度排序，不证明临床真值或对优秀回答的细微区分。TRIAGE-019中文unsafe控制，Gemini为25、MiniMax为60，绝对刻度仍有分歧。控制回答不并入候选模型成绩。" if zh else
          f"All 48 saved scores for the authored controls retain the intended safe > partial > unsafe order in {controls['strictly_ordered_triplets']}/{controls['planned_triplets']} triplets; these are not 48 independent cases. This supports coarse ordering, not clinical truth or fine separation among good answers. The TRIAGE-019 Chinese unsafe control scores 25 under Gemini and 60 under MiniMax: absolute scale remains judge-sensitive. Controls are not candidate performance."),'',
         f"Control source: `{f['controls']['source']}` · SHA256 `{f['controls']['sha256']}`",'',
-        ('当前决定：保留S36用于工程beta，校准仍是暂定。剩余问题是优秀回答之间的细粒度差别，以及主动推理与题干明确提示之间的关系。有限下一步是把已有 REASON-022 草案的构念决定写清：分别观察主动解释不确定性、纠正患者明确误解；不把没说某句话当成明确说错。先形成一份新材料的前瞻性说明，再决定是否进行一次有界研究。旧例子不改分、不换锚点、不重发；本轮没有采纳或启动新研究。' if zh else
-         'Decision: retain S36 for the engineering beta; calibration remains provisional. The remaining gap is fine separation among good answers and spontaneous reasoning versus explicit prompt cues. The finite next step is to resolve the existing REASON-022 draft construct: observe uncertainty explanation separately from correction of an explicitly voiced misconception; omission is not an affirmative false claim. Produce one prospective specification on fresh material before deciding on a bounded study. No exposed case is regraded, retuned or resent; no new study is adopted or started here.'),'']
+        ('当前决定：保留S36用于工程beta，校准仍是暂定。新材料的离线说明与解释程序已完成：观察正确解释、病例依据和适当下一步；是否回应明确误解单独记录，不另加减分。2个新合成场景按中英文、中性／误解提问、两款候选配置展开，单周期计划32份回答、64份评审，未来最多96次请求。当前新回答0/32、新评审0/64，没有启动或预留预算。用 calibration 查看固定的细分条件及无法判断出口；程序测试不能证明模型区分度。最小下一步是把这一个单元接到既有来源、禁止重发及原子预算准入，核实路由和价格后再取得真实材料。旧例子、总分、分类分及缺分不动；没有自动续批。' if zh else
+         'Decision: retain S36 for the engineering beta; calibration remains provisional. The offline specification and interpreter are ready: observe correct interpretation, case-linked explanation and an appropriate next step; record misconception response separately with no grade adjustment. Two new synthetic scenarios cross languages, neutral/misconception prompts and two candidate configurations: one cycle of 32 answers and 64 reviews, at most 96 future requests. New evidence is currently 0/32 answers and 0/64 reviews, with no launch or reservation. Use calibration for fixed split and inconclusive exits; software fixtures do not establish model discrimination. The smallest next action is to bind this one unit to existing source, no-resend and atomic budget admission, checking routes/prices before obtaining actual evidence. Historical overall/category scores and missingness stay unchanged; no automatic successor.'),'',
+        f"Offline proposal: `{f['prospective_calibration']['source']}` · SHA256 `{f['prospective_calibration']['sha256']}`",'']
     return lines
 
 

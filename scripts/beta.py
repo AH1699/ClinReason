@@ -36,6 +36,7 @@ PORTABLE_TEST_MODULES = (
     'tests.test_submission_coverage',
     'tests.test_model_report',
     'tests.test_submission_comparison',
+    'tests.test_interpretation_calibration',
 )
 
 
@@ -275,10 +276,10 @@ def submission_details(value,language='en',family=None):
 def main(argv=None):
     if sys.version_info<(3,11):raise SystemExit('Use Python 3.11+; the maintained beta is tested with 3.11.13.')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',nargs='?',default='status',choices=('status','check','scores','example','diagnostics','trace','report','comparisons','observations','submission-template','submission','submission-packet','submission-report','submission-compare','finer-packet','bundle'))
+    parser.add_argument('command',nargs='?',default='status',choices=('status','check','scores','example','diagnostics','trace','report','comparisons','observations','submission-template','submission','submission-packet','submission-report','submission-compare','finer-packet','calibration','calibration-template','bundle'))
     parser.add_argument('--json',action='store_true');parser.add_argument('--language',choices=('en','zh-Hans'),default='en')
     parser.add_argument('--output-dir',help='report/submission-report/bundle: create a new local output directory; never overwrite')
-    parser.add_argument('--input',help='submission commands/finer-packet: read local JSON; never sends or imports into history')
+    parser.add_argument('--input',help='submission commands/finer-packet/calibration: read local JSON; never sends or imports into history')
     parser.add_argument('--against',help='submission-compare only: second local submission; --input is the left side')
     parser.add_argument('--family',help='diagnostics/submission: focus text without changing scores/JSON; submission-packet: required exact family ID')
     parser.add_argument('--model',help='report only: focus one existing model and its matched-case comparisons; JSON stays full scope')
@@ -292,7 +293,7 @@ def main(argv=None):
     if args.model and args.command!='report':parser.error('--model is only supported by report')
     if args.output_dir and args.command not in ('report','submission-report','bundle'):parser.error('--output-dir is only supported by report, submission-report or bundle')
     if args.command=='bundle' and not args.output_dir:parser.error('bundle requires --output-dir')
-    if (args.command in ('submission','submission-packet','submission-report','submission-compare','finer-packet')) != bool(args.input):parser.error('--input is required only for submission, submission-packet, submission-report, submission-compare or finer-packet')
+    if args.command!='calibration' and (args.command in ('submission','submission-packet','submission-report','submission-compare','finer-packet')) != bool(args.input):parser.error('--input is required for submission, submission-packet, submission-report, submission-compare or finer-packet; optional for calibration')
     if (args.command=='submission-compare') != bool(args.against):parser.error('--against is required only for submission-compare')
     if args.finer_input and args.command!='submission-report':parser.error('--finer-input is only supported by submission-report')
     if args.contrast and args.command!='example':parser.error('--contrast is only supported by example')
@@ -335,6 +336,16 @@ def main(argv=None):
         else:
             value=checked(TEXT_CLOSEOUT,TEXT_CLOSEOUT_SHA)
             text=text_observation_report.render(value,args.language)
+    elif args.command in ('calibration','calibration-template'):
+        from benchmark.partner_beta import interpretation_calibration
+        try:
+            if args.command=='calibration-template':
+                value=interpretation_calibration.template()
+                text=json.dumps(value,ensure_ascii=False,indent=2)
+            else:
+                value=interpretation_calibration.read(args.input) if args.input else interpretation_calibration.analyze()
+                text=interpretation_calibration.render(value,args.language)
+        except (OSError,ValueError) as exc:parser.error(str(exc))
     elif args.command=='report':
         from benchmark.partner_beta import model_report
         try:
@@ -407,14 +418,14 @@ def main(argv=None):
                   '0 recorded HTTP sends, 1 missing review. No response or ordinal/category score. '
                   '$0.23 retained; charge unknown, not verified zero. No retry or release of this old hold.\n'+last)
         text=('Offline beta ready; partner API not required. Live partner integration not performed.\n'
-              'Commands: check | scores | example | diagnostics | trace | report | comparisons | observations | submission-template | submission | submission-packet | submission-report | submission-compare | finer-packet | bundle (supports --json).\n'
+              'Commands: check | scores | example | diagnostics | trace | report | comparisons | observations | submission-template | submission | submission-packet | submission-report | submission-compare | finer-packet | calibration | calibration-template | bundle (supports --json).\n'
               f'Latest closed additional-budget snapshot: ${b["estimated_reserved_usd"]} estimated/reserved; ${b["available_usd"]} available. '
               f'Local ledger matches: {b["local_ledger_matches_closed_snapshot"]}; this is not fresh admission.\n'
               +last)
         if args.language=='zh-Hans':
             text=('离线 beta 可用，不需要合作方 API；尚未完成合作方实时接入。\n'
                   '命令：check | scores | example | diagnostics | trace | report | comparisons | observations | '
-                  'submission-template | submission | submission-packet | submission-report | submission-compare | finer-packet | bundle（支持 --json）。\n'
+                  'submission-template | submission | submission-packet | submission-report | submission-compare | finer-packet | calibration | calibration-template | bundle（支持 --json）。\n'
                   f"最近结项预算快照：额外预算估计／预留 ${b['estimated_reserved_usd']}，剩余 ${b['available_usd']}。"
                   f"本地账本与快照匹配：{b['local_ledger_matches_closed_snapshot']}；这不是新的准入检查。\n")
             if value.get('latest_exposure_observation'):

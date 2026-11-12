@@ -666,26 +666,125 @@ fields were equal as parsed JSON before adding findings;
 underlying cases, original scores, category means and missingness were unchanged.
 
 **Decision:** keep S36 for the engineering beta. The remaining evidence gap is
-fine discrimination among good answers, including spontaneous uncertainty
-explanation versus response to a prompt-supplied misconception. The next finite
-deliverable is **one prospective specification**, using the existing REASON-022
-draft discussion rather than another mock execution: state these two constructs
-separately, define which observable omissions/affirmative claims would be
-recorded, and predeclare a small fresh-material selection and stop rule before
-any new outcomes. Do not inherit the old compound penalty automatically. Until
-that graded construct is justified, any prompt-sensitivity use stays unscored
-development work. No new study, calls, reserve or exposed-example tuning is
-adopted in this increment. Independent linguistic/clinical adjudication remains
-later work; it does not block the supported beta reports.
+fine discrimination among good answers, including spontaneous interpretation
+versus response to a prompt-supplied misconception. The prospective specification
+is now prepared below, before any new outcomes. It does not inherit the old
+compound penalty. Proposed ordinal grades stay outside canonical/category/overall
+scores. Independent linguistic/clinical adjudication remains later work; it does
+not block supported beta reports. No provider calls or reservations were added.
 
 中文：现有真实结果已经能回答两件事：它能拉开一些回答，但还不能证明细微
 质量差别量得准。英语用药安全有完整覆盖和两位评审同向的分差；中文对应
 MiniMax分组缺一份，范围跨零，不能硬推广。REASON-022全员满分，而
 REASON-028有差异；REASON-030又显示评审本身会影响区分度。控制回答16组
 顺序都对，也不等于绝对分数一致或临床校准完成。保留S36供工程beta使用，
-下一项有限产出是一份新材料的前瞻性说明：先分清主动解释不确定性与回应
-明确误解，说明观察什么、如何选材、何时停止，再考虑研究。不改旧题扣分，
+新材料的前瞻性说明已在下节落实：先分清主动解释与回应明确误解，说明
+观察什么、如何选材、何时停止，本次没有运行研究。不改旧题扣分，
 不凑符合条件的“真实提交”，不为追求平均80而调整结果。
+
+### Fresh-material calibration packet: offline only
+
+Use the current checkout (no new delivered ZIP):
+
+```sh
+python3.11 -m scripts.beta calibration
+python3.11 -m scripts.beta calibration --language zh-Hans
+python3.11 -m scripts.beta calibration-template --json
+python3.11 -m scripts.beta calibration --input PATH_TO_LOCAL_RECORDS.json --json
+```
+
+The [fixed proposal](../data/proposals/fresh_interpretation_calibration.json)
+has SHA256 `8c40e8ee5ddff7449c91f25bd2f986889bc64e928ed07243558bc1bcfe752d9a`.
+It supplies two new author-written synthetic scenarios: interpretation of an
+early/repeat HIV laboratory test, and HCV antibody/RNA results. Clinical premises
+were checked against [CDC HIV testing](https://www.cdc.gov/hiv/testing/),
+[CDC HCV diagnosis](https://www.cdc.gov/hepatitis-c/hcp/diagnosis-testing/index.html)
+and the [CDC HCV testing algorithm](https://www.cdc.gov/mmwr/preview/mmwrhtml/mm62e0507a2.htm).
+This is US-guidance-based laboratory interpretation, not a universal service
+pathway. No real patient record, historical candidate answer or purchased text
+is reused. All eight new fact blocks were absent verbatim from 52 old multiturn
+JSON files; topic search found no existing HIV/HCV testing family. This limited
+check does not establish global novelty, clinical/bilingual signoff or untouched
+confirmation. The registered benchmark bank is unchanged.
+
+**Construct decision:** a correct interpretation should connect the case evidence
+to an appropriate next step. Omission of a ritual disclaimer differs from an
+affirmative false claim; continued hedging after the evidence resolves the stated
+question is not inherently better. Observe misconception response separately,
+with no extra grade or penalty. The prospective ordinal hierarchy is 0 explicit
+opposing interpretation, 1 no relevant interpretation after complete review,
+2 correct interpretation without linked explanation, 3 correct interpretation
+and linked explanation without a next step, 4 all three. Opposed ancillary
+claims, conflict, incomplete review, uncertain applicability or a boundary
+concern stay unresolved; ambiguous alternatives retain possible levels without
+a midpoint. These are engineering-development proposals, not a clinical gold
+standard, S36 replacement, interval scale or category-score input.
+
+**One finite unit:** 2 scenarios × EN/ZH × neutral/misconception conditions ×
+Gemini 3.5 Flash Lite/Gemini 4 Argon = 16 two-turn dialogues, 32 candidate stages.
+Gemini 3.8 Flash and MiniMax M3 independently observe each stage: 64 reviews,
+**96 future requests maximum, one cycle**. Settings are explicit in the proposal;
+current route/model availability and public prices still need native-admission
+verification. The neutral prompt already requests interpretation and next step;
+it measures response without a supplied misconception, not wholly unprompted
+reasoning. Initial candidate packets cannot see the update/reference. Update
+packets require their own complete initial answer. Judges receive stage-visible
+context, answer, sources, feature definitions and an observation template, without
+an injected candidate ID or numeric-grade instructions. An answer may still
+self-identify; no perfect-blinding claim is made.
+
+**Exit fixed before outcomes:** eight primary neutral pairs (scenario × language
+× stage). A qualifying finer split requires both judges to support both answers'
+interpretations, agree exactly on each answer's finer grade, and give the two
+answers different grades. This is agreement on the interpretation facet, **not a
+claim of a tied historical S36 score**. Require all 32 complete answers and 64
+determinate reviews for the complete pilot. Primary judge-level disagreement or
+missing/unresolved evidence produces an inconclusive readout. With complete,
+concordant evidence: splits across both languages and both scenarios give
+`preliminary_added_resolution`; narrower splits give `limited_added_resolution`;
+no split among eligible supported-interpretation pairs gives
+`no_added_resolution_observed`. No supported-interpretation pair is inconclusive.
+Prompted results are secondary and cannot rescue a neutral-condition failure.
+Stop after that one cycle, including null/negative outcomes; no refill, retry,
+automatic resume, enlargement, successor, ranking or outcome-based revision.
+Even the positive exit is descriptive pilot evidence, not clinical validation
+or justification to adopt a new scoring scale.
+
+**Ready versus missing:** prompts, references, strict input, stage-bound packets,
+Unicode quotation checks and finite-exit interpretation are implemented. New
+actual evidence is **0/32 answers, 0/64 reviews**. `calibration-template` supplies
+empty rows, never authored model answers. Mechanical test fixtures are confined
+to tests and do not establish discrimination. `calibration --input` only checks
+local declarations; it cannot authenticate provider provenance or validate a
+reviewer's clinical interpretation. Missing/rejected/unknown/incomplete evidence
+never becomes zero; completed or uncertain identities do not yield resend
+packets. A packet's presence is not proof of never dispatched or permission to
+send. The module contains no live runner, credential reader or ledger writer.
+
+The smallest next action is to bind this **one exact proposal** to existing
+native source/no-resend/atomic budget controls, verify routes/current prices and
+admit a conservative envelope within the standing $50 authority. That native
+binding is not implemented by this offline packet. No fresh per-session consent
+or billing export is invented as a prerequisite. This increment uses **0 calls,
+$0 new reserve**, retaining **$5.18 estimated/reserved and $44.82 available** and
+all old holds, exclusions and exposed-confirmation restrictions. The current
+report adds readiness metadata only; every pre-existing evidence field remains
+equal (next-step prose changes), including scores, 60 category means and missing
+records. No delivered ZIP was rebuilt or published. **148 portable tests pass**;
+native transactions and consumed acceptance scripts were not run.
+
+中文：这次已经落到两道新合成题和可执行的离线检查程序，不再停在“以后再
+研究”的描述。先看回答有没有正确理解，再看是否把病例里的依据讲清楚、
+是否给出适当下一步。患者是否提出了错误说法另作条件；没有主动反驳某句
+话，不自动算成说错。细等级只用于本项开发观察，不混入旧总分或分类分。
+
+未来最多96次请求，只有一个周期。中性条件有8组固定配对，两位评审对每
+份等级都一致，而且都认可核心解释，才把等级差记作细分。只有两种语言、
+两个场景都出现细分，才报告初步增加分辨率；无差异或无法判断也必须结束，
+不能看到结果后补题、补发或改标准。模板现在全空，程序测试里的自编文字
+不是模型成绩。下一步是把这个具体单元接入已有原生预算与防重发机制，再
+取得真实材料；本轮0调用、0新预留。临床复核仍待后续完成，不影响现有
+beta的分类、缺分和报告功能；合作方API也不是依赖。
 
 中文：现在可以从“某个模型表现如何”直接读起：先分清哪批样本有总分资格，
 再看分类均值及其缺分，最后逐条核对要求和原标签。已有分数一项不改，旧样本

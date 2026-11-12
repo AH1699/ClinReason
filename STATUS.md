@@ -14,6 +14,8 @@ python3.11 -m scripts.beta example --contrast ambiguous_faintness --language zh-
 python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta observations
+python3.11 -m scripts.beta calibration
+python3.11 -m scripts.beta calibration-template --json
 python3.11 -m scripts.beta report
 python3.11 -m scripts.beta report --model MiniMax-M3 --language zh-Hans
 ```
@@ -36,7 +38,7 @@ Compare two local files in the current checkout with
 |---|---|
 | 1. Keep scoring moving | Submission/report views now reuse the agreed per-language/category 90% policy: floors 7/7, 12/13, 13/14. Missing cells stay null; provisional observed-subset means are separate from S99 references and finer grades. Authored contrasts remain design evidence only. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **137 portable tests**; earlier milestones stay preserved. Saved findings resolve to original points, source pointers and control evidence; two-submission compatibility and missingness checks remain covered. Unsealed mechanical fixes proceed normally. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **148 portable tests**; earlier milestones stay preserved. New checks cover prospective stage visibility, quote/context binding, unresolved evidence and finite exits. Saved scoring and submission behavior remain covered. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Five model profiles now connect all 60 saved category means, overall eligibility, criterion evidence, missingness and matched-case comparisons; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
 | 6. Safe Git/handoff | Completed four-review checkpoint `0849926` remains preserved. New model-report delivery keeps both earlier ZIPs unchanged. No pruning, deletion, bulk staging or publication. |
@@ -100,14 +102,29 @@ report data field, historical score, category mean and missing record is unchang
   60 under MiniMax, so absolute calibration remains unsettled.
 
 **Decision:** retain S36 for engineering beta; calibration is still provisional.
-The finite next deliverable is one prospective specification for fresh material,
-resolving the existing REASON-022 draft's distinction between spontaneous
-uncertainty explanation and correction of a prompted misconception. Specify
-observable omissions versus affirmative claims, selection and a stop rule before
-new outcomes; do not automatically transfer the old compound penalty. Until the
-graded construct is justified, prompt-sensitivity work stays unscored development.
-No new study, paid calls, reserve or exposed-example tuning was adopted here.
-[Evidence and next-step rationale](docs/BETA_WORKFLOW.md#saved-data-calibration-decision).
+The [fresh-material packet](data/proposals/fresh_interpretation_calibration.json)
+and offline interpreter are now ready. They measure correct interpretation,
+case-linked explanation and an appropriate next step. Responding to a voiced
+misconception is a separate observation, without extra credit or penalty;
+omission is distinct from an affirmative false claim. The proposed 0–4 ordinal
+levels never enter historical, category or overall scores.
+
+- Two new synthetic testing scenarios, EN/ZH, neutral/misconception conditions,
+  two candidate configurations and two judges: **16 dialogues, 32 answer stages,
+  64 reviews; one future cycle, at most 96 requests**. No cases were registered
+  in the production bank; no old answer/call is reused or replaced.
+- **Ready now:** source-bound prompts/references, staged packets, blank input,
+  exact quote/context validation, missingness handling and finite decision rules.
+  The public evidence basis is CDC guidance; clinical/bilingual signoff is pending.
+- **Still missing:** actual **32/32 answers and 64/64 reviews**. Authored unit-test
+  fixtures establish mechanics only. No measured finer discrimination or clinical
+  validation is claimed; a complete cycle can also yield no added resolution.
+- **Smallest next action:** bind this exact packet once to the native source,
+  no-resend and atomic budget safeguards, with route/current-price checks. The
+  existing standing authority applies; this offline packet cannot launch calls.
+  No refill, retry, automatic resume, enlargement or successor is planned.
+
+[Concrete commands and finite exits](docs/BETA_WORKFLOW.md#fresh-material-calibration-packet-offline-only).
 
 No real input files in the local submission-preview format were found in the
 reviewed non-fixture data/report/work directories. No compatible submissions
@@ -116,21 +133,25 @@ was not presented as measured provider performance. Actual supplied files can
 use that completed path when available. The broad 16-family study and local
 34-family policy remain separate; earlier overall-score eligibility is unchanged.
 
-**No engineering blocker.** The missing evidence is clinically justified fine
-separation among strong answers and independent adjudication of interpretation
-boundaries. It does not block the local beta or its current category/missingness
-reports. The four-review ambiguity stays separate and deferred; no successor ran.
+**No current offline engineering blocker.** Actual fresh outputs and independent
+adjudication are still needed for a calibration claim. Native admission is the
+next implementation task, not an assertion that this packet is safe to dispatch
+already. Partner access is not needed. The four-review ambiguity stays separate
+and deferred; no successor to that closed unit ran.
 
-**137 portable tests pass.** The saved control summary and all 48 original scores
-were checked against their source. No scores were regraded or missing scores
-filled, and no paid calls or costs were added: **$5.18 estimated/reserved;
+**148 portable tests pass.** All pre-existing report evidence fields were checked
+for equality; only next-step prose and prospective metadata changed. No scores
+were regraded or missing scores filled, and no calls or costs were added: **$5.18 estimated/reserved;
 $44.82 remaining**. Prior holds and consumed/unknown identities remain protected.
 
 中文：本轮整理的是真实保存结果，不是再演示一组模拟提交。英语用药安全在
 完整覆盖下有两位评审同向的分差；中文对应MiniMax组缺一份，范围跨零。
 REASON-022全员满分，REASON-028却有区分，REASON-030又显示评审解释会影响
 分辨率。控制回答16组顺序全对，也不能证明绝对刻度或临床校准已经完成。
-保留S36用于工程beta，剩余缺口是优秀回答之间的细微质量差异。下一项有限
-产出是一份新材料的前瞻性说明，先分清主动解释与回应明确误解，不改旧题
-扣分、不凑“真实提交”、不追求平均80。137项测试通过，未重打包、未调用
-服务商，预算和全部旧结果、缺分、未知调用及预留均保持不变。
+保留S36用于工程beta，剩余缺口是优秀回答之间的细微质量差异。本轮已把
+下一项做成可检查的离线材料：两例新合成场景、两轮问题、独立观察项、空白
+输入模板以及固定的结束条件。程序可以核对原文引用和上下文，不能替代
+真实回答或临床判断。未来单周期最多96次请求，本次一次也没发；下一步
+只需先完成这个单元的原生准入绑定。148项测试通过，旧题、旧分、缺分和
+全部预留不动，也没有为了平均80改刻度。预算仍为已估算／预留5.18美元、
+剩余44.82美元；不依赖合作方API。
