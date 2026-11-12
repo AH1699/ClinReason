@@ -307,46 +307,77 @@ estimate; unknown/extra-fee/out-of-scenario outcomes retain exposure and stop.
 This is a conservative estimate, not an invoice or guaranteed billing cap.
 **No reservation has been made; all four reviews remain missing.**
 
-The remaining real-path work is specific:
+The offline binding is implemented in
+[`text_review_history.py`](../benchmark/partner_beta/text_review_history.py) and
+[`text_review_binding.py`](../benchmark/partner_beta/text_review_binding.py).
+All **7 native transaction tests pass** (554.732 seconds; no errors, skips or
+expected failures). This explicit lane requires the original local evidence;
+it is separate from the delivered portable beta and its 117-test `check`:
 
-1. Bind these four exact answer/context/feature/reviewer descriptors to finite
-   original request history, retaining every logical, payload and semantic
-   exclusion. The current `semantic_unit_v1.identity` assumes a candidate model;
-   it must not silently treat authored answer names as candidate models. A
-   task-specific resolver must bind actual answer bytes and substantive task,
-   independent of UID, nonce, price or prompt version, and check old actual
-   tasks even if their hashes differ. The proposed keys are not clearance.
-2. Add an exact installed task adapter for those identities, saved-answer
-   contexts, current provider settings and the existing prospective decoder.
-   Reuse the current supplier/owned coordinator; do not add a new sender or
-   reopen an old unit. The inherited single-review adapter cannot simply accept
-   four rows by renaming its UID.
-3. At the existing epoch hook, install the narrowly named retained-risk
-   assessment only after the **explicit offline-only boundary is lifted**.
-   Admission must check all four identities and the unchanged parent/holds in
-   the same `BEGIN IMMEDIATE` transaction that reserves $0.72. The existing
-   coordinator already joins no-resend plus child exposure at `claim`, and
-   checks again at `dispatch` and `consume_send`; the new route must retain
-   those calls using that transaction's fresh snapshot, not a stale preflight.
-4. Verify this exact route offline for concurrent duplicate claims, changed
-   parent/hold, any new unknown, fee/budget anomaly and crash after commit.
-   Reuse the existing native transaction/12-test held-rule fixtures selectively;
-   a consumed send token can never be recreated. Close on rejection/unknown,
-   retain its hold, and leave unsent rows missing. No retry/refill/resume.
+```sh
+python3.11 -m unittest tests.test_text_review_binding -v
+```
+
+[Verification receipt](../work/text-review-binding-verification/receipt-v1.json)
+records the implementation hashes, preserved files, finite-source coverage and
+unchanged real budget. No old acceptance/sealing script was rerun.
+
+- The finite source check joins 2,996 original producer records, 24 legacy
+  contexts, ten reference sources and all nine current parent requests. The
+  original register's 50 sources / 8,177 representations stay qualified; all
+  1,328 opaque records and inherited logical/payload/semantic exclusions remain
+  blocked. Among the producer records, 106 concern this case with different
+  saved answers. Same-answer review is refused despite a new wrapper or
+  superficial whitespace/Unicode changes. No global-history claim follows.
+- The identity binds actual answer content, original context, feature
+  definitions and requested reviewer. Renaming the unit, row, filename or
+  prompt does not create novelty. Authored answers are not represented as a new
+  candidate model. The four saved provider request bodies are unchanged.
+- The factory copies the closed native parent and required evidence into a
+  temporary directory, keeping original metadata, IDs, event prefix and holds.
+  The maintained coordinator performs real SQLite transactions **only in that
+  copy**. The original metadata domain is retained for historical replay;
+  derived accounting explicitly marks the copy as not real admission. Both
+  application and ordinary isolated resolvers refuse it. There is no transport
+  registration, sender or real supplier callback; network/key seams are denied.
+- The existing epoch hook checks the named held risk and all four identities
+  inside the admission transaction that creates the copied $0.72 hold. The
+  unchanged coordinator checks no-resend and child exposure atomically at claim,
+  then checks again at dispatch and send-token consumption. The four-call
+  exception is confined to this adapter; older envelope rules and native
+  held-risk refusal remain unchanged. Concurrent claims have one winner. New
+  unknowns, fee/usage anomalies, changed bindings and uncertain commit
+  acknowledgement stop further work without releasing holds or restoring tokens.
+
+The initial six-test run had three errors across two tests, all from one JSON
+round-trip defect in the new adapter: journal key sorting changed the definition
+order used by the inherited schema composer. The fix reconstructs the original
+item from pinned definitions, requires exact value equality, and preserves the
+frozen body and schema arrays. The added round-trip regression and full seven-test
+rerun pass. No response repair, historical regrading or skipped failure was used.
+Fabricated blank response envelopes exercised local accounting only; these are
+not independent observations. The unchanged prototype still has **0/4 reviews**.
 
 The six new proposal tests verify payload blinding, scope, deterministic binding,
 settings and envelope math with network/keys/SQLite denied. They do **not** prove
-native admission or semantic novelty. Public pricing and the proposal are ready;
-native activation is not. Standing provider budget authority remains intact;
+native admission or semantic novelty. The separate binding tests exercise the
+actual four-request transaction path in a copy, not live execution. **The current
+offline-only restriction still forbids real held-risk activation.** A later
+approved production installation must use its fresh transactional parent prefix;
+neither the test copy nor its unchanged-real-ledger assertion is live authority.
+No call-enabled installation is provided by this increment. Standing provider budget authority remains intact;
 this is not per-call reconsent or a billing-export prerequisite. Prior liabilities,
 UNKNOWN A1, the later unknown and frozen scoring stay untouched.
 
 中文：四份请求已在本地准备好，只评文字是否表达既有要求，不新增病例、
 不让模型补写回答，也不把作者的标注或预期等级发给评审。拟用 Gemini 3.8
-Flash，四次合计预留上限0.72美元；目前没有预留或发送。真正还没接通的是
-原生执行入口：要把这四个具体任务与旧请求逐一对照，并在同一数据库事务里
-检查不可重发身份和保留风险、再记预算预留。现有“仅离线实现”的限制也需
-解除。合作方接口不是障碍；已有预算授权不需要每次重问。
+Flash，四次合计拟预留上限0.72美元；目前没有真实预留或发送。四个任务已
+与原始记录核对，并接入原有事务实现；7项测试全部通过。测试用原生已关闭
+账本的完整临时副本，旧身份、未知调用与预留均保留，不改成假身份。同一
+事务检查不可重发与保留风险，再在副本记预留；并发、异常费用、未知结果
+或提交中断都会拦住后续动作。真实账本和两个交付包均未改动。
+现有“仅离线实现”限制仍有效，因此不会启动真实调用。这不是独立模型评审
+或临床校准，四份结果仍然缺失；合作方接口也不是本轮的障碍。
 
 ## Where the saved scores actually hit the ceiling
 

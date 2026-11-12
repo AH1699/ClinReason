@@ -81,11 +81,18 @@ room give a proposed **$0.72 outer envelope**, leaving **$44.82** if later
 admitted. **Six focused offline proposal tests pass in a clean checkout**; no reservation or review
 has been sent. CC's separate historical-report work is not duplicated.
 
-**No offline blocker.** The named retained-risk rule is implemented/tested
-offline, with real activation explicitly refused. Live integration of that rule
-and a genuinely distinct bounded task are a separate verified boundary; this
-increment does not activate it. Partner API and clinical review remain later.
-No sealed source, ledger, hold, historical score or older delivered ZIP changed.
+The exact task-history/coordinator binding is now implemented offline:
+**7 native transaction tests pass** on an exact temporary copy of the closed
+parent, preserving its nine requests and old identities/holds. All four planned
+payloads, atomic allowance/claim/both-send checks, concurrent duplicate refusal,
+new uncertainty/fee stops and commit interruption are covered. A JSON round-trip
+defect in the new adapter was fixed without changing frozen request bytes.
+[Verification record](work/text-review-binding-verification/tests-v1.json).
+
+**No offline blocker.** Real held-risk activation remains explicitly refused;
+the test copy is not a call-enabled production installation. All four independent
+reviews remain missing. Partner API and clinical review remain later. No sealed
+source, real ledger/hold, historical score or either delivered ZIP changed.
 
 中文：六步计划不只做文档整理。测试入口、干净检出、中英文显示、病例诊断和
 本地恢复点都已落实；旧文档与冻结证据不搬不改。新的病例筛选只影响显示，
@@ -98,4 +105,6 @@ No sealed source, ledger, hold, historical score or older delivered ZIP changed.
 达标后只显示观察子集暂定均分，旧全覆盖参考与缺分记录均保留。
 新增的离线交付包已包含这些功能，实际解压后117项测试全部通过；旧包未改。
 四份独立文字评审请求也已准备并离线检查，拟预留0.72美元，但没有发送或
-实际预留。原生身份去重与保留风险的事务接入仍待完成；不能把提案当成准入。
+实际预留。现在已完成四个任务的原始记录核对和事务接入的离线验证，7项
+原生事务测试全部通过。测试只写临时副本；真实启用仍被明确拒绝，不能把
+离线验证当成付费准入或独立评分证据。
