@@ -31,6 +31,7 @@ CODE = (
     'benchmark/partner_beta/criterion_trace.py', 'benchmark/partner_beta/evidence_report.py',
     'benchmark/partner_beta/category_comparisons.py',
     'benchmark/partner_beta/submission_report.py',
+    'benchmark/partner_beta/submission_comparison.py',
     'benchmark/partner_beta/text_observation_report.py',
     'benchmark/partner_beta/model_report.py',
     'benchmark/partner_beta/submission_coverage.py', 'benchmark/partner_beta/coverage_policy_v1.py',
@@ -66,6 +67,7 @@ MATERIAL = (
     'tests/test_model_report.py',
     'tests/test_submission_details.py',
     'tests/test_submission_report.py',
+    'tests/test_submission_comparison.py',
     'tests/test_submission_coverage.py', 'data/audit/coverage_policy_v1_verified.json',
     'config/finer_anchor_criteria_v1.json', 'data/audit/finer_anchor_pilot_v1_manifest.json',
 )

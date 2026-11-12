@@ -73,6 +73,9 @@ its external `receipt.json` records actual extracted-package verification.
 The included report is `reports/model_comparison_beta_v1/`. Older ZIPs were not
 changed; their own README/manifest remain the correct capability reference.
 
+The subsequent `submission-compare` command is **current-checkout only**. No
+delivered ZIP was rebuilt for it; use the working repository and the command below.
+
 The earlier coverage/report package is
 `work/offline-beta-deliveries/2026-11-11-coverage/clinreason-offline-beta.zip`.
 Its external `receipt.json` records the ZIP hash and extracted-package checks;
@@ -168,6 +171,10 @@ python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta comparisons --language zh-Hans
 python3.11 -m scripts.beta submission-template --json
 ```
+
+Compare two existing local submissions with
+`python3.11 -m scripts.beta submission-compare --input LEFT.json --against RIGHT.json`.
+[Eligibility and missingness](#compare-two-local-submissions).
 
 `scores` displays the frozen overall/category cards and planned/missing counts.
 `example` exposes the already-tested authored component contrasts, not measured
@@ -765,6 +772,46 @@ locally; it does not establish that scientific calibration is finished.
 不能强塞一个等级；等级 0 也不能与缺失混为一谈。更新阶段若前一轮回答不同，
 就暂不套用该冻结锚点。报告目录只新建、不覆盖；完成清单用于核对文件，
 不证明模型身份。本轮没有调用模型，也没有给旧结果补评或调分。
+
+## Compare two local submissions
+
+```sh
+python3.11 -m scripts.beta submission-compare --input left.json --against right.json
+python3.11 -m scripts.beta submission-compare --input left.json --against right.json --language zh-Hans
+python3.11 -m scripts.beta submission-compare --input left.json --against right.json --json
+```
+
+Use the existing submission format. Both inputs go through the same frozen
+case/source/anchor, two-stage answer and judge-evidence checks. A wrong scope,
+case revision, scripted prompt or schema is refused. A stage whose judgment
+fails the existing evidence contract stays missing, with its original reason.
+Raw file hashes identify the exact supplied files; nothing is imported into
+history, enrolled, sent or retried. Files and existing codecs are unchanged.
+
+The display preserves each side's overall/category/language preview and full
+S99 reference. Differences reuse the existing exact interval/point arithmetic
+only when explicit candidate settings match, judge identity/settings match,
+each side passes its original per-language floor, and both use **the same
+observed cases for that row**. Empty, null or explicitly unknown/default settings
+withhold differences. Unspecified provider defaults are not inferred; matching
+declarations do not establish settings completeness or provider authenticity.
+Candidate identities may differ; this is a descriptive local calculation.
+
+Equal completion counts do not prove equal case sets. If both sides reach the
+floor but have different missing cases, their own original values remain visible
+and the affected difference is withheld as `observed_case_sets_differ`. No new
+common subset, denominator or pooled-language shortcut is substituted. The JSON
+retains all 68 pairs, stage states, missing/rejected/unknown/not-dispatched reasons,
+genuine zeros, scoring intervals and safety flags; intervals get no midpoint.
+No ranking, clinical-validation claim or finer-grade adoption follows.
+
+中文：两份本地提交现在能并排看。它先检查两侧是否使用同一固定病例和原评分
+规则，再核对回答、评审证据与声明设置。来源仍由提交者自报，格式通过不能
+证明材料来自哪个服务商，也不能证明模型更新阶段实际收到过哪些消息。
+各自达标的分数保留，但只有设置一致、同一行的有分病例也完全一致时才显示
+“左减右”。例如两侧都是64/68，缺的却不是同一病例，总差值仍不显示；不抽
+共同子集另算，不把未知或拒收补成零。安全标记和逐阶段缺分原因都留在JSON。
+本命令只加入当前仓库，旧ZIP未改；不产生调用、预算预留或历史回填。
 
 ## Check a new local submission without a partner API
 
@@ -2067,6 +2114,14 @@ unsealed mechanical defects in place with focused tests; do not rerun consumed
 sealing scripts. No new version/doc pair/receipt is required for every typo.
 
 ## Checks completed
+
+The subsequent local-submission comparison passes **136 portable tests**,
+including eight focused tests of the two-input CLI, unchanged source/answer
+contracts and arithmetic, matching versus unequal observed case sets, settings
+incompatibility, zero/interval/safety preservation and absent/uncertain states.
+These use mechanical fixtures, not new provider results. No delivered ZIP,
+native execution unit, historical codec or sealed acceptance record was rebuilt
+or activated for this increment.
 
 November 12 UTC model-evidence increment: **128 portable tests pass**, including
 seven focused tests for original score/category preservation, exact criterion

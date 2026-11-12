@@ -26,6 +26,9 @@ Use `submission-report --input FILE --output-dir NEW_FOLDER` to export the
 preview in JSON/English/Chinese. Optional `finer-packet` / `--finer-input` keeps
 observations and proposed ordinal grades separate from canonical scores.
 [Report walkthrough](docs/BETA_WORKFLOW.md#export-a-local-report-and-inspect-finer-observations).
+Compare two local files in the current checkout with
+`python3.11 -m scripts.beta submission-compare --input LEFT.json --against RIGHT.json`.
+[Eligibility rules](docs/BETA_WORKFLOW.md#compare-two-local-submissions).
 
 ## Six-step plan: done and outstanding
 
@@ -33,7 +36,7 @@ observations and proposed ordinal grades separate from canonical scores.
 |---|---|
 | 1. Keep scoring moving | Submission/report views now reuse the agreed per-language/category 90% policy: floors 7/7, 12/13, 13/14. Missing cells stay null; provisional observed-subset means are separate from S99 references and finer grades. Authored contrasts remain design evidence only. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **128 portable tests**; earlier 117/121-test milestones stay preserved. Seven new tests cover model evidence, exact source bindings, missingness and comparison orientation. Unsealed mechanical fixes proceed normally. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **136 portable tests**; earlier 117/121/128-test milestones stay preserved. Eight new tests cover two-submission compatibility, source/answer contracts, missing subsets, intervals and safety flags. Unsealed mechanical fixes proceed normally. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Five model profiles now connect all 60 saved category means, overall eligibility, criterion evidence, missingness and matched-case comparisons; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
 | 6. Safe Git/handoff | Completed four-review checkpoint `0849926` remains preserved. New model-report delivery keeps both earlier ZIPs unchanged. No pruning, deletion, bulk staging or publication. |
@@ -73,6 +76,16 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
 
 ## Current work / next
 
+The two-local-submission comparison is complete in the **current checkout**.
+It reuses the unchanged source/answer contract checks, coverage policy and exact
+point/interval subtraction. Candidate settings and judge identity/settings must
+be explicit and match. Different observed case sets withhold the affected
+difference even when both sides individually pass coverage. Each side's original
+values, full-coverage reference, missing reasons, zeroes and safety flags stay
+visible. JSON retains all 68 pairs; supplied provenance remains unverified.
+No new measured model result is claimed from the mechanical behavior tests.
+Delivered ZIPs were not rebuilt; the historical-report work remains separate.
+
 The saved-data model report is implemented and checked: **five models, 60
 unchanged category means, 293/320 usable scores, 27 missing**. Each profile
 shows its overall eligibility, paired coverage, exact requirement text and
@@ -91,8 +104,8 @@ score under its frozen policy; the separate 34-family local preview continues
 using the agreed 90% per-language/category rule. No cohort or settings are merged
 into a controlled ranking, and finer grades stay separate.
 
-**128 portable tests pass**, including source/score preservation and offline
-export checks. This increment made **zero paid calls**, changed no historical
+**136 portable tests pass**, including eight focused comparison tests and
+the existing source/score preservation checks. This increment made **zero paid calls**, changed no historical
 scores, and added no budget exposure: **$5.18 estimated/reserved, $44.82 remaining**.
 The local ledger still matches the saved closed snapshot; this is not an invoice.
 
@@ -103,17 +116,17 @@ no successor panel or tuning of those exposed examples occurred.
 [Verified closeout](data/audit/four_text_reviews_closeout.json).
 
 **No engineering blocker.** The beta can be used locally without a partner API.
-The next useful product increment is comparison of two supplied local submissions
-under explicit common-scope/settings eligibility, reusing the existing overall,
-category and missing-score policy. This does not require another provider test.
+Two supplied local submissions can now be checked in English, Chinese or JSON
+without another provider test, enrollment, reservation or historical backfill.
+The next use is to inspect actual supplied submission files when available;
+the command does not generate or authenticate their answers and judgments.
 Clinical/semantic calibration remains provisional and independent review remains
 later work; this report does not settle it or authorize tuning exposed cases.
 
-中文：本轮把五款已测模型的总分资格、60个原分类均值、具体要求标签和缺分
-连成一个可读报告。293/320份分数可用，27份缺分仍为空；按模型查看时还可看
-与另外四款模型在同病例、同语言、同评审下的分差及缺分范围。双方缺口、
-标签分歧和只剩一位评审的记录分别呈现，不能据此宣布临床优劣。128项离线
-测试通过，没有新增调用、费用或预留，也没改旧分数。预算仍估计／预留
-5.18美元，剩余44.82美元；四份文字评审已结项，解释边界留待后续独立复核。
-本地 beta 无工程阻塞；下一步可接两份本地提交的同范围比较，无须等合作方
-接口，也无须为此另跑模型。
+中文：本轮已接好两份本地提交的比较。沿用原来的固定病例、回答和评审格式
+检查、覆盖门槛及精确差值运算；声明设置不同或实际有分病例不一致，就保留
+两侧原值而不显示该行差值。零分、区间、安全标记和缺失原因均保留，来源仍
+未认证，不把机械测试当成新模型成绩。136项离线测试通过，旧交付包未重制，
+旧分数和细粒度观察未改。没有新增调用、费用或预留：仍估计／预留5.18美元，
+剩余44.82美元。四份文字评审的解释边界仍留待后续独立复核。工程无阻塞，
+可以直接用本地文件比较，不必等合作方接口，也不必为此另跑模型。

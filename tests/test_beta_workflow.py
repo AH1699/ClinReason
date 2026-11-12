@@ -68,7 +68,7 @@ class BetaWorkflowTests(unittest.TestCase):
                 beta.status()
 
     def test_portable_lane_is_explicit_and_failed_checks_return_nonzero(self):
-        self.assertEqual(len(beta.PORTABLE_TEST_MODULES), 10)
+        self.assertEqual(len(beta.PORTABLE_TEST_MODULES), 11)
         self.assertTrue(all(name.startswith('tests.test_') for name in beta.PORTABLE_TEST_MODULES))
         self.assertNotIn('tests.test_held_unknown_policy', beta.PORTABLE_TEST_MODULES)
         for language in ('en', 'zh-Hans'):
