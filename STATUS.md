@@ -4,12 +4,24 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 12, 2026 (UTC).
 
-**Current state:** the corrected fixed calibration cycle is **closed and independently
+**Current state:** the separately approved source-fidelity cycle is **closed and
+verified by a separate read-only reader**: **7/16 accepted, nine never dispatched,
+no rejected or uncertain calls**. All seven factual judgments were correct; the
+whole design remains inconclusive because coverage is incomplete. The sealed
+reader's archive-identity failure is preserved, not rewritten. Its offline adapter
+passes four focused tests and the actual archive replay.
+[Closeout](data/audit/source_fidelity_closeout_v1.json) ·
+[Readout and next work](docs/BETA_WORKFLOW.md#source-fidelity-cycle-closeout).
+Token estimate **$0.007424**, with conservative fee room **$0.079652**; the full
+$2.56 hold remains. Estimated/reserved exposure is **$38.61**, leaving **$11.39**
+of the refreshed $50. No retry, resume, replacement or successor is authorized.
+
+The earlier corrected fixed calibration cycle is **closed and independently
 replayed**: 2/96 requests sent, one answer accepted, one review rejected, 94 never
 sent. Usable evidence is **1/32 answers, 0/64 reviews**; the result is inconclusive.
 The review returned HTTP 200 but wrapped its JSON in a Markdown code fence,
 which the frozen bare-JSON contract rejected. It was not repaired or regraded.
-Current estimated/reserved exposure is **$36.05**, with **$13.95** available of
+Its pre-source-fidelity estimated/reserved exposure was **$36.05**, with **$13.95** available of
 the refreshed $50. [Verified closeout](data/audit/calibration_corrected_closeout.json) ·
 [Original failed attempt](data/audit/fresh_calibration_activation_stop.json) ·
 [Workflow and replay](docs/BETA_WORKFLOW.md#corrected-cycle-closeout-and-read-only-replay).
@@ -78,7 +90,8 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
   no rejection, unknown or unsent review. Token estimate **$0.022975**; with
   conservative fee room **$0.069869**. The full **$0.72** envelope stays held:
   **$5.18 inherited estimated/reserved**. The closed calibration retains a $30.87
-  outer hold: **$36.05 current exposure; $13.95 remaining of $50**. The $0.229119 child
+  outer hold. With the retained source-fidelity $2.56 reservation, **$38.61 current
+  exposure; $11.39 remaining of $50**. The $0.229119 child
   stays inside its $0.23 outer hold. Prior $41.923258 liabilities, original $5
   and UNKNOWN A1 remain protected. This is not an invoice or fresh admission;
   use the status command to check the saved snapshot/local-ledger match.
@@ -121,7 +134,7 @@ report data field, historical score, category mean and missing record is unchang
 **Decision:** retain S36 for engineering beta. The finer calibration remains
 inconclusive; no target-mean fitting, regrading or finer-derived category/overall score.
 
-**Next distinct calibration proposal:** a [16-request source-fidelity contrast](data/proposals/source_fidelity_contrast_v1.json)
+**Closed component experiment:** the [16-request source-fidelity contrast](data/proposals/source_fidelity_contrast_v1.json)
 uses one new synthetic numeric record, faithful versus one-digit-incorrect
 answers, both languages, two judges and two original replicates per condition.
 The answer truth is literal source matching, not clinical adjudication or a new
@@ -129,7 +142,7 @@ S36 grade. A [readable offline example](reports/source_fidelity_offline_example/
 separates valid quotes, correct facts, repeat disagreement and missing results;
 all reviewer statuses in that example are authored fixtures. Saved controls cannot provide this balanced evidence: only their
 16 partial answers were repeated; safe/unsafe answers have no matched repeats.
-Proposed reserve **$2.56**, not reserved; current exposure remains **$36.05**.
+The original proposal requested **$2.56**; its later approved admission is recorded below.
 The existing experimental contract accepts only four instruction-arm slots on
 one accepted development answer. The new authored-answer contrast needs a
 separate versioned measurement/installation binding, not a relabelled old grant.
@@ -145,10 +158,11 @@ No historical grades or category calculations changed. The current binding insta
 no supplier or paid entry. [Offline verification receipt](data/audit/source_fidelity_offline_v1.json).
 Finite history
 screen: 2,939 original payloads plus 15 latest closed requests, with no matching
-record/answer/question. No real admission, reservation or paid call.
-[Design and exact boundary](docs/BETA_WORKFLOW.md#prospective-source-fidelity-contrast-not-admitted).
+record/answer/question. That offline preparation made no real admission,
+reservation or paid call.
+[Design and exact boundary](docs/BETA_WORKFLOW.md#prospective-source-fidelity-contrast--original-design-and-later-admission).
 
-**Production continuation prepared; explicit approval received:** the [separate installation](benchmark/partner_beta/source_fidelity_live.py)
+**Production continuation closed after explicit approval:** the [separate installation](benchmark/partner_beta/source_fidelity_live.py)
 preserves the offline binding and the same sixteen scientific slots. Four focused
 checks and the fresh real-parent/source/budget read-only check passed;
 [readiness receipt](data/audit/source_fidelity_production_ready_v1.json).
@@ -162,9 +176,33 @@ CC has now relayed the owner's explicit “I approve” for this exact cycle;
 The new approval addresses only that block. The fresh check passed November 12
 at 8:10 a.m. HST: seven closed units/15 inherited requests, $36.05 retained/$13.95
 remaining, no source-fidelity admission or dispatch yet. The fixed 16-request,
-one-hour, $2.56 envelope and every old hold/exclusion remain unchanged. Actual
-HTTP outcomes and authenticated closure are pending; no repeat, resume, refill,
-replacement or successor is authorized.
+one-hour, $2.56 envelope and every old hold/exclusion remain unchanged. Automatic
+review accepted the newly approved activation. The actual ledger subsequently
+confirmed this one unit running with $2.56 reserved. Its registration fixes
+November 12, 8:11:27–9:11:27 a.m. HST; request claims and wire events were still
+zero at the first successful admission read. The unit then closed after seven
+accepted requests with `guard_or_transport_stop`; no underlying exception was
+recorded by that controller. The 240-second request-headroom guard matches the
+observed timing, but its exact triggering error was not recovered.
+
+The sealed final reader failed on the reconstructed archive record's object
+identity. A [separate read-only adapter](benchmark/partner_beta/source_fidelity_closed.py)
+now validates that exact archive view against the authenticated installation and
+reuses the original archive/event/budget/observation checks. It makes no calls or
+ledger writes; the old failure and absent `analysis.json` remain preserved.
+English Gemini is complete at **4/4**, with both contrasts correct and repeat
+agreement. English MiniMax is **3/4**, all three correct, with one repeat missing.
+Both Chinese groups are **0/4**. No clinical validation or new score follows.
+All 154 production source pins, 145 historical files and three delivered ZIPs
+remain byte-identical. The authorized ledger addition preserves every old row
+and the entire old event prefix. No retry, resume, refill or successor is authorized.
+
+**Next offline work:** reduce execution overhead only after bounded profiling
+and preserve exact stop causes in a future unsealed path. One cold saved-data
+replay spent 8.2 seconds in two filesystem inventories and 10.1 seconds decoding
+JSON; these are measured components, not proof of the full run's bottleneck.
+The partner API does not block the offline beta, existing category reports or
+missing-score handling. Keep S36 and historical scores unchanged.
 
 **New calibration finding — score gaps under identical-request repeats:** all
 four original repeat families were examined, preserving languages, judges,

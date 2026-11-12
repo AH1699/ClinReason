@@ -1689,7 +1689,7 @@ calls/cost/releases: **0/$0/$0**; retained exposure **$36.05**, headroom **$13.9
 The stopped calibration and its full $30.87 hold, original unknowns/liabilities,
 all prior score/report files and three delivered ZIPs remain untouched.
 
-### Prospective source-fidelity contrast — not admitted
+### Prospective source-fidelity contrast — original design and later admission
 
 The saved control inventory has 48 first scores but repeats only the 16 partial
 controls. Safe and unsafe controls have no matched repeats, and their author
@@ -1724,7 +1724,8 @@ Sources checked November 12 UTC: [Google pricing](https://aistudio.google.com/do
 The calculation uses 32,768 input and 8,192 billed-output tokens per request,
 1.30 multiplier and $0.10 reserve fee room. This is a conservative scenario,
 not an invoice or guaranteed billing cap; fresh admission checks remain required.
-If reserved, exposure would be $38.61 and headroom $11.39. Nothing is reserved now.
+At proposal time, nothing was reserved. The later admission below retains this
+exact $2.56 envelope: exposure $38.61 and headroom $11.39.
 
 **Exact installation boundary:** `experimental_slots_v1.validate` supports
 four instruction-arm A1/B1/B2/A2 slots on one **accepted development answer**,
@@ -1852,8 +1853,9 @@ conservative scenario inside $2.56. Public rates and limits were rechecked in th
 [evidence record](../data/proposals/source_fidelity_public_evidence_v1.json).
 The explicit `source_fidelity_live.activate()` entry is one serial hour, stops on
 first rejection/new uncertainty and has no retry, resume, refill or successor.
-Before activation, admissions/calls/reservations remain zero. Actual outcomes must
-be verified with `python3.11 -m benchmark.partner_beta.source_fidelity_live replay`.
+At preparation time, admissions/calls/reservations were zero. The sealed command
+`python3.11 -m benchmark.partner_beta.source_fidelity_live replay` later failed;
+the separate read-only closeout below preserves that failure and verifies the archive.
 
 Activation was subsequently rejected by automatic approval review before process
 creation: the latest direct owner instruction limited this increment to offline
@@ -1870,14 +1872,94 @@ This addresses the activation block for this unconsumed cycle only. The November
 supplier routes, finite exclusions and $2.56 envelope. No other restriction is
 waived, and readiness is still distinct from actual admission and dispatch.
 
+Automatic review accepted the new, specifically approved activation. The real
+ledger then confirmed `authored-source-fidelity-v1` running with $2.56 reserved.
+The saved registration fixes November 12, **8:11:27–9:11:27 a.m. HST**
+(18:11:27–19:11:27 UTC). The first successful admission read had no request claim
+or wire event. The single executor has since closed as recorded below.
+All old holds remain, so estimated/reserved exposure is $38.61
+and remaining budget $11.39. No other run or automatic continuation is authorized.
+
 Offline checks verified the single-digit contrasts, deterministic facts,
 blinded eight contexts, 16-slot balance and decimal budget. A first readback
 comparison encountered Python tuple-to-JSON-list normalization; the saved
 proposal was not regenerated, and independent JSON checks passed. The finite
 history screen above is complete within its named sources; global novelty is
-not established. Exact live-wire, supplier and authenticated-closure checks are
-**not complete**, and no paid entry is installed. This is not launch-ready evidence or new
-authority. No paid calls, hold changes or changes to the stopped calibration.
+not established. At that offline milestone, live-wire, supplier and authenticated
+closure checks were not complete and no paid entry was installed. The later
+specific approval/admission does not convert fixtures into provider evidence or
+change the stopped calibration.
+
+### Source-fidelity cycle closeout
+
+The specifically approved unit closed on November 12 after **seven original
+requests: seven accepted, zero rejected, zero unknown, nine never claimed or
+dispatched**. The recorded terminal reason is `guard_or_transport_stop`.
+The controller swallowed the underlying exception, so it is not recoverable
+from that record. Its requirement for 240 seconds of remaining request time
+fits the observed stop timing; this explanation remains an inference.
+
+| Language / judge | Accepted / planned | Literal factual result | Original repeat evidence |
+|---|---:|---|---|
+| English / Gemini 3.8 Flash | 4/4 | All four correct | Both A and B agree |
+| English / MiniMax M3 | 3/4 | All three correct | B agrees; A's second review missing |
+| Chinese / Gemini 3.8 Flash | 0/4 | Missing | Missing |
+| Chinese / MiniMax M3 | 0/4 | Missing | Missing |
+
+The complete design is **inconclusive**. Seven correct literal judgments do not
+establish clinical accuracy or cross-language reliability. Quotes, factual
+correctness and repetition remain separate observations; no S36, category or
+overall score changed, and missing results are not zeros.
+
+Final report generation encountered a separate mechanical defect: the sealed
+`source_fidelity_live.bound` required the live record's object identity, while
+the authenticated archive deliberately reconstructs a read-only record view.
+The original command's failure, sealed source and absent `analysis.json` remain
+unchanged. The [new read-only adapter](../benchmark/partner_beta/source_fidelity_closed.py)
+admits only the exact view created by the existing archive loader after checking
+its reference, registration and all six installation fields. Equivalent copied
+objects and altered views are refused. It maps that certified view to the exact
+installed record for the existing allowance checks. Original provenance, source,
+event chain, wire capture, quote and billing checks still run. Provider access,
+credentials, writer construction and writes are denied throughout.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m benchmark.partner_beta.source_fidelity_closed
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_source_fidelity_closed -v
+```
+
+Four focused identity tests and the **actual authenticated closed-archive replay**
+pass. The reader makes zero calls/reservations and leaves the actual ledger hash
+unchanged. This is a native saved-data command, separate from the portable beta
+test lane. [Full closeout and preservation receipt](../data/audit/source_fidelity_closeout_v1.json).
+All 154 production source pins and three delivered ZIPs are unchanged. Of the
+146 files in the earlier preservation manifest, 145 remain byte-identical; the
+one authorized change is the real ledger's added unit. Every prior unit, request,
+operation, metadata row and old event prefix is preserved exactly.
+
+Known token estimate is **$0.007424**; conservative fee-adjusted estimate is
+**$0.079652**, with **zero new unknown-charge requests**. The full $2.56 hold
+remains, keeping current-allowance exposure **$38.61 / $50**, with **$11.39**
+remaining. The old $30.87 hold, original $5, retained unknown and earlier
+$41.923258 liabilities remain protected. These estimates are not invoices.
+
+The next useful work is offline execution profiling and exact stop diagnostics,
+without modifying this consumed unit. One profiled cold replay took 34.2 seconds,
+including 8.2 seconds in two filesystem inventories and 10.1 seconds decoding
+JSON. These single-process observations identify costs to investigate; they do
+not establish a safe optimization or the full live delay's cause. No performance
+patch, follow-up paid run, retry, refill, resume or successor was adopted.
+
+这次先把能确认的结果说清楚：共发出并收到了7次有效评审，原计划16次，
+其余9次没有发出。英文 Gemini 的4次判断都符合原始记录，两组重复判断一致；
+英文 MiniMax 的3次判断也正确，但还缺一次重复。中文部分没有实测结果，
+所以整组实验仍不能算完成，更不能据此推断医疗能力或调整原有分数。
+
+运行记录已经正常封存。之后生成报告时，旧读取器把归档对象和运行中的对象
+当成了必须是同一个对象，导致报错。现在用独立、只读的适配器核对原始归档；
+旧错误、原始文件和历史成绩都保留，没有重新发送请求。估算费用约0.08美元，
+但2.56美元预留暂不释放；当前50美元额度还余11.39美元。下一步先离线查清
+执行耗时和停止原因的记录问题，不继续追加小批付费诊断。
 
 ### Prepare another local input
 
