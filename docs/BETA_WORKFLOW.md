@@ -1935,6 +1935,11 @@ The previous long chronological test list remains recoverable in Git at
   observed counts, genuine zero/interval/safety flags, unchanged missing reasons,
   pure generic-policy arithmetic parity and both CLI/export languages. The
   frozen preview, policy and historical sources were not edited or re-enrolled.
+- Checkpoint `d96c55e` passes the same 117 tests in a fresh minimal-environment
+  shallow/no-local clone, `/private/tmp/clinreason-coverage-check-f43iloru/repo`
+  (14.173 seconds). The checkout stays clean; native journals/keys are absent.
+  Read-only checks preserve all 78 held-request source pins and the real ledger,
+  delivered ZIP, old example and root guides. New cost/reservations remain $0.
 - Code checkpoint `e1b3047` also passes all 102 tests in a fresh shallow,
   no-local clone at `/private/tmp/clinreason-report-check-jemfpftn/repo`
   (11.218 seconds, Python 3.11.13, minimal environment, no local keys/journals).

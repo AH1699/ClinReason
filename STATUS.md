@@ -31,10 +31,10 @@ observations and proposed ordinal grades separate from canonical scores.
 |---|---|
 | 1. Keep scoring moving | Submission/report views now reuse the agreed per-language/category 90% policy: floors 7/7, 12/13, 13/14. Missing cells stay null; provisional observed-subset means are separate from S99 references and finer grades. Authored contrasts remain design evidence only. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` passes **117 portable tests**, including ten coverage-policy bridge tests and extracted-package use. Unsealed mechanical fixes proceed normally. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` passes **117 portable tests in a clean checkout**, including ten coverage-policy bridge tests and extracted-package use. Unsealed mechanical fixes proceed normally. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Existing item/ceiling/coverage diagnostics plus family inspection; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
-| 6. Safe Git/handoff | Earlier read-only Git investigation is complete. Latest tested code checkpoint `e1b3047` adds local reports and unchanged source dependencies; no pruning, deletion, bulk staging or publication. |
+| 6. Safe Git/handoff | Earlier read-only Git investigation is complete. Latest tested code checkpoint `d96c55e` connects the approved coverage calculation to local reports; no pruning, deletion, bulk staging or publication. |
 
 [Evidence, accepted suggestions and limits](docs/BETA_WORKFLOW.md#accepted-six-step-workflow-and-suggestions) ·
 [Checkpoint and clean-checkout checks](docs/BETA_WORKFLOW.md#checks-completed).
