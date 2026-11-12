@@ -1855,6 +1855,15 @@ first rejection/new uncertainty and has no retry, resume, refill or successor.
 Before activation, admissions/calls/reservations remain zero. Actual outcomes must
 be verified with `python3.11 -m benchmark.partner_beta.source_fidelity_live replay`.
 
+Activation was subsequently rejected by automatic approval review before process
+creation: the latest direct owner instruction limited this increment to offline
+work without paid calls, so the broader budget/delegated continuation was not
+sufficient. [Block and unchanged-ledger verification](../data/audit/source_fidelity_activation_block_v1.json).
+No credential read, admission, request or reservation occurred. The packet remains
+unconsumed, but a direct owner approval for this specific paid cycle is required
+before another activation attempt. Do not use a workaround or indirect route.
+The original offline proof and prepared production source generation remain intact.
+
 Offline checks verified the single-digit contrasts, deterministic facts,
 blinded eight contexts, 16-slot balance and decimal budget. A first readback
 comparison encountered Python tuple-to-JSON-list normalization; the saved
