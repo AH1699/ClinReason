@@ -148,19 +148,22 @@ screen: 2,939 original payloads plus 15 latest closed requests, with no matching
 record/answer/question. No real admission, reservation or paid call.
 [Design and exact boundary](docs/BETA_WORKFLOW.md#prospective-source-fidelity-contrast-not-admitted).
 
-**Production continuation prepared; activation blocked:** the [separate installation](benchmark/partner_beta/source_fidelity_live.py)
+**Production continuation prepared; explicit approval received:** the [separate installation](benchmark/partner_beta/source_fidelity_live.py)
 preserves the offline binding and the same sixteen scientific slots. Four focused
 checks and the fresh real-parent/source/budget read-only check passed;
 [readiness receipt](data/audit/source_fidelity_production_ready_v1.json).
 CC requested one cycle: at most 16 serial requests, one hour and a $2.56 reservation.
 Automatic approval review rejected activation **before process creation**, because
 the latest direct owner instruction specified offline work without paid calls.
-It requires direct approval for this paid cycle; the broader standing budget did
-not override that restriction. [Verified block record](data/audit/source_fidelity_activation_block_v1.json).
-No admission, credential read, dispatch or new reservation occurred. The ledger
-still has seven closed units/15 inherited requests and $36.05 retained/$13.95
-remaining. No workaround or second activation attempt was made. Actual HTTP
-outcomes and authenticated closure remain unproven; no repeat, resume, refill,
+The broader standing budget did not override that restriction;
+the [verified block record](data/audit/source_fidelity_activation_block_v1.json) is preserved.
+CC has now relayed the owner's explicit “I approve” for this exact cycle;
+[approval and fresh-check record](data/audit/source_fidelity_owner_approval_v1.json).
+The new approval addresses only that block. The fresh check passed November 12
+at 8:10 a.m. HST: seven closed units/15 inherited requests, $36.05 retained/$13.95
+remaining, no source-fidelity admission or dispatch yet. The fixed 16-request,
+one-hour, $2.56 envelope and every old hold/exclusion remain unchanged. Actual
+HTTP outcomes and authenticated closure are pending; no repeat, resume, refill,
 replacement or successor is authorized.
 
 **New calibration finding — score gaps under identical-request repeats:** all

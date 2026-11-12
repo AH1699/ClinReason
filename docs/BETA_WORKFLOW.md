@@ -1863,6 +1863,12 @@ No credential read, admission, request or reservation occurred. The packet remai
 unconsumed, but a direct owner approval for this specific paid cycle is required
 before another activation attempt. Do not use a workaround or indirect route.
 The original offline proof and prepared production source generation remain intact.
+The owner subsequently gave the specific approval through the authorized CC
+coordination route; [exact question, reply and fresh check](../data/audit/source_fidelity_owner_approval_v1.json).
+This addresses the activation block for this unconsumed cycle only. The November
+12, 8:10 a.m. HST read-only recheck preserved the same source generation, parent,
+supplier routes, finite exclusions and $2.56 envelope. No other restriction is
+waived, and readiness is still distinct from actual admission and dispatch.
 
 Offline checks verified the single-digit contrasts, deterministic facts,
 blinded eight contexts, 16-slot balance and decimal budget. A first readback
