@@ -15,6 +15,27 @@ from benchmark.partner_beta import criterion_trace as trace
 
 
 class BetaWorkflowTests(unittest.TestCase):
+    def test_calibration_pre_admission_failure_preserves_budget_missingness_and_zero_dispatch(self):
+        value=beta.status();stopped=value['latest_calibration_attempt']
+        self.assertEqual(stopped['outcome'],'activation_stopped_before_admission')
+        self.assertEqual((stopped['admitted_units'],stopped['dispatched_requests'],stopped['not_dispatched']),(0,0,96))
+        self.assertFalse(stopped['native_closed_run_verified'])
+        self.assertEqual(stopped['new_reservation_usd'],'0.000000')
+        self.assertEqual((value['budget']['estimated_reserved_usd'],value['budget']['available_usd']),('5.180000','44.820000'))
+        self.assertEqual(value['historical_scores'],beta.scores.build()['historical'])
+        for lang,label in [('en','stopped before admission'),('zh-Hans','准入前停止')]:
+            with redirect_stdout(io.StringIO()) as output:beta.main(['status','--language',lang])
+            self.assertIn(label,output.getvalue())
+
+    def test_changed_calibration_stop_fails_without_inventing_a_closed_result(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            for name in (beta.CLOSEOUT,beta.CALIBRATION_STOP):
+                path=root/name;path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes((beta.ROOT/name).read_bytes() if name==beta.CLOSEOUT else b'{}')
+            with patch.object(beta,'ROOT',root),self.assertRaisesRegex(ValueError,'Saved source hash mismatch'):
+                beta.status()
+
     def test_text_observations_keep_missing_zero_and_intervals_distinct(self):
         from benchmark.partner_beta import text_observation_report as display
         def row(name,review):

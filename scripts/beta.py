@@ -26,6 +26,8 @@ EXPOSURE_CLOSEOUT='data/audit/exposure_observation_closeout.json'
 EXPOSURE_CLOSEOUT_SHA='fbac6399527989d7a1b195abcbc89a44ad78acde120fcc4871d7b7caa1f6dda4'
 TEXT_CLOSEOUT='data/audit/four_text_reviews_closeout.json'
 TEXT_CLOSEOUT_SHA='38809f9af3f56ca99d96e5349f31ac0881f2fe7a55db6081e222edb97deb7cc1'
+CALIBRATION_STOP='data/audit/fresh_calibration_activation_stop.json'
+CALIBRATION_STOP_SHA='f4e6e5d3dfc60936d59dd6a63d21be4aef662b9aabd0d5d5ec3ea318d0e09bab'
 # Repeatable, portable behavior only. Native transaction/replay and sealed
 # historical acceptance suites are intentionally NOT discovered here.
 PORTABLE_TEST_MODULES = (
@@ -170,6 +172,15 @@ def status():
             'canonical_score':None,'category_scores':None,'clinical_validation':False,
             'included_in_historical_category_means':False,'retry_allowed':False}
         value['links']['text_reviews']=TEXT_CLOSEOUT
+    if (ROOT/CALIBRATION_STOP).exists():
+        stopped=checked(CALIBRATION_STOP,CALIBRATION_STOP_SHA)
+        if not stopped['read_only_audit_verified'] or stopped['native_closed_run_verified'] or stopped['dispatched_requests']!=0:
+            raise ValueError('Calibration stop is not the preserved pre-admission failure')
+        value['latest_calibration_attempt']={k:stopped[k] for k in (
+            'outcome','planned_requests','admitted_units','dispatched_requests','not_dispatched',
+            'complete_answers','planned_answers','determinate_reviews','planned_reviews',
+            'native_closed_run_verified','new_provider_cost_estimate_usd','new_reservation_usd','next_step')}
+        value['links']['calibration_stop']=CALIBRATION_STOP
     return value
 
 
@@ -449,6 +460,11 @@ def main(argv=None):
                    '用 observations 查看独立观察；不计入分类或总体成绩。' if args.language=='zh-Hans' else
                    f"\nFour text reviews: {e['accepted']}/{e['planned']} accepted, {e['rejected']} rejected, {e['unknown']} unknown, "
                    f"{e['not_dispatched']} not dispatched. Use observations; these do not enter category or overall scores.")
+        if value.get('latest_calibration_attempt'):
+            text+= ('\n固定校准尝试在准入前停止：0/96发送，新增预留0；旧预算不变。'
+                    '实际阻塞是执行器的交易对象绑定；没有模型结果、不重试。' if args.language=='zh-Hans' else
+                    '\nFixed calibration activation stopped before admission: 0/96 sent, $0 new reserve; old budget unchanged. '
+                    'Blocker: writer-store transaction binding. No model outcomes or retry.')
     print(json.dumps(value,ensure_ascii=False,indent=2) if args.json else text)
     if args.command=='check' and not value['success']:raise SystemExit(1)
     return value

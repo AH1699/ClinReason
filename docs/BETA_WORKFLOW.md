@@ -766,10 +766,12 @@ integration; the local interpreter itself still cannot send or authenticate call
 
 #### Native integration and conservative admission
 
-The fixed adapter reuses the existing owned coordinator, atomic reservation,
+Preparation checkpoint `312e9c9` added an adapter reusing the existing owned coordinator, atomic reservation,
 single-use send token, HTTPS sender and closed-archive replay. It adds no ledger
 or alternative execution framework. CC requested this increment be **offline
-only**; no provider, account-preflight or credential request was made.
+only**; no provider, account-preflight or credential request was made in that
+preparation increment. The subsequent activation failure is recorded below;
+these preparation checks do not establish current launch readiness.
 
 ```sh
 python3.11 -m scripts.beta calibration-ready
@@ -777,9 +779,10 @@ python3.11 -m scripts.beta calibration-ready --language zh-Hans
 python3.11 -m scripts.beta calibration-ready --json
 ```
 
-These commands require the native checkout and retained journals. They check
+These preparation commands require the native checkout and retained journals. They check
 current source/parent hashes, original identities, prices and admission arithmetic
-without admitting a unit or reading keys. The portable ZIP cannot infer native
+without admitting a unit or reading keys. They now refuse the preserved attempt's
+existing origin; do not rerun them as a way to reactivate it. The portable ZIP cannot infer native
 readiness. [Saved readiness](../data/audit/fresh_calibration_native_readiness.json)
 is a timestamped check, not durable permission or a future balance. The next
 actual activation would repeat checks and reserve atomically.
@@ -853,7 +856,8 @@ successor; all 13 inherited requests and old holds stayed unchanged. Fixture
 text is not model evidence. No consumed historical acceptance suite was rerun.
 
 The separate `scripts.calibration_runtime` entry defaults to `check`; only its
-explicit `activate` command can start the fixed cycle. **It was not invoked.**
+explicit `activate` command can start the fixed cycle. **It was not invoked in
+the preparation increment; the later single invocation failed below.**
 After a known closed execution, `python3.11 -m scripts.beta calibration-replay`
 provides authenticated-origin JSON or English/Chinese readout. It verifies the
 existing archive before interpreting observations, keeps planned/missing counts
@@ -861,10 +865,9 @@ and budget visible, and never resumes a writer. Missing closure is not proof of
 failure. Proposed levels remain separate from S36, overall/category scores and
 clinical validation. No existing report or delivered ZIP was overwritten.
 
-**Smallest remaining action:** activate this single fixed cycle in a subsequent
-increment under the existing authority, while its parent and price checks pass.
-No offline engineering blocker was found. Actual **32 answers / 64 reviews**
-remain absent, and independent clinical/bilingual adjudication is still pending.
+At that checkpoint, activation was the proposed next action. It has now been
+attempted once and is blocked as described below. Actual **32 answers / 64
+reviews** remain absent, and independent clinical/bilingual adjudication is pending.
 
 中文：这个小校准单元已经接上现有执行器，不再另建预算账本。只读命令
 calibration-ready 会核对原始历史、保留预留及当前价格；本次没有读取密钥、
@@ -873,8 +876,66 @@ calibration-ready 会核对原始历史、保留预留及当前价格；本次�
 不是账单保证，旧未知费用不会被清掉。运行最多一小时，可能因时间、格式、
 大回答或重复请求而提前结束；缺失保留为空，不续跑、不补发。148项便携
 测试、7项编解码／命令测试和3项原生测试通过，临时账本上的测试文本不算
-模型证据。下一步只剩在后续工作中启动这一个固定周期；无需合作方API。
+模型证据。准备完成时建议启动一个固定周期；随后实际尝试的失败见下文。
 旧成绩、分类均分、缺分和已暴露材料的限制全部不变。
+
+#### Actual activation: stopped before admission
+
+CC subsequently relayed the owner's standing authority to activate this fixed
+cycle once: at most 96 requests, one hour and a $30.87 outer reservation. All
+127 source pins and the native parent matched; the current published Google/
+MiniMax rates were rechecked and unchanged. No budget or source limit was widened.
+
+The single activation registered at **November 12, 2026, 12:25:46 a.m. HST**
+(`2026-11-12T10:25:46.672742Z`) and exited with `ValueError` before admission:
+`Calibration admission/send requires the existing owned transaction`.
+
+`calibration_native.guard` checks the preparation `JoinedStore` instance's
+transaction flag. The real `shared_operator._execute` constructs a separate
+`JoinedStore` for its write transaction, leaving that preparation flag false.
+The guard therefore rejected the real transaction. The copied-ledger test used
+the preparation store directly and missed this production construction path.
+This is an implementation/test gap, not a Google/MiniMax rejection, insufficient
+funds, partner endpoint failure or disagreement about clinical meaning.
+
+[Read-only stop audit](../data/audit/fresh_calibration_activation_stop.json):
+
+- **0 admitted units, 0/96 dispatched requests; all 96 never dispatched.**
+  No candidate answers (0/32), reviews (0/64) or finer grades were produced.
+- The exchange journal is empty, no new unit/request/operation committed, and
+  no credential read or HTTPS request was reached. The writer exited with code 1.
+- The live ledger SHA256 remains `82b8f3b7…b19a9`, exactly its pre-attempt value;
+  all 13 inherited requests, old holds, source pins and historical report bytes
+  are preserved. New model-call spending estimate and reservation are both zero;
+  no new delivery/charge uncertainty was introduced. This is not an invoice audit.
+- The proposed **$30.87 was never reserved**. Current additional exposure is
+  still **$5.18**, available **$44.82**. All old unresolved amounts stay held.
+- The failed registration, interruption marker and empty exchange journal remain
+  in `data/fixtures/shared_operator_v1/fresh-interpretation-calibration-v1`, with
+  its original registration under `data/provenance/shared_operator_v1`. There is
+  no closed-run archive; this audit does not fabricate one or call replay on it.
+
+**Current blocker / next action:** fix the actual writer-store binding offline
+and exercise the genuine operator construction path before considering any
+activation plan. Keep the failed attempt and its source generation untouched.
+No retry, refill, resume, replacement or successor was performed. Known never-
+dispatched calls are not automatically permission to rerun the registered unit.
+The unchanged scoring packet remains a prospective proposal; missing outputs
+stay missing, and category/overall/historical scores are not altered.
+
+`python3.11 -m scripts.beta` now displays the saved pre-admission failure in
+English/Chinese and JSON, separately from the last verified budget snapshot and
+the earlier unknown-charge observation. An absent optional stop artifact does
+not imply success; a modified artifact fails its hash check. Current test and
+checkpoint results for this reporting change are recorded in STATUS.md.
+
+中文：实际启动暴露了准备测试没有覆盖的问题。准备阶段和执行阶段使用了
+不同的账本对象，守卫却检查前者的“交易已开启”标记，所以在预算准入前
+报错。没有读取密钥，也没有向 Google 或 MiniMax 发送请求；96次全部未发送。
+这不是供应商拒绝或余额不足。账本哈希完全未变，原有13条请求和全部旧预留
+保留；新预留与新费用都是0，预算仍为5.18／44.82美元。失败登记、空发送日志
+和中断记录不删不改，不把它伪装成正常结项。下一步是离线修正并验证真实
+执行器的交易绑定，不重试这个已登记单元，不改评分或补缺失结果。
 
 中文：这次已经落到两道新合成题和可执行的离线检查程序，不再停在“以后再
 研究”的描述。先看回答有没有正确理解，再看是否把病例里的依据讲清楚、

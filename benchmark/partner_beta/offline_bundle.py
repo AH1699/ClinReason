@@ -61,6 +61,7 @@ MATERIAL = (
     'data/audit/accepted_review_v1_closeout.json', 'data/audit/canonical_medsafe025_closeout.json',
     'data/audit/exposure_observation_closeout.json',
     'data/audit/four_text_reviews_closeout.json',
+    'data/audit/fresh_calibration_activation_stop.json',
     'data/audit/partner_beta_calibration_baseline_v1.json',
     'data/proposals/fresh_interpretation_calibration.json',
     submission.SCOPE, submission.CONTRACT,
