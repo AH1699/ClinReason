@@ -28,6 +28,8 @@ TEXT_CLOSEOUT='data/audit/four_text_reviews_closeout.json'
 TEXT_CLOSEOUT_SHA='38809f9af3f56ca99d96e5349f31ac0881f2fe7a55db6081e222edb97deb7cc1'
 CALIBRATION_STOP='data/audit/fresh_calibration_activation_stop.json'
 CALIBRATION_STOP_SHA='f4e6e5d3dfc60936d59dd6a63d21be4aef662b9aabd0d5d5ec3ea318d0e09bab'
+CALIBRATION_CLOSEOUT='data/audit/calibration_corrected_closeout.json'
+CALIBRATION_CLOSEOUT_SHA='17c3f958403cbcdd9996420c03a71888966584c144fcb7065554f41755fa257e'
 # Repeatable, portable behavior only. Native transaction/replay and sealed
 # historical acceptance suites are intentionally NOT discovered here.
 PORTABLE_TEST_MODULES = (
@@ -138,6 +140,11 @@ def status():
         if not text_reviews['closed_verified'] or text_reviews['execution']['planned']!=4:
             raise ValueError('Text reviews are not the verified bounded four-review closure')
         financial=text_reviews;budget=text_reviews['allowance']
+    calibration=checked(CALIBRATION_CLOSEOUT,CALIBRATION_CLOSEOUT_SHA) if (ROOT/CALIBRATION_CLOSEOUT).exists() else None
+    if calibration:
+        if not calibration['closed_verified'] or not calibration['independent_read_only_replay']:
+            raise ValueError('Calibration closeout lacks independent closed verification')
+        financial=calibration;budget=calibration['allowance']
     ledger=ROOT/'work/partner-beta-project-ledger-v3/aggregate.sqlite'
     matches=ledger.is_file() and hashlib.sha256(ledger.read_bytes()).hexdigest()==financial['actual_ledger_sha256_before_and_after']
     value={'offline_beta':True,'partner_api_required':False,'partner_live_integration_performed':False,
@@ -181,6 +188,11 @@ def status():
             'complete_answers','planned_answers','determinate_reviews','planned_reviews',
             'native_closed_run_verified','new_provider_cost_estimate_usd','new_reservation_usd','next_step')}
         value['links']['calibration_stop']=CALIBRATION_STOP
+    if calibration:
+        value['latest_calibration_run']={k:calibration[k] for k in (
+            'run_id','execution','diagnosis','evidence_exit','cost','canonical_score','category_scores',
+            'overall_score','clinical_validation','historical_scores_changed','missing_is_zero','next_step')}
+        value['links']['calibration_closeout']=CALIBRATION_CLOSEOUT
     return value
 
 
@@ -351,7 +363,11 @@ def main(argv=None):
         try:
             from benchmark.partner_beta import calibration_native
             from scripts.calibration_runtime import render
-            value=calibration_native.check() if args.command=='calibration-ready' else calibration_native.replay()
+            if args.command=='calibration-replay' and (ROOT/CALIBRATION_CLOSEOUT).exists():
+                from benchmark.partner_beta import calibration_closed
+                value=calibration_closed.replay()
+            else:
+                value=calibration_native.check() if args.command=='calibration-ready' else calibration_native.replay()
             text=render(value,args.language)
         except ImportError:parser.error('This read-only command requires the native checkout and saved ledgers; portable packages cannot infer readiness or run state.')
         except (OSError,ValueError) as exc:parser.error(str(exc))
@@ -461,10 +477,20 @@ def main(argv=None):
                    f"\nFour text reviews: {e['accepted']}/{e['planned']} accepted, {e['rejected']} rejected, {e['unknown']} unknown, "
                    f"{e['not_dispatched']} not dispatched. Use observations; these do not enter category or overall scores.")
         if value.get('latest_calibration_attempt'):
-            text+= ('\n固定校准尝试在准入前停止：0/96发送，新增预留0；旧预算不变。'
+            text+= ('\n原固定校准尝试在准入前停止：0/96发送，当时新增预留0。'
                     '该次失败原因是执行器的交易对象绑定；没有模型结果、不重试。' if args.language=='zh-Hans' else
-                    '\nFixed calibration activation stopped before admission: 0/96 sent, $0 new reserve; old budget unchanged. '
+                    '\nOriginal fixed calibration activation stopped before admission: 0/96 sent, $0 reserve added at that time. '
                     'Failure cause: writer-store transaction binding. No model outcomes or retry.')
+        if value.get('latest_calibration_run'):
+            result=value['latest_calibration_run'];e=result['execution']
+            text+= ('\n修正后的固定单元已关闭并独立回放：发送2/96次，接收1份回答、拒收1份评审，94项未发送。'
+                    '可用回答1/32、可用评审0/64；缺失不计零分，也不并入总体或类别成绩。'
+                    '评审返回HTTP 200，但用Markdown代码块包装JSON，未通过原有裸JSON合同；未修复或重新打分。'
+                    '本单元按token估计$0.009766，含费用余量$0.032696；$30.87整笔预留仍保留。' if args.language=='zh-Hans' else
+                    '\nCorrected fixed unit closed and independently replayed: 2/96 sent, 1 answer accepted, 1 review rejected, 94 not dispatched. '
+                    'Usable answers 1/32; usable reviews 0/64. Missing is not zero; no overall/category score is added. '
+                    'The review returned HTTP 200 but wrapped JSON in a Markdown code fence, violating the bare-JSON contract; no repair or regrading. '
+                    'Unit token estimate $0.009766; conservative usage estimate $0.032696; full $30.87 envelope retained.')
     print(json.dumps(value,ensure_ascii=False,indent=2) if args.json else text)
     if args.command=='check' and not value['success']:raise SystemExit(1)
     return value

@@ -937,6 +937,68 @@ checkpoint results for this reporting change are recorded in STATUS.md.
 和中断记录不删不改，不把它伪装成正常结项。下一步是离线修正并验证真实
 执行器的交易绑定，不重试这个已登记单元，不改评分或补缺失结果。
 
+#### Corrected-cycle closeout and read-only replay
+
+The authorized correction is now closed. The same fixed packet sent **2/96**
+requests: one accepted Google candidate answer and one rejected Google review;
+94 jobs were never dispatched and MiniMax was not reached. Both responses were
+HTTP 200. The review's visible response used a Markdown code fence, so the
+unchanged bare-JSON decoder rejected it. No fence was removed and no review was
+regraded; its remaining evidence/semantic validity is unestablished.
+
+The result is **1/32 answers, 0/64 usable reviews, 0/8 complete primary pairs**:
+`inconclusive_coverage_or_semantics`. It supplies no category/overall score or
+clinical validation. Missing stays unavailable. Historical S36 scores, category
+means and missing records remain unchanged.
+[Verified closeout](../data/audit/calibration_corrected_closeout.json).
+
+Token estimate is **$0.009766**, conservative usage estimate **$0.032696**.
+The full **$30.87 outer hold** remains: **$36.05 exposure / $13.95 available** of
+the refreshed $50, with children not added twice. No new charge-unknown attempt;
+all older holds and 13 inherited requests remain intact. These are estimates,
+not invoices. Nothing resumed or refilled this closed scientific cycle.
+
+The in-process archive analysis passed. A separate cold replay then failed
+because the older installer tried to read the newer unit through an incomplete
+catalogue. [Original failure](../data/audit/calibration_cold_replay_failure.json)
+is preserved, and no frozen source was edited. `calibration_closed` now assembles
+the exact original complete catalogue before the existing archive verifier runs.
+The entry is specific to the pinned closed archive, uses consumed/denied handles,
+and disables writer construction, credentials and network. It is not a live
+installer. Replay equals the original saved analysis, including its rejection.
+
+```sh
+# Native checkout only: independent read-only archive verification.
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m scripts.beta calibration-replay
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m scripts.beta calibration-replay --language zh-Hans
+# Explicit native behavior lane, separate from the portable check command.
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_calibration_closed -v
+```
+
+The two native archive tests passed in **20.098 seconds**; the corrected-entry
+admission tests passed in **86.048 seconds**. Portable beta now passes **152 tests**
+in 22.738 seconds and includes a hash-checked closed summary with the new budget,
+without requiring the native ledger or importing a live adapter. A changed
+closeout cannot silently fall back to an older budget. Earlier delivered ZIPs
+remain unchanged; a future bundle includes the new summary, not runtime/raw data.
+
+Next offline work concerns prospective bare-JSON delivery and repeated local
+verification overhead (several minutes before each send). Preserve all guards
+and the rejected record. There is no automatic resend, remaining-job dispatch,
+scientific successor, scorer/category change or exposed-material reclassification.
+Partner API access does not block this work.
+
+中文：这次真正发送了两项，随后按原规则停止。回答接收，评审因Markdown包装
+无法按裸JSON解析而拒收；不能把HTTP成功误写成评审成功，也不能删掉包装后补
+成绩。缺少31份回答、全部64份可用评审，固定判读只能是证据不足。原有类别分、
+总分和缺分不变。实际token估计约0.009766美元，加入费用余量约0.032696美元；
+整笔预留未释放，现占用36.05、可用13.95美元，旧未知项仍保留。
+
+首次独立冷回放遇到旧目录先读取新账本的程序问题。现用专门的只读入口先
+组装完整原目录，再走原有归档验证；写入器、密钥和网络都禁用，输出与当时
+保存的分析完全一致。故障记录与旧源文件原样保留。这是报告入口修正，不是
+修复评审或重新计分。后续只离线检查交付格式及重复验证开销，不自动续跑。
+
 #### Offline correction of the actual writer binding
 
 This section preserves the offline correction milestone. The subsequent
@@ -1012,7 +1074,7 @@ credential reader and supplier callbacks have zero invocations. No provider
 responses or authenticated closed report are manufactured by these tests.
 [Verification record](../data/audit/calibration_transaction_correction.json).
 
-**Exact remaining boundary:** the observed defect is corrected offline, but
+**Boundary at that preserved offline milestone:** the observed defect was corrected offline, but
 the original attempt is still registered and non-resumable. The correction
 does not alter its source generation or install a live replacement. A later
 recovery decision must specifically address the existing no-retry/replacement

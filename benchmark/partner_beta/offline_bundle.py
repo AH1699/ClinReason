@@ -62,6 +62,7 @@ MATERIAL = (
     'data/audit/exposure_observation_closeout.json',
     'data/audit/four_text_reviews_closeout.json',
     'data/audit/fresh_calibration_activation_stop.json',
+    'data/audit/calibration_corrected_closeout.json',
     'data/audit/partner_beta_calibration_baseline_v1.json',
     'data/proposals/fresh_interpretation_calibration.json',
     submission.SCOPE, submission.CONTRACT,

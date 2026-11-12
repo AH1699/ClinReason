@@ -4,16 +4,15 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 12, 2026 (UTC).
 
-**Current state:** CC has authorized one corrected activation of the same fixed
-calibration packet under the owner's standing $50 authority. The wrapper passed
-both native copy tests and the read-only eligibility check before admission.
-The old attempt remains **0/96 sent**,
-with its failed registration and execution sources preserved. No corrected
-admission or dispatch has occurred; exposure remains **$5.18**, available
-**$44.82**. [Correction authority](data/audit/calibration_corrected_activation_authority.json) ·
-[Stop audit](data/audit/fresh_calibration_activation_stop.json) ·
-[Offline correction](data/audit/calibration_transaction_correction.json) ·
-[Corrected-entry readiness](data/audit/calibration_corrected_readiness.json).
+**Current state:** the corrected fixed calibration cycle is **closed and independently
+replayed**: 2/96 requests sent, one answer accepted, one review rejected, 94 never
+sent. Usable evidence is **1/32 answers, 0/64 reviews**; the result is inconclusive.
+The review returned HTTP 200 but wrapped its JSON in a Markdown code fence,
+which the frozen bare-JSON contract rejected. It was not repaired or regraded.
+Current estimated/reserved exposure is **$36.05**, with **$13.95** available of
+the refreshed $50. [Verified closeout](data/audit/calibration_corrected_closeout.json) ·
+[Original failed attempt](data/audit/fresh_calibration_activation_stop.json) ·
+[Workflow and replay](docs/BETA_WORKFLOW.md#corrected-cycle-closeout-and-read-only-replay).
 
 ## Use the beta
 
@@ -27,6 +26,7 @@ python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta observations
 python3.11 -m scripts.beta calibration
 python3.11 -m scripts.beta calibration-template --json
+python3.11 -m scripts.beta calibration-replay  # Native checkout only; read-only
 python3.11 -m scripts.beta report
 python3.11 -m scripts.beta report --model MiniMax-M3 --language zh-Hans
 ```
@@ -49,7 +49,7 @@ Compare two local files in the current checkout with
 |---|---|
 | 1. Keep scoring moving | Submission/report views now reuse the agreed per-language/category 90% policy: floors 7/7, 12/13, 13/14. Missing cells stay null; provisional observed-subset means are separate from S99 references and finer grades. Authored contrasts remain design evidence only. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **150 portable tests**; earlier milestones stay preserved. New status tests distinguish a pre-admission failure from a closed model result and reject a modified audit. Saved scoring and submission behavior remain covered. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **152 portable tests**; earlier milestones stay preserved. New status tests distinguish a pre-admission failure from a closed model result and reject a modified audit. Saved scoring and submission behavior remain covered. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Five model profiles now connect all 60 saved category means, overall eligibility, criterion evidence, missingness and matched-case comparisons; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
 | 6. Safe Git/handoff | Completed four-review checkpoint `0849926` remains preserved. New model-report delivery keeps both earlier ZIPs unchanged. No pruning, deletion, bulk staging or publication. |
@@ -72,7 +72,8 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
 - Four-review unit is **closed and independently replayed: 4/4 accepted**;
   no rejection, unknown or unsent review. Token estimate **$0.022975**; with
   conservative fee room **$0.069869**. The full **$0.72** envelope stays held:
-  **$5.18 estimated/reserved; $44.82 remaining of $50**. The $0.229119 child
+  **$5.18 inherited estimated/reserved**. The closed calibration retains a $30.87
+  outer hold: **$36.05 current exposure; $13.95 remaining of $50**. The $0.229119 child
   stays inside its $0.23 outer hold. Prior $41.923258 liabilities, original $5
   and UNKNOWN A1 remain protected. This is not an invoice or fresh admission;
   use the status command to check the saved snapshot/local-ledger match.
@@ -112,116 +113,68 @@ report data field, historical score, category mean and missing record is unchang
   clinical cases. The Chinese TRIAGE-019 unsafe control is 25 under Gemini and
   60 under MiniMax, so absolute calibration remains unsettled.
 
-**Decision:** retain S36 for engineering beta; calibration is still provisional.
-The [fresh-material packet](data/proposals/fresh_interpretation_calibration.json)
-and offline interpreter remain intact. Its native integration passed the
-preparation checks but **failed actual activation before admission**.
-They measure correct interpretation,
-case-linked explanation and an appropriate next step. Responding to a voiced
-misconception is a separate observation, without extra credit or penalty;
-omission is distinct from an affirmative false claim. The proposed 0–4 ordinal
-levels never enter historical, category or overall scores.
+**Decision:** retain S36 for engineering beta. The finer calibration remains
+inconclusive; no target-mean fitting, regrading or added category/overall score.
 
-- Two new synthetic testing scenarios, EN/ZH, neutral/misconception conditions,
-  two candidate configurations and two judges: **16 dialogues, 32 answer stages,
-  64 reviews; one future cycle, at most 96 requests**. No cases were registered
-  in the production bank; no old answer/call is reused or replaced.
-- **Preserved preparation:** fixed stage/quote contracts, original-history
-  checks and proposed native integration. The finite scan
-  joined 2,939 original payloads, with no match to eight normalized fact blocks;
-  opaque/consumed exclusions remain blocked. This is not global semantic novelty.
-  The evidence basis is CDC guidance; clinical/bilingual signoff is pending.
-- **Still missing:** actual **32/32 answers and 64/64 reviews**. Authored unit-test
-  fixtures establish mechanics only. No measured finer discrimination or clinical
-  validation is claimed; a complete cycle can also yield no added resolution.
-- **Actual attempt:** registered at November 12, **12:25 a.m. HST**, then exited
-  at admission. All **96 requests were never dispatched**: 0/32 answers and
-  0/64 reviews. The exchange journal is empty, no unit/claim was committed, and
-  no credentials or provider requests were reached. This is an audited failed
-  activation, not a verified closed scoring run or unknown delivery.
-- **Budget:** the proposed **$30.87** was never reserved. Exposure remains
-  **$5.18**, available **$44.82**; all old holds remain. The earlier
-  [readiness receipt](data/audit/fresh_calibration_native_readiness.json) is
-  historical preparation evidence, not current permission to retry.
-- **Offline correction complete:** a narrow context binds the actual operator-
-  created writer only while its original SQLite transaction is open. Two focused
-  regressions reproduce the old failure and verify the correction through the
-  public run/real writer construction, with all four guarded phases and 11
-  rejection conditions. No source copy, scientific design or scorer was changed.
-- **Remaining activation boundary:** no live entry uses the correction. The old
-  registered unit remains non-resumable. Any later recovery must explicitly
-  address the no-retry/replacement boundary, preserve that attempt, bind the new
-  correction and repeat source/history/price/atomic admission checks under the
-  standing authority. A new file/hash is not eligibility; no fine-grade outcome
-  or automatic successor is produced by this offline increment.
+### Corrected fixed cycle: closed
 
-[Concrete commands and finite exits](docs/BETA_WORKFLOW.md#fresh-material-calibration-packet-offline-only).
+- CC authorized one mechanical correction for the proven never-sent attempt,
+  preserving the same 96 job identities, prompts, settings and scientific design.
+  The old failed registration and all frozen execution sources remain unchanged.
+- The corrected unit stopped after the first review rejection: **2/96 sent**,
+  **1 accepted, 1 rejected, 0 unknown, 94 not dispatched**. Google handled both
+  calls; MiniMax was not reached. Both responses returned HTTP 200.
+- Bare-JSON decoding rejected the judge's Markdown fence. The review's other
+  evidence requirements and semantic validity are **not established**; the first
+  syntax failure does not prove that removing the fence would make it valid.
+- **1/32 answers and 0/64 usable reviews**, with 0/8 complete primary pairs.
+  Missing values remain unavailable, never zero. The finite exit is
+  `inconclusive_coverage_or_semantics`; this establishes no finer discrimination
+  or clinical validation. No retry, resume, refill or successor was started.
+- Token estimate **$0.009766**; conservative usage estimate **$0.032696**.
+  The full **$30.87** outer envelope remains held, without double-counting its
+  children: **$36.05 estimated/reserved, $13.95 available**. No new unknown-charge
+  attempt occurred. All inherited holds remain; these are estimates, not invoices.
+- All **13 inherited requests, 6 inherited units, 70 operations and the event
+  prefix** remain identical. The current ledger matches the closed archive.
+  Existing historical/category scores and missing-score records were not altered.
 
-No real input files in the local submission-preview format were found in the
-reviewed non-fixture data/report/work directories. No compatible submissions
-were manufactured, no historical cohort was merged, and the new comparison CLI
-was not presented as measured provider performance. Actual supplied files can
-use that completed path when available. The broad 16-family study and local
-34-family policy remain separate; earlier overall-score eligibility is unchanged.
+### Verification and remaining work
 
-**Preserved offline milestone; one corrected activation now authorized.** Before
-correction, 137 source/attempt files were archived and each member verified;
-all original paths remain byte-identical. The ledger, 13 inherited requests and
-127 original execution pins are unchanged. Do not rerun the original `activate`, the consumed
-preparation acceptance tests, or treat the absent closure as an uncertain model
-call. Partner access is not involved; the four-review ambiguity remains deferred.
+The original corrected entry's cold replay exposed a separate catalogue-ordering
+bug after closure. Its [failure record](data/audit/calibration_cold_replay_failure.json)
+and frozen sources are preserved. The new read-only reader assembles the full
+original catalogue before invoking the **unchanged authenticated archive verifier**.
+It exactly reproduces the run's saved analysis and disables writer construction,
+credentials and network. `python3.11 -m scripts.beta calibration-replay` now uses
+that reader in the native checkout. Portable status uses the hash-checked closeout
+and explicitly says whether a matching local ledger is available.
 
-The later CC instruction supersedes the earlier increment's offline-only and
-no-replacement boundary **only for the proven never-sent mechanical correction**.
-The separate `calibration_recovery` entry binds the tested writer correction and
-its source evidence. It preserves all 96 substantive job identities, prompts,
-settings and the scientific packet; changing an attempt name creates no resend
-eligibility. One cycle remains bounded by 96 calls, one hour and a **$30.87 outer
-reservation**; if admitted, exposure becomes **$36.05**, with **$13.95** available.
-Source/history/price and atomic budget checks must pass first. No consumed or
-uncertain resend, automatic resume, refill or scientific successor is authorized.
-This paragraph is preparation status, not evidence of admission or model results.
-The two corrected-entry tests pass in 86.048 seconds, including the real
-`activate`/operator construction/atomic admission path on a complete temporary
-parent copy. The live-ledger check passes with 16 initial payloads checked and
-the original failure artifacts unchanged. Network and credential callbacks
-remain unused in preparation.
+- Corrected-entry native tests: **2 passed**, 86.048 seconds, on a complete
+  temporary parent copy. Read-only readiness checked 16 initial payloads.
+- Closed-archive native tests: **2 passed**, 20.098 seconds, including rejection
+  of a changed closure and preservation of the original source/ledger records.
+- Maintained portable behavior lane: **152 passed**, 22.738 seconds; no skips,
+  provider calls or native/sealed acceptance records in this lane. Native Chinese
+  replay also passed. No delivered ZIP was overwritten or published.
 
-**Preparation evidence:** 148 portable tests, plus 7 codec/command and 3 native
-tests passed before activation. These did not establish actual launch readiness.
-Native transactions used a complete temporary ledger copy with network/keys
-disabled; duplicate consumption and a new unknown stopped as required. The real
-ledger and all historical/report fields remain unchanged. No scores were regraded
-or missing scores filled, and no calls or reserves were added: **$5.18
-estimated/reserved; $44.82 remaining**. Prior holds and consumed/unknown identities
-remain protected. Tests do not establish clinical calibration or live availability.
+The actual blockers to this calibration result are the rejected review and
+incomplete coverage. The run also showed several minutes of local checks before
+each send, which limits useful throughput. Next work is **offline**: assess a
+prospective bare-JSON delivery contract and profile repeated verification work,
+without relaxing evidence, budget or no-resend checks. No repair of the saved
+review, alteration of scoring/category policy, dispatch of the 94 unsent jobs,
+or new scientific cycle follows automatically. Partner API access is unrelated.
 
-The subsequent stop-report change passes **150 portable tests** (20.006 seconds,
-no failures/errors/skips). It makes the failure visible in bilingual status and
-JSON; it does not fix or reactivate the frozen execution adapter. No delivered
-ZIP was rebuilt, and no historical score or runtime source was changed.
+中文：本次修正后的单元已结项，并完成独立回放。只发送2/96次：一份回答接收，
+一份评审拒收，其余94项未发送，MiniMax尚未轮到。两次HTTP均为200；评审把JSON
+放进Markdown代码块，未通过既定裸JSON合同。没有删掉包装重判，也不能断言
+内部引用或语义原本正确。可用回答1/32、可用评审0/64，结论是证据不足，不是
+模型得零分，更不计入旧总体或类别成绩。
 
-The separate writer-binding regression passes **2 tests** (241.153 seconds):
-genuine operator construction on complete copied stores, no credentials/network,
-original failure reproduction, corrected admission/claim/both send phases, and
-rejection of outside transactions, changed stores, duplicates, insufficient
-headroom, changed parent and new unknowns. These are mechanical checks, not a
-paid run, model evidence or authority to resume the failed attempt.
-The maintained **150 portable tests also pass** after this correction/reporting
-increment (19.995 seconds); no native acceptance or paid execution is implied.
-
-中文：本轮整理的是真实保存结果，不是再演示一组模拟提交。英语用药安全在
-完整覆盖下有两位评审同向的分差；中文对应MiniMax组缺一份，范围跨零。
-REASON-022全员满分，REASON-028却有区分，REASON-030又显示评审解释会影响
-分辨率。控制回答16组顺序全对，也不能证明绝对刻度或临床校准已经完成。
-保留S36用于工程beta，剩余缺口是优秀回答之间的细微质量差异。本轮已把
-下一项做成可检查的离线材料：两例新合成场景、两轮问题、独立观察项、空白
-输入模板以及固定的结束条件。程序可以核对原文引用和上下文，不能替代
-真实回答或临床判断。未来单周期最多96次请求，本次一次也没发；下一步
-已完成这次执行器问题的离线修正：守卫现在只能绑定实际运行器创建的账本，
-且必须处于该账本自己的 SQLite 交易中。两项回归测试走真实启动构造路径，
-先复现原错误，再验证四个交易阶段和11类拒绝条件；只写临时副本，不访问
-密钥或供应商。修改前已保存并验证137个原始文件，旧代码和失败记录原地不动。
-96次仍全部未发送，30.87美元没有预留；预算仍为5.18／44.82美元。修正没有
-安装新的实盘入口，也不自动允许重试、替换或续跑；后续恢复必须单独处理
-原有禁止边界并重新核对准入条件，不依赖合作方API。
+按实际token估计0.009766美元，加入费用余量为0.032696美元；整笔30.87美元预留
+仍保留，额外50美元预算现占用36.05、剩余13.95美元。没有新增未知费用，原有
+未知项与旧预留均保留。旧启动失败和后续冷回放故障都有原始记录；只新增了
+无法写账本、读密钥或联网的回放入口，旧代码与真实响应不改。152项便携测试、
+两项原生归档测试均通过。下一步离线检查JSON交付方式与重复验证开销，不补发
+这94项，不调旧分，不因缺少合作方API停止其他beta工作。

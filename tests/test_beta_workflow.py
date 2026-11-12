@@ -16,7 +16,13 @@ from benchmark.partner_beta import criterion_trace as trace
 
 class BetaWorkflowTests(unittest.TestCase):
     def test_calibration_pre_admission_failure_preserves_budget_missingness_and_zero_dispatch(self):
-        value=beta.status();stopped=value['latest_calibration_attempt']
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            for name in (beta.CLOSEOUT,beta.CANONICAL_CLOSEOUT,beta.EXPOSURE_CLOSEOUT,beta.TEXT_CLOSEOUT,beta.CALIBRATION_STOP):
+                path=root/name;path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes((beta.ROOT/name).read_bytes())
+            with patch.object(beta,'ROOT',root):value=beta.status()
+        stopped=value['latest_calibration_attempt']
         self.assertEqual(stopped['outcome'],'activation_stopped_before_admission')
         self.assertEqual((stopped['admitted_units'],stopped['dispatched_requests'],stopped['not_dispatched']),(0,0,96))
         self.assertFalse(stopped['native_closed_run_verified'])
@@ -26,6 +32,28 @@ class BetaWorkflowTests(unittest.TestCase):
         for lang,label in [('en','stopped before admission'),('zh-Hans','准入前停止')]:
             with redirect_stdout(io.StringIO()) as output:beta.main(['status','--language',lang])
             self.assertIn(label,output.getvalue())
+
+    def test_closed_calibration_updates_budget_without_filling_missing_scores(self):
+        value=beta.status();last=value['latest_calibration_run'];e=last['execution']
+        self.assertEqual((e['dispatches'],e['accepted'],e['rejected'],e['not_dispatched']),(2,1,1,94))
+        self.assertEqual((e['complete_answers'],e['determinate_reviews'],e['unavailable_reviews']),(1,0,64))
+        self.assertEqual((value['budget']['estimated_reserved_usd'],value['budget']['available_usd']),('36.050000','13.950000'))
+        self.assertEqual(last['evidence_exit'],'inconclusive_coverage_or_semantics')
+        for key in ('canonical_score','category_scores','overall_score'):self.assertIsNone(last[key])
+        self.assertFalse(last['diagnosis']['interior_review_regraded'])
+        self.assertEqual(value['historical_scores'],beta.scores.build()['historical'])
+        self.assertEqual(value['missing_scores'],beta.scores.build()['missing_scores'])
+        for lang,label in [('en','Usable answers 1/32; usable reviews 0/64'),('zh-Hans','可用回答1/32、可用评审0/64')]:
+            with redirect_stdout(io.StringIO()) as out:beta.main(['status','--language',lang])
+            self.assertIn(label,out.getvalue())
+
+    def test_changed_calibration_closeout_never_falls_back_to_the_old_budget(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);path=root/beta.CLOSEOUT;path.parent.mkdir(parents=True)
+            path.write_bytes((beta.ROOT/beta.CLOSEOUT).read_bytes())
+            (root/beta.CALIBRATION_CLOSEOUT).write_text('{}')
+            with patch.object(beta,'ROOT',root),self.assertRaisesRegex(ValueError,'Saved source hash mismatch'):
+                beta.status()
 
     def test_changed_calibration_stop_fails_without_inventing_a_closed_result(self):
         with tempfile.TemporaryDirectory() as folder:
