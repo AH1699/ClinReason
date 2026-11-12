@@ -165,13 +165,19 @@ Five saved-wire software tests pass; the original fenced review remains rejected
 The helper is not installed in any sender and has no paid eligibility.
 [Engineering evidence](data/audit/json_delivery_engineering.json).
 
-One fresh-process, profiled closed replay took **24.17 seconds**. Two fresh
-inventory scans consumed **8.74 seconds cumulatively**; they bracket baseline
-verification to detect concurrent changes. No scan, history/source check or
-atomic budget guard was removed or cached. This measures saved replay, not live
-send latency, and establishes no speedup. Next offline work can investigate
-repeated parsing within verification while preserving all fresh-state checks.
-Provider acceptance of the prospective format remains untested.
+**Repeated-parsing investigation complete:** the same 14.8 MB catalogue was
+strictly decoded 25 times, taking 1.53 seconds in the trace. A disposable
+parse-once/deep-copy experiment reduced isolated parsing, but four comparable
+fresh-process replays averaged **19.66s unchanged / 19.52s with copies**. The
+last unchanged run was faster than either copy run: this does not establish a
+reliable end-to-end gain. **No optimizer was installed.** All four replays
+returned the identical analysis and retained both inventory scans, all 2,600
+digest checks and the same evidence-read order. All 136 execution pins, the
+ledger, closed artifacts and delivered ZIPs remain unchanged.
+[Measurements and limits](docs/BETA_WORKFLOW.md#bounded-repeated-parsing-experiment).
+There were no calls, reservations or releases; exposure remains **$36.05**,
+available **$13.95**. Provider acceptance of the prospective format remains
+untested; the helper is still uninstalled.
 
 The actual blockers to the calibration result remain the rejected review and
 incomplete coverage. No repair of the saved
@@ -195,4 +201,10 @@ or new scientific cycle follows automatically. Partner API access is unrelated.
 JSON结构输出设置，其他字段不变，五项真实保存材料测试通过。没有安装到
 发送器，也没有调用供应商。一次新进程回放的性能剖析耗时24.17秒，其中
 两次目录盘点累计8.74秒；这两次检查用于发现并发变化，不能直接删掉或缓存。
-尚未证明任何实盘提速或模型格式合规性；本轮费用与新增预留均为0，余额不变。
+重复解析的离线调查现已完成：同一份14.8 MB目录被解析25次，合计约1.53秒。
+“解析一次、每次深复制”虽降低了局部耗时，四次完整回放的均值却只有
+19.66秒和19.52秒，最后一次原实现还快于两次复制实验。因此没有安装缓存，
+也不宣称实盘提速。四次都得到完全相同的结果，两次盘点、2,600次摘要检查、
+全部证据读取顺序及136项源文件校验均保留；账本、旧成绩、交付包和预留不改。
+接口格式辅助函数仍未接入发送器，真实模型是否遵循仍未知。费用为0，
+当前占用36.05美元，剩余13.95美元。

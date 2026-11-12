@@ -1028,8 +1028,8 @@ including two `_inventory` scans totaling 8.74s; JSON decoding totaled 5.17s acr
 8,014 calls. These cumulative times overlap. OS cache state was not controlled,
 and this is not a live-send latency measurement or a speedup comparison.
 The two inventories are deliberate before/after mutation checks. No scan or
-source/history/atomic-budget check was pruned, cached or weakened. Further
-performance work should measure repeated parsing without dropping fresh checks.
+source/history/atomic-budget check was pruned, cached or weakened. The bounded
+follow-up below measures repeated parsing without dropping fresh checks.
 
 All 136 execution-source pins, closed archive and ledger still match. This work
 added **$0 cost and $0 reservation**: $36.05 retained, $13.95 available, with the
@@ -1041,6 +1041,61 @@ behavior remains untested; no paid continuation or scientific result is implied.
 结构正确也不代表引用或语义正确，原有检查照常保留。性能剖析定位到重复目录
 盘点，但它们是前后两次并发变化检查，尚未删减或缓存，也没有宣称实盘提速。
 没有发送、预留或释放资金；后续仍只做离线工程。
+
+#### Bounded repeated-parsing experiment
+
+The trace found 25 strict decodes of the exact same 14,792,616-byte plan
+catalogue, totaling **1.529s** within a **20.357s** closed replay. An isolated
+25-iteration test compared repeated strict decoding with one strict decode plus
+a fresh deep copy for every caller. In decode/copy/copy/decode order, times were
+1.301 / 0.970 / 0.989 / 1.344 seconds. The copy measurements include the first
+strict decode. Returned objects remain independent; different input text still
+uses the original parser. This is a disposable experiment, not installed code.
+
+The full closed replay was then run four times, each in a fresh Python 3.11.13
+process, with identical pass-through instrumentation and alternating order:
+
+| Run | Catalogue handling | Full replay | Parser wrapper, included in full replay |
+|---|---|---:|---:|
+| 1 | Unchanged strict decoding | 20.313s | 2.029s |
+| 2 | One parse, independent deep copies | 19.231s | 1.491s |
+| 3 | One parse, independent deep copies | 19.815s | 1.720s |
+| 4 | Unchanged strict decoding | 19.010s | 1.911s |
+
+The mean wall-time difference is **0.138s (0.70%)**, smaller than the observed
+run-to-run variation; the last unchanged run is faster than either copy run.
+**Decision: do not install a cache or claim an end-to-end speedup.** The isolated
+parsing reduction is real in these measurements, but is a small part of total
+verification. Four local trials do not establish reliability. Fresh Python
+processes do not clear the OS filesystem cache; that cache was not controlled.
+The earlier 24.17s cProfile result has different instrumentation and is not a
+speedup baseline. Profile cumulative times overlap; none are added to wall time.
+
+All four full replays returned the original analysis hash. Each retained two
+bracketing inventory scans, 2,600 digest calls, 3,066 fresh evidence reads in the
+same order, four history checks, 92 JSON reads and three archive checks. All
+136 execution-source pins, the reader, closed artifacts, current ledger and
+three prior ZIPs remain unchanged. No fresh file, source/history, parent, budget
+or no-resend check was cached or bypassed. No active transaction was exercised
+or newly certified; writer, credential and network denial remained in place.
+The temporary parser substitution was scoped to each read-only child process.
+
+The existing [engineering evidence](../data/audit/json_delivery_engineering.json)
+now includes raw timings, matching check counts, input/result hashes and local
+experiment-file hashes. No new report framework or beta command was added.
+There is no runtime performance blocker to the offline beta; the calibration
+evidence still has a rejected review and incomplete coverage. The prospective
+JSON-format helper remains uninstalled and its provider behavior untested.
+No paid action, reservation or release occurred: **$36.05 retained / $13.95
+available**, including the unchanged $30.87 unit hold and earlier protections.
+
+中文：这轮只测已关闭记录的读取，不发模型请求。重复解析确实占了一部分
+时间，但保留调用者独立副本后，四次完整回放只相差约0.14秒，且快慢顺序
+反转，不能据此增加缓存实现。每次结果一致，前后两次目录盘点、源文件与
+历史证据检查全部照常执行。新进程不等于冷磁盘缓存，也不能拿带剖析器的
+旧耗时作提速基线。本轮到此形成有限结论：不安装优化，不动已封存失败、
+历史评分和预算。没有合作方API也可以继续离线beta；细粒度校准仍受评审
+拒收和证据缺失限制，格式辅助函数的真实供应商表现仍未测试。
 
 #### Offline correction of the actual writer binding
 

@@ -117,5 +117,200 @@
     "seconds": 0.007,
     "software_only": true
   },
+  "verification_parse_experiment": {
+    "budget": {
+      "estimated_reserved_usd": "36.050000",
+      "new_provider_cost_usd": "0.000000",
+      "new_reservation_usd": "0.000000",
+      "remaining_usd": "13.950000",
+      "unit_hold_retained_usd": "30.870000"
+    },
+    "candidate_semantics": "Only exact immutable catalogue text reuses one strict parse; deepcopy on every return; other text still uses original parser. Cache exists only within a disposable replay process. No file, digest, history, parent, budget, inventory or transaction cache.",
+    "checkpoint_before": "1a3d1ae",
+    "closed_artifacts_ledger_reader_preserved": true,
+    "decision": "Do not install a parse cache. Isolated parsing is cheaper, but full replay differences reverse by order and the observed mean change is smaller than run-to-run variation. No defensible end-to-end or live-send speedup established.",
+    "exact_input_trace": {
+      "caller_rows": [
+        {
+          "calls": 7,
+          "decode_seconds": 0.37591541605070233,
+          "file": "benchmark/partner_beta/owned_coordinator_v1.py",
+          "function": "_read",
+          "input_bytes": 14792616,
+          "input_sha256": "e4acad8d98ba003ee22e5fb3117277c3451fd1b32e6b7935388faaac4be25d31",
+          "line": 402
+        },
+        {
+          "calls": 6,
+          "decode_seconds": 0.37086524721235037,
+          "file": "benchmark/partner_beta/allowance_enforcement_v1.py",
+          "function": "bound",
+          "input_bytes": 14792616,
+          "input_sha256": "e4acad8d98ba003ee22e5fb3117277c3451fd1b32e6b7935388faaac4be25d31",
+          "line": 26
+        },
+        {
+          "calls": 4,
+          "decode_seconds": 0.3330847923643887,
+          "file": "benchmark/partner_beta/shared_archive_v1.py",
+          "function": "producer_domain",
+          "input_bytes": 14792616,
+          "input_sha256": "e4acad8d98ba003ee22e5fb3117277c3451fd1b32e6b7935388faaac4be25d31",
+          "line": 56
+        },
+        {
+          "calls": 4,
+          "decode_seconds": 0.235189416911453,
+          "file": "benchmark/partner_beta/owned_coordinator_v1.py",
+          "function": "_finite_history",
+          "input_bytes": 14792616,
+          "input_sha256": "e4acad8d98ba003ee22e5fb3117277c3451fd1b32e6b7935388faaac4be25d31",
+          "line": 110
+        },
+        {
+          "calls": 2,
+          "decode_seconds": 0.09470291715115309,
+          "file": "benchmark/partner_beta/text_review_live.py",
+          "function": "bound",
+          "input_bytes": 14792616,
+          "input_sha256": "e4acad8d98ba003ee22e5fb3117277c3451fd1b32e6b7935388faaac4be25d31",
+          "line": 124
+        },
+        {
+          "calls": 1,
+          "decode_seconds": 0.0709026250988245,
+          "file": "benchmark/partner_beta/calibration_native.py",
+          "function": "bound",
+          "input_bytes": 14792616,
+          "input_sha256": "e4acad8d98ba003ee22e5fb3117277c3451fd1b32e6b7935388faaac4be25d31",
+          "line": 194
+        },
+        {
+          "calls": 1,
+          "decode_seconds": 0.04813883267343044,
+          "file": "benchmark/partner_beta/canonical_runtime.py",
+          "function": "bound",
+          "input_bytes": 14792616,
+          "input_sha256": "e4acad8d98ba003ee22e5fb3117277c3451fd1b32e6b7935388faaac4be25d31",
+          "line": 172
+        }
+      ],
+      "calls": 25,
+      "strict_decode_seconds": 1.5287992474623024,
+      "target_bytes": 14792616,
+      "target_sha256": "e4acad8d98ba003ee22e5fb3117277c3451fd1b32e6b7935388faaac4be25d31",
+      "wall_seconds": 20.356573332566768
+    },
+    "frozen_execution_pins_verified": 136,
+    "full_replay": {
+      "cprofile_used": false,
+      "fresh_python_process_per_trial": true,
+      "identical_evidence_read_order_sha256": "45843a55f6c4c2dc3c24c6d77eeacb7778f6dad98f80efe8f9de08f03b6ac09f",
+      "identical_inventory_sha256": "c4beb94e188cac5dd04b6c51671339e80960c4b3b4b919ac28d3d0c7f5ce9135",
+      "identical_result_sha256": "361747606d67d1ef1c072123d230040b75f6d6685780cd8b3dec6254262d7b2d",
+      "observed_mean_delta_percent": 0.7007985298546376,
+      "observed_mean_delta_seconds": 0.13778508314862847,
+      "order": "decode/copy/copy/decode",
+      "os_cache_controlled": false,
+      "parser_wrapper_mean_seconds": {
+        "copy": 1.605412604752928,
+        "decode": 1.970029423944652
+      },
+      "same_pass_through_check_instrumentation": true,
+      "trials": [
+        {
+          "mode": "decode",
+          "parser_wrapper_seconds": 2.0289651374332607,
+          "target_strict_decodes": 25,
+          "wall_seconds": 20.312763541936874
+        },
+        {
+          "mode": "copy",
+          "parser_wrapper_seconds": 1.4905130029655993,
+          "target_strict_decodes": 1,
+          "wall_seconds": 19.23148279218003
+        },
+        {
+          "mode": "copy",
+          "parser_wrapper_seconds": 1.7203122065402567,
+          "target_strict_decodes": 1,
+          "wall_seconds": 19.815256458241493
+        },
+        {
+          "mode": "decode",
+          "parser_wrapper_seconds": 1.9110937104560435,
+          "target_strict_decodes": 25,
+          "wall_seconds": 19.009545874781907
+        }
+      ],
+      "unchanged_checks_per_trial": {
+        "fresh_archive_checks": 3,
+        "fresh_digests": 2600,
+        "fresh_evidence_reads": 3066,
+        "fresh_history_checks": 4,
+        "fresh_inventory_scans": 2,
+        "fresh_json_reads": 92,
+        "load_calls": 411,
+        "target_calls": 25
+      },
+      "wall_mean_seconds": {
+        "copy": 19.523369625210762,
+        "decode": 19.66115470835939
+      }
+    },
+    "limits": [
+      "Four local trials only; not statistical reliability evidence.",
+      "Fresh process does not mean cold filesystem cache.",
+      "Earlier 24.17s cProfile timing is not a comparable baseline.",
+      "Parser timings are included in wall time; cumulative profile categories overlap.",
+      "No active or paid transaction exercised; existing transaction and no-resend checks are untouched, not newly certified.",
+      "No score, rubric, category, missing-value, hold or source-policy changes."
+    ],
+    "local_evidence_sha256": {
+      "work/calibration-offline-engineering/compare-1-decode.json": "52f3a04a6fdbeb72d33e605c8a1f9bff0845f6a871d7763d8a5ea35cf09140e1",
+      "work/calibration-offline-engineering/compare-2-copy.json": "e7287f1b77f84caa221b5351dfa8e3faf25cf32b9a534b775584495518a786fd",
+      "work/calibration-offline-engineering/compare-3-copy.json": "e55af9a9666936d503b7ad131055b0573c2db661248f09c7606d3fb8e1d6f93d",
+      "work/calibration-offline-engineering/compare-4-decode.json": "027f92c54f3eae083c5857c2fd50a1baf091385e2242ebe3f81443ed90afa57e",
+      "work/calibration-offline-engineering/compare_parse.py": "39184744eafeb447fbad6d1d6fa41f2bc0216031896d622d0cd7fd7f9031a686",
+      "work/calibration-offline-engineering/parse-micro.json": "6cfcf3b809eb7472c9ef6141735dbde8fade4642fe8ca0c486a7e186363fcfb0",
+      "work/calibration-offline-engineering/parse-trace.json": "a8fe31f3a8ab100dd782842044faa1220a340c1b7b7ba4719f685a6c1239e6ed"
+    },
+    "microbenchmark": {
+      "copy_includes_initial_strict_decode": true,
+      "iterations_per_trial": 25,
+      "order": "decode/copy/copy/decode",
+      "trials": [
+        {
+          "iterations": 25,
+          "mode": "decode",
+          "seconds": 1.301468166988343
+        },
+        {
+          "iterations": 25,
+          "mode": "copy",
+          "seconds": 0.9697895827703178
+        },
+        {
+          "iterations": 25,
+          "mode": "copy",
+          "seconds": 0.9887598329223692
+        },
+        {
+          "iterations": 25,
+          "mode": "decode",
+          "seconds": 1.3440189170651138
+        }
+      ]
+    },
+    "optimization_installed": false,
+    "preserved_zip_sha256": {
+      "work/offline-beta-deliveries/2026-11-11-coverage/clinreason-offline-beta.zip": "a9aec0cac2ed63d163cddc1755994d4edf4e1fa0d03d0be829244e3c1331efcd",
+      "work/offline-beta-deliveries/2026-11-11/clinreason-offline-beta.zip": "2eb934181e9ab5c4e9ed92a622ffb793f960184807ace472b79b8c869287e2e5",
+      "work/offline-beta-deliveries/2026-11-12-model-report/clinreason-offline-beta.zip": "ef4c1dc7d9201c53edf3f7009a8395dc676c618d56d902c200d0449ba82c5718"
+    },
+    "prospective_json_helper_installed": false,
+    "recorded_at": "2026-11-12T11:51:16.019757+00:00",
+    "scope": "Read-only closed 15-request archive; same saved analysis, fresh checks and no live transaction or send."
+  },
   "version": "json-delivery-offline-engineering-1"
 }
