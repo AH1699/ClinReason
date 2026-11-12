@@ -2034,6 +2034,11 @@ The previous long chronological test list remains recoverable in Git at
   in the allowlisted checkpoint; the codec, policy and sealed results are not
   rewritten. This native proposal dependency is separate from the verified
   offline delivery's 121-file closure.
+  Checkpoint `22c4a1a` then passes all six proposal tests (1.266 seconds) and the
+  saved-packet verification in a fresh minimal-environment clone at
+  `/private/var/folders/n5/wqf184r51hbf_11lj97j08dr0000gn/T/clinreason-review-plan-check-7wtvjb52/repo`.
+  The checkout stays clean. No native transaction/old acceptance suite was
+  rerun to claim this result; no live readiness or spending was inferred.
 - Code checkpoint `e1b3047` also passes all 102 tests in a fresh shallow,
   no-local clone at `/private/tmp/clinreason-report-check-jemfpftn/repo`
   (11.218 seconds, Python 3.11.13, minimal environment, no local keys/journals).

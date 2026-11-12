@@ -34,7 +34,7 @@ observations and proposed ordinal grades separate from canonical scores.
 | 3. Development workflow | Python 3.11.13 pinned; `check` passes **117 portable tests in a clean checkout**, including ten coverage-policy bridge tests and extracted-package use. Unsealed mechanical fixes proceed normally. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Existing item/ceiling/coverage diagnostics plus family inspection; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
-| 6. Safe Git/handoff | Earlier read-only Git investigation is complete. Latest tested code checkpoint `d96c55e` connects the approved coverage calculation to local reports; no pruning, deletion, bulk staging or publication. |
+| 6. Safe Git/handoff | Scoring/report checkpoint `d96c55e` is now delivered in the new ZIP. Local checkpoints `329c0db` / `22c4a1a` preserve the handoff and four-review proposal; the latter passes clean-checkout proposal checks. No pruning, deletion, bulk staging or publication. |
 
 [Evidence, accepted suggestions and limits](docs/BETA_WORKFLOW.md#accepted-six-step-workflow-and-suggestions) ·
 [Checkpoint and clean-checkout checks](docs/BETA_WORKFLOW.md#checks-completed).
@@ -78,7 +78,7 @@ cohort. [Exact design and activation boundary](docs/BETA_WORKFLOW.md#smallest-in
 Exact inert requests are prepared for **Gemini 3.8 Flash**, low thinking, 8,192
 output/thought tokens. Current official Standard prices and conservative fee
 room give a proposed **$0.72 outer envelope**, leaving **$44.82** if later
-admitted. **Six focused offline proposal tests pass**; no reservation or review
+admitted. **Six focused offline proposal tests pass in a clean checkout**; no reservation or review
 has been sent. CC's separate historical-report work is not duplicated.
 
 **No offline blocker.** The named retained-risk rule is implemented/tested
