@@ -118,7 +118,44 @@ report data field, historical score, category mean and missing record is unchang
   60 under MiniMax, so absolute calibration remains unsettled.
 
 **Decision:** retain S36 for engineering beta. The finer calibration remains
-inconclusive; no target-mean fitting, regrading or added category/overall score.
+inconclusive; no target-mean fitting, regrading or finer-derived category/overall score.
+
+**Complete saved profile now usable locally:** MiniMax M3.1 Flash / Gemini 3.8
+Flash covers **68/68 conversations**, with **136/136 answers and 136/136 accepted
+judgments; no missing canonical score**. The [full input](reports/m31_full_saved_submission/submission.json)
+and [source check](reports/m31_full_saved_submission/source.json) reproduce every
+original score object and all exact aggregates through the existing workflow:
+
+| Scope | English | Chinese | Bilingual | Complete/planned |
+|---|---:|---:|---:|---:|
+| Triage | 97.14 | 99.29 | 98.21 | 14/14 |
+| Medication safety | 95.58 | 98.33 | 96.96 | 26/26 |
+| Clinical reasoning | 94.20 | 95.39 | 94.79 | 28/28 |
+| Overall, equal category/language weights | — | — | **96.65** | **68/68** |
+
+[English report](reports/m31_full_saved_submission/report/REPORT_EN.md) ·
+[中文报告](reports/m31_full_saved_submission/report/REPORT_ZH.md) ·
+[Compatibility details and commands](docs/BETA_WORKFLOW.md#complete-m31-saved-profile-through-the-local-workflow).
+The 36 inherited answers were traced to their exact partner-beta sources;
+100 answers and all 136 judgments came from the later original run. Requested
+settings are consistent within each role, and all case/anchor/stage contexts
+match. This is one saved configuration across dates, not a matched-model trial.
+The original catalog-reference judge protocol remains explicit; the local
+preview does not authenticate providers or enroll a historical run.
+
+**Calibration implication:** 42/68 conversations reach 100. Full coverage removes
+the missing-score obstacle for this profile, but does not establish adequate
+difficulty, finer discrimination or clinical validity. Scores were not shifted
+toward the desired mean. The 10 finer-review positions remain unavailable and
+contribute nothing. Next substantive grading work requires a distinct prospective
+design decision; the stopped cycle and exposed material cannot be repurposed as
+fresh confirmation. No partner API blocks the current result.
+
+Verified 2,358 source bindings, the 1,659-file original run tree, all exact
+overall/category/language aggregates and bilingual export readback. No runtime
+change or broad test rerun was needed; **154 portable tests** remains the last
+code checkpoint. New calls/cost/hold changes: **0 / $0 / $0**. Retained exposure
+**$36.05**, remaining **$13.95**; the full $30.87 stopped-cycle hold is unchanged.
 
 **Real saved run through the local workflow:** the completed MiniMax M3 /
 Gemini 3.8 MEDSAFE-025 English run matches the current case, anchors, transcripts,

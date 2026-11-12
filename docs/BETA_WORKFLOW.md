@@ -1519,6 +1519,93 @@ retained exposure **$36.05**, available **$13.95**.
 这一题，所以本地两侧都是1/68；M3.1原运行仍然完整覆盖68/68，其他67项没有
 变成失败或未发送。来源和缺失原因均保留，没有补调、重评或付费调用。
 
+### Complete M3.1 saved profile through the local workflow
+
+The [full local submission](../reports/m31_full_saved_submission/submission.json)
+now includes all 34 families, both languages and both stages from the closed
+`work/partner-beta-gemini-v2/run-001` source. It reproduces **68/68** original
+conversation score objects with **zero missing scores**, plus the exact overall
+and nine category/language aggregates. The [source record](../reports/m31_full_saved_submission/source.json)
+documents compatibility and eligibility; it is not a new comprehensive historical
+study or an extension of the stopped calibration.
+
+| Scope | English | Chinese | Bilingual | Complete/planned |
+|---|---:|---:|---:|---:|
+| Triage | 97.14 | 99.29 | 98.21 | 14/14 |
+| Medication safety | 95.58 | 98.33 | 96.96 | 26/26 |
+| Clinical reasoning | 94.20 | 95.39 | 94.79 | 28/28 |
+| Overall | — | — | **96.65** | **68/68** |
+
+Overall exact value is **811889/8400**, with equal category and language weights.
+All six category/language groups are complete. Therefore the local agreed-coverage
+arithmetic and the original S99 full-coverage reference agree exactly; no floor
+relaxation or historical policy activation is needed. The generic local export
+still calls its means provisional observed-subset values: here that observed
+subset happens to contain every planned conversation.
+
+```sh
+python3.11 -m scripts.beta submission --input reports/m31_full_saved_submission/submission.json
+python3.11 -m scripts.beta submission-report --input reports/m31_full_saved_submission/submission.json --language zh-Hans
+```
+
+The already-verified export is available in
+[English](../reports/m31_full_saved_submission/report/REPORT_EN.md),
+[Chinese](../reports/m31_full_saved_submission/report/REPORT_ZH.md) and
+[JSON](../reports/m31_full_saved_submission/report/report.json). Creating another
+export requires a new directory; do not overwrite this one.
+
+Compatibility checks traced **36 inherited answers** to one captured initial
+answer, one answer in the five-call recovery, ten in breadth-001 and 24 in
+coverage-001. Older broad runs share some job names; those were not substituted.
+Each inherited visible answer equals the Gemini-primary manifest's saved value.
+The later run supplied **100 answers and 136 accepted judgments**. Original
+request envelopes, payloads, accepted-result hashes, case/anchor packets, both
+stage transcripts and original catalog-v2 judge wire contracts all match.
+All 2,358 source bindings and the complete 1,659-file run tree passed before and
+after checks. Only already-resolved accepted judgments were copied; no raw
+response was repaired, re-resolved or promoted, and hidden reasoning was not
+exported. The first captured answer's unresolved billing and original $5 hold
+remain unchanged.
+
+All 136 candidate requests share the same observed settings: MiniMax M3.1 Flash,
+32,768 completion tokens, adaptive thinking, reasoning_effort=max and
+reasoning_split=true, with the same system instruction. All 136 judgments use
+Gemini 3.8 Flash, medium thinking and 32,768 output tokens under the original
+`gemini-primary-catalog-ids-v2` protocol. Exact declarations and per-stage contract
+hashes remain in the input. Omitted defaults, account-bound equivalence and
+hidden reasoning are not inferred. This is one saved requested configuration
+assembled across dates; it is not a contemporaneous trial or a settings-matched
+comparison against the M3 single-case example. The local reader continues to
+mark supplied provenance unverified; this sidecar checks saved source identity
+without changing that reader's authentication boundary.
+
+**What this resolves:** complete category and overall calculation for one actual
+saved profile, without filling missing scores or asking for another model call.
+**What it does not resolve:** finer calibration or clinical validity. **42/68**
+conversation scores equal 100 under the existing rubric, so full coverage alone
+does not establish sufficient difficulty. No score was adjusted toward a target
+mean. All ten finer-review positions remain unavailable and contribute nothing.
+Further grading changes require a distinct prospective design decision and must
+not repair/reopen the stopped cycle or reuse exposed data as fresh confirmation.
+
+Readback verified exact full-scope scores, all ten aggregates, bilingual numbers,
+export hashes and missing/finer eligibility. No runtime code or broad test suite
+changed; the last portable code check is still **154 passing tests**. Two early
+conversion-script path/key mistakes stopped before output; they were corrected
+in the unsealed local script, without touching any source or run. Ledger, closed
+calibration artifacts and its 136 pins, prior reports and all three delivered ZIPs
+remain unchanged. Cost and hold changes are **$0**: retained exposure **$36.05**,
+remaining headroom **$13.95**, including the intact $30.87 stopped-cycle hold.
+
+中文：这次把已经完成的 M3.1 Flash 运行完整接入了本地流程，覆盖34组病例的
+中英双语，共68个对话，没有缺分。三类成绩依次为98.21、96.96、94.79，总分
+96.65；每一题和所有汇总值都与原记录精确一致。复用的36段回答已逐一核对
+真实来源，不能因为旧运行的任务名相同就混用。其余100段回答和136份评审
+均来自既有完整运行。本次没有重评、补调或修改历史分数。
+完整覆盖让这个配置可以展示分类和总体成绩，但42/68仍得满分，不能据此宣布
+校准完成。更细的评审仍缺失；后续若改评分设计，必须前瞻规划，不能把已暴露
+材料当成新验证集。无新增费用，所有保留额度不变。
+
 ### Prepare another local input
 
 1. Run `python3.11 -m scripts.beta submission-template --json` and save the
