@@ -120,6 +120,15 @@ report data field, historical score, category mean and missing record is unchang
 **Decision:** retain S36 for engineering beta. The finer calibration remains
 inconclusive; no target-mean fitting, regrading or added category/overall score.
 
+**Next substantive input:** identify one independently collected local beta
+submission for a real user handoff through the existing submission/report path.
+It may be partial, with saved answers, judgments and declared model/settings;
+the fixed plan and missing states remain intact. No such specific input was
+identified in the latest handoff. This is a usability check of supplied material,
+not provider authentication or a continuation of the stopped calibration.
+No further material offline implementation gap is currently identified; the
+last completed portable check remains **154 passing tests** at `816f0f4`.
+
 ### Corrected fixed cycle: closed
 
 - CC authorized one mechanical correction for the proven never-sent attempt,
