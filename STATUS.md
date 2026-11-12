@@ -30,10 +30,10 @@ observations and proposed ordinal grades separate from canonical scores.
 |---|---|
 | 1. Keep scoring moving | Component examples, category comparisons and missing-score handling work offline. New local reports show canonical scores and the separate finer pilot, with exact evidence, uncertainty and missingness. Scientific calibration remains ongoing. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **102 portable tests**, including 16 new report tests and extracted-package use. Earlier checkpoint: 86 clean-checkout tests. Unsealed mechanical fixes proceed normally. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` passes **102 portable tests in a clean checkout**, including 16 new report tests and extracted-package use. Unsealed mechanical fixes proceed normally. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Existing item/ceiling/coverage diagnostics plus family inspection; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
-| 6. Safe Git/handoff | Zero Git garbage; old temporary pack absent; read-only connectivity passes. Tested code checkpoint `cd55134`; no pruning, deletion, bulk staging or publication. |
+| 6. Safe Git/handoff | Earlier read-only Git investigation is complete. Latest tested code checkpoint `e1b3047` adds local reports and unchanged source dependencies; no pruning, deletion, bulk staging or publication. |
 
 [Evidence, accepted suggestions and limits](docs/BETA_WORKFLOW.md#accepted-six-step-workflow-and-suggestions) ·
 [Checkpoint and clean-checkout checks](docs/BETA_WORKFLOW.md#checks-completed).

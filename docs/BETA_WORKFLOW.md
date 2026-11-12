@@ -1827,6 +1827,11 @@ The previous long chronological test list remains recoverable in Git at
   opposed domain. The first 101-test run found the new file wrapper omitted the
   existing raw-file hash receipt; that metadata defect was fixed. Neither fix
   changes an anchor or scoring arithmetic. No failures were skipped to pass.
+- Code checkpoint `e1b3047` also passes all 102 tests in a fresh shallow,
+  no-local clone at `/private/tmp/clinreason-report-check-jemfpftn/repo`
+  (11.218 seconds, Python 3.11.13, minimal environment, no local keys/journals).
+  The clone remains clean. The allowlisted commit includes the unchanged seven
+  finer source dependencies so the new commands do not rely on untracked files.
 - Read-only preservation check still verifies all 78 held-request source pins,
   the real ledger, closed summary, pinned root guides and delivered ZIP.
   Latest saved exposure remains **$4.46**, with **$45.54** available. No paid
