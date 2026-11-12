@@ -1421,6 +1421,59 @@ produced the material or whether the judge's medical interpretation is correct.
 It never enrolls a run, dispatches requests, imports into historical results,
 repairs a rejected review, or certifies benchmark performance.
 
+### One real saved run through the local workflow
+
+The existing completed `canonical-m3-medsafe025-en` run supplies a usable
+[partial input](../reports/medsafe025_saved_submission/submission.json): two
+MiniMax M3 visible answers and two Gemini 3.8 Flash S36 judgments for
+MEDSAFE-025 English. The [source record](../reports/medsafe025_saved_submission/source.json)
+binds the pinned closeout, six archive files, closure index, all 64 source-code
+hashes and the exact accepted values. Current case/anchor sources, both stage
+transcripts, packets, instructions and schemas match. Only visible values were
+copied; no hidden reasoning, raw provider response, credentials or patient
+records were exported. Requested settings are retained; omitted defaults and
+backend revisions are not inferred.
+
+```sh
+python3.11 -m scripts.beta submission --input reports/medsafe025_saved_submission/submission.json --family HC-MT-MEDSAFE-025
+python3.11 -m scripts.beta submission --input reports/medsafe025_saved_submission/submission.json --family HC-MT-MEDSAFE-025 --language zh-Hans
+python3.11 -m scripts.beta submission-report --input reports/medsafe025_saved_submission/submission.json --json
+```
+
+The saved [English summary](../reports/medsafe025_saved_submission/SUMMARY_EN.md),
+[中文摘要](../reports/medsafe025_saved_submission/SUMMARY_ZH.md) and
+[full report JSON](../reports/medsafe025_saved_submission/report/report.json)
+come from these existing commands. The report directory also contains both
+language renderings and the normal integrity manifest. To export again, use
+`--output-dir` with a **new** directory; do not overwrite the saved result.
+
+The exact original conversation score object is reproduced, including **100**,
+no hard failure and no independent-dimension review flag. Only **1/68** planned
+conversations is complete. The other **67** retain
+`absent_record_delivery_not_inferred`: absence from this submission does not
+establish whether any other historical job was sent. Every category/language
+mean and overall mean is withheld; no zero filling, denominator reduction or
+new finer observation occurs. All Chinese conversation scores remain missing;
+the Chinese summary describes the same English evidence.
+
+This is one preselected exposed-development case, not independent confirmation
+or evidence of broad model quality. The archived source matches its existing
+authenticated closure; the portable local preview itself still authenticates
+neither the provider nor clinical correctness. Source/ledger bytes and holds
+remain unchanged. Readback verified all seven generated input/report artifacts
+against their source record and checked the normal export manifest. No runtime
+change, broad test rerun, paid call, reservation, release or new run occurred.
+Current retained exposure remains **$36.05**, with **$13.95** available.
+
+中文：现有已完成的用药安全025英文记录可直接使用，不需要再找新模型输出。
+两份回答、两份评审与当前病例、锚点、上下文和评审合同逐项吻合，生成了一份
+真正来自保存运行的部分提交。单个对话仍是原来的100分，但全计划只完成1/68，
+其余67项保留缺失，总体与各分类都不出分。中文摘要只是用中文说明这份英文
+证据，没有生成中文回答或中文成绩。原始设置、来源路径与校验值都保留；
+这不是新临床验证，也不续跑已停止的校准。本轮费用与资金变动均为零。
+
+### Prepare another local input
+
 1. Run `python3.11 -m scripts.beta submission-template --json` and save the
    printed JSON as a new local file. It contains the existing 34-family,
    68-conversation plan and exact scripted prompts. No answers are invented.

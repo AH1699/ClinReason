@@ -120,14 +120,25 @@ report data field, historical score, category mean and missing record is unchang
 **Decision:** retain S36 for engineering beta. The finer calibration remains
 inconclusive; no target-mean fitting, regrading or added category/overall score.
 
-**Next substantive input:** identify one independently collected local beta
-submission for a real user handoff through the existing submission/report path.
-It may be partial, with saved answers, judgments and declared model/settings;
-the fixed plan and missing states remain intact. No such specific input was
-identified in the latest handoff. This is a usability check of supplied material,
-not provider authentication or a continuation of the stopped calibration.
-No further material offline implementation gap is currently identified; the
-last completed portable check remains **154 passing tests** at `816f0f4`.
+**Real saved run through the local workflow:** the completed MiniMax M3 /
+Gemini 3.8 MEDSAFE-025 English run matches the current case, anchors, transcripts,
+judge instructions and schemas. Its two visible answers and two accepted
+judgments now form a [partial submission](reports/medsafe025_saved_submission/submission.json),
+with [source references](reports/medsafe025_saved_submission/source.json) and
+[English](reports/medsafe025_saved_submission/SUMMARY_EN.md) /
+[中文](reports/medsafe025_saved_submission/SUMMARY_ZH.md) results. The original
+conversation score object is reproduced exactly: **100; 1/68 complete, 67 missing**.
+Every category and overall mean remains withheld. Chinese is a report language,
+not a new Chinese response. This corrects the earlier input boundary: saved
+material was available and needed conversion, not a new model call.
+
+This exposed-development example establishes workflow compatibility, not new
+calibration, provider authentication by the local preview or clinical validity.
+All 64 source pins and archive hashes matched; requested settings and their
+limitations are retained. Existing commands produced the report and passed
+readback/hash checks; no code or test suite changed or reran. The last portable
+check remains **154 passing tests** at `816f0f4`. No cost, hold release or change
+to the stopped calibration followed. [How to use the saved input](docs/BETA_WORKFLOW.md#one-real-saved-run-through-the-local-workflow).
 
 ### Corrected fixed cycle: closed
 
