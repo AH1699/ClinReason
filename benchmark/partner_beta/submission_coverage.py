@@ -81,9 +81,13 @@ def attach(value):
 
 def number(exact):
     value = Fraction(int(exact['numerator']), int(exact['denominator']))
-    whole, rem = divmod((value*100).numerator, (value*100).denominator)
-    whole += rem*2 >= (value*100).denominator
-    return f'{whole//100}.{whole%100:02d}'
+    # Round the magnitude, then apply its sign: floor division of negative
+    # cents otherwise turns -1.25 into -2.75. Half-cent ties are symmetric.
+    scaled = abs(value) * 100
+    cents, rem = divmod(scaled.numerator, scaled.denominator)
+    cents += rem * 2 >= scaled.denominator
+    sign = '-' if value < 0 and cents else ''
+    return f'{sign}{cents//100}.{cents%100:02d}'
 
 
 def display(summary, zh=False):

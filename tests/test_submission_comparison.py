@@ -54,6 +54,44 @@ class SubmissionComparisonTests(unittest.TestCase):
         self.assertFalse(v['provider_authenticated_results']); self.assertFalse(v['clinical_validation'])
         self.assertFalse(v['finer_observations_included']); self.assertIsNone(v['ranking'])
 
+    def test_fractional_negative_differences_in_bilingual_cli_and_swapped_inputs(self):
+        left,right=deepcopy(self.left),deepcopy(self.left)
+        right['declared']['candidate_model']='fixture-right'
+        row=self.rows(left,'triage','en')[0]
+        fill(row,self.catalog[row['family_id']],'partial')
+        # Exactly one 50-point reduction: English triage -50/7,
+        # bilingual triage -25/7, overall -25/21 under unchanged weights.
+        expected={(None,None):('25','21','1.19'),
+                  ('triage',None):('25','7','3.57'),
+                  ('triage','en'):('50','7','7.14')}
+        with tempfile.TemporaryDirectory() as folder:
+            a,b=Path(folder)/'left.json',Path(folder)/'right.json'
+            a.write_bytes(c.reports.encoded(left));b.write_bytes(c.reports.encoded(right))
+            before=a.read_bytes(),b.read_bytes()
+            for reverse in (False,True):
+                for language in p.LANGUAGES:
+                    with redirect_stdout(io.StringIO()) as out:
+                        value=beta.main(['submission-compare','--input',str(b if reverse else a),
+                                        '--against',str(a if reverse else b),'--language',language])
+                    for result in value['rows']:
+                        key=result['category'],result['language']
+                        if key not in expected:continue
+                        numerator,denominator,magnitude=expected[key]
+                        sign='' if reverse else '-'
+                        self.assertEqual(result['difference']['point_exact'],
+                                         {'numerator':sign+numerator,'denominator':denominator})
+                        self.assertEqual(result['difference'],c.coverage.policy.difference(
+                            result['left']['value'],result['right']['value']))
+                        self.assertEqual(c.coverage.display(result['difference']),sign+magnitude)
+                        scope=(key[0] or ('总体' if language=='zh-Hans' else 'overall'))
+                        if key[0]:scope+='/'+(key[1] or 'bilingual')
+                        line=next(line for line in out.getvalue().splitlines() if line.startswith('| '+scope+' |'))
+                        self.assertIn('| '+sign+magnitude+' |',line)
+                    self.assertEqual((value['rows'][0]['common_complete'],value['rows'][0]['both_missing']),(68,0))
+                    self.assertFalse(value['historical_results_changed'])
+                    self.assertEqual(value['new_paid_calls'],0)
+            self.assertEqual((a.read_bytes(),b.read_bytes()),before)
+
     def test_equal_missing_subset_preserves_floor_but_different_subset_withholds(self):
         left, right = deepcopy(self.left), deepcopy(self.right)
         for value in (left,right):

@@ -1383,6 +1383,20 @@ retains all 68 pairs, stage states, missing/rejected/unknown/not-dispatched reas
 genuine zeros, scoring intervals and safety flags; intervals get no midpoint.
 No ranking, clinical-validation claim or finer-grade adoption follows.
 
+The current renderer correctly handles fractional negative differences. Python
+floor division previously displayed exact **−1.25 as −2.75**, despite correct
+JSON arithmetic. It now rounds the absolute magnitude to two decimals before
+applying the sign; half-cent ties round away from zero symmetrically, and a
+rounded zero has no negative sign. Point/interval JSON, weights, coverage and
+missingness rules are unchanged. A full-scope software regression lowers one
+English triage conversation from 100 to 50: overall **−25/21 → −1.19**,
+bilingual triage **−25/7 → −3.57**, English triage **−50/7 → −7.14**. Swapping
+inputs produces the opposite signs in both CLI languages. These are authored
+software inputs, not new model measurements. Twenty focused coverage/comparison
+tests pass, including unchanged eligibility and missing-state behavior; the
+full portable lane passes **154 tests in 20.800s**, with no skips. Old
+rendered artifacts, delivered ZIPs and historical scores remain untouched.
+
 中文：两份本地提交现在能并排看。它先检查两侧是否使用同一固定病例和原评分
 规则，再核对回答、评审证据与声明设置。来源仍由提交者自报，格式通过不能
 证明材料来自哪个服务商，也不能证明模型更新阶段实际收到过哪些消息。
@@ -1390,6 +1404,9 @@ No ranking, clinical-validation claim or finer-grade adoption follows.
 “左减右”。例如两侧都是64/68，缺的却不是同一病例，总差值仍不显示；不抽
 共同子集另算，不把未知或拒收补成零。安全标记和逐阶段缺分原因都留在JSON。
 本命令只加入当前仓库，旧ZIP未改；不产生调用、预算预留或历史回填。
+另外修正了负小数的显示错误：实际差值−1.25曾显示成−2.75，底层精确分数并未
+算错。现在先对绝对值保留两位小数，再加负号；交换左右提交时，显示也对应
+反号。总体、分类、缺分门槛及JSON数值不改，旧报告不重写，本次没有付费调用。
 
 ## Check a new local submission without a partner API
 

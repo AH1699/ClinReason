@@ -1,6 +1,7 @@
 """Agreed policy through actual local CLI/export; no enrollment or model data."""
 from contextlib import redirect_stdout
 from copy import deepcopy
+from fractions import Fraction
 import io
 import json
 from pathlib import Path
@@ -36,6 +37,22 @@ class SubmissionCoverageTests(unittest.TestCase):
         return selected
 
     def evaluate(self,value): return c.from_preview(p.analyze(value))
+
+    def test_signed_decimal_display_keeps_magnitude_and_symmetric_rounding(self):
+        exact=lambda n: {'numerator':str(n.numerator),'denominator':str(n.denominator)}
+        cases={'-1.25':'-1.25','-0.14':'-0.14','-50.25':'-50.25',
+               '-100':'-100.00','0':'0.00','1.25':'1.25','50.25':'50.25',
+               '-1/8':'-0.13','1/8':'0.13','-1/200':'-0.01','1/200':'0.01',
+               '-1/201':'0.00','1/201':'0.00','-25/21':'-1.19','25/21':'1.19'}
+        for value,want in cases.items():
+            with self.subTest(value=value):
+                self.assertEqual(c.number(exact(Fraction(value))),want)
+        interval={'point_exact':None,'lower_exact':exact(Fraction('-1.25')),
+                  'upper_exact':exact(Fraction('-0.14'))}
+        before=deepcopy(interval)
+        self.assertEqual(c.display(interval),'-1.25–-0.14')
+        self.assertEqual(c.display(interval,True),'-1.25–-0.14')
+        self.assertEqual(interval,before)
 
     def test_complete_means_match_original_full_coverage_reference_exactly(self):
         original=p.analyze(self.complete); before=deepcopy(original); out=c.attach(original)

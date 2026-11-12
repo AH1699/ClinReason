@@ -42,6 +42,10 @@ observations and proposed ordinal grades separate from canonical scores.
 Compare two local files in the current checkout with
 `python3.11 -m scripts.beta submission-compare --input LEFT.json --against RIGHT.json`.
 [Eligibility rules](docs/BETA_WORKFLOW.md#compare-two-local-submissions).
+Fractional negative differences now display correctly: exact −1.25 appears as
+−1.25, fixing the former −2.75 rendering. Overall/category calculations, exact
+JSON values and missing-score eligibility are unchanged; the correction is in
+the current checkout only, with no old report or ZIP rewritten.
 
 ## Six-step plan: done and outstanding
 
@@ -49,7 +53,7 @@ Compare two local files in the current checkout with
 |---|---|
 | 1. Keep scoring moving | Submission/report views now reuse the agreed per-language/category 90% policy: floors 7/7, 12/13, 13/14. Missing cells stay null; provisional observed-subset means are separate from S99 references and finer grades. Authored contrasts remain design evidence only. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **152 portable tests**; earlier milestones stay preserved. New status tests distinguish a pre-admission failure from a closed model result and reject a modified audit. Saved scoring and submission behavior remain covered. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **154 portable tests**; earlier milestones stay preserved. Signed comparison rendering now has bilingual CLI regressions, alongside status/audit, scoring and missingness checks. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Five model profiles now connect all 60 saved category means, overall eligibility, criterion evidence, missingness and matched-case comparisons; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
 | 6. Safe Git/handoff | Completed four-review checkpoint `0849926` remains preserved. New model-report delivery keeps both earlier ZIPs unchanged. No pruning, deletion, bulk staging or publication. |
@@ -154,9 +158,9 @@ and explicitly says whether a matching local ledger is available.
   temporary parent copy. Read-only readiness checked 16 initial payloads.
 - Closed-archive native tests: **2 passed**, 20.098 seconds, including rejection
   of a changed closure and preservation of the original source/ledger records.
-- Maintained portable behavior lane: **152 passed**, 22.738 seconds; no skips,
+- Maintained portable behavior lane: **154 passed**, 20.800 seconds; no skips,
   provider calls or native/sealed acceptance records in this lane. Native Chinese
-  replay also passed. No delivered ZIP was overwritten or published.
+  replay passed at the earlier closeout. No delivered ZIP was overwritten or published.
 
 **Offline engineering completed:** a prospective Google format helper now adds
 the documented top-level JSON response schema to an in-memory copy of the exact
@@ -193,8 +197,8 @@ or new scientific cycle follows automatically. Partner API access is unrelated.
 按实际token估计0.009766美元，加入费用余量为0.032696美元；整笔30.87美元预留
 仍保留，额外50美元预算现占用36.05、剩余13.95美元。没有新增未知费用，原有
 未知项与旧预留均保留。旧启动失败和后续冷回放故障都有原始记录；只新增了
-无法写账本、读密钥或联网的回放入口，旧代码与真实响应不改。152项便携测试、
-两项原生归档测试均通过。下一步离线检查JSON交付方式与重复验证开销，不补发
+无法写账本、读密钥或联网的回放入口，旧代码与真实响应不改。本轮154项便携
+测试通过，两项原生归档测试保留先前验收结果。后续离线工程不补发
 这94项，不调旧分，不因缺少合作方API停止其他beta工作。
 
 后续离线工程已完成一个小改进：按当前官方接口，为原请求的内存副本增加
