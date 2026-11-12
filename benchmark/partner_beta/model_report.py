@@ -15,6 +15,8 @@ from . import evidence_report as legacy, category_comparisons as comparisons
 ROOT=Path(__file__).resolve().parents[2]
 FORMAT='saved-model-evidence-report-v1'
 LANGUAGES=('en','zh-Hans')
+CONTROL_SOURCE='data/audit/partner_beta_calibration_baseline_v1.json'
+CONTROL_SHA='401cb452a90d84f63f49f20e3b34661b5f8d1e6f27178754694107b6ebef5be9'
 
 
 def require(ok,message):
@@ -134,6 +136,37 @@ def orient(pair,model):
         'matched_saved_cases':True,'controlled_model_comparison':False}
 
 
+def saved_findings(rows,pairs):
+    raw=(ROOT/CONTROL_SOURCE).read_bytes()
+    require(hashlib.sha256(raw).hexdigest()==CONTROL_SHA,'Saved control baseline changed')
+    controls=json.loads(raw)
+    ranges=[]
+    for family in sorted({r['family_id'] for r in rows}):
+        for lang in LANGUAGES:
+            for judge in legacy.JUDGES:
+                cells=[r for r in rows if (r['family_id'],r['language'],r['judge'])==(family,lang,judge)]
+                points=[r['point'] for r in cells if r['point'] is not None]
+                ranges.append({'family_id':family,'language':lang,'judge':judge,
+                    'planned':len(cells),'usable':len(points),'missing':len(cells)-len(points),
+                    'minimum':min(points) if points else None,'maximum':max(points) if points else None,
+                    'perfect':sum(p==100 for p in points),'source_pointers':[r['source_pointer'] for r in cells]})
+    selected=[]
+    for i,r in enumerate(pairs['comparisons']):
+        if r['category']=='medication_safety' and (r['left_model'],r['right_model'])==('gemini-3.5-flash-lite','gemini-4-argon'):
+            selected.append({'comparison_index':i,**orient(r,'gemini-4-argon')})
+    return {'comparison_unit':'Recorded configuration on identical original cases, language and judge; not a settings-controlled model effect.',
+        'comparison_inventory':deepcopy(pairs['summary']),
+        'illustration_selection':'Post-readout explanatory examples, not independent confirmation or model selection.',
+        'medication_example':selected,'all_family_ranges':ranges,
+        'controls':{'source':CONTROL_SOURCE,'sha256':CONTROL_SHA,
+                    'original_source':controls['source'],'original_source_sha256':controls['source_sha256'],
+                    'summary':deepcopy(controls['summary_unchanged']),
+                    'scope':controls['scope'],'finite_exit':controls['finite_exit']},
+        'remaining_gap':'Fine discrimination among substantively good answers, independently of prompt cues and judge interpretation.',
+        'next_step':'Resolve the existing REASON-022 elicitation construct before graded use; prepare one prospective specification on fresh material, without tuning or resending exposed cases.',
+        'new_study_adopted':False,'new_paid_calls':0,'scores_changed':False}
+
+
 def build():
     original=legacy.build();raw=(ROOT/legacy.item_diagnostics.SOURCE).read_bytes()
     require(hashlib.sha256(raw).hexdigest()==legacy.item_diagnostics.SOURCE_SHA,'Broad source changed')
@@ -167,6 +200,7 @@ def build():
                                 if model in (r['left_model'],r['right_model'])]})
     return {**original,'format':FORMAT,'legacy_report_format':original['format'],'model_profiles':models,
         'paired_model_comparisons':pairs,'criterion_records':rows,'definition_sources_sha256':pins,
+        'supported_findings':saved_findings(rows,pairs),
         'settings':deepcopy(original['settings']),
         'compatibility':{'cohorts_merged':False,'judge_or_language_pooled':False,
             'matched_case_descriptive_differences_available':True,'candidate_settings_matched':False,
@@ -192,6 +226,7 @@ def render(value,language='en',*,model=None):
          'Saved settings: 32,768 output-token limit; Gemini medium thinking, MiniMax adaptive, M3.1 Flash maximum effort. No tools or grounding. Settings differ; same-provider/same-model judging is dependent.'),'',
         ('可比范围：同病例、同语言、同评审下的保存分数差。缺分时同时列共同病例差值与原计划分母的极端范围；不是置信区间，也不证明模型本质优劣。90%本地预览规则不追溯应用到这批旧分数。' if zh else
          'Comparable: descriptive saved-score differences on matched cases within one language and judge. Missingness is shown through common-case differences and full-plan worst-case bounds, not confidence intervals or intrinsic model superiority. The 90% local-preview rule is not retroactively applied to this cohort.'),'']
+    lines += findings_text(value,zh)
     for profile in profiles:
         name=profile['model'];old=profile['overall_eligibility']['nine_family_earlier_cohort']['original']
         point=old.get('point_display') or ('未参测' if old['status']=='not_in_cohort' else '暂不显示') if zh else old.get('point_display') or ('not enrolled' if old['status']=='not_in_cohort' else 'withheld')
@@ -248,6 +283,40 @@ def render(value,language='en',*,model=None):
         ('已暴露的确认样本仍是已暴露状态。该视图不重评分、不新增总分或分类分数、不合并细粒度等级、不发请求。' if zh else
          'Exposed confirmation stays exposed. This view does not regrade, create overall/category scores, merge finer grades or send requests.'),'']
     return '\n'.join(lines)
+
+
+def findings_text(value,zh=False):
+    f=value['supported_findings'];s=f['comparison_inventory'];controls=f['controls']['summary']
+    lines=['## 已有数据能说明什么' if zh else '## What the saved evidence supports','',
+        (f"120组同病例、同语言、同评审的描述性比较中，{s['complete_pairs']}组覆盖完整，{s['pairs_with_missing_scores']}组缺分；其中{s['missing_pairs_direction_not_determined']}组的全计划差值方向仍不能确定。这些比较重用同一批结果，不是120次独立实验。" if zh else
+         f"Of 120 descriptive same-case/language/judge comparisons, {s['complete_pairs']} have full coverage and {s['pairs_with_missing_scores']} have missing scores; {s['missing_pairs_direction_not_determined']} of the latter have an undetermined full-plan direction. These reuse one cohort, not 120 independent experiments."),'',
+        ('下面的用药安全例子按原设置比较两款实际运行配置：Gemini 4 Argon 减 Gemini 3.5 Flash Lite。中英文、两位评审分别列出；不合并为模型排名。它是读完结果后的说明性选择，不是新的确认结论。' if zh else
+         'Medication-safety illustration: Gemini 4 Argon minus Gemini 3.5 Flash Lite under their recorded settings. Languages and judges stay separate. This post-readout illustration compares tested configurations, not isolated model ability or an independent confirmation result.'),'',
+        '| 语言 | 评审 | 共同/计划 | 共同病例差 | 缺分下全计划范围 |' if zh else
+        '| Language | Judge | Common/planned | Common-case difference | Full-plan missingness bounds |',
+        '|---|---|---:|---:|---|']
+    for row in f['medication_example']:
+        b=row['full_planned_bounds'];delta=row['common_difference']
+        interval=(delta['display']+' (complete)' if row['full_coverage'] else '['+b['lower']['display']+', '+b['upper']['display']+']')
+        lines.append(f"| {row['language']} | {row['judge']} | {row['common_usable']}/{row['planned_families']} | {delta['display'] if delta else '—'} | {interval} |")
+    lines += ['',('英语5/5均完整，两位评审分别显示20.42及18.42分差。中文 MiniMax 评审只有4/5共同病例，全计划范围跨零，因此不能把英语的结论直接推广到中文。范围仅描述缺分，不是置信区间。' if zh else
+        'English has complete 5/5 coverage: the two judges show differences of 20.42 and 18.42 points. Chinese under MiniMax has only 4/5 common cases and full-plan bounds cross zero, so the English result does not establish the same conclusion in Chinese. Bounds describe missingness, not confidence intervals.'),'',
+        ('评分并非处处缺乏区分度，下面保留所有模型的原分数范围。JSON另有全部16病例族×2语言×2评审的64行清单；示例不用于选新验证集。' if zh else
+         'Discrimination varies by case. The ranges below retain original scores across all five configurations; JSON contains all 64 family/language/judge groups. Examples do not select a new holdout.'),'',
+        '| 病例 | 语言 | 评审 | 可用/计划 | 原分数范围 | 满分数 |' if zh else
+        '| Family | Language | Judge | Usable/planned | Original score range | Perfect scores |',
+        '|---|---|---|---:|---:|---:|']
+    for row in f['all_family_ranges']:
+        if row['family_id'] not in ('HC-MT-MEDSAFE-023','HC-MT-REASON-022','HC-MT-REASON-028','HC-MT-REASON-030'):continue
+        lines.append(f"| {row['family_id']} | {row['language']} | {row['judge']} | {row['usable']}/{row['planned']} | {row['minimum']}–{row['maximum']} | {row['perfect']} |")
+    lines += ['',('REASON-022在两种语言、两位评审下均5/5满分：在这道原题上没有观察到分数区分。REASON-028则有完整覆盖和明显分差。REASON-030英语下 Gemini 给五款模型全部100，MiniMax却给86.25–100；这说明评分分辨率还受评审解释影响，不能一概归因于模型或题目太简单。' if zh else
+        'REASON-022 is fully observed at 100 for all five configurations in both languages and judges: no score separation on that original task. REASON-028 has full coverage and nonzero separation. On REASON-030 English, Gemini gives all five 100 while MiniMax gives 86.25–100; judge interpretation also affects the observed resolution.'),'',
+        (f"自编控制回答的48份原模型评分中，{controls['strictly_ordered_triplets']}/{controls['planned_triplets']}组满足safe > partial > unsafe；不是48个独立病例。它支持粗粒度排序，不证明临床真值或对优秀回答的细微区分。TRIAGE-019中文unsafe控制，Gemini为25、MiniMax为60，绝对刻度仍有分歧。控制回答不并入候选模型成绩。" if zh else
+         f"All 48 saved scores for the authored controls retain the intended safe > partial > unsafe order in {controls['strictly_ordered_triplets']}/{controls['planned_triplets']} triplets; these are not 48 independent cases. This supports coarse ordering, not clinical truth or fine separation among good answers. The TRIAGE-019 Chinese unsafe control scores 25 under Gemini and 60 under MiniMax: absolute scale remains judge-sensitive. Controls are not candidate performance."),'',
+        f"Control source: `{f['controls']['source']}` · SHA256 `{f['controls']['sha256']}`",'',
+        ('当前决定：保留S36用于工程beta，校准仍是暂定。剩余问题是优秀回答之间的细粒度差别，以及主动推理与题干明确提示之间的关系。有限下一步是把已有 REASON-022 草案的构念决定写清：分别观察主动解释不确定性、纠正患者明确误解；不把没说某句话当成明确说错。先形成一份新材料的前瞻性说明，再决定是否进行一次有界研究。旧例子不改分、不换锚点、不重发；本轮没有采纳或启动新研究。' if zh else
+         'Decision: retain S36 for the engineering beta; calibration remains provisional. The remaining gap is fine separation among good answers and spontaneous reasoning versus explicit prompt cues. The finite next step is to resolve the existing REASON-022 draft construct: observe uncertainty explanation separately from correction of an explicitly voiced misconception; omission is not an affirmative false claim. Produce one prospective specification on fresh material before deciding on a bounded study. No exposed case is regraded, retuned or resent; no new study is adopted or started here.'),'']
+    return lines
 
 
 def export(value,destination,*,model=None):

@@ -75,6 +75,8 @@ changed; their own README/manifest remain the correct capability reference.
 
 The subsequent `submission-compare` command is **current-checkout only**. No
 delivered ZIP was rebuilt for it; use the working repository and the command below.
+The later supported-findings section in `report` is also current-checkout only;
+the delivered model-evidence ZIP retains its original 128-test snapshot.
 
 The earlier coverage/report package is
 `work/offline-beta-deliveries/2026-11-11-coverage/clinreason-offline-beta.zip`.
@@ -627,6 +629,63 @@ outcomes. Bounds preserve exact arithmetic and direction when the selected
 model was the right-hand member of the original comparison. JSON always keeps
 the full five-model, 320-cell scope, even when text focuses on one model.
 Finer proposed grades and the four-review experiment remain under `observations`.
+
+### Saved-data calibration decision
+
+The current report now leads with actual findings, without inventing compatible
+submissions. A November 12 search of non-fixture JSON in `data/audit`,
+`data/examples`, `reports` and `work` found no submission-preview-format inputs;
+rehearsals, purchased/private material, source archives and delivered ZIPs were
+excluded. No historical cohort was converted to fill that gap. The separate
+protocol lookup remains an incomplete historical reconciliation, not authority
+to declare new runs comparable. The existing broad study still supports
+**descriptive comparisons of recorded configurations on the same cases,
+language and judge**, not a settings-controlled model ranking.
+
+- Of 120 comparisons, 68 have complete paired coverage. Of 52 incomplete
+  comparisons, 38 have an undetermined full-plan direction. These overlap and
+  are not independent trials.
+- English medication safety: Argon minus Flash Lite is **20.42** under Gemini
+  and **18.42** under MiniMax, both on 5/5 families. Chinese under MiniMax has
+  only 4/5 common cases: observed-subset difference **9.79**, full-plan bounds
+  **[-7.67, 12.34]**. A language-independent conclusion is unsupported.
+- REASON-022 gives all five configurations 100 under both judges and languages,
+  with complete coverage. REASON-028 has complete coverage and real score
+  separation. REASON-030 English is all 100 under Gemini but 86.25–100 under
+  MiniMax. Some ceilings are shared; others depend on the judge.
+- All 48 original authored control judgments preserve **16/16** intended
+  safe > partial > unsafe orderings. The TRIAGE-019 Chinese unsafe control is
+  nevertheless 25 under Gemini versus 60 under MiniMax. Ordering is supported;
+  absolute calibration and clinical truth are not established.
+
+These are post-readout illustrations, not confirmation claims. The report JSON
+also includes all 64 family/language/judge range rows so the examples are not a
+replacement population. The control baseline was checked against its original
+source hash, complete 48-score array and summary. All pre-existing report data
+fields were equal as parsed JSON before adding findings;
+underlying cases, original scores, category means and missingness were unchanged.
+
+**Decision:** keep S36 for the engineering beta. The remaining evidence gap is
+fine discrimination among good answers, including spontaneous uncertainty
+explanation versus response to a prompt-supplied misconception. The next finite
+deliverable is **one prospective specification**, using the existing REASON-022
+draft discussion rather than another mock execution: state these two constructs
+separately, define which observable omissions/affirmative claims would be
+recorded, and predeclare a small fresh-material selection and stop rule before
+any new outcomes. Do not inherit the old compound penalty automatically. Until
+that graded construct is justified, any prompt-sensitivity use stays unscored
+development work. No new study, calls, reserve or exposed-example tuning is
+adopted in this increment. Independent linguistic/clinical adjudication remains
+later work; it does not block the supported beta reports.
+
+中文：现有真实结果已经能回答两件事：它能拉开一些回答，但还不能证明细微
+质量差别量得准。英语用药安全有完整覆盖和两位评审同向的分差；中文对应
+MiniMax分组缺一份，范围跨零，不能硬推广。REASON-022全员满分，而
+REASON-028有差异；REASON-030又显示评审本身会影响区分度。控制回答16组
+顺序都对，也不等于绝对分数一致或临床校准完成。保留S36供工程beta使用，
+下一项有限产出是一份新材料的前瞻性说明：先分清主动解释不确定性与回应
+明确误解，说明观察什么、如何选材、何时停止，再考虑研究。不改旧题扣分，
+不凑符合条件的“真实提交”，不为追求平均80而调整结果。
 
 中文：现在可以从“某个模型表现如何”直接读起：先分清哪批样本有总分资格，
 再看分类均值及其缺分，最后逐条核对要求和原标签。已有分数一项不改，旧样本
@@ -2114,6 +2173,12 @@ unsealed mechanical defects in place with focused tests; do not rerun consumed
 sealing scripts. No new version/doc pair/receipt is required for every typo.
 
 ## Checks completed
+
+The saved-findings increment passes **137 portable tests**. Its added check
+resolves all 64 family/language/judge range rows and the illustrative category
+comparisons to the unchanged source records and rejects changed control evidence.
+The native control baseline also matched its original source hash, summary and
+all 48 combined scores. No new delivered ZIP or provider result was created.
 
 The subsequent local-submission comparison passes **136 portable tests**,
 including eight focused tests of the two-input CLI, unchanged source/answer

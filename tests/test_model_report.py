@@ -112,6 +112,25 @@ class ModelReportTests(unittest.TestCase):
         source=deepcopy(self.source);next(iter(source['family_catalog'].values()))['family_sha256']='0'*64
         with self.assertRaisesRegex(ValueError,'identity/content'):report.family_definitions(source)
 
+    def test_supported_findings_resolve_to_saved_scores_without_new_grading(self):
+        v=self.value;f=v['supported_findings']
+        self.assertEqual(f['comparison_inventory']['complete_pairs'],68)
+        self.assertEqual(f['comparison_inventory']['missing_pairs_direction_not_determined'],38)
+        self.assertEqual(len(f['all_family_ranges']),64)
+        for row in f['all_family_ranges']:
+            cells=[resolve(self.source,p)['canonical'] for p in row['source_pointers']]
+            points=[r['score']['point_score'] for r in cells if r['score'] is not None]
+            self.assertEqual((row['planned'],row['usable'],row['minimum'],row['maximum'],row['perfect']),
+                             (5,len(points),min(points),max(points),sum(x==100 for x in points)))
+        for row in f['medication_example']:
+            pair=v['paired_model_comparisons']['comparisons'][row['comparison_index']]
+            self.assertEqual({k:x for k,x in row.items() if k!='comparison_index'},report.orient(pair,'gemini-4-argon'))
+        self.assertEqual(f['controls']['summary']['strictly_ordered_triplets'],16)
+        self.assertFalse(f['new_study_adopted']);self.assertFalse(f['scores_changed'])
+        self.assertIn('20.42',report.render(v));self.assertIn('86.25',report.render(v))
+        with patch.object(report,'CONTROL_SHA','0'*64),self.assertRaisesRegex(ValueError,'control baseline changed'):
+            report.build()
+
     def test_no_network_keys_ledger_or_new_grading_and_bilingual_output(self):
         with patch('socket.socket',side_effect=AssertionError('No network')), \
              patch('sqlite3.connect',side_effect=AssertionError('No ledger')), \

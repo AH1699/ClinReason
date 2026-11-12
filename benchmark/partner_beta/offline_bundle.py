@@ -60,6 +60,7 @@ MATERIAL = (
     'data/audit/accepted_review_v1_closeout.json', 'data/audit/canonical_medsafe025_closeout.json',
     'data/audit/exposure_observation_closeout.json',
     'data/audit/four_text_reviews_closeout.json',
+    'data/audit/partner_beta_calibration_baseline_v1.json',
     submission.SCOPE, submission.CONTRACT,
     'tests/__init__.py', 'tests/test_beta_workflow.py', 'tests/test_evidence_report.py',
     'tests/test_submission_preview.py', 'tests/test_offline_bundle.py', 'tests/test_category_comparisons.py',
