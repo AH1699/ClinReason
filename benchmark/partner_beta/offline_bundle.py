@@ -31,6 +31,8 @@ CODE = (
     'benchmark/partner_beta/criterion_trace.py', 'benchmark/partner_beta/evidence_report.py',
     'benchmark/partner_beta/category_comparisons.py',
     'benchmark/partner_beta/submission_report.py',
+    'benchmark/partner_beta/submission_coverage.py', 'benchmark/partner_beta/coverage_policy_v1.py',
+    'benchmark/partner_beta/missing_reporting_v1.py', 'scripts/coverage_proposal_counts_v1.py',
     'benchmark/partner_beta/anchored_components_v1.py', 'benchmark/partner_beta/anchored_components_v2.py',
     'benchmark/partner_beta/semantic_quote_contract_v2.py',
     'benchmark/partner_beta/adapter.py', 'benchmark/partner_beta/budget.py',
@@ -58,6 +60,7 @@ MATERIAL = (
     'tests/test_paired_ceilings.py',
     'tests/test_submission_details.py',
     'tests/test_submission_report.py',
+    'tests/test_submission_coverage.py', 'data/audit/coverage_policy_v1_verified.json',
     'config/finer_anchor_criteria_v1.json', 'data/audit/finer_anchor_pilot_v1_manifest.json',
 )
 
@@ -116,6 +119,7 @@ def collect():
     beta.scores.build(); beta.evidence_report.build()
     from benchmark.partner_beta import submission_report
     submission_report.sources()
+    submission_report.coverage.sources()
     for name, raw in cache.items():
         require(sha((ROOT / name).read_bytes()) == sha(raw), 'Source changed while collecting: ' + name)
     blobs = {member: cache[source] for member, source in mapping.items()}

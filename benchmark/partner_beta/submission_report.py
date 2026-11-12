@@ -14,6 +14,7 @@ import re
 
 from . import submission_preview as preview
 from . import semantic_quote_contract_v2 as quote
+from . import submission_coverage as coverage
 
 anchors = quote.anchors
 ROOT = Path(__file__).resolve().parents[2]
@@ -159,7 +160,7 @@ def analyze(value, finer=None):
     point = sum(r['evaluation'] is not None and r['evaluation']['level'] is not None for r in records)
     bounded = sum(r['state'] == 'bounded_ordinal' for r in records)
     sources()  # Do not downgrade a source change during compilation to a missing review.
-    return {'format': FORMAT, 'canonical': canonical,
+    return {'format': FORMAT, 'canonical': canonical, 'coverage_preview': coverage.from_preview(canonical),
         'finer_pilot': {'scope': 'five_existing_proposed_criteria_two_languages_not_whole_benchmark',
             'planned': len(records), 'single_level': point, 'bounded_ordinal': bounded,
             'unavailable': len(records)-point-bounded, 'state_counts': dict(counts), 'records': records,
@@ -239,7 +240,7 @@ def render(value, language='en'):
     zh = language == 'zh-Hans'; fine = value['finer_pilot']
     clean = lambda s: html.escape(str(s)).replace('|', '\\|').replace('\n', ' ').replace('\r', ' ')
     declared = value['canonical']['declared_unverified']
-    lines = [preview.render(value['canonical'], language),
+    lines = [coverage.render(value['coverage_preview'], language) if 'coverage_preview' in value else preview.render(value['canonical'], language),
         ('候选模型／规范评审（均未核实）：' if zh else 'Declared candidate / canonical judge (both unverified): ') +
         clean(declared['candidate_model']) + ' / ' + clean(declared['judge_model']), '',
         ('## 独立的细粒度试验，不计入规范成绩' if zh else '## Separate finer pilot—not part of canonical scores'), '',
@@ -268,10 +269,10 @@ def render(value, language='en'):
             lines.append(f"| {clean(part['feature'])} | {part['state']} | "
                          f"{clean(', '.join(part['possible_states'])) or '—'} | "
                          f"{clean('; '.join(span['quote'] for span in part['evidence'])) or '—'} |")
-    lines += ['', ('原始对话成绩、类别成绩和总分只使用不变的 S36/S99 路径。细粒度输入不能补缺失的规范评审，'
+    lines += ['', ('对话成绩沿用不变的S36规则；类别和总体的观察子集均分沿用已同意的覆盖率规则。JSON还保留S99全覆盖参考。细粒度输入不能补缺失的规范评审，'
                  '也不能把未知或拒收改成成功。更新阶段必须匹配冻结的前序对话；不匹配就不套用旧锚点。'
                  '所有模型与设置声明、逐阶段原因和观察证据均在 JSON 中；格式有效不等于临床或语义正确。' if zh else
-                 'Conversation/category/overall scores use only the unchanged S36/S99 path. Finer inputs never fill '
+                 'Conversation scores use unchanged S36 rules; observed-subset category/overall means use the agreed coverage rule. JSON retains the S99 full-coverage reference. Finer inputs never fill '
                  'a missing canonical judgment or convert unknown/rejected records into success. Update-stage context '
                  'must match the frozen preceding conversation; otherwise its anchors are withheld. JSON retains '
                  'declared models/settings, stage reasons and observations. Structural validity is not clinical or semantic correctness.')]

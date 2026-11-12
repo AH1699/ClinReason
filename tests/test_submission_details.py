@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 from scripts import beta
 from benchmark.partner_beta import submission_preview as preview
+from benchmark.partner_beta import submission_coverage
 from tests.test_submission_preview import fill
 
 
@@ -130,6 +131,7 @@ class SubmissionDetailsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'submission.json';path.write_text(json.dumps(value));before=path.read_bytes()
             expected['input_sha256']=preview.digest(before)
+            expected=submission_coverage.attach(expected)
             with patch('socket.socket',side_effect=AssertionError('No sockets')) as network, \
                  patch('sqlite3.connect',side_effect=AssertionError('No SQL')) as sql, \
                  patch('benchmark.local_settings.read_setting',side_effect=AssertionError('No keys')) as keys:

@@ -55,8 +55,12 @@ supported live API installation. Do not invoke unrelated legacy modules.
 
 Use `submission-report --input FILE --output-dir NEW_FOLDER` for a verified
 local export of that preview: JSON, English, Chinese and a completion manifest.
-The folder must not exist. Canonical category/overall scores keep their fixed
-scope; missing scores remain missing. Optional `finer-packet` and
+The folder must not exist. The fixed 68-conversation scope is preserved. Local
+views now reuse the agreed 90% per-category/language arithmetic: floors 7/7,
+12/13, 13/14. Eligible means describe observed complete subsets; missing scores
+stay null. JSON `coverage_preview` holds these means, while the original S99
+full-coverage reference remains under `overall`/`categories` (under `canonical`
+in reports). This does not enroll or authenticate a future run. Optional `finer-packet` and
 `submission-report --finer-input FILE` expose the existing five-criterion pilot
 separately, with exact evidence and possible ordinal levels. They neither change
 canonical scores nor fill missing reviews. Update-stage context must match the
@@ -122,6 +126,10 @@ Python 3.11.13。中英文现成报表都在 `reports/beta_handoff/`。
 包内没有密钥、账本数据库、购买的原始资料、私人病历、Git 历史或完整运行
 日志。启动时看到的预算只是旧的结项快照；本地账本缺席是预期状态，不是
 资金已重新核实，更不是新的消费权限。部分旧审计链接需要回到原仓库查看。
+
+本地提交与导出报告现已接上原来同意的90%规则：每种语言分别按7/7、12/13、
+13/14检查，不能合并语言凑覆盖率。达标后显示的是已完成子集的暂定均分，
+缺分仍为空；原全覆盖参考留在JSON，旧历史报表不套用这次本地展示更新。
 
 清单和 SHA256 用于检查文件有没有变，不等于签名认证或临床背书。本次只
 生成本地文件，没有对外发送，也没有公开发布。临床、语言和必要的资料

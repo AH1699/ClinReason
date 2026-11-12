@@ -126,7 +126,8 @@ class OfflineBundleTests(unittest.TestCase):
             focused = run('submission', '--input', str(local), '--family', value['records'][0]['family_id'])
             self.assertEqual(focused, preview)  # Display focus cannot change scoring/JSON scope.
             submitted = run('submission-report', '--input', str(local), '--output-dir', str(root/'local-report'))
-            self.assertEqual(submitted['canonical'], preview)
+            self.assertEqual(submitted['canonical'], {k:v for k,v in preview.items() if k!='coverage_preview'})
+            self.assertEqual(submitted['coverage_preview'], preview['coverage_preview'])
             self.assertEqual(submitted['finer_pilot']['unavailable'], 10)
             self.assertTrue((root/'local-report/MANIFEST.json').is_file())
             row = next(r for r in value['records'] if r['family_id']=='HC-MT-MEDSAFE-019' and r['language']=='en')

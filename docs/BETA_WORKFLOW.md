@@ -82,6 +82,7 @@ template; it does not describe changes already made to that older ZIP.
 | Readable component example table | JSON examples only | Available in English and Chinese |
 | `check`; `diagnostics --family` | Not included | Available |
 | `submission-report`; separate `finer-packet` | Not included | Available |
+| Agreed 90% arithmetic in local submission/report views | Not included | Available; unverified local calculation, not run enrollment |
 
 The older ZIP still exposes detailed missing reasons in submission JSON. From
 its extracted directory, with an existing valid local submission, run:
@@ -248,6 +249,32 @@ added to the pinned case, and its exposed status stays protected.
 则分别展示不同结果。中文是按同一场景重新组织的日常说法，不据此宣称两种
 语言已经校准。尤其“站不稳”是否等于晕厥感，程序核对引文也回答不了。
 所有常规成绩仍缺失；这里不从一个要求推算整段回答、类别或总体成绩。
+
+### Smallest independent semantic step; not executed
+
+Proposed bounded next step: **four one-shot text reviews by one independent
+Google reviewer**, using `concise_equivalent` and `ambiguous_faintness` in both
+languages. No new candidate calls or cohort. Supply the original initial
+context, answer and existing six feature definitions/quote contract, with blank
+annotations; withhold author observations, notes, contrast names and expected
+levels. Ask whether the text states each feature, not whether the clinical
+advice is correct. Preserve quotes, alternatives, rejection and missing states.
+Read the four results against the frozen author hypotheses only after capture;
+do not use disagreement to tune these exposed examples or claim accuracy.
+
+This produces genuinely independent interpretation evidence, not clinical
+validation or reliability estimates. It needs no expert clinical reviewer or
+partner API. **Activation remains blocked by the current offline-only boundary**:
+the real runtime still refuses the named held-risk exception. Before any send,
+verify/install a task-specific live integration, authenticate substantive new
+identities against all completed/rejected/unknown exclusions, verify the exact
+supported model and current published pricing, and atomically reserve bounded
+token/cost exposure within the existing $45.54 headroom. The explicit offline-only
+restriction on that held-risk integration must be lifted before real activation.
+Standing budget authority already covers routine provider work after valid
+admission; this is not invented per-call consent or a demand for billing exports.
+No such integration, reservation or call is made
+here; prior liabilities, UNKNOWN A1 and the later unknown remain untouched.
 
 ## Where the saved scores actually hit the ceiling
 
@@ -521,11 +548,12 @@ files local; do not include credentials or private records in inputs.
 
 There are two explicitly separate outputs:
 
-- **Canonical preview:** unchanged S36 scoring and S99 aggregation over all
-  68 planned conversations. Complete categories can be shown when another is
-  missing. A missing required conversation withholds its category/language,
-  bilingual category and overall point. Valid zeroes and ambiguity intervals
-  remain distinct from missing values. Finer reviews never fill these gaps.
+- **Conversation scores and coverage view:** unchanged S36 scores over the
+  fixed 68-conversation plan, with the agreed per-category/language 90% rule
+  for provisional observed-subset means. Missing conversations remain null;
+  eligibility depends on each original group floor. JSON also retains the
+  stricter S99 full-coverage reference. Finer reviews never fill either view's
+  missing conversations or alter its grades.
 - **Optional finer pilot:** the five already-proposed criteria in both
   languages, ten fixed positions. Reviewer-declared observations, exact quotes,
   unresolved interpretations and existing anchor levels remain visible
@@ -569,9 +597,9 @@ always leads to level 1 can show level 1 **and** its unresolved observation.
 Neither is clinical validation. This increment makes the finer pilot usable
 locally; it does not establish that scientific calibration is finished.
 
-中文：现在可以把自己的本地提交直接导出成一套中英文报告。常规成绩仍按
-原来的 68 个对话计算；某一项缺分时，只保留证据完整的类别，不拿已有均分
-冒充总体成绩。右边另看细粒度试验：评审认为回答里出现了什么、引用了哪句、
+中文：现在可以把自己的本地提交直接导出成一套中英文报告。计划仍是原来的
+68 个对话，各类别的每种语言分别达到已同意的覆盖门槛后，才显示观察子集
+暂定均分，不冒充全部计划病例的成绩。右边另看细粒度试验：评审认为回答里出现了什么、引用了哪句、
 哪些解释还拿不准，以及旧锚点允许哪个等级。这些观察不是新的加减分项。
 
 先用 `finer-packet` 取出待审回答和规则，再填写其中的 `finer_input`。这里只
@@ -628,16 +656,17 @@ The same full 68-conversation validation and calculation runs before this
 **display-only focus**. Other families' invalid input cannot be hidden, and
 `--json` still returns the entire unchanged result rather than a selected-family
 score. The normal summary lists reason counts (which can overlap), the first
-eight missing conversations in fixed scope order, and the exact displays each
-missing cell prevents: overall, its bilingual category, and its category/language.
+eight missing conversations in fixed scope order, and the eligibility of the
+affected overall, bilingual category and category/language displays.
 Per-family focus shows both stages' answer/judgment states and any already
 computed point, interval, hard-fail or independent-review flag. Safety flags
 across the full scored scope are also visible in the default summary.
 
 For example, a single `update:judgment:unknown` preserves a contract-valid
-initial judgment, withholds that conversation, its category/language, bilingual
-category and the overall, and leaves a complete opposite-language category
-visible. Unknown is not absent and cannot trigger a resend. `not_dispatched`
+initial judgment and withholds that conversation. Its original S99 reference
+also withholds affected aggregates; the agreed local coverage view can still
+show an observed-subset mean if the group's original floor is met. Unknown is
+not absent and cannot trigger a resend. `not_dispatched`
 is explicitly a submitter declaration, not fresh eligibility. Invalid local
 judgments point the user to the original stage packet/schema; no response text
 is echoed and no historical rejection is repaired. Missing answer context is
@@ -655,14 +684,42 @@ Malformed evidence is locally invalid, not silently fixed. A valid initial
 judgment stays visible even if an update is missing; no full conversation score
 is fabricated. Deleting rows does not reduce the original 68-cell denominator.
 
-The unchanged S36 scorer supplies provisional conversation points or ambiguity
-bounds, including critical-error caps and review flags. The preview mirrors the
-existing S99 **full-coverage**, equal-category/family/language arithmetic. Categories
-with all required cells may show a preview even when another category is missing;
-the overall stays withheld until all required cells are usable. It does not
-activate the separate 90% policy, which requires an authenticated future-run
-binding. This choice does not change either historical policy. Category topics
-are not new quality-dimension subscores. No ranking or clinical validation follows.
+The unchanged S36 scorer supplies conversation points or ambiguity bounds,
+including critical-error caps and review flags. `submission_coverage.py` now
+connects this frozen preview to the **same pure `coverage_policy_v1.aggregate`**
+used after generic-runner replay. It checks the adopted policy receipt and
+unchanged implementation hashes, then calculates the agreed local view:
+
+| Category | Original planned per language | Minimum per language |
+|---|---:|---:|
+| Triage | 7 | 7 |
+| Medication safety | 13 | 12 |
+| Clinical reasoning | 14 | 13 |
+
+These are ceiling(90% × original plan), not a pooled/global completion gate.
+Each language's mean divides by its **displayed complete count**; languages
+weigh 1/2 and categories 1/3. The overall requires all six groups to qualify.
+Other eligible categories remain visible when one fails. Missing cells stay
+null with their reasons, real zeroes count, intervals keep exact bounds without
+a midpoint, and missingness may still be selective. Hence 64/68 may qualify
+while 67/68 can fail if the missing conversation is triage. This is the agreed
+rule made reachable, not a new threshold or historical regrading.
+
+JSON `coverage_preview` carries this view. Original `overall`/`categories`
+(under `canonical` in exported reports) retain S99's stricter full-coverage
+reference unchanged; individual scores/states are identical in both views.
+The local stage basis is **contract-valid, not authenticated accepted**. No
+caller flag or local score enrolls a run: real generic-runner results still
+require their own pre-dispatch binding, archived origins and replay. Pure local
+calculation does not activate the live registry, relax financial safeguards or
+retroactively apply the policy to saved historical cohorts. Category topics
+are not clinical quality-dimension subscores; no ranking or validation follows.
+
+中文：原来的缺口是通用运行器已采用90%规则，本地预览却仍只显示全覆盖参考。
+现在两条路径复用同一个计算函数。用药安全某语言缺1例时，12/13仍能显示
+观察子集均分；分诊缺1例则6/7未达标，总体也不出分。缺失没有变成零，计划
+分母也没有缩小；组内实际均分使用的完整例数会明确显示。旧的全覆盖参考
+仍留在JSON中。这里的材料尚未核实来源，不能据此登记运行或改旧结果。
 
 The source checks bind the existing S98 scope, S99 reporting reference, case and
 anchor files, scorer and evidence contract. Importing the original scorer also
@@ -1872,6 +1929,12 @@ The previous long chronological test list remains recoverable in Git at
   Extracted-package smoke also exercises a Chinese contrast without native
   journals or credentials. No sealed milestone was rerun; these are software
   behavior tests, not independent semantic validation.
+- Coverage bridge: **117 portable tests pass** in 14.267 seconds. Ten new
+  tests cover all six group floors, eligible 64/68 versus ineligible 67/68,
+  pooled-language rejection, fixed language/category weights with unequal
+  observed counts, genuine zero/interval/safety flags, unchanged missing reasons,
+  pure generic-policy arithmetic parity and both CLI/export languages. The
+  frozen preview, policy and historical sources were not edited or re-enrolled.
 - Code checkpoint `e1b3047` also passes all 102 tests in a fresh shallow,
   no-local clone at `/private/tmp/clinreason-report-check-jemfpftn/repo`
   (11.218 seconds, Python 3.11.13, minimal environment, no local keys/journals).
@@ -2056,9 +2119,10 @@ unknown 不等于“没发过”，不能据此重发；not_dispatched 也只是
 
 这里的“格式检查通过”不等于“模型来源已核实”，更不等于“医学判断正确”。
 分数是按原 S36 规则计算的本地预览；分类汇总沿用 S99 的完整覆盖规则。
-某一类别资料齐全可以显示该类预览，另一个类别缺失仍会挡住总分。
-不填零、不猜分、不把区间换成中点，也不临时套用需要正式运行绑定的
-90% 覆盖率政策。它是离线工作流的检查工具，不是绕过运行准入的认证入口。
+当前本地展示已接上原来同意的90%计算规则，每类、每种语言分别检查门槛；
+不填零、不猜分、不把区间换成中点。达标后显示观察子集均分，旧的全覆盖
+参考仍留在JSON。这里只做未核实来源的本地计算，不登记真实运行，也不把
+后来的规则追溯套用到历史成绩；真实结果仍需原有绑定和来源核验。
 
 现在可直接用 `python3.11 -m scripts.beta report --language zh-Hans` 阅读一份
 完整说明，不必自己拼几个文件。报表把旧的总分卡、五模型广测分类均值、

@@ -31,6 +31,7 @@ PORTABLE_TEST_MODULES = (
     'tests.test_submission_details', 'tests.test_offline_bundle',
     'tests.test_category_comparisons', 'tests.test_paired_ceilings',
     'tests.test_submission_report',
+    'tests.test_submission_coverage',
 )
 
 
@@ -160,7 +161,7 @@ def status():
 def submission_details(value,language='en',family=None):
     """Explain existing preview fields only; never grade, repair or filter scope."""
     if language not in ('en','zh-Hans'):raise ValueError('Unsupported submission display language')
-    zh=language=='zh-Hans';cells=value['cells']
+    zh=language=='zh-Hans';cells=value['cells'];coverage=value.get('coverage_preview')
     if family is not None and family not in {c['family_id'] for c in cells}:
         raise ValueError('Unknown family for display; use an exact family ID from submission-template')
     selected=[c for c in cells if family is None or c['family_id']==family]
@@ -182,12 +183,18 @@ def submission_details(value,language='en',family=None):
                             '本地提供的评审未通过格式或引用检查。请对照该阶段原始 packet/schema；不据此重标或修复历史拒收／未知结果。'),
         'uncheckable_missing_answer_context':('Judgment cannot be checked without matching current/prior answer context. Use only existing complete visible answers; no placeholders or cross-condition splicing.',
                                              '缺少匹配的当前／前序回答，评审无法核验。只能使用已保存的完整可见回答；不能填占位文本或拼接不同条件。')}
-    lines=['## 缺分原因与查看位置' if zh else '## Why scores are withheld and where to inspect','',
+    lines=[('## 缺分与覆盖率门槛' if zh else '## Missing scores and coverage gates') if coverage else
+           ('## 缺分原因与查看位置' if zh else '## Why scores are withheld and where to inspect'),'',
         (f"当前显示 {len(selected)} 个对话，其中 {len(missing)} 个缺分；计算仍使用原计划的 {value['overall']['planned']} 个对话，"
          '没有缩小评分范围。原因计数可能重叠，不是额外的缺失对话数。' if zh else
          f"Showing {len(selected)} conversations, {len(missing)} missing scores. Calculations still use all "
          f"{value['overall']['planned']} planned conversations; display focus never changes the scoring scope. "
          'Reason counts may overlap; they are not additional missing conversations.'),'']
+    if coverage:
+        lines += [('单个对话缺分仍为空；达到门槛的观察子集均分可以显示。下表分别说明各范围是否达标，'
+                   '不再把每一个缺分都等同于总体／类别均分必须隐藏。' if zh else
+                   'Each missing conversation stays null. Eligible observed-subset means can still be shown. '
+                   'The table distinguishes coverage eligibility; one missing score no longer necessarily withholds every affected mean.'),'']
     lines += [(f"完整范围内已出预览分数的对话：hard_fail {value['overall']['hard_fail_count']} 个，"
                f"独立维度待审 {value['overall']['review_flagged_count']} 个；不因此改动分数或补缺失值。" if zh else
                f"Across the full scope's scored conversations: {value['overall']['hard_fail_count']} hard-fail flags, "
@@ -203,6 +210,11 @@ def submission_details(value,language='en',family=None):
         displayed=missing if family else missing[:8]
         for cell in displayed:
             scopes=f"overall; {cell['category']}/bilingual; {cell['category']}/{cell['language']}"
+            if coverage:
+                category=coverage['categories'][cell['category']]
+                eligible=[coverage['overall_eligible'], category['eligible'], category['languages'][cell['language']]['eligible']]
+                scopes='; '.join(scope+' ['+(('达标' if zh else 'eligible observed subset') if ok else
+                    ('未达门槛' if zh else 'below coverage floor'))+']' for scope,ok in zip(scopes.split('; '),eligible))
             lines.append(f"| {cell['family_id']}/{cell['language']} | {scopes} | {'; '.join(cell['reasons'])} |")
         if len(displayed)<len(missing):
             lines+=['',(f"上表仅显示原计划顺序的前 {len(displayed)}/{len(missing)} 个缺分对话；"
@@ -328,8 +340,9 @@ def main(argv=None):
                 value=submission_preview.template()
                 text=json.dumps(value,ensure_ascii=False,indent=2)
             elif args.command=='submission':
-                value=submission_preview.read_submission(args.input)
-                text=submission_preview.render(value,args.language)+'\n'+submission_details(value,args.language,args.family)
+                from benchmark.partner_beta import submission_coverage
+                value=submission_coverage.attach(submission_preview.read_submission(args.input))
+                text=submission_coverage.render(value['coverage_preview'],args.language)+'\n'+submission_details(value,args.language,args.family)
             else:
                 with Path(args.input).open('rb') as stream:
                     raw=stream.read(submission_preview.MAX_BYTES+1)

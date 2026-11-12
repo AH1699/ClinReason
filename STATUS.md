@@ -29,9 +29,9 @@ observations and proposed ordinal grades separate from canonical scores.
 
 | Accepted step | Current outcome / remaining work |
 |---|---|
-| 1. Keep scoring moving | Local reports separate canonical/category scores from finer grades. Five bilingual authored triage contrasts now exercise exact evidence, equivalent wording, omission and ambiguity through the same path. They are design evidence, not model results or calibration. |
+| 1. Keep scoring moving | Submission/report views now reuse the agreed per-language/category 90% policy: floors 7/7, 12/13, 13/14. Missing cells stay null; provisional observed-subset means are separate from S99 references and finer grades. Authored contrasts remain design evidence only. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **107 portable tests**, including authored contrasts and extracted-package use. The preceding report checkpoint passed 102 tests in a clean checkout. Unsealed mechanical fixes proceed normally. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` passes **117 portable tests**, including ten coverage-policy bridge tests and extracted-package use. Unsealed mechanical fixes proceed normally. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Existing item/ceiling/coverage diagnostics plus family inspection; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
 | 6. Safe Git/handoff | Earlier read-only Git investigation is complete. Latest tested code checkpoint `e1b3047` adds local reports and unchanged source dependencies; no pruning, deletion, bulk staging or publication. |
@@ -47,7 +47,7 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
   60 original category means and 27 missing scores unchanged. Judges, languages
   and settings remain separate. The 34-family/68-conversation beta scope is
   not the same population as the historical 16-family study.
-- Overall scores remain withheld where compatible evidence is incomplete.
+- Historical overall scores remain withheld where compatible evidence is incomplete.
   The separate MEDSAFE-025 single-conversation 100 is not a model/category
   headline. The later MEDSAFE-019 observation is closed uncertain, **0/1**
   usable; it is permanently consumed and cannot be retried or replaced.
@@ -63,14 +63,15 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
 
 ## Next / actual boundary
 
-Local submission → report and five realistic bilingual authored contrasts are
-tested. All 68 canonical scores stay missing in these examples; only one finer
-criterion is exercised. The next substantive calibration evidence needs
-independent annotation: exact quotations cannot settle semantic equivalence,
-and a proposed ordinal level does not infer a coarse canonical label. More
-authored examples alone would not close that gap. The five finer definitions
-still have fixed context and remain unadopted. CC's separate worker owns the
-comprehensive historical report; do not duplicate it or pay to fill its gaps.
+The missing-score integration gap is closed locally: the same pure policy
+function used by the generic runner now feeds submission/category/overall and
+bilingual reports. JSON `coverage_preview` holds eligible observed-subset means;
+original S99 full-coverage fields remain unchanged. This is not run enrollment.
+
+Next independent semantic proposal: four blinded, nonclinical text reviews
+(two existing answers × two languages), not another authored loop or new
+cohort. [Exact design and activation boundary](docs/BETA_WORKFLOW.md#smallest-independent-semantic-step-not-executed).
+No review has been sent. CC's separate historical-report work is not duplicated.
 
 **No offline blocker.** The named retained-risk rule is implemented/tested
 offline, with real activation explicitly refused. Live integration of that rule
@@ -85,3 +86,5 @@ No sealed source, ledger, hold, historical score or delivered ZIP changed.
 不确定解释和缺失逐项保留，更新阶段的旧上下文不匹配时拒绝套用锚点。
 五种中英文作者示例已通过同一流程；它们不产生模型实测成绩。词义等价与
 常规标签之间的边界仍需独立标注，不能用更多自编示例冒充校准证据。
+缺分策略现已接到本地预览和报告：分别检查每类、每种语言的原计划门槛，
+达标后只显示观察子集暂定均分，旧全覆盖参考与缺分记录均保留。
