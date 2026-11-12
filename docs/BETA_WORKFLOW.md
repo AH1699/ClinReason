@@ -939,6 +939,32 @@ checkpoint results for this reporting change are recorded in STATUS.md.
 
 #### Offline correction of the actual writer binding
 
+This section preserves the offline correction milestone. The subsequent
+[known-unsent correction authority](../data/audit/calibration_corrected_activation_authority.json)
+now allows **one** corrected activation of the unchanged scientific packet.
+CC explicitly superseded its earlier increment's offline-only/no-replacement
+instruction solely for this proven pre-admission failure. The original attempt
+must not be resumed, relabeled, deleted or rewritten. The additive
+`benchmark.partner_beta.calibration_recovery` binding preserves the original
+96 job identities, prompts and settings, and pins the verified failure evidence
+and tested transaction correction. Its offline `check` remains read-only;
+its explicit `activate` is the sole newly authorized path and must repeat
+current history/source/price eligibility and atomic admission checks.
+
+Limits remain 96 calls, one hour and $30.87 outer reservation. With existing
+$5.18 retained, admission would leave $13.95 of the refreshed $50. A corrected
+attempt name or new source hash does not establish eligibility. No consumed or
+uncertain resend, automatic resume, refill or scientific successor is allowed.
+The unchanged older failure and source generation remain audit evidence.
+Current admission/dispatch state is maintained in [STATUS](../STATUS.md).
+
+中文：CC已在原有授权内同意一次机械修正后的启动，仅针对已证实完全未发送的
+那次失败。旧登记、旧代码及失败记录原地保留，不能续跑或改写。新入口只绑定
+已测试的真实交易对象；96项任务的内容身份、提示、设置和科学设计保持不变。
+仍须通过来源、历史、价格和原子预算检查。最多96次、一小时、预留30.87美元；
+若准入，总占用36.05美元，剩余13.95美元。不补发已完成或不确定的请求，也不
+自动续跑、补位或另开实验。此处说明授权范围，实际是否准入以当前状态为准。
+
 CC authorized only the narrow offline correction after `a8d4230`, with no
 activation, retry, recovery unit, supplier invocation or paid call. Before
 implementation, all **137** relevant source/attempt files were copied into

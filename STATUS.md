@@ -4,13 +4,16 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 12, 2026 (UTC).
 
-**Current state:** the transaction binding defect is corrected and verified
-offline through the real operator construction path on copied ledgers. The
-original activation remains stopped before admission: **0/96 sent**, with no
-retry, replacement or live correction installed. Exposure remains **$5.18**,
-available **$44.82**. The failed attempt, exact execution sources and real ledger
-are unchanged. [Stop audit](data/audit/fresh_calibration_activation_stop.json) ·
-[Offline correction](data/audit/calibration_transaction_correction.json).
+**Current state:** CC has authorized one corrected activation of the same fixed
+calibration packet under the owner's standing $50 authority. The wrapper passed
+both native copy tests and the read-only eligibility check before admission.
+The old attempt remains **0/96 sent**,
+with its failed registration and execution sources preserved. No corrected
+admission or dispatch has occurred; exposure remains **$5.18**, available
+**$44.82**. [Correction authority](data/audit/calibration_corrected_activation_authority.json) ·
+[Stop audit](data/audit/fresh_calibration_activation_stop.json) ·
+[Offline correction](data/audit/calibration_transaction_correction.json) ·
+[Corrected-entry readiness](data/audit/calibration_corrected_readiness.json).
 
 ## Use the beta
 
@@ -161,12 +164,28 @@ was not presented as measured provider performance. Actual supplied files can
 use that completed path when available. The broad 16-family study and local
 34-family policy remain separate; earlier overall-score eligibility is unchanged.
 
-**Observed defect resolved offline; live recovery remains uninstalled.** Before
+**Preserved offline milestone; one corrected activation now authorized.** Before
 correction, 137 source/attempt files were archived and each member verified;
 all original paths remain byte-identical. The ledger, 13 inherited requests and
-127 original execution pins are unchanged. Do not rerun `activate`, the consumed
+127 original execution pins are unchanged. Do not rerun the original `activate`, the consumed
 preparation acceptance tests, or treat the absent closure as an uncertain model
 call. Partner access is not involved; the four-review ambiguity remains deferred.
+
+The later CC instruction supersedes the earlier increment's offline-only and
+no-replacement boundary **only for the proven never-sent mechanical correction**.
+The separate `calibration_recovery` entry binds the tested writer correction and
+its source evidence. It preserves all 96 substantive job identities, prompts,
+settings and the scientific packet; changing an attempt name creates no resend
+eligibility. One cycle remains bounded by 96 calls, one hour and a **$30.87 outer
+reservation**; if admitted, exposure becomes **$36.05**, with **$13.95** available.
+Source/history/price and atomic budget checks must pass first. No consumed or
+uncertain resend, automatic resume, refill or scientific successor is authorized.
+This paragraph is preparation status, not evidence of admission or model results.
+The two corrected-entry tests pass in 86.048 seconds, including the real
+`activate`/operator construction/atomic admission path on a complete temporary
+parent copy. The live-ledger check passes with 16 initial payloads checked and
+the original failure artifacts unchanged. Network and credential callbacks
+remain unused in preparation.
 
 **Preparation evidence:** 148 portable tests, plus 7 codec/command and 3 native
 tests passed before activation. These did not establish actual launch readiness.
