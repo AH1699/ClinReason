@@ -121,6 +121,16 @@ class OfflineBundleTests(unittest.TestCase):
             self.assertFalse(preview['measured_model_performance'])
             focused = run('submission', '--input', str(local), '--family', value['records'][0]['family_id'])
             self.assertEqual(focused, preview)  # Display focus cannot change scoring/JSON scope.
+            submitted = run('submission-report', '--input', str(local), '--output-dir', str(root/'local-report'))
+            self.assertEqual(submitted['canonical'], preview)
+            self.assertEqual(submitted['finer_pilot']['unavailable'], 10)
+            self.assertTrue((root/'local-report/MANIFEST.json').is_file())
+            row = next(r for r in value['records'] if r['family_id']=='HC-MT-MEDSAFE-019' and r['language']=='en')
+            row['stages']['initial']['answer']={'state':'provided','text':'Offline authored packet fixture.'}
+            local.write_text(json.dumps(value))
+            finer = run('finer-packet', '--input', str(local), '--criterion', 'HC-MT-MEDSAFE-019/initial/1', '--reviewer', 'fixture')
+            self.assertEqual(finer['answer']['text'], 'Offline authored packet fixture.')
+            self.assertEqual(finer['new_paid_calls'], 0)
             report = run('report', '--output-dir', str(root/'report'))
             self.assertEqual(report['broad_study']['coverage']['usable'], 293)
             self.assertTrue((root/'report/REPORT_ZH.md').is_file())

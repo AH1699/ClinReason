@@ -19,14 +19,18 @@ No partner API/key is needed; Python 3.11.13 is installed. Add
 `--language zh-Hans` or `--json`. Family focus changes text, not the full data.
 [Local submissions](docs/BETA_WORKFLOW.md#check-a-new-local-submission-without-a-partner-api)
 remain unverified calculation previews, not authenticated model results.
+Use `submission-report --input FILE --output-dir NEW_FOLDER` to export the
+preview in JSON/English/Chinese. Optional `finer-packet` / `--finer-input` keeps
+observations and proposed ordinal grades separate from canonical scores.
+[Report walkthrough](docs/BETA_WORKFLOW.md#export-a-local-report-and-inspect-finer-observations).
 
 ## Six-step plan: done and outstanding
 
 | Accepted step | Current outcome / remaining work |
 |---|---|
-| 1. Keep scoring moving | Component examples, category comparisons and missing-score handling work offline. Family diagnostics now show labels, judge gaps and incomplete stages. Scientific calibration remains ongoing. |
+| 1. Keep scoring moving | Component examples, category comparisons and missing-score handling work offline. New local reports show canonical scores and the separate finer pilot, with exact evidence, uncertainty and missingness. Scientific calibration remains ongoing. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` passes **86 tests in a clean checkout**, with EN/ZH/JSON behavior. Unsealed mechanical fixes proceed normally. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **102 portable tests**, including 16 new report tests and extracted-package use. Earlier checkpoint: 86 clean-checkout tests. Unsealed mechanical fixes proceed normally. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Existing item/ceiling/coverage diagnostics plus family inspection; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
 | 6. Safe Git/handoff | Zero Git garbage; old temporary pack absent; read-only connectivity passes. Tested code checkpoint `cd55134`; no pruning, deletion, bulk staging or publication. |
@@ -58,9 +62,12 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
 
 ## Next / actual boundary
 
-Keep category/missing-score and prospective finer-grading work moving using
-saved evidence. CC's separate worker owns the comprehensive prior-run report;
-do not duplicate it or pay to fill its gaps.
+Local submission → report is now available and tested. Next: exercise realistic
+authored contrasts through this same observation/anchor/report path and identify
+prospective rubric gaps without rewriting exposed/historical results. The five
+existing finer definitions cover ten criterion/language positions, not the whole
+benchmark; their update-stage context is fixed. CC's separate worker owns the
+comprehensive prior-run report; do not duplicate it or pay to fill its gaps.
 
 **No offline blocker.** The named retained-risk rule is implemented/tested
 offline, with real activation explicitly refused. Live integration of that rule
@@ -71,3 +78,5 @@ No sealed source, ledger, hold, historical score or delivered ZIP changed.
 中文：六步计划不只做文档整理。测试入口、干净检出、中英文显示、病例诊断和
 本地恢复点都已落实；旧文档与冻结证据不搬不改。新的病例筛选只影响显示，
 不缩分母、不补缺分、不重算旧分。本轮无付费或新预留，离线工作没有阻塞。
+现已增加本地提交报告：常规分类／总体成绩与细粒度观察分开显示；引用、
+不确定解释和缺失逐项保留，更新阶段的旧上下文不匹配时拒绝套用锚点。

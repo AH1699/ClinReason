@@ -53,6 +53,15 @@ No supported command sends model requests. Legacy provider symbols are included
 only because the frozen scorer imports them; this is not a network sandbox or a
 supported live API installation. Do not invoke unrelated legacy modules.
 
+Use `submission-report --input FILE --output-dir NEW_FOLDER` for a verified
+local export of that preview: JSON, English, Chinese and a completion manifest.
+The folder must not exist. Canonical category/overall scores keep their fixed
+scope; missing scores remain missing. Optional `finer-packet` and
+`submission-report --finer-input FILE` expose the existing five-criterion pilot
+separately, with exact evidence and possible ordinal levels. They neither change
+canonical scores nor fill missing reviews. Update-stage context must match the
+frozen earlier answer. See [the local report workflow](docs/BETA_WORKFLOW.md#export-a-local-report-and-inspect-finer-observations).
+
 `MANIFEST.json` lists exact member hashes and source paths. The ZIP hash supplied
 at build time can be compared using `shasum -a 256 clinreason-offline-beta.zip`.
 These checks detect changed bytes; they are not signatures, provider-provenance
@@ -103,6 +112,12 @@ Python 3.11.13。中英文现成报表都在 `reports/beta_handoff/`。
 
 提交预览会直接解释缺分原因和受影响的分数显示。加 `--family 病例族ID`
 可定位两种语言的逐阶段状态；计算和 JSON 仍保留全部 68 个对话，不缩分母。
+
+用 `submission-report --input 文件 --output-dir 新目录` 可导出 JSON、中英文
+报告和完成清单，已有目录不会被覆盖。细粒度评审通过 `finer-packet` 准备，
+再用 `--finer-input` 单独显示观察、引用和可能等级；不折算成百分制、不补缺分、
+不修改常规成绩。更新阶段的前序回答不匹配时，不套用冻结锚点。格式核验
+不代表临床校准完成，也不证明输入确实来自所声明的模型。
 
 包内没有密钥、账本数据库、购买的原始资料、私人病历、Git 历史或完整运行
 日志。启动时看到的预算只是旧的结项快照；本地账本缺席是预期状态，不是

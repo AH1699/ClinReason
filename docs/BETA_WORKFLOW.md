@@ -81,6 +81,7 @@ template; it does not describe changes already made to that older ZIP.
 | Readable missing-stage explanations; `submission --family` display focus | Not included | Available |
 | Readable component example table | JSON examples only | Available in English and Chinese |
 | `check`; `diagnostics --family` | Not included | Available |
+| `submission-report`; separate `finer-packet` | Not included | Available |
 
 The older ZIP still exposes detailed missing reasons in submission JSON. From
 its extracted directory, with an existing valid local submission, run:
@@ -461,6 +462,85 @@ Repeatable tests check all 256 two-family point/missing patterns against direct
 enumeration of every missing endpoint, swapped-model symmetry, exact ties,
 outward rounding, source preservation and invalid denominator/score rejection.
 No provider, credential or ledger access is involved.
+
+## Export a local report and inspect finer observations
+
+`submission-report` turns the existing local submission preview into a JSON
+report plus readable English and Chinese files. It does not need a partner
+endpoint or a paid call. Start with the input described in the next section:
+
+```sh
+python3.11 -m scripts.beta submission-report --input /absolute/path/submission.json
+python3.11 -m scripts.beta submission-report --input /absolute/path/submission.json --output-dir /absolute/existing/parent/new-report
+```
+
+The new folder contains `report.json`, `REPORT_EN.md`, `REPORT_ZH.md` and a
+completion `MANIFEST.json`. The exporter verifies file hashes and never
+overwrites a folder. An interrupted export stays incomplete: choose a new
+destination; do not resume it. Hashes detect changed bytes, not trusted origin.
+File receipts and declared candidate/judge settings remain in JSON. Keep these
+files local; do not include credentials or private records in inputs.
+
+There are two explicitly separate outputs:
+
+- **Canonical preview:** unchanged S36 scoring and S99 aggregation over all
+  68 planned conversations. Complete categories can be shown when another is
+  missing. A missing required conversation withholds its category/language,
+  bilingual category and overall point. Valid zeroes and ambiguity intervals
+  remain distinct from missing values. Finer reviews never fill these gaps.
+- **Optional finer pilot:** the five already-proposed criteria in both
+  languages, ten fixed positions. Reviewer-declared observations, exact quotes,
+  unresolved interpretations and existing anchor levels remain visible
+  separately. No new weights, averaging of ordinal levels, target-mean fitting
+  or replacement canonical/category scores are introduced.
+
+To prepare a finer review for an **already-saved answer**, use an exact supported
+criterion, for example:
+
+```sh
+python3.11 -m scripts.beta finer-packet --input /absolute/path/submission.json --criterion HC-MT-MEDSAFE-019/initial/1 --language en --reviewer local-reviewer --reviewer-settings '{"method":"manual offline review"}'
+```
+
+The packet contains the answer, frozen context/anchors, schema and a blank
+`finer_input` object. Save that object alone in a local JSON file and annotate
+its `records[0].proposal.review`: state each observation, choose exact quotes
+and their zero-based occurrence, and explicitly declare the whole-answer and
+context checks. Blank `not_reviewed` observations are **not** omissions. Do not
+edit bindings or declare checks you have not done. Empty settings mean unknown,
+not provider defaults. For multiple criteria, generate each packet using the
+same reviewer/settings, then combine its distinct `records` entries under one
+matching envelope. Different reviewers/settings stay in separate reports.
+
+```sh
+python3.11 -m scripts.beta submission-report --input /absolute/path/submission.json --finer-input /absolute/path/finer.json --output-dir /absolute/existing/parent/new-finer-report
+```
+
+The quote contract labels its compiled reviewer as `model`; that is inherited
+format metadata, **not** proof a model produced it. The report always marks
+reviewer identity/settings and semantic correctness unverified. A malformed
+review is unavailable, not repaired or scored zero. Changed answer/context,
+candidate settings or reviewer settings invalidate the binding. Update-stage
+definitions include a frozen preceding answer: if your conversation differs,
+the tool refuses to apply that definition. It does not change context to force
+a match. Designing generalized update-stage anchors remains future work.
+
+Use `example` for the small authored observable-component demonstration. The
+report adds a practical route from local evidence to visible grades: an exact
+possible set such as `[0, 4]` stays a set, while an uncertain observation that
+always leads to level 1 can show level 1 **and** its unresolved observation.
+Neither is clinical validation. This increment makes the finer pilot usable
+locally; it does not establish that scientific calibration is finished.
+
+中文：现在可以把自己的本地提交直接导出成一套中英文报告。常规成绩仍按
+原来的 68 个对话计算；某一项缺分时，只保留证据完整的类别，不拿已有均分
+冒充总体成绩。右边另看细粒度试验：评审认为回答里出现了什么、引用了哪句、
+哪些解释还拿不准，以及旧锚点允许哪个等级。这些观察不是新的加减分项。
+
+先用 `finer-packet` 取出待审回答和规则，再填写其中的 `finer_input`。这里只
+核对引用、上下文和格式，不代替临床判断。没有审过不能填“未出现”；不确定
+不能强塞一个等级；等级 0 也不能与缺失混为一谈。更新阶段若前一轮回答不同，
+就暂不套用该冻结锚点。报告目录只新建、不覆盖；完成清单用于核对文件，
+不证明模型身份。本轮没有调用模型，也没有给旧结果补评或调分。
 
 ## Check a new local submission without a partner API
 
@@ -1739,6 +1819,18 @@ This is a checkpoint record, not a live balance or whole-history certification.
 The previous long chronological test list remains recoverable in Git at
 `213e17e:docs/BETA_WORKFLOW.md`; frozen receipts and reports stay in place.
 
+- Local-report increment: **102 portable tests pass**, including 16 new
+  source/context/quote/uncertainty/category/export tests. Extracted-package CLI
+  exercises both new commands without keys or native journals. The initial
+  15-test run exposed an incorrect authored expectation (a stated verification
+  domain is covered by an existing level); the fixture now tests an explicitly
+  opposed domain. The first 101-test run found the new file wrapper omitted the
+  existing raw-file hash receipt; that metadata defect was fixed. Neither fix
+  changes an anchor or scoring arithmetic. No failures were skipped to pass.
+- Read-only preservation check still verifies all 78 held-request source pins,
+  the real ledger, closed summary, pinned root guides and delivered ZIP.
+  Latest saved exposure remains **$4.46**, with **$45.54** available. No paid
+  calls/reservations or real policy activation were made for this increment.
 - `cd55134` passes all **86 portable tests** in a fresh, shallow, no-local clone
   under Python 3.11.13 with a minimal environment (6.016 seconds). No local keys
   or native run journals are copied. English, Chinese and JSON CLI behavior,

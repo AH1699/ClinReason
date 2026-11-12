@@ -30,6 +30,10 @@ CODE = (
     'benchmark/multiturn_judging.py', 'benchmark/partner_beta/__init__.py',
     'benchmark/partner_beta/criterion_trace.py', 'benchmark/partner_beta/evidence_report.py',
     'benchmark/partner_beta/category_comparisons.py',
+    'benchmark/partner_beta/submission_report.py',
+    'benchmark/partner_beta/anchored_components_v1.py', 'benchmark/partner_beta/anchored_components_v2.py',
+    'benchmark/partner_beta/semantic_quote_contract_v2.py',
+    'benchmark/partner_beta/adapter.py', 'benchmark/partner_beta/budget.py',
     'benchmark/partner_beta/item_diagnostics.py', 'benchmark/partner_beta/submission_preview.py',
     'benchmark/partner_beta/offline_bundle.py', 'benchmark/pipeline.py', 'benchmark/provenance.py',
     'benchmark/providers/__init__.py', 'benchmark/providers/base.py', 'benchmark/providers/gemini.py',
@@ -52,6 +56,8 @@ MATERIAL = (
     'tests/test_submission_preview.py', 'tests/test_offline_bundle.py', 'tests/test_category_comparisons.py',
     'tests/test_paired_ceilings.py',
     'tests/test_submission_details.py',
+    'tests/test_submission_report.py',
+    'config/finer_anchor_criteria_v1.json', 'data/audit/finer_anchor_pilot_v1_manifest.json',
 )
 
 
@@ -107,6 +113,8 @@ def collect():
     beta.checked(beta.CLOSEOUT, beta.CLOSEOUT_SHA)
     beta.checked(beta.CANONICAL_CLOSEOUT, beta.CANONICAL_CLOSEOUT_SHA)
     beta.scores.build(); beta.evidence_report.build()
+    from benchmark.partner_beta import submission_report
+    submission_report.sources()
     for name, raw in cache.items():
         require(sha((ROOT / name).read_bytes()) == sha(raw), 'Source changed while collecting: ' + name)
     blobs = {member: cache[source] for member, source in mapping.items()}

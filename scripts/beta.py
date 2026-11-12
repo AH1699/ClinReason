@@ -30,6 +30,7 @@ PORTABLE_TEST_MODULES = (
     'tests.test_beta_workflow', 'tests.test_evidence_report', 'tests.test_submission_preview',
     'tests.test_submission_details', 'tests.test_offline_bundle',
     'tests.test_category_comparisons', 'tests.test_paired_ceilings',
+    'tests.test_submission_report',
 )
 
 
@@ -248,16 +249,24 @@ def submission_details(value,language='en',family=None):
 def main(argv=None):
     if sys.version_info<(3,11):raise SystemExit('Use Python 3.11+; the maintained beta is tested with 3.11.13.')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',nargs='?',default='status',choices=('status','check','scores','example','diagnostics','trace','report','comparisons','submission-template','submission','submission-packet','bundle'))
+    parser.add_argument('command',nargs='?',default='status',choices=('status','check','scores','example','diagnostics','trace','report','comparisons','submission-template','submission','submission-packet','submission-report','finer-packet','bundle'))
     parser.add_argument('--json',action='store_true');parser.add_argument('--language',choices=('en','zh-Hans'),default='en')
-    parser.add_argument('--output-dir',help='report/bundle: create a new local output directory; never overwrite')
-    parser.add_argument('--input',help='submission/packet only: read local JSON; never sends or imports into history')
+    parser.add_argument('--output-dir',help='report/submission-report/bundle: create a new local output directory; never overwrite')
+    parser.add_argument('--input',help='submission commands/finer-packet: read local JSON; never sends or imports into history')
     parser.add_argument('--family',help='diagnostics/submission: focus text without changing scores/JSON; submission-packet: required exact family ID')
     parser.add_argument('--stage',choices=('initial','update'),help='submission-packet only: visible answer stage')
+    parser.add_argument('--finer-input',help='submission-report only: optional local finer review JSON')
+    parser.add_argument('--criterion',help='finer-packet only: exact existing criterion ID')
+    parser.add_argument('--reviewer',help='finer-packet only: explicit, unverified reviewer ID')
+    parser.add_argument('--reviewer-settings',help='finer-packet only: JSON object of declared settings; default unspecified')
     args=parser.parse_args(argv)
-    if args.output_dir and args.command not in ('report','bundle'):parser.error('--output-dir is only supported by report or bundle')
+    if args.output_dir and args.command not in ('report','submission-report','bundle'):parser.error('--output-dir is only supported by report, submission-report or bundle')
     if args.command=='bundle' and not args.output_dir:parser.error('bundle requires --output-dir')
-    if (args.command in ('submission','submission-packet')) != bool(args.input):parser.error('--input is required only for submission or submission-packet')
+    if (args.command in ('submission','submission-packet','submission-report','finer-packet')) != bool(args.input):parser.error('--input is required only for submission, submission-packet, submission-report or finer-packet')
+    if args.finer_input and args.command!='submission-report':parser.error('--finer-input is only supported by submission-report')
+    if args.command=='finer-packet':
+        if not args.criterion or not args.reviewer:parser.error('finer-packet requires --criterion and --reviewer')
+    elif args.criterion or args.reviewer or args.reviewer_settings:parser.error('--criterion, --reviewer and --reviewer-settings are only supported by finer-packet')
     if args.command=='submission-packet':
         if not args.family or not args.stage:parser.error('submission-packet requires --family and --stage')
     elif args.stage:parser.error('--stage is only supported by submission-packet')
@@ -287,6 +296,22 @@ def main(argv=None):
         value=item_diagnostics.build()
         try:text=item_diagnostics.render(value,args.language,family=args.family)
         except ValueError as exc:parser.error(str(exc))
+    elif args.command in ('submission-report','finer-packet'):
+        from benchmark.partner_beta import submission_report
+        try:
+            if args.command=='finer-packet':
+                submitted, _ = submission_report.read(args.input)
+                settings = submission_report.preview.decode(args.reviewer_settings.encode()) if args.reviewer_settings else None
+                value=submission_report.packet(submitted,args.criterion,args.language,args.reviewer,settings)
+                text=json.dumps(value,ensure_ascii=False,indent=2)
+            else:
+                value=submission_report.read_report(args.input,args.finer_input)
+                text=submission_report.render(value,args.language)
+                if args.output_dir:
+                    submission_report.export(value,args.output_dir)
+                    text+='\n'+('已写入并核对本地报告：' if args.language=='zh-Hans' else 'Wrote and verified local report: ')+str(Path(args.output_dir).resolve())
+        except (OSError,ValueError) as exc:
+            parser.error(str(exc))
     elif args.command in ('submission-template','submission','submission-packet'):
         from benchmark.partner_beta import submission_preview
         try:
@@ -324,14 +349,14 @@ def main(argv=None):
                   '0 recorded HTTP sends, 1 missing review. No response or ordinal/category score. '
                   '$0.23 retained; charge unknown, not verified zero. No retry; current financial guard blocks new admission.\n'+last)
         text=('Offline beta ready; partner API not required. Live partner integration not performed.\n'
-              'Commands: check | scores | example | diagnostics | trace | report | comparisons | submission-template | submission | submission-packet | bundle (supports --json).\n'
+              'Commands: check | scores | example | diagnostics | trace | report | comparisons | submission-template | submission | submission-packet | submission-report | finer-packet | bundle (supports --json).\n'
               f'Latest closed additional-budget snapshot: ${b["estimated_reserved_usd"]} estimated/reserved; ${b["available_usd"]} available. '
               f'Local ledger matches: {b["local_ledger_matches_closed_snapshot"]}; this is not fresh admission.\n'
               +last)
         if args.language=='zh-Hans':
             text=('离线 beta 可用，不需要合作方 API；尚未完成合作方实时接入。\n'
                   '命令：check | scores | example | diagnostics | trace | report | comparisons | '
-                  'submission-template | submission | submission-packet | bundle（支持 --json）。\n'
+                  'submission-template | submission | submission-packet | submission-report | finer-packet | bundle（支持 --json）。\n'
                   f"最近结项预算快照：额外预算估计／预留 ${b['estimated_reserved_usd']}，剩余 ${b['available_usd']}。"
                   f"本地账本与快照匹配：{b['local_ledger_matches_closed_snapshot']}；这不是新的准入检查。\n")
             if value.get('latest_exposure_observation'):
