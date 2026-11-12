@@ -915,7 +915,7 @@ funds, partner endpoint failure or disagreement about clinical meaning.
   its original registration under `data/provenance/shared_operator_v1`. There is
   no closed-run archive; this audit does not fabricate one or call replay on it.
 
-**Current blocker / next action:** fix the actual writer-store binding offline
+**Next action recorded at the stop:** fix the actual writer-store binding offline
 and exercise the genuine operator construction path before considering any
 activation plan. Keep the failed attempt and its source generation untouched.
 No retry, refill, resume, replacement or successor was performed. Known never-
@@ -936,6 +936,76 @@ checkpoint results for this reporting change are recorded in STATUS.md.
 保留；新预留与新费用都是0，预算仍为5.18／44.82美元。失败登记、空发送日志
 和中断记录不删不改，不把它伪装成正常结项。下一步是离线修正并验证真实
 执行器的交易绑定，不重试这个已登记单元，不改评分或补缺失结果。
+
+#### Offline correction of the actual writer binding
+
+CC authorized only the narrow offline correction after `a8d4230`, with no
+activation, retry, recovery unit, supplier invocation or paid call. Before
+implementation, all **137** relevant source/attempt files were copied into
+[the local preservation archive](../work/calibration-transaction-fix/failed-generation/source-and-attempt.tar.gz)
+and every member verified against its original hash. Archive SHA256 is
+`d1ba71b95be488365b3f11a4c0d6105c643b61dd02fd2d23baa72b4b1c62e1c3`.
+The failed registration, interruption and empty exchange journal, all 127
+execution-source pins and the original files remain unchanged in place.
+
+The correction is the small `calibration_transactions.bind_writer` context.
+It captures the store actually constructed by the existing operator's Runtime,
+then checks that exact runtime/store/record/catalogue/path/authority at each
+transaction. The existing writer still performs locking and the original
+`JoinedStore.transaction` performs SQLite `BEGIN IMMEDIATE`/commit/rollback; all budget/history/no-resend
+predicates remain unchanged. Only during that transaction does the calibration
+guard refer to the actual writer. It also requires `db.in_transaction`, and
+restores the preparation reference on exit. A flag on a different store cannot
+satisfy the guard. No new runner, ledger, scoring rule or live entry was added;
+the recorded failed implementation was not patched or hidden.
+
+The explicit native regression lane is:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_calibration_transactions -v
+```
+
+Both tests passed in **241.153 seconds**, with no skips or expected failures.
+One reproduces the old failure via the genuine public `run`/`_execute` path on
+a complete native-parent copy. The other verifies the correction using that
+same construction path and original Runtime/JoinedStore classes. The necessary
+test seams redirect the exact installation resolver and artifact directories
+to temporary copies, and probe transactions at the controller boundary. They
+do not stub the writer constructor or make the preparation store the writer.
+The copied history/account identities are not relabeled, reset or discarded.
+The retained historical clock makes this a repeatable mechanics test, **not
+current price or activation eligibility**.
+
+Checks cover admission, claim, dispatch and single-use send-token consumption,
+plus rejection of outside-transaction calls, a different store, runtime-store
+substitution, changed paths, duplicate admission/claim/token consumption,
+duplicate payload, insufficient budget headroom, changed parent and new unknown
+charges. The complete 13-request parent and old holds remain unchanged; the
+temporary unknown retains its reserve and prevents a successor. Network,
+credential reader and supplier callbacks have zero invocations. No provider
+responses or authenticated closed report are manufactured by these tests.
+[Verification record](../data/audit/calibration_transaction_correction.json).
+
+**Exact remaining boundary:** the observed defect is corrected offline, but
+the original attempt is still registered and non-resumable. The correction
+does not alter its source generation or install a live replacement. A later
+recovery decision must specifically address the existing no-retry/replacement
+boundary, preserve the failed attempt, bind the corrected execution sources,
+and recheck the original source/no-resend/price/atomic-budget requirements.
+The standing $50 authority is unchanged; no new hash, filename or test result
+creates paid eligibility. This increment authorizes no activation or successor.
+Actual evidence remains **0/32 answers and 0/64 reviews**; the real ledger and
+historical score/category/missingness reports are unchanged. Current exposure
+is **$5.18**, available **$44.82**; the proposed $30.87 is not reserved.
+
+中文：这次只修交易对象绑定。进入原有 SQLite 交易时，守卫暂时使用真实
+运行器新建的账本；退出即恢复准备对象，同时核对实际连接确实处于交易中。
+旧失败代码、137份原始文件和失败记录全部保留，没有把旧失败改写成通过。
+两项测试都走原运行器的构造路径，只把存储和输出位置指向完整临时副本；
+先复现失败，再检验修正和拒绝条件。未访问网络、密钥或供应商，未安装
+实盘恢复入口。原单元仍不能续跑；后续恢复必须明确处理此前禁止重试／
+替换的边界并重新核验准入。旧评分、缺分和全部预留不变，余额仍为
+5.18美元已估算／预留、44.82美元可用。
 
 中文：这次已经落到两道新合成题和可执行的离线检查程序，不再停在“以后再
 研究”的描述。先看回答有没有正确理解，再看是否把病例里的依据讲清楚、

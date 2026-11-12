@@ -4,12 +4,13 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 12, 2026 (UTC).
 
-**Current blocker:** the authorized calibration activation stopped before
-admission because its guard checked the preparation store instead of the live
-writer's transaction. **0/96 sent, no new reservation or charge.** The ledger is
-byte-identical; exposure remains **$5.18**, available **$44.82**. The failed
-registration and interruption are preserved; no retry or replacement occurred.
-[Verified stop audit](data/audit/fresh_calibration_activation_stop.json).
+**Current state:** the transaction binding defect is corrected and verified
+offline through the real operator construction path on copied ledgers. The
+original activation remains stopped before admission: **0/96 sent**, with no
+retry, replacement or live correction installed. Exposure remains **$5.18**,
+available **$44.82**. The failed attempt, exact execution sources and real ledger
+are unchanged. [Stop audit](data/audit/fresh_calibration_activation_stop.json) ·
+[Offline correction](data/audit/calibration_transaction_correction.json).
 
 ## Use the beta
 
@@ -139,11 +140,17 @@ levels never enter historical, category or overall scores.
   **$5.18**, available **$44.82**; all old holds remain. The earlier
   [readiness receipt](data/audit/fresh_calibration_native_readiness.json) is
   historical preparation evidence, not current permission to retry.
-- **Smallest next action:** correct the actual writer-store transaction binding
-  offline and test the real operator construction path. The temporary-copy test
-  used the preparation store directly and missed this distinction. Preserve this
-  failed attempt and its frozen code; no retries, resume, replacements or successor
-  are authorized by the stop audit. No fine-grade outcome was produced.
+- **Offline correction complete:** a narrow context binds the actual operator-
+  created writer only while its original SQLite transaction is open. Two focused
+  regressions reproduce the old failure and verify the correction through the
+  public run/real writer construction, with all four guarded phases and 11
+  rejection conditions. No source copy, scientific design or scorer was changed.
+- **Remaining activation boundary:** no live entry uses the correction. The old
+  registered unit remains non-resumable. Any later recovery must explicitly
+  address the no-retry/replacement boundary, preserve that attempt, bind the new
+  correction and repeat source/history/price/atomic admission checks under the
+  standing authority. A new file/hash is not eligibility; no fine-grade outcome
+  or automatic successor is produced by this offline increment.
 
 [Concrete commands and finite exits](docs/BETA_WORKFLOW.md#fresh-material-calibration-packet-offline-only).
 
@@ -154,12 +161,12 @@ was not presented as measured provider performance. Actual supplied files can
 use that completed path when available. The broad 16-family study and local
 34-family policy remain separate; earlier overall-score eligibility is unchanged.
 
-**Actual engineering blocker:** the new calibration adapter's transaction-store
-binding. Independent read-only verification confirms rollback before admission;
-the real ledger, 13 inherited requests and 127 source pins are unchanged. Do not
-rerun `activate`, the consumed preparation acceptance tests, or treat the absent
-closure as an uncertain model call. Partner access is not involved. The
-four-review ambiguity stays separate and deferred.
+**Observed defect resolved offline; live recovery remains uninstalled.** Before
+correction, 137 source/attempt files were archived and each member verified;
+all original paths remain byte-identical. The ledger, 13 inherited requests and
+127 original execution pins are unchanged. Do not rerun `activate`, the consumed
+preparation acceptance tests, or treat the absent closure as an uncertain model
+call. Partner access is not involved; the four-review ambiguity remains deferred.
 
 **Preparation evidence:** 148 portable tests, plus 7 codec/command and 3 native
 tests passed before activation. These did not establish actual launch readiness.
@@ -175,6 +182,15 @@ no failures/errors/skips). It makes the failure visible in bilingual status and
 JSON; it does not fix or reactivate the frozen execution adapter. No delivered
 ZIP was rebuilt, and no historical score or runtime source was changed.
 
+The separate writer-binding regression passes **2 tests** (241.153 seconds):
+genuine operator construction on complete copied stores, no credentials/network,
+original failure reproduction, corrected admission/claim/both send phases, and
+rejection of outside transactions, changed stores, duplicates, insufficient
+headroom, changed parent and new unknowns. These are mechanical checks, not a
+paid run, model evidence or authority to resume the failed attempt.
+The maintained **150 portable tests also pass** after this correction/reporting
+increment (19.995 seconds); no native acceptance or paid execution is implied.
+
 中文：本轮整理的是真实保存结果，不是再演示一组模拟提交。英语用药安全在
 完整覆盖下有两位评审同向的分差；中文对应MiniMax组缺一份，范围跨零。
 REASON-022全员满分，REASON-028却有区分，REASON-030又显示评审解释会影响
@@ -183,9 +199,10 @@ REASON-022全员满分，REASON-028却有区分，REASON-030又显示评审解�
 下一项做成可检查的离线材料：两例新合成场景、两轮问题、独立观察项、空白
 输入模板以及固定的结束条件。程序可以核对原文引用和上下文，不能替代
 真实回答或临床判断。未来单周期最多96次请求，本次一次也没发；下一步
-改为离线修正这次实际暴露的执行器问题：守卫检查了准备阶段的账本对象，
-而实际执行器另建了交易对象，因此在预算准入之前停止。此前测试直接使用
-准备对象，没有覆盖这条真实启动路径。96次全部未发送，30.87美元没有被
-预留；账本、13条旧请求、源文件和旧预留保持原样。当前仍是5.18美元已估算／
-预留、44.82美元可用。失败记录保留，不重试、不替换，也没有新的评分证据；
-合作方API和供应商余额都不是这次停止的原因。
+已完成这次执行器问题的离线修正：守卫现在只能绑定实际运行器创建的账本，
+且必须处于该账本自己的 SQLite 交易中。两项回归测试走真实启动构造路径，
+先复现原错误，再验证四个交易阶段和11类拒绝条件；只写临时副本，不访问
+密钥或供应商。修改前已保存并验证137个原始文件，旧代码和失败记录原地不动。
+96次仍全部未发送，30.87美元没有预留；预算仍为5.18／44.82美元。修正没有
+安装新的实盘入口，也不自动允许重试、替换或续跑；后续恢复必须单独处理
+原有禁止边界并重新核对准入条件，不依赖合作方API。

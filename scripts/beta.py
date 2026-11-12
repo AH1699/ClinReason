@@ -462,9 +462,9 @@ def main(argv=None):
                    f"{e['not_dispatched']} not dispatched. Use observations; these do not enter category or overall scores.")
         if value.get('latest_calibration_attempt'):
             text+= ('\n固定校准尝试在准入前停止：0/96发送，新增预留0；旧预算不变。'
-                    '实际阻塞是执行器的交易对象绑定；没有模型结果、不重试。' if args.language=='zh-Hans' else
+                    '该次失败原因是执行器的交易对象绑定；没有模型结果、不重试。' if args.language=='zh-Hans' else
                     '\nFixed calibration activation stopped before admission: 0/96 sent, $0 new reserve; old budget unchanged. '
-                    'Blocker: writer-store transaction binding. No model outcomes or retry.')
+                    'Failure cause: writer-store transaction binding. No model outcomes or retry.')
     print(json.dumps(value,ensure_ascii=False,indent=2) if args.json else text)
     if args.command=='check' and not value['success']:raise SystemExit(1)
     return value
