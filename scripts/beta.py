@@ -24,6 +24,8 @@ CANONICAL_CLOSEOUT='data/audit/canonical_medsafe025_closeout.json'
 CANONICAL_CLOSEOUT_SHA='1a82808093cf03f4286eb1b2c0b0dbf52894735ee86b835f44b7da481a89575c'
 EXPOSURE_CLOSEOUT='data/audit/exposure_observation_closeout.json'
 EXPOSURE_CLOSEOUT_SHA='fbac6399527989d7a1b195abcbc89a44ad78acde120fcc4871d7b7caa1f6dda4'
+TEXT_CLOSEOUT='data/audit/four_text_reviews_closeout.json'
+TEXT_CLOSEOUT_SHA='38809f9af3f56ca99d96e5349f31ac0881f2fe7a55db6081e222edb97deb7cc1'
 # Repeatable, portable behavior only. Native transaction/replay and sealed
 # historical acceptance suites are intentionally NOT discovered here.
 PORTABLE_TEST_MODULES = (
@@ -126,6 +128,11 @@ def status():
         if not exposure['closed_verified'] or exposure['execution']['request_states']!={'unknown':1} or exposure['execution']['observed_http_dispatches']!=0:
             raise ValueError('Exposure closeout is not the preserved closed-uncertain unit')
         financial=exposure;budget=exposure['allowance']
+    text_reviews=checked(TEXT_CLOSEOUT,TEXT_CLOSEOUT_SHA) if (ROOT/TEXT_CLOSEOUT).exists() else None
+    if text_reviews:
+        if not text_reviews['closed_verified'] or text_reviews['execution']['planned']!=4:
+            raise ValueError('Text reviews are not the verified bounded four-review closure')
+        financial=text_reviews;budget=text_reviews['allowance']
     ledger=ROOT/'work/partner-beta-project-ledger-v3/aggregate.sqlite'
     matches=ledger.is_file() and hashlib.sha256(ledger.read_bytes()).hexdigest()==financial['actual_ledger_sha256_before_and_after']
     value={'offline_beta':True,'partner_api_required':False,'partner_live_integration_performed':False,
@@ -152,9 +159,14 @@ def status():
         value['latest_exposure_observation']={
             'run_id':exposure['run_id'],'task':exposure['task'],'execution':exposure['execution'],
             'observations':exposure['observations'],'cost':exposure['cost'],
-            'retry_allowed':False,'current_financial_guard_blocks_new_admission':True,
+            'retry_allowed':False,'original_epoch_guard_blocks_unbound_admission':True,
             'included_in_historical_category_means':False}
         value['links']['exposure_closeout']=EXPOSURE_CLOSEOUT
+    if text_reviews:
+        value['latest_text_reviews']={'execution':text_reviews['execution'],'reviewer':text_reviews['reviewer'],
+            'canonical_score':None,'category_scores':None,'clinical_validation':False,
+            'included_in_historical_category_means':False,'retry_allowed':False}
+        value['links']['text_reviews']=TEXT_CLOSEOUT
     return value
 
 
@@ -261,7 +273,7 @@ def submission_details(value,language='en',family=None):
 def main(argv=None):
     if sys.version_info<(3,11):raise SystemExit('Use Python 3.11+; the maintained beta is tested with 3.11.13.')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',nargs='?',default='status',choices=('status','check','scores','example','diagnostics','trace','report','comparisons','submission-template','submission','submission-packet','submission-report','finer-packet','bundle'))
+    parser.add_argument('command',nargs='?',default='status',choices=('status','check','scores','example','diagnostics','trace','report','comparisons','observations','submission-template','submission','submission-packet','submission-report','finer-packet','bundle'))
     parser.add_argument('--json',action='store_true');parser.add_argument('--language',choices=('en','zh-Hans'),default='en')
     parser.add_argument('--output-dir',help='report/submission-report/bundle: create a new local output directory; never overwrite')
     parser.add_argument('--input',help='submission commands/finer-packet: read local JSON; never sends or imports into history')
@@ -308,6 +320,15 @@ def main(argv=None):
     elif args.command=='comparisons':
         from benchmark.partner_beta import category_comparisons
         value=category_comparisons.build();text=category_comparisons.render(value,args.language)
+    elif args.command=='observations':
+        from benchmark.partner_beta import text_observation_report
+        if not (ROOT/TEXT_CLOSEOUT).exists():
+            value={'closed_report_available':False,'provider_calls':0,'canonical_score':None,'category_scores':None}
+            text=('此副本没有四份文字评审的已验证结项记录；不推断发送或结果状态。' if args.language=='zh-Hans' else
+                  'This copy has no verified four-review closeout; dispatch and result status are not inferred.')
+        else:
+            value=checked(TEXT_CLOSEOUT,TEXT_CLOSEOUT_SHA)
+            text=text_observation_report.render(value,args.language)
     elif args.command=='report':
         value=evidence_report.build();text=evidence_report.render(value,args.language)
         if args.output_dir:
@@ -367,27 +388,33 @@ def main(argv=None):
               'No overall/category score or ranking; historical scores and missingness are unchanged.' if bounded else
               'Single review: 1 dispatched, rejected; 0/1 usable. Historical scores and missingness are unchanged.')
         if value.get('latest_exposure_observation'):
-            last=('Latest observation attempt: admitted, closed uncertain; 1 consumed send token, '
+            last=('Prior observation attempt: admitted, closed uncertain; 1 consumed send token, '
                   '0 recorded HTTP sends, 1 missing review. No response or ordinal/category score. '
-                  '$0.23 retained; charge unknown, not verified zero. No retry; current financial guard blocks new admission.\n'+last)
+                  '$0.23 retained; charge unknown, not verified zero. No retry or release of this old hold.\n'+last)
         text=('Offline beta ready; partner API not required. Live partner integration not performed.\n'
-              'Commands: check | scores | example | diagnostics | trace | report | comparisons | submission-template | submission | submission-packet | submission-report | finer-packet | bundle (supports --json).\n'
+              'Commands: check | scores | example | diagnostics | trace | report | comparisons | observations | submission-template | submission | submission-packet | submission-report | finer-packet | bundle (supports --json).\n'
               f'Latest closed additional-budget snapshot: ${b["estimated_reserved_usd"]} estimated/reserved; ${b["available_usd"]} available. '
               f'Local ledger matches: {b["local_ledger_matches_closed_snapshot"]}; this is not fresh admission.\n'
               +last)
         if args.language=='zh-Hans':
             text=('离线 beta 可用，不需要合作方 API；尚未完成合作方实时接入。\n'
-                  '命令：check | scores | example | diagnostics | trace | report | comparisons | '
+                  '命令：check | scores | example | diagnostics | trace | report | comparisons | observations | '
                   'submission-template | submission | submission-packet | submission-report | finer-packet | bundle（支持 --json）。\n'
                   f"最近结项预算快照：额外预算估计／预留 ${b['estimated_reserved_usd']}，剩余 ${b['available_usd']}。"
                   f"本地账本与快照匹配：{b['local_ledger_matches_closed_snapshot']}；这不是新的准入检查。\n")
             if value.get('latest_exposure_observation'):
-                text+=('最近观察请求已经准入并关闭为未知：消费一次发送令牌，记录到的 HTTP 发送为 0，缺 1 条评审。'
-                       '没有回答或序数／类别分数，保留 $0.23；未知费用不等于零，不能重试，原财务规则仍阻止新准入。\n')
+                text+=('之前的观察请求已经准入并关闭为未知：消费一次发送令牌，记录到的 HTTP 发送为 0，缺 1 条评审。'
+                       '没有回答或序数／类别分数，保留 $0.23；未知费用不等于零，不能重试，也未释放这笔旧预留。\n')
             text+=(f"独立单对话测试：{bounded['dispatches']}/{bounded['planned']} 次请求被接受，"
                    f"该对话临时分数 {bounded['score']['conversation_score']:g}/100；没有总体／类别成绩或排名。"
                    if bounded else '独立单评审已发送 1 次、拒收 1 次，可用 0/1。')
             text+='历史评分与缺分保持不变。'
+        if value.get('latest_text_reviews'):
+            e=value['latest_text_reviews']['execution']
+            text+=('\n四份文字评审：' + f"接收 {e['accepted']}/{e['planned']}，拒收 {e['rejected']}，未知 {e['unknown']}，未发送 {e['not_dispatched']}。"
+                   '用 observations 查看独立观察；不计入分类或总体成绩。' if args.language=='zh-Hans' else
+                   f"\nFour text reviews: {e['accepted']}/{e['planned']} accepted, {e['rejected']} rejected, {e['unknown']} unknown, "
+                   f"{e['not_dispatched']} not dispatched. Use observations; these do not enter category or overall scores.")
     print(json.dumps(value,ensure_ascii=False,indent=2) if args.json else text)
     if args.command=='check' and not value['success']:raise SystemExit(1)
     return value

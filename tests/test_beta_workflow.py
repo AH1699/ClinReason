@@ -15,6 +15,58 @@ from benchmark.partner_beta import criterion_trace as trace
 
 
 class BetaWorkflowTests(unittest.TestCase):
+    def test_text_observations_keep_missing_zero_and_intervals_distinct(self):
+        from benchmark.partner_beta import text_observation_report as display
+        def row(name,review):
+            return {'authored_contrast':name,'language':'en','state':'accepted' if review else 'not_dispatched','review':review}
+        def review(level,interval):
+            return {'component_result':{'level':level,'ordinal_interval':interval},
+                    'observation_decode':{'unresolved_features':['faintness'] if level is None else []}}
+        value={'execution':{'planned':4,'accepted':2,'rejected':0,'unknown':0,'not_dispatched':2},
+               'reviewer':'fixture-reviewer','observations':[row('zero',review(0,[0,0])),
+                   row('interval',review(None,[1,3])),row('missing-a',None),row('missing-b',None)],
+               'allowance':{'new_estimated_reserved_usd':'5.180000','new_remaining_usd':'44.820000'}}
+        before=deepcopy(value)
+        for language in ('en','zh-Hans'):
+            text=display.render(value,language)
+            self.assertIn('| 0 |',text);self.assertIn('| 1–3 |',text)
+            self.assertNotIn('| 2 |',text)
+            self.assertIn('unavailable' if language=='en' else '不可用',text)
+        self.assertEqual(value,before)
+
+    def test_missing_observation_artifact_is_not_inferred_as_a_run_failure(self):
+        with tempfile.TemporaryDirectory() as folder,patch.object(beta,'ROOT',Path(folder)),redirect_stdout(io.StringIO()):
+            value=beta.main(['observations','--json'])
+        self.assertFalse(value['closed_report_available']);self.assertEqual(value['provider_calls'],0)
+        self.assertIsNone(value['canonical_score']);self.assertIsNone(value['category_scores'])
+
+    def test_text_closeout_updates_budget_without_merging_observations_into_scores(self):
+        original=beta.scores.build()
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            for relative in (beta.CLOSEOUT,beta.CANONICAL_CLOSEOUT,beta.EXPOSURE_CLOSEOUT,beta.TEXT_CLOSEOUT):
+                path=root/relative;path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_bytes((beta.ROOT/relative).read_bytes())
+            with patch.object(beta,'ROOT',root):value=beta.status()
+        closed=beta.checked(beta.TEXT_CLOSEOUT,beta.TEXT_CLOSEOUT_SHA)
+        self.assertEqual(value['budget']['estimated_reserved_usd'],closed['allowance']['new_estimated_reserved_usd'])
+        self.assertFalse(value['budget']['local_ledger_matches_closed_snapshot'])
+        e=value['latest_text_reviews']['execution']
+        self.assertEqual(e['planned'],4)
+        self.assertEqual(sum(e[k] for k in ('accepted','rejected','unknown','not_dispatched')),4)
+        self.assertIsNone(value['latest_text_reviews']['canonical_score'])
+        self.assertIsNone(value['latest_text_reviews']['category_scores'])
+        self.assertEqual(value['historical_scores'],original['historical'])
+        self.assertEqual(value['missing_scores'],original['missing_scores'])
+
+    def test_modified_text_closeout_cannot_fall_back_to_an_older_budget(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);path=root/beta.CLOSEOUT;path.parent.mkdir(parents=True)
+            path.write_bytes((beta.ROOT/beta.CLOSEOUT).read_bytes())
+            (root/beta.TEXT_CLOSEOUT).write_text('{}')
+            with patch.object(beta,'ROOT',root),self.assertRaisesRegex(ValueError,'Saved source hash mismatch'):
+                beta.status()
+
     def test_portable_lane_is_explicit_and_failed_checks_return_nonzero(self):
         self.assertEqual(len(beta.PORTABLE_TEST_MODULES), 9)
         self.assertTrue(all(name.startswith('tests.test_') for name in beta.PORTABLE_TEST_MODULES))
@@ -40,7 +92,7 @@ class BetaWorkflowTests(unittest.TestCase):
             self.assertFalse(value['sealed_acceptance_tests_included'] or value['native_transaction_tests_included'])
 
     def test_bilingual_commands_keep_json_and_score_provenance(self):
-        for command in ('status','scores','example','diagnostics','trace','report','comparisons','submission-template'):
+        for command in ('status','scores','example','diagnostics','trace','report','comparisons','observations','submission-template'):
             results=[]
             for language in ('en','zh-Hans'):
                 with redirect_stdout(io.StringIO()) as output:

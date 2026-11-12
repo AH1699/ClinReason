@@ -264,6 +264,9 @@ added to the pinned case, and its exposed status stays protected.
 
 ### Smallest independent semantic step; not executed
 
+This section preserves the offline preparation milestone. The later approved
+activation is recorded under [Four-review live test](#four-review-live-test).
+
 Proposed bounded next step: **four one-shot text reviews by one independent
 Google reviewer**, using `concise_equivalent` and `ambiguous_faintness` in both
 languages. No new candidate calls or cohort. Supply the original initial
@@ -2315,3 +2318,109 @@ MEDSAFE-019 的 77.5 则是两个方向相反的判断抵消：一项涉及“�
 预算页面区分“已核验的关闭快照”和“本机账本是否仍与快照一致”；它不是
 新一轮执行许可。历史文档不搬家，旧失败不改成成功。源代码检查点用于
 本地恢复，不含密钥和原始采购数据，也不代替运行数据备份。
+
+## Four-review live test
+
+On November 12 UTC, CC relayed the owner's explicit approval to activate the
+previously offline-only held-risk integration for **these exact four reviews**.
+This does not widen the existing $50 additional budget or permit retries,
+replacement requests, automatic resume or a successor. No billing export or
+partner API is required.
+
+`text_review_live.py` reuses the maintained coordinator, original HTTPS sender
+and frozen request/decoder generations. Its only held-risk exception is the
+exact old MEDSAFE-019 unknown with its unchanged $0.23 outer hold. The new plan
+is checked against an immutable closed parent; the live journal is checked
+under each existing admission/claim/send transaction, rather than requiring
+the old whole-file checksum after a legitimate append. New uncertainty still
+stops work. All prior logical, payload and semantic exclusions remain blocked.
+
+Four focused tests passed before live admission: native readiness with keys
+and networking denied; exact final JSON and API revision without logging auth;
+four transactions on a complete temporary native-parent copy; and a newly
+unknown result stopping the successor while retaining both holds. Test durations
+were 41.254 seconds, 429.818 seconds for two tests, and 2.833 seconds. No failure,
+skip or expected failure. The previous seven-test offline milestone was not
+rerun. [Verification](../work/text-review-live/verification.json).
+
+The exact four-review unit is **closed and independently replayed**: four
+accepted responses, four recorded HTTP exchanges, no rejection, unknown or
+unsent row; stop reason `complete_intent`. The real journal now has 13 requests,
+including all nine unchanged inherited rows. Both historical ZIPs and all old
+source generations/holds remain unchanged. No retry, replacement, resume or
+successor was executed. [Closeout](../data/audit/four_text_reviews_closeout.json).
+
+Reported usage totals are 14,127 input tokens and 3,301 output tokens, with zero
+reported thought/tool/cache tokens. Summed per-call token estimates, rounded up
+to micro-USD, are **$0.022975**; the 1.30 multiplier and $0.01/request fee room
+produce **$0.069869**. The full **$0.72 outer hold remains retained**, giving
+**$5.18 additional estimated/reserved exposure and $44.82 remaining**. Children
+are not added to that outer hold. There are no new unknown-charge requests;
+the prior $0.23/$0.229119 nested hold, original $5 and UNKNOWN A1 remain protected.
+These are estimates from published prices/reported usage, not invoices.
+
+### Observation result and deferred adjudication
+
+Both concise-equivalent answers receive proposed ordinal level 4. The two
+ambiguous answers also receive 4: the reviewer treats “trouble staying on your
+feet” / “站不稳的感觉” as support for faintness. The pre-existing author hypothesis
+retains both supported and not-observed possibilities, yielding **3–4**. The
+reviewer's level is within that range; this is a difference in certainty about
+one feature, not a contradictory point grade or proof that either side is right.
+The exact quotes and both interpretations are preserved. No clinical equivalence
+claim is adopted, and no source prompt, label, scorer or historical result changes.
+
+**Deferred review question:** in this context, does an unsteadiness question
+sufficiently ask about faintness, or should weakness/balance interpretations
+remain possible? Record a defensible equivalence/adjudication rule before any
+future prospective boundary study on fresh examples. These already-exposed
+items cannot become untouched confirmation for a revised design. Four reviews
+by one requested model give no accuracy/reliability estimate or model-tier
+calibration, and do not justify fitting an 80-point target mean. This concern
+can wait for the planned language/clinical review; it does not block the beta's
+engineering workflow. No automatic successor test is started.
+
+### Offline result access
+
+```sh
+python3.11 -m scripts.beta observations
+python3.11 -m scripts.beta observations --language zh-Hans
+python3.11 -m scripts.beta observations --json
+python3.11 -m scripts.beta check
+```
+
+[English](../reports/four_text_reviews_v1/REPORT_EN.md),
+[Chinese](../reports/four_text_reviews_v1/REPORT_ZH.md),
+[JSON](../reports/four_text_reviews_v1/report.json) and a hash manifest are saved
+locally. The view separates capture state, proposed ordinal interpretation and
+pre-existing author hypothesis. Missing observations are not zeros; intervals
+are not midpoints. Category/overall scores remain separate. The latest verified
+budget snapshot feeds `status`; an absent artifact does not imply a failed call,
+and a changed artifact fails instead of falling back to an older budget.
+
+All **121 portable checks pass** (14.775 seconds, no failures/errors/skips).
+The four native checks are preserved pre-activation acceptance evidence tied to
+the original parent; they are not a repeatable claim that the consumed unit can
+be admitted again. Use `check` for repeatable portable behavior, and the existing
+read-only replay for the sealed native closure. The two prior delivered ZIPs
+remain byte-identical; this increment updates the working repository and future
+allowlisted bundle contents only. No push/publication occurred.
+
+中文：四份评审全部完成并接收，实际记录四次 HTTP 发送，没有拒收、未知或
+未发送。独立只读复核通过，原有九条请求保持原样；没有重试、续跑或追加
+测试。报告的输入共14,127 tokens、输出3,301 tokens，未报告思考、工具或
+缓存 tokens。逐次向上取整后纯 token 估价0.022975美元，含保守费用余量为
+0.069869美元。外层0.72美元仍保留，额外预算估计／预留5.18美元，剩余44.82美元；
+旧预留均未释放，估价不能当账单。
+
+两种语言的简短等价回答均为提议等级4。模糊回答也被模型判为4，而作者事先
+保留3–4：模型把“站不稳”当作询问晕厥感的充分表达，作者则仍考虑乏力或
+平衡问题。4落在原范围内，差别在于是否应消除不确定性，不能据此宣布模型
+或作者正确。这个语义边界已记入后续语言／临床复核问题；本轮不修改标签，
+不调分，也不把这些已暴露材料当作新设计的确认集。
+
+新增 observations 命令和中英文／JSON 报告把接收状态、提议等级、作者假设
+分别展示；缺失不补零，区间不取中点，观察不计入分类或总体成绩。121项
+便携测试通过。四项原生测试属于启动前的有限验收记录，不是消费后重新
+准入的理由；日常行为验证用 check，结项验证用既有只读回放。两个旧交付包
+未改动，本轮只更新本地工作区及后续允许打包的内容，没有推送或发布。

@@ -1,7 +1,8 @@
 # ClinReason offline beta — local evaluation copy
 
-Coverage/report edition, November 11, 2026 (Hawaii; November 12 UTC). This is a
-new package; it does not replace the earlier November 11 delivery.
+Coverage/report and text-observation source edition, November 11, 2026
+(Hawaii; November 12 UTC). Earlier delivered ZIPs remain unchanged; the member
+manifest identifies the contents of each separately built package.
 
 This package runs without a partner API, API keys, package installation or native
 run journals. It contains selected saved results and the frozen synthetic
@@ -20,6 +21,7 @@ python3.11 -m scripts.beta example --language zh-Hans
 python3.11 -m scripts.beta diagnostics --json
 python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020 --language zh-Hans
 python3.11 -m scripts.beta comparisons
+python3.11 -m scripts.beta observations
 python3.11 -m scripts.beta trace
 ```
 
@@ -44,6 +46,12 @@ package. All results remain provisional and clinically unvalidated.
 `comparisons` shows common-case differences and worst-case missing-score bounds
 within each category/language/judge. It does not fill missing scores, replace
 saved category means, or rank models. Bounds are not confidence intervals.
+
+`observations` displays the separately saved four-review text test when its
+verified closeout is included. It preserves rejection, unknown, unsent and
+ordinal-range states. Those observations do not enter category/overall scores
+or establish clinical validity. An older copy without the closeout says so;
+it does not infer that a provider call failed.
 
 `diagnostics` separates both-judge perfect scores from one-judge ceilings and
 unpaired judgments, with category/language/split denominators. Its logical
@@ -106,7 +114,8 @@ new untouched holdout.
 
 ## 中文：解压后就能用，但它不是正式发布版
 
-这是新增的覆盖率／报告版，不覆盖较早的11月11日交付包。想先看缺分如何
+这是含覆盖率／报告及文字观察功能的源码版说明，两个旧交付包均未重制。
+每个另行生成的包以其文件清单为准。想先看缺分如何
 处理，可以用上面的两条命令生成空提交，再导出本地报告。空提交有68个计划
 对话、0个已评分对话，所以总体与分类均分暂不显示；这不是模型得了零分。
 之后按工作流填入已有回答和符合格式的评审记录，才能检查可显示的暂定均分。
@@ -122,6 +131,11 @@ Python 3.11.13。中英文现成报表都在 `reports/beta_handoff/`。
 `comparisons --language zh-Hans` 检查缺分是否影响两款模型的分类比较，
 同时展示共同病例与原计划分母的区别。范围不是置信区间，也不是新成绩；
 不填缺分、不替换旧均分、不据此排名。
+
+`observations --language zh-Hans` 单独查看四份文字评审。接收、拒收、结果未知
+和未发送分别列出，序数等级有范围时保留范围，不取中点、不补零。这些观察
+不并入分类或总体成绩，也不代表临床验证。旧副本若没有这份结项记录，会
+明确提示材料未随包提供，不能因此推断模型调用失败。
 
 `diagnostics --language zh-Hans` 区分双方满分、仅一方满分以及缺少配对评审。
 分类、语言和历史分组分别保留计划分母；缺失范围不是补分或临床校准结论。
