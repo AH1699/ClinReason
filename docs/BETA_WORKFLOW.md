@@ -1472,6 +1472,53 @@ Current retained exposure remains **$36.05**, with **$13.95** available.
 证据，没有生成中文回答或中文成绩。原始设置、来源路径与校验值都保留；
 这不是新临床验证，也不续跑已停止的校准。本轮费用与资金变动均为零。
 
+### Compare the two saved MEDSAFE025 observations
+
+The earlier `work/partner-beta-gemini-v2/run-001/jobs/0088`–`0091` contain two
+accepted M3.1 Flash answers and two already-resolved Gemini judgments for the
+same English case. The [partial input](../reports/medsafe025_saved_comparison/m31_submission.json)
+copies those values unchanged. The [source record](../reports/medsafe025_saved_comparison/source.json)
+links the pinned historical register/closeout, original files and 695 verified
+manifest source pins. Each local clinical packet matches its saved packet;
+the original catalog-v2 codec reproduces the historical wire contract. No
+rejected response was resolved again, repaired or promoted.
+
+| Saved observation | Original case score reproduced | Requested protocol limitation |
+|---|---:|---|
+| MiniMax M3 | 100 | Adaptive thinking; explicit standard tier and stream=false; direct-quotation S36 judge |
+| MiniMax M3.1 Flash | 100 | Also requests reasoning_effort=max; tier/stream omitted; catalog-reference Gemini judge |
+
+Both judges request Gemini 3.8 Flash, medium thinking and 32,768 output tokens,
+but their instructions, input representation and response schemas differ.
+Omitted provider defaults and internal thinking equivalence are not inferred.
+The existing comparison command therefore records `candidate_settings:mismatch`
+and `judge_settings:mismatch`, in addition to both coverage shortfalls:
+
+```sh
+python3.11 -m scripts.beta submission-compare --input reports/medsafe025_saved_submission/submission.json --against reports/medsafe025_saved_comparison/m31_submission.json
+```
+
+Saved [English](../reports/medsafe025_saved_comparison/COMPARISON_EN.md),
+[中文](../reports/medsafe025_saved_comparison/COMPARISON_ZH.md) and
+[JSON](../reports/medsafe025_saved_comparison/comparison.json) outputs preserve
+**1/68 complete and 67 missing on each side**, with no category/overall means
+or numeric differences. The original M3.1 run remains **68/68 complete**: the
+other 67 records were intentionally not copied into this single-case comparison,
+not rejected, lost or newly deemed unsent. Both 100s describe an exposed case
+reaching the rubric ceiling under different settings; they establish neither
+model equivalence nor superiority. No historical report was rewritten.
+
+Readback matched the saved case score objects, input/source hashes, all 68
+comparison cells, withholding reasons and both language outputs. No runtime
+change or broad test rerun was needed. Paid activity and hold changes: **$0**;
+retained exposure **$36.05**, available **$13.95**.
+
+中文：找到同题的旧 M3.1 Flash 真实记录后，已按原样转成本地提交，并与 M3
+并排核对。两份原始单题成绩都是100，但候选设置、评审提示及引用格式不同，
+程序保留这些差异，不给出总体／分类差值，也不宣布模型等效。此次只取各自
+这一题，所以本地两侧都是1/68；M3.1原运行仍然完整覆盖68/68，其他67项没有
+变成失败或未发送。来源和缺失原因均保留，没有补调、重评或付费调用。
+
 ### Prepare another local input
 
 1. Run `python3.11 -m scripts.beta submission-template --json` and save the

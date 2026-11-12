@@ -140,6 +140,16 @@ readback/hash checks; no code or test suite changed or reran. The last portable
 check remains **154 passing tests** at `816f0f4`. No cost, hold release or change
 to the stopped calibration followed. [How to use the saved input](docs/BETA_WORKFLOW.md#one-real-saved-run-through-the-local-workflow).
 
+**Same-case saved comparison:** the earlier M3.1 Flash MEDSAFE-025 English
+answers and accepted S36 judgments also reproduce the original **100**. The
+[comparison](reports/medsafe025_saved_comparison/COMPARISON_EN.md) /
+[中文](reports/medsafe025_saved_comparison/COMPARISON_ZH.md) preserves both cases
+but withholds differences: candidate settings and Gemini judge protocols differ,
+and each partial input contains only 1/68 conversations. The older M3.1 source
+run remains complete at 68/68; its other 67 records were not copied into this
+finite comparison. No equivalence, ranking, new model evidence or historical
+change follows. [Source and limits](docs/BETA_WORKFLOW.md#compare-the-two-saved-medsafe025-observations).
+
 ### Corrected fixed cycle: closed
 
 - CC authorized one mechanical correction for the proven never-sent attempt,
