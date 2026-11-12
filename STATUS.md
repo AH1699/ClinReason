@@ -16,6 +16,7 @@ python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta observations
 python3.11 -m scripts.beta calibration
 python3.11 -m scripts.beta calibration-template --json
+python3.11 -m scripts.beta calibration-ready
 python3.11 -m scripts.beta report
 python3.11 -m scripts.beta report --model MiniMax-M3 --language zh-Hans
 ```
@@ -102,8 +103,9 @@ report data field, historical score, category mean and missing record is unchang
   60 under MiniMax, so absolute calibration remains unsettled.
 
 **Decision:** retain S36 for engineering beta; calibration is still provisional.
-The [fresh-material packet](data/proposals/fresh_interpretation_calibration.json)
-and offline interpreter are now ready. They measure correct interpretation,
+The [fresh-material packet](data/proposals/fresh_interpretation_calibration.json),
+offline interpreter and existing-coordinator integration are ready offline.
+They measure correct interpretation,
 case-linked explanation and an appropriate next step. Responding to a voiced
 misconception is a separate observation, without extra credit or penalty;
 omission is distinct from an affirmative false claim. The proposed 0–4 ordinal
@@ -113,16 +115,24 @@ levels never enter historical, category or overall scores.
   two candidate configurations and two judges: **16 dialogues, 32 answer stages,
   64 reviews; one future cycle, at most 96 requests**. No cases were registered
   in the production bank; no old answer/call is reused or replaced.
-- **Ready now:** source-bound prompts/references, staged packets, blank input,
-  exact quote/context validation, missingness handling and finite decision rules.
-  The public evidence basis is CDC guidance; clinical/bilingual signoff is pending.
+- **Ready now:** fixed stage/quote contracts, original-history checks, atomic
+  budget/no-resend integration and closed-archive reporting. The finite scan
+  joined 2,939 original payloads, with no match to eight normalized fact blocks;
+  opaque/consumed exclusions remain blocked. This is not global semantic novelty.
+  The evidence basis is CDC guidance; clinical/bilingual signoff is pending.
 - **Still missing:** actual **32/32 answers and 64/64 reviews**. Authored unit-test
   fixtures establish mechanics only. No measured finer discrimination or clinical
   validation is claimed; a complete cycle can also yield no added resolution.
-- **Smallest next action:** bind this exact packet once to the native source,
-  no-resend and atomic budget safeguards, with route/current-price checks. The
-  existing standing authority applies; this offline packet cannot launch calls.
-  No refill, retry, automatic resume, enlargement or successor is planned.
+- **Cost/admission:** request estimates total **$30.865184**; a proposed **$30.87**
+  outer hold would bring additional exposure to **$36.05**, leaving **$13.95**.
+  Current exposure remains **$5.18**, available **$44.82**; no hold was released
+  or added. This uses published prices, conservative token/fee room, not invoices.
+  [Readiness receipt](data/audit/fresh_calibration_native_readiness.json).
+- **Smallest next action:** activate this exact cycle in a subsequent increment
+  under the standing authority. This increment was offline only. At most 96
+  requests / one hour; early stops can leave an inconclusive cycle. No refill,
+  retry, automatic resume, enlargement or successor. Public-price evidence expires
+  November 13, 09:56:33 UTC; a full one-hour plan must fit before that expiry.
 
 [Concrete commands and finite exits](docs/BETA_WORKFLOW.md#fresh-material-calibration-packet-offline-only).
 
@@ -133,16 +143,18 @@ was not presented as measured provider performance. Actual supplied files can
 use that completed path when available. The broad 16-family study and local
 34-family policy remain separate; earlier overall-score eligibility is unchanged.
 
-**No current offline engineering blocker.** Actual fresh outputs and independent
-adjudication are still needed for a calibration claim. Native admission is the
-next implementation task, not an assertion that this packet is safe to dispatch
-already. Partner access is not needed. The four-review ambiguity stays separate
-and deferred; no successor to that closed unit ran.
+**No current offline engineering blocker.** Native readiness passed against the
+unchanged ledger; no provider/account preflight was sent. Actual fresh outputs
+and independent adjudication are still needed for a calibration claim. Partner
+access is not needed. The four-review ambiguity stays separate and deferred.
 
-**148 portable tests pass.** All pre-existing report evidence fields were checked
-for equality; only next-step prose and prospective metadata changed. No scores
-were regraded or missing scores filled, and no calls or costs were added: **$5.18 estimated/reserved;
-$44.82 remaining**. Prior holds and consumed/unknown identities remain protected.
+**148 portable tests pass**, plus **7 codec/command and 3 native integration tests**.
+Native transactions used a complete temporary ledger copy with network/keys
+disabled; duplicate consumption and a new unknown stopped as required. The real
+ledger and all historical/report fields remain unchanged. No scores were regraded
+or missing scores filled, and no calls or reserves were added: **$5.18
+estimated/reserved; $44.82 remaining**. Prior holds and consumed/unknown identities
+remain protected. Tests do not establish clinical calibration or live availability.
 
 中文：本轮整理的是真实保存结果，不是再演示一组模拟提交。英语用药安全在
 完整覆盖下有两位评审同向的分差；中文对应MiniMax组缺一份，范围跨零。
@@ -152,6 +164,8 @@ REASON-022全员满分，REASON-028却有区分，REASON-030又显示评审解�
 下一项做成可检查的离线材料：两例新合成场景、两轮问题、独立观察项、空白
 输入模板以及固定的结束条件。程序可以核对原文引用和上下文，不能替代
 真实回答或临床判断。未来单周期最多96次请求，本次一次也没发；下一步
-只需先完成这个单元的原生准入绑定。148项测试通过，旧题、旧分、缺分和
-全部预留不动，也没有为了平均80改刻度。预算仍为已估算／预留5.18美元、
-剩余44.82美元；不依赖合作方API。
+是启动已经完成原生绑定的固定单元。148项便携测试、7项编解码／命令测试
+和3项原生测试通过，旧题、旧分、缺分和全部预留不动，也没有为了平均80
+改刻度。预算仍为已估算／预留5.18美元、剩余44.82美元；若启动，保守预留
+30.87美元后剩余13.95美元。单周期最多96次、一小时，可能提前停止且不补发；
+本次没有启动，不依赖合作方API。

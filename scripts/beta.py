@@ -276,7 +276,7 @@ def submission_details(value,language='en',family=None):
 def main(argv=None):
     if sys.version_info<(3,11):raise SystemExit('Use Python 3.11+; the maintained beta is tested with 3.11.13.')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',nargs='?',default='status',choices=('status','check','scores','example','diagnostics','trace','report','comparisons','observations','submission-template','submission','submission-packet','submission-report','submission-compare','finer-packet','calibration','calibration-template','bundle'))
+    parser.add_argument('command',nargs='?',default='status',choices=('status','check','scores','example','diagnostics','trace','report','comparisons','observations','submission-template','submission','submission-packet','submission-report','submission-compare','finer-packet','calibration','calibration-template','calibration-ready','calibration-replay','bundle'))
     parser.add_argument('--json',action='store_true');parser.add_argument('--language',choices=('en','zh-Hans'),default='en')
     parser.add_argument('--output-dir',help='report/submission-report/bundle: create a new local output directory; never overwrite')
     parser.add_argument('--input',help='submission commands/finer-packet/calibration: read local JSON; never sends or imports into history')
@@ -336,6 +336,14 @@ def main(argv=None):
         else:
             value=checked(TEXT_CLOSEOUT,TEXT_CLOSEOUT_SHA)
             text=text_observation_report.render(value,args.language)
+    elif args.command in ('calibration-ready','calibration-replay'):
+        try:
+            from benchmark.partner_beta import calibration_native
+            from scripts.calibration_runtime import render
+            value=calibration_native.check() if args.command=='calibration-ready' else calibration_native.replay()
+            text=render(value,args.language)
+        except ImportError:parser.error('This read-only command requires the native checkout and saved ledgers; portable packages cannot infer readiness or run state.')
+        except (OSError,ValueError) as exc:parser.error(str(exc))
     elif args.command in ('calibration','calibration-template'):
         from benchmark.partner_beta import interpretation_calibration
         try:

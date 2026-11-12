@@ -1,0 +1,56 @@
+{
+  "blocked": false,
+  "current_estimated_reserved_usd": "5.180000",
+  "current_remaining_usd": "44.820000",
+  "fixture_responses_are_model_evidence": false,
+  "historical_acceptance_scripts_rerun": false,
+  "historical_report_bytes_unchanged": true,
+  "invoice_verified": false,
+  "new_provider_calls": 0,
+  "new_reservation_usd": "0.000000",
+  "parent_commit": "3aa33fe",
+  "proposed_outer_reservation_usd": "30.870000",
+  "readiness_path": "data/audit/fresh_calibration_native_readiness.json",
+  "readiness_sha256": "4a8bead9d3ac9527700a9a1de539e4b838403f367999171b547c6e4c5cfd3263",
+  "real_ledger_sha256_unchanged": "82b8f3b720c872cc4eb0cccfdc9467e157a387f7f7c3503b61f2d5abe32b19a9",
+  "recorded_at": "2026-11-12T10:21:03.802464+00:00",
+  "remaining_action": "Activate the fixed cycle in a subsequent increment under existing standing authority; repeat source, parent, price and atomic budget checks. No activation in this offline increment.",
+  "remaining_if_admitted_usd": "13.950000",
+  "source_sha256": {
+    "benchmark/partner_beta/calibration_native.py": "8ae945583c25bc71ab24a5560b2485d98e1db0c59e160aaa29a13af9e791c237",
+    "benchmark/partner_beta/calibration_transport.py": "c7e7e275c20d51baf57dbaa78bafe4d8c2977f9ff2041c67c150962d844af84b",
+    "data/proposals/fresh_calibration_prices.json": "65142bb7256216e17ea76f3b13ea92d41d85476d4bc6df0904f20580ffd5806d",
+    "data/proposals/fresh_interpretation_calibration.json": "8c40e8ee5ddff7449c91f25bd2f986889bc64e928ed07243558bc1bcfe752d9a",
+    "scripts/beta.py": "bc1a84fc44deb34c1cd2a4f5e28010e7085db6848a8edcf6c396fd87c2bd6ab7",
+    "scripts/calibration_runtime.py": "c953b37e1a88ded7bf2d404ac39e84d79f5aa4439611879f94152d27d4d08054",
+    "tests/test_calibration_native.py": "1eb6048c629398006545561679a30b2adebeac78883cd89b2dbe8656df349ca7"
+  },
+  "tests": [
+    {
+      "command": "python3.11 -m scripts.beta check --json",
+      "lane": "portable",
+      "passed": true,
+      "seconds": 22.045,
+      "skips": 0,
+      "tests": 148
+    },
+    {
+      "command": "python3.11 -m unittest tests.test_calibration_native.CalibrationCodecTests",
+      "lane": "codec_and_commands",
+      "passed": true,
+      "seconds": 0.458,
+      "skips": 0,
+      "tests": 7
+    },
+    {
+      "command": "python3.11 -m unittest tests.test_calibration_native.CalibrationNativeTests",
+      "lane": "native_readonly_and_temporary_transactions",
+      "passed": true,
+      "seconds": 315.584,
+      "skips": 0,
+      "tests": 3
+    }
+  ],
+  "verified_ready_source_files": 127,
+  "version": "fresh-calibration-offline-integration-1"
+}

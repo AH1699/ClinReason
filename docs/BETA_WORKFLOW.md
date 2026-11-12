@@ -724,8 +724,8 @@ standard, S36 replacement, interval scale or category-score input.
 Gemini 3.5 Flash Lite/Gemini 4 Argon = 16 two-turn dialogues, 32 candidate stages.
 Gemini 3.8 Flash and MiniMax M3 independently observe each stage: 64 reviews,
 **96 future requests maximum, one cycle**. Settings are explicit in the proposal;
-current route/model availability and public prices still need native-admission
-verification. The neutral prompt already requests interpretation and next step;
+the native adapter below now binds documented routes and published prices. No
+account/provider preflight has been sent. The neutral prompt already requests interpretation and next step;
 it measures response without a supplied misconception, not wholly unprompted
 reasoning. Initial candidate packets cannot see the update/reference. Update
 packets require their own complete initial answer. Judges receive stage-visible
@@ -761,17 +761,120 @@ never becomes zero; completed or uncertain identities do not yield resend
 packets. A packet's presence is not proof of never dispatched or permission to
 send. The module contains no live runner, credential reader or ledger writer.
 
-The smallest next action is to bind this **one exact proposal** to existing
-native source/no-resend/atomic budget controls, verify routes/current prices and
-admit a conservative envelope within the standing $50 authority. That native
-binding is not implemented by this offline packet. No fresh per-session consent
-or billing export is invented as a prerequisite. This increment uses **0 calls,
-$0 new reserve**, retaining **$5.18 estimated/reserved and $44.82 available** and
-all old holds, exclusions and exposed-confirmation restrictions. The current
-report adds readiness metadata only; every pre-existing evidence field remains
-equal (next-step prose changes), including scores, 60 category means and missing
-records. No delivered ZIP was rebuilt or published. **148 portable tests pass**;
-native transactions and consumed acceptance scripts were not run.
+The packet checkpoint remains preserved. The next section records its native
+integration; the local interpreter itself still cannot send or authenticate calls.
+
+#### Native integration and conservative admission
+
+The fixed adapter reuses the existing owned coordinator, atomic reservation,
+single-use send token, HTTPS sender and closed-archive replay. It adds no ledger
+or alternative execution framework. CC requested this increment be **offline
+only**; no provider, account-preflight or credential request was made.
+
+```sh
+python3.11 -m scripts.beta calibration-ready
+python3.11 -m scripts.beta calibration-ready --language zh-Hans
+python3.11 -m scripts.beta calibration-ready --json
+```
+
+These commands require the native checkout and retained journals. They check
+current source/parent hashes, original identities, prices and admission arithmetic
+without admitting a unit or reading keys. The portable ZIP cannot infer native
+readiness. [Saved readiness](../data/audit/fresh_calibration_native_readiness.json)
+is a timestamped check, not durable permission or a future balance. The next
+actual activation would repeat checks and reserve atomically.
+
+Candidate requests use the existing stateless JSON conversation representation,
+with the exact stage-visible system instruction and own prior answer. There is
+no stored interaction chain, tool, grounding or label leakage. Judges receive
+the fixed feature/template packet plus the exact mechanical JSON/quotation
+contract. Google uses the Interactions API, revision `2026-05-20`, medium
+thinking and 32,768 output tokens; MiniMax M3 uses standard service, adaptive
+thinking and 32,768 completion tokens. The code requires completed final text,
+matching model/usage totals and exact Unicode quotes. An accepted observation
+may still be semantically unresolved and cannot be forced into a point grade.
+
+Standard text prices were checked November 12 at 09:56:33 UTC against
+[Google's published prices](https://aistudio.google.com/docs/pricing) and
+[MiniMax's published prices](https://platform.minimax.io/docs/pricing/overview).
+Input/output USD per million: Lite 0.30/2.50, Argon 2/10, Flash 0.75/3.75,
+M3 0.30/1.20. No free-tier, batch or cache discount is assumed.
+
+| Role | Calls | Conservative reservation per call | Subtotal |
+|---|---:|---:|---:|
+| Gemini 3.5 Flash Lite candidate | 16 | $0.232056 | $3.712896 |
+| Gemini 4 Argon candidate | 16 | $0.696378 | $11.142048 |
+| Gemini 3.8 Flash reviewer | 32 | $0.323642 | $10.356544 |
+| MiniMax M3 reviewer | 32 | $0.176678 | $5.653696 |
+
+The sum is **$30.865184**, rounded up to an outer envelope of **$30.87**. Each
+quote allows 65,536 input tokens, 32,768 billed output/thought tokens, 30% fee
+room and $0.10. Reported token usage later uses the same rates with 30% and
+$0.01/request; it does not release the outer reservation. Input JSON over
+61,440 bytes stops before dispatch, without truncation; a response beyond the
+usage scenario or an unattributable charge stops and retains uncertainty.
+This is a conservative operational estimate, **not an invoice or guaranteed
+maximum bill**. New uncertainty must stop before it risks the project cap.
+
+Current exposure is still **$5.18**, with **$44.82** available. If admitted, the
+proposed envelope would raise it to **$36.05**, leaving **$13.95**. Do not add
+child quotes to their outer hold. The old $0.72 review hold, nested
+$0.23/$0.229119 uncertainty, original $5, UNKNOWN A1 and all prior liabilities
+remain protected. No billing export is required to proceed under the standing
+authority, and no fresh per-session consent is invented.
+
+The single cycle has at most **96 requests and one hour**, with a 240-second
+request timeout and conservative time checks before each request. Readiness is
+not a claim that all 96 will finish in that hour. A time/size/duplicate/format/
+provider/uncertainty stop leaves an incomplete, potentially inconclusive cycle;
+there is **no retry, refill, resume, replacement, enlargement or successor**.
+Identical judge payloads remain subject to the existing duplicate prohibition;
+no nonce is inserted to evade it. The local price-evidence expiry is November
+13 at **09:56:33 UTC**; a new one-hour plan must fit before that expiry. This is
+a freshness rule, not a provider price guarantee or a new consent expiration.
+
+The finite history check joined **2,939 original payloads across 8,177 retained
+representations**, checking their original model and payload hashes, and found
+none of the eight normalized new fact blocks. This establishes only that finite
+text check. Opaque exclusions and all original/native consumed identities remain
+blocked; a new run name or hash is never treated as proof of semantic novelty.
+Every actual dependent payload is checked again at claim, dispatch and token
+consumption after its real parent answer exists.
+
+**Verification:** 148 portable tests pass (22.045 seconds), including unchanged
+category/overall eligibility and missing-score behavior. Separately, seven codec/
+command tests pass (0.458 seconds): exact staged payloads, all 96 mechanical
+decodes, fees/usage, quote rejection, oversize stop, missing/null reporting and
+read-only command routing. Three native tests pass (315.584 seconds): live-parent
+readiness without keys/network, exact wire serialization, and real atomic
+transactions on a complete temporary parent copy. The copy accepted one fixture,
+rejected duplicate consumption/admission, retained a new unknown and blocked its
+successor; all 13 inherited requests and old holds stayed unchanged. Fixture
+text is not model evidence. No consumed historical acceptance suite was rerun.
+
+The separate `scripts.calibration_runtime` entry defaults to `check`; only its
+explicit `activate` command can start the fixed cycle. **It was not invoked.**
+After a known closed execution, `python3.11 -m scripts.beta calibration-replay`
+provides authenticated-origin JSON or English/Chinese readout. It verifies the
+existing archive before interpreting observations, keeps planned/missing counts
+and budget visible, and never resumes a writer. Missing closure is not proof of
+failure. Proposed levels remain separate from S36, overall/category scores and
+clinical validation. No existing report or delivered ZIP was overwritten.
+
+**Smallest remaining action:** activate this single fixed cycle in a subsequent
+increment under the existing authority, while its parent and price checks pass.
+No offline engineering blocker was found. Actual **32 answers / 64 reviews**
+remain absent, and independent clinical/bilingual adjudication is still pending.
+
+中文：这个小校准单元已经接上现有执行器，不再另建预算账本。只读命令
+calibration-ready 会核对原始历史、保留预留及当前价格；本次没有读取密钥、
+发送请求或真实占用新预算。96次请求按保守情景预留30.87美元，若启动，
+额外预算合计36.05美元，剩余13.95美元；目前仍是5.18／44.82美元。预留
+不是账单保证，旧未知费用不会被清掉。运行最多一小时，可能因时间、格式、
+大回答或重复请求而提前结束；缺失保留为空，不续跑、不补发。148项便携
+测试、7项编解码／命令测试和3项原生测试通过，临时账本上的测试文本不算
+模型证据。下一步只剩在后续工作中启动这一个固定周期；无需合作方API。
+旧成绩、分类均分、缺分和已暴露材料的限制全部不变。
 
 中文：这次已经落到两道新合成题和可执行的离线检查程序，不再停在“以后再
 研究”的描述。先看回答有没有正确理解，再看是否把病例里的依据讲清楚、
