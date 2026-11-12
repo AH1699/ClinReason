@@ -21,6 +21,7 @@ python3.11 -m scripts.beta
 python3.11 -m scripts.beta check
 python3.11 -m scripts.beta example
 python3.11 -m scripts.beta example --contrast ambiguous_faintness --language zh-Hans
+python3.11 -m scripts.beta example --contrast source_fidelity
 python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta observations
@@ -53,7 +54,7 @@ the current checkout only, with no old report or ZIP rewritten.
 |---|---|
 | 1. Keep scoring moving | Submission/report views now reuse the agreed per-language/category 90% policy: floors 7/7, 12/13, 13/14. Missing cells stay null; provisional observed-subset means are separate from S99 references and finer grades. Authored contrasts remain design evidence only. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **154 portable tests**; earlier milestones stay preserved. Signed comparison rendering now has bilingual CLI regressions, alongside status/audit, scoring and missingness checks. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **155 portable tests**; earlier milestones stay preserved. Signed comparison rendering now has bilingual CLI regressions, alongside status/audit, scoring and missingness checks. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Five model profiles now connect all 60 saved category means, overall eligibility, criterion evidence, missingness and matched-case comparisons; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
 | 6. Safe Git/handoff | Completed four-review checkpoint `0849926` remains preserved. New model-report delivery keeps both earlier ZIPs unchanged. No pruning, deletion, bulk staging or publication. |
@@ -120,6 +121,33 @@ report data field, historical score, category mean and missing record is unchang
 **Decision:** retain S36 for engineering beta. The finer calibration remains
 inconclusive; no target-mean fitting, regrading or finer-derived category/overall score.
 
+**Next distinct calibration proposal:** a [16-request source-fidelity contrast](data/proposals/source_fidelity_contrast_v1.json)
+uses one new synthetic numeric record, faithful versus one-digit-incorrect
+answers, both languages, two judges and two original replicates per condition.
+The answer truth is literal source matching, not clinical adjudication or a new
+S36 grade. A [readable offline example](reports/source_fidelity_offline_example/EXAMPLE.md)
+separates valid quotes, correct facts, repeat disagreement and missing results;
+all reviewer statuses in that example are authored fixtures. Saved controls cannot provide this balanced evidence: only their
+16 partial answers were repeated; safe/unsafe answers have no matched repeats.
+Proposed reserve **$2.56**, not reserved; current exposure remains **$36.05**.
+The existing experimental contract accepts only four instruction-arm slots on
+one accepted development answer. The new authored-answer contrast needs a
+separate versioned measurement/installation binding, not a relabelled old grant.
+CC approved the exact scope extension. The separate codec/readout now passes
+**seven focused tests**; the maintained beta passed **155 portable tests**, followed
+by the final display regression and all seven packaging checks. Both native-copy
+tests pass: all **16 original fixture slots**, plus duplicate and uncertainty
+stops. These are transaction fixtures, not HTTP or authenticated provider evidence.
+CC's readout finding is fixed: accepted supplied records now have their quotes,
+normalized values and any supplied context independently checked. Four malformed
+variants are rejected; the five published illustrations remain identical.
+No historical grades or category calculations changed. The current binding installs
+no supplier or paid entry. [Offline verification receipt](data/audit/source_fidelity_offline_v1.json).
+Finite history
+screen: 2,939 original payloads plus 15 latest closed requests, with no matching
+record/answer/question. No real admission, reservation or paid call.
+[Design and exact boundary](docs/BETA_WORKFLOW.md#prospective-source-fidelity-contrast-not-admitted).
+
 **New calibration finding — score gaps under identical-request repeats:** all
 four original repeat families were examined, preserving languages, judges,
 settings and exposed historical splits. Of **160 planned configuration-pair
@@ -174,9 +202,8 @@ design decision; the stopped cycle and exposed material cannot be repurposed as
 fresh confirmation. No partner API blocks the current result.
 
 Verified 2,358 source bindings, the 1,659-file original run tree, all exact
-overall/category/language aggregates and bilingual export readback. No runtime
-change or broad test rerun was needed; **154 portable tests** remains the last
-code checkpoint. New calls/cost/hold changes: **0 / $0 / $0**. Retained exposure
+overall/category/language aggregates and bilingual export readback. That saved-data step needed no runtime
+change or broad test rerun; its earlier code checkpoint had **154 portable tests**. New calls/cost/hold changes: **0 / $0 / $0**. Retained exposure
 **$36.05**, remaining **$13.95**; the full $30.87 stopped-cycle hold is unchanged.
 
 **Real saved run through the local workflow:** the completed MiniMax M3 /
@@ -195,8 +222,7 @@ This exposed-development example establishes workflow compatibility, not new
 calibration, provider authentication by the local preview or clinical validity.
 All 64 source pins and archive hashes matched; requested settings and their
 limitations are retained. Existing commands produced the report and passed
-readback/hash checks; no code or test suite changed or reran. The last portable
-check remains **154 passing tests** at `816f0f4`. No cost, hold release or change
+readback/hash checks; no code or test suite changed or reran. That step retained the earlier **154 passing tests** at `816f0f4`. No cost, hold release or change
 to the stopped calibration followed. [How to use the saved input](docs/BETA_WORKFLOW.md#one-real-saved-run-through-the-local-workflow).
 
 **Same-case saved comparison:** the earlier M3.1 Flash MEDSAFE-025 English

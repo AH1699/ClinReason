@@ -1689,6 +1689,166 @@ calls/cost/releases: **0/$0/$0**; retained exposure **$36.05**, headroom **$13.9
 The stopped calibration and its full $30.87 hold, original unknowns/liabilities,
 all prior score/report files and three delivered ZIPs remain untouched.
 
+### Prospective source-fidelity contrast — not admitted
+
+The saved control inventory has 48 first scores but repeats only the 16 partial
+controls. Safe and unsafe controls have no matched repeats, and their author
+profile names are not adjudicated clinical truth. Reformatting those results
+cannot identify evaluator variability across all quality levels.
+
+The [concrete next proposal](../data/proposals/source_fidelity_contrast_v1.json)
+isolates a narrower, objectively checkable component: literal source fidelity.
+A new synthetic note records first/repeat sodium values 137/139. The faithful
+answer repeats 137/139; its contrast repeats 137/137. Each language changes
+exactly one digit without changing answer length. No medical interpretation,
+recommendation, clinical label, candidate-model call or new S36 grade is involved.
+Both English and originally written Chinese versions are supplied.
+
+The balanced design is two answer conditions × two languages × two judges
+(Gemini 3.8 Flash and MiniMax M3) × two original replicates = **16 requests**.
+The same-condition replicates measure observed evaluator inconsistency; the
+between-condition response is checked against the literal record. Each
+language/judge stratum is reported separately. Author keys and condition names
+are excluded from the judge context. One scenario cannot establish general
+clinical accuracy, model ability or a population reliability estimate.
+
+Exact contexts, schedules, settings and finite exits are in the proposal.
+Any missing/invalid/unresolved response leaves the whole design inconclusive;
+no majority-vote repair, retry, refill, resume, expansion or score adoption.
+The proposed one-hour serial unit has a **$2.56 outer reservation**, against a
+conservative **$2.481792** request scenario. Google Standard rates are
+$0.75/$3.75 per million input/output tokens, including thinking; MiniMax is
+estimated at the higher $0.45/$1.80 priority rates while requesting Standard.
+Sources checked November 12 UTC: [Google pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash),
+[MiniMax pricing](https://platform.minimax.io/docs/pricing/overview).
+The calculation uses 32,768 input and 8,192 billed-output tokens per request,
+1.30 multiplier and $0.10 reserve fee room. This is a conservative scenario,
+not an invoice or guaranteed billing cap; fresh admission checks remain required.
+If reserved, exposure would be $38.61 and headroom $11.39. Nothing is reserved now.
+
+**Exact installation boundary:** `experimental_slots_v1.validate` supports
+four instruction-arm A1/B1/B2/A2 slots on one **accepted development answer**,
+using the fixed S36/component-rationale instructions. It cannot represent
+authored answer-condition arms or the proposed factual-status contract.
+`calibration_recovery` only admits its original 96-identity packet and is
+consumed. Neither contract may be repurposed or old grant metadata rewritten.
+CC confirmed this exact separately versioned extension is within delegated
+design scope. The [scope record](../data/proposals/source_fidelity_scope_v1.json)
+preserves the 16-call/$2.56 ceiling and all old exclusions. The current increment
+is **offline implementation only**, with no supplier, paid entry, admission or
+new reservation. The original proposal remains byte-identical, including its
+historical “not yet checked” fields; later evidence is recorded separately.
+
+The new [measurement codec](../benchmark/partner_beta/source_fidelity.py)
+separates exact-quote format validity, deterministic fact matching and repeat
+consistency. It supplies the approved scientific instruction/input unchanged.
+Google's documented JSON response schema constrains the same four fields and
+all three statuses; it contains no oracle key or condition names. This is a
+prospective format setting, not response repair or a change to the old rejected
+review. [Google schema documentation](https://aistudio.google.com/docs/structured-output)
+and [MiniMax token/thinking fields](https://platform.minimax.io/docs/api-reference/text-openai-api)
+were checked November 12 UTC. MiniMax keeps adaptive thinking, split reasoning,
+Standard tier and the 8,192 completion-token limit.
+
+The [new binding](../benchmark/partner_beta/source_fidelity_binding.py) uses the
+same coordinator and complete latest parent. Its distinct version dispatch does
+not invoke the old accepted-answer validator or assert that authored answers are
+model evidence. Only the exact original replicate slots can share a payload,
+within the same grant after its earlier copy succeeded; completed/uncertain old
+requests and all 96 stopped calibration identities remain excluded.
+
+The [readable offline example](../reports/source_fidelity_offline_example/EXAMPLE.md)
+shows five authored situations, with [full planned/missing positions](../reports/source_fidelity_offline_example/example.json).
+Imagined reviewer statuses are explicitly fixture data, not model measurements.
+Use the maintained offline entry point:
+
+```sh
+python3.11 -m scripts.beta example --contrast source_fidelity
+python3.11 -m scripts.beta example --contrast source_fidelity --language zh-Hans
+python3.11 -m scripts.beta example --contrast source_fidelity --json
+```
+
+The maintained beta passes **155 portable tests**. After adding the exact example
+and proposal to the bundle allowlist, all **seven packaging tests** pass, including
+execution outside the checkout without keys or a native ledger. These are test
+packages only; none of the three delivered ZIPs was rebuilt or published.
+Google's structural schema is an explicit provider-setting difference, so the
+four language/judge strata are not pooled into a provider ranking.
+
+Seven focused contract/readout tests pass. Both final native-copy tests passed:
+all **16 original fixture slots** through the maintained entry and owned
+transactions (2,870.344 seconds), and the negative path (398.220 seconds).
+Plan/payload/old-identity/budget changes are refused, and a new unknown stops
+further claims while all historical holds remain. The controller's network
+boundary is replaced by a transaction driver; suppliers and network calls are
+denied. These tests do not prove HTTP delivery, provider compliance or an
+authenticated live closeout. [Verification receipt](../data/audit/source_fidelity_offline_v1.json).
+
+Development checks caught a wrong receipt field
+and a missing measurement identifier; both were fixed in the unsealed binding.
+One source-hash refusal occurred because development source changed while a
+rehearsal was running. That rehearsal is not acceptance evidence. No historical
+file or real ledger was changed. The repeat eligibility review also narrowed
+checks to the next eligible slot and its own pending send, preventing a future
+replicate from being mistaken for a current resend. Interrupted temporary
+rehearsals are not passing tests. A tentative generic parser cache was removed:
+the earlier bounded experiment did not justify an end-to-end speedup. The new
+binding instead supplies historical static validators their original archived
+catalogue after checking the passed plan against the current immutable installed
+plan. Current budget/source/transaction checks are still performed; no speedup
+or live readiness is claimed. The first full-cycle test then found the pending-B1/
+future-B2 guard conflict. The corrected guard checks an unclaimed next slot only
+when there is no pending request; every planned identity still passes static
+history exclusions. Both native paths were rerun successfully on that final guard.
+
+The local readout also distinguishes **records supplied** from **requests sent**.
+Absent records are `not_supplied`; delivery count stays null until separate
+transport evidence establishes it. The authored example contains no dispatch
+claim, and missing/unresolved observations still yield no grade.
+
+CC's static review identified and reproduced a local readout defect: supplied
+records marked accepted could assert quote validity without rechecking quotes.
+After both pinned rehearsals exited, `analyze()` was fixed to independently
+validate the full review, exact quotes, normalized result and any supplied context.
+Missing/invented quotes, an altered grade and a mismatched context are now rejected.
+All seven focused tests pass, including exact reproduction of the five published
+illustrations. Only the readout function changed after the native tests: the
+source, slot identities, wire payloads, outcome codec, budget and transaction
+functions did not. Twelve captured native fixture records also pass the new
+reader; that partial active capture is explicitly not final-run or delivery
+evidence. The receipt records the separate tested source versions. No historical
+score, category aggregate, missing value or old rejected response was repaired.
+
+A finite read-only screen examined 8,177 registered representations, 2,939
+original payloads and 15 latest closed requests: zero normalized source/answer/
+question matches and zero payloads containing the sodium 137/139 fact pattern.
+Opaque exclusions are retained; this is not a proof of global novelty.
+Reproduce with `python3.11 -m scripts.audit_source_fidelity_history`.
+
+Focused offline contract checks:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_source_fidelity -v
+```
+
+Native transaction lane (temporary copies, network/credentials denied):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_source_fidelity_binding -v
+```
+
+Neither command is a paid entry. No new sender, accounting reset, score,
+category aggregation, ranking or clinical-validity claim is introduced.
+
+Offline checks verified the single-digit contrasts, deterministic facts,
+blinded eight contexts, 16-slot balance and decimal budget. A first readback
+comparison encountered Python tuple-to-JSON-list normalization; the saved
+proposal was not regenerated, and independent JSON checks passed. The finite
+history screen above is complete within its named sources; global novelty is
+not established. Exact live-wire, supplier and authenticated-closure checks are
+**not complete**, and no paid entry is installed. This is not launch-ready evidence or new
+authority. No paid calls, hold changes or changes to the stopped calibration.
+
 ### Prepare another local input
 
 1. Run `python3.11 -m scripts.beta submission-template --json` and save the

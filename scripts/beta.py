@@ -16,6 +16,8 @@ from benchmark.partner_beta import item_diagnostics, criterion_trace, evidence_r
 ROOT=Path(__file__).resolve().parents[1]
 EXAMPLE='reports/offline_component_contrasts_v1/report.json'
 EXAMPLE_SHA='76f1159103df1ca2be9b0d43937e3d78138da21fd95be9c0ccb2d95051e26f8d'
+FIDELITY_EXAMPLE='reports/source_fidelity_offline_example/example.json'
+FIDELITY_EXAMPLE_SHA='b28a878cda136c410d98258bc80713dc139166e7b7e0edaae9d47398927da04e'
 CLOSEOUT='data/audit/accepted_review_v1_closeout.json'
 CLOSEOUT_SHA='bfbe0187b99d3982fbfcccefb9fcd5594de5225b3975f053d6142e2aeee53321'
 # Keep the original constants for historical runtime provenance. New native
@@ -119,6 +121,46 @@ def example_details(value, language='en'):
                'unreviewed, unclear or incomplete capture are not omissions or zero scores. '
                'Weights, severity and a final score are not defined here. '
                'Use --json for all 24 examples, 14 contrasts and exact evidence spans.')]
+    return '\n'.join(lines)
+
+
+def fidelity_details(value, language='en'):
+    """Display authored fixture evidence; never infer sends or create a grade."""
+    zh = language == 'zh-Hans'
+    lines = [('# 原文一致性：引用、判断和重复一致性分开看' if zh else
+              '# Source fidelity: quotes, truth and repeat consistency'), '',
+             ('人工编写的离线示例，评审回复也是示例；没有调用模型，不是测试成绩。'
+              '记录为首次137、复查139；对照回答把复查值写成137。' if zh else
+              'Authored offline illustrations, including imagined reviewer responses; no model calls or measured scores. '
+              'The source records 137 then 139; the contrast answer incorrectly repeats 137.'), '',
+             '| 示例 | 提供的记录数 | 精确引用 | 符合记录中的事实 | 重复一致性 |' if zh else
+             '| Illustration | Supplied records | Exact quotes | Matches supplied facts | Repeat consistency |',
+             '|---|---:|---|---|---|']
+    labels = {'faithful_and_correct': ('Faithful and correct', '忠实回答，判断正确'),
+              'valid_quote_but_wrong_status': ('Valid quote, wrong judgment', '引用真实，判断错误'),
+              'same_answer_disagreement': ('Same answer, conflicting judgments', '同一回答，两次判断相反'),
+              'unresolved': ('Unresolved judgment', '无法判断'), 'missing': ('Missing review', '缺少评审')}
+    for name, label in labels.items():
+        item = value['examples'][name]
+        obs = [o for o in item['observations'] if o['state'] != 'not_supplied']
+        empty = '缺少' if zh else 'missing'
+        quote = ' / '.join(('有效' if zh else 'valid') if o['quote_format_valid'] else empty for o in obs) or empty
+        fact = ' / '.join(('是' if zh else 'yes') if o['matches_supplied_facts'] is True else
+                          ('否' if zh else 'no') if o['matches_supplied_facts'] is False else
+                          ('未决' if zh else 'unresolved') for o in obs) or empty
+        checks = [check for stratum in item['strata']
+                  for check in stratum['within_condition_consistent'].values() if check is not None]
+        repeat = ' / '.join(('一致' if zh else 'agrees') if check else
+                            ('不一致' if zh else 'disagrees') for check in checks)
+        repeat = repeat or ('证据不足' if zh else 'unassessable')
+        lines.append(f'| {label[int(zh)]} | {len(obs)} | {quote} | {fact} | {repeat} |')
+    lines += ['', ('引用真实不代表判断正确；两次判断一致也可能都错。缺少或未决不补成零分。'
+                   '这五个小示例都没有提供完整16项，因此保留证据不足。发送次数未知，'
+                   '不能由提供的记录数推算；总体和分类成绩均为空。用 --json 查看全部计划位置。' if zh else
+                   'Valid quotes do not establish a correct judgment, and repeated agreement can still be wrong. '
+                   'Missing and unresolved results are not zero scores. Each illustration supplies fewer than the '
+                   '16 planned observations and remains inconclusive. Delivery counts are unknown, not inferred '
+                   'from supplied records; overall and category grades remain null. Use --json for all planned positions.')]
     return '\n'.join(lines)
 
 
@@ -311,7 +353,7 @@ def main(argv=None):
     parser.add_argument('--criterion',help='finer-packet only: exact existing criterion ID')
     parser.add_argument('--reviewer',help='finer-packet only: explicit, unverified reviewer ID')
     parser.add_argument('--reviewer-settings',help='finer-packet only: JSON object of declared settings; default unspecified')
-    parser.add_argument('--contrast',help='example only: authored finer contrast (complete, concise_equivalent, faintness_omitted, ambiguous_faintness, premature_reassurance)')
+    parser.add_argument('--contrast',help='example only: source_fidelity or authored finer contrast (complete, concise_equivalent, faintness_omitted, ambiguous_faintness, premature_reassurance)')
     args=parser.parse_args(argv)
     if args.model and args.command!='report':parser.error('--model is only supported by report')
     if args.output_dir and args.command not in ('report','submission-report','bundle'):parser.error('--output-dir is only supported by report, submission-report or bundle')
@@ -336,7 +378,10 @@ def main(argv=None):
     elif args.command=='scores':
         value=scores.build();text=scores.render(value,args.language)
     elif args.command=='example':
-        if args.contrast:
+        if args.contrast=='source_fidelity':
+            value=checked(FIDELITY_EXAMPLE,FIDELITY_EXAMPLE_SHA)
+            text=fidelity_details(value,args.language)
+        elif args.contrast:
             from benchmark.partner_beta import submission_report
             try:
                 value=submission_report.authored_example(args.contrast,args.language)

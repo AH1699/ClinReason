@@ -56,6 +56,8 @@ MATERIAL = (
     'reports/model_comparison_beta_v1/report.json', 'reports/model_comparison_beta_v1/REPORT_EN.md',
     'reports/model_comparison_beta_v1/REPORT_ZH.md', 'reports/model_comparison_beta_v1/manifest.json',
     'reports/beta_observations_v2/report.json', 'reports/offline_component_contrasts_v1/report.json',
+    'reports/source_fidelity_offline_example/example.json',
+    'reports/source_fidelity_offline_example/EXAMPLE.md', 'data/proposals/source_fidelity_contrast_v1.json',
     'data/audit/s95_case_category_report.json', 'data/examples/triage_020_trace.json',
     'data/examples/finer_triage_contrasts.json',
     'data/audit/accepted_review_v1_closeout.json', 'data/audit/canonical_medsafe025_closeout.json',
@@ -128,6 +130,7 @@ def collect():
     # Validate saved evidence with its existing readers; this does not regrade it.
     from scripts import beta
     beta.checked(beta.EXAMPLE, beta.EXAMPLE_SHA)
+    beta.checked(beta.FIDELITY_EXAMPLE, beta.FIDELITY_EXAMPLE_SHA)
     beta.checked(beta.CLOSEOUT, beta.CLOSEOUT_SHA)
     beta.checked(beta.CANONICAL_CLOSEOUT, beta.CANONICAL_CLOSEOUT_SHA)
     beta.scores.build(); beta.evidence_report.build()

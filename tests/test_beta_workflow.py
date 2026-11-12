@@ -153,6 +153,26 @@ class BetaWorkflowTests(unittest.TestCase):
                     self.assertTrue(any('\u4e00'<=c<='\u9fff' for c in rendered.getvalue()))
             self.assertEqual(results[0],results[1])
 
+    def test_source_fidelity_example_has_no_grade_or_inferred_delivery(self):
+        results=[]
+        for language,label in (('en','Valid quote, wrong judgment'),('zh-Hans','引用真实，判断错误')):
+            args=['example','--contrast','source_fidelity','--language',language]
+            with redirect_stdout(io.StringIO()) as output:
+                value=beta.main(args+['--json'])
+            self.assertEqual(json.loads(output.getvalue()),value);results.append(value)
+            self.assertEqual(value['provider_calls'],0)
+            wrong=value['examples']['valid_quote_but_wrong_status']['observations'][1]
+            self.assertTrue(wrong['quote_format_valid']);self.assertFalse(wrong['matches_supplied_facts'])
+            for example in value['examples'].values():
+                self.assertIsNone(example['canonical_score']);self.assertIsNone(example['category_score'])
+                self.assertIsNone(example['delivery_count']);self.assertEqual(example['outcome'],'inconclusive')
+            with redirect_stdout(io.StringIO()) as rendered:beta.main(args)
+            self.assertIn(label,rendered.getvalue())
+            self.assertIn('重复一致性' if language=='zh-Hans' else 'Repeat consistency',rendered.getvalue())
+            self.assertIn('不一致' if language=='zh-Hans' else 'disagrees',rendered.getvalue())
+            self.assertIn('证据不足' if language=='zh-Hans' else 'unassessable',rendered.getvalue())
+        self.assertEqual(results[0],results[1])
+
     def test_focused_diagnostics_preserve_full_population_and_missing_states(self):
         value=diagnostic.build();before=deepcopy(value)
         for family in sorted({i['family_id'] for i in value['items']}):
