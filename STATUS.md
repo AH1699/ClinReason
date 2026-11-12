@@ -158,11 +158,23 @@ and explicitly says whether a matching local ledger is available.
   provider calls or native/sealed acceptance records in this lane. Native Chinese
   replay also passed. No delivered ZIP was overwritten or published.
 
-The actual blockers to this calibration result are the rejected review and
-incomplete coverage. The run also showed several minutes of local checks before
-each send, which limits useful throughput. Next work is **offline**: assess a
-prospective bare-JSON delivery contract and profile repeated verification work,
-without relaxing evidence, budget or no-resend checks. No repair of the saved
+**Offline engineering completed:** a prospective Google format helper now adds
+the documented top-level JSON response schema to an in-memory copy of the exact
+saved request. Its prompt, input, model and generation settings remain identical.
+Five saved-wire software tests pass; the original fenced review remains rejected.
+The helper is not installed in any sender and has no paid eligibility.
+[Engineering evidence](data/audit/json_delivery_engineering.json).
+
+One fresh-process, profiled closed replay took **24.17 seconds**. Two fresh
+inventory scans consumed **8.74 seconds cumulatively**; they bracket baseline
+verification to detect concurrent changes. No scan, history/source check or
+atomic budget guard was removed or cached. This measures saved replay, not live
+send latency, and establishes no speedup. Next offline work can investigate
+repeated parsing within verification while preserving all fresh-state checks.
+Provider acceptance of the prospective format remains untested.
+
+The actual blockers to the calibration result remain the rejected review and
+incomplete coverage. No repair of the saved
 review, alteration of scoring/category policy, dispatch of the 94 unsent jobs,
 or new scientific cycle follows automatically. Partner API access is unrelated.
 
@@ -178,3 +190,9 @@ or new scientific cycle follows automatically. Partner API access is unrelated.
 无法写账本、读密钥或联网的回放入口，旧代码与真实响应不改。152项便携测试、
 两项原生归档测试均通过。下一步离线检查JSON交付方式与重复验证开销，不补发
 这94项，不调旧分，不因缺少合作方API停止其他beta工作。
+
+后续离线工程已完成一个小改进：按当前官方接口，为原请求的内存副本增加
+JSON结构输出设置，其他字段不变，五项真实保存材料测试通过。没有安装到
+发送器，也没有调用供应商。一次新进程回放的性能剖析耗时24.17秒，其中
+两次目录盘点累计8.74秒；这两次检查用于发现并发变化，不能直接删掉或缓存。
+尚未证明任何实盘提速或模型格式合规性；本轮费用与新增预留均为0，余额不变。

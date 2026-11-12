@@ -999,6 +999,49 @@ Partner API access does not block this work.
 保存的分析完全一致。故障记录与旧源文件原样保留。这是报告入口修正，不是
 修复评审或重新计分。后续只离线检查交付格式及重复验证开销，不自动续跑。
 
+#### Offline JSON delivery and verification profile
+
+The saved Gemini 3.8 Flash request had no API-level format field. The new
+`json_delivery.prospective_google_review` helper adds only top-level
+`response_format` (`type: text`, `mime_type: application/json`, review schema),
+using the documented [structured-output contract](https://aistudio.google.com/docs/structured-output)
+and [May 2026 revision shape](https://aistudio.google.com/docs/interactions-breaking-changes-may-2026).
+The schema preserves all observation states, nullable concerns and unreviewed
+values; it adds no scores. Exact quotes, unique features, completeness and
+semantic validity still require the existing local validator. This helper is
+prospective and uninstalled: no ready packet, executor binding or resend right.
+
+Five tests use the exact saved wire request/response, validate the schema with
+the already-installed `jsonschema`, and prove the old fenced response still
+fails unchanged. They also show that structurally valid duplicate features and
+wrong quotations still fail local evidence checks. No repaired review is tested.
+This is an explicit local software lane, outside the portable suite:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_json_delivery -v
+```
+
+[Engineering evidence](../data/audit/json_delivery_engineering.json) records the
+official references, source/wire hashes and profile. One first replay in a fresh
+Python 3.11.13 process took **24.17s under cProfile**: `_read` 14.36s cumulative,
+including two `_inventory` scans totaling 8.74s; JSON decoding totaled 5.17s across
+8,014 calls. These cumulative times overlap. OS cache state was not controlled,
+and this is not a live-send latency measurement or a speedup comparison.
+The two inventories are deliberate before/after mutation checks. No scan or
+source/history/atomic-budget check was pruned, cached or weakened. Further
+performance work should measure repeated parsing without dropping fresh checks.
+
+All 136 execution-source pins, closed archive and ledger still match. This work
+added **$0 cost and $0 reservation**: $36.05 retained, $13.95 available, with the
+$30.87 unit envelope and earlier holds unchanged. The format's real provider
+behavior remains untested; no paid continuation or scientific result is implied.
+
+中文：这次改的是前瞻性的接口格式控制，不是再写一版评分提示。对真实保存
+请求的内存副本只增加结构输出字段，五项测试通过；旧评审不去包装、不重判。
+结构正确也不代表引用或语义正确，原有检查照常保留。性能剖析定位到重复目录
+盘点，但它们是前后两次并发变化检查，尚未删减或缓存，也没有宣称实盘提速。
+没有发送、预留或释放资金；后续仍只做离线工程。
+
 #### Offline correction of the actual writer binding
 
 This section preserves the offline correction milestone. The subsequent

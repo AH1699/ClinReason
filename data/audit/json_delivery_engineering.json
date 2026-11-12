@@ -1,0 +1,121 @@
+{
+  "budget": {
+    "estimated_reserved_usd": "36.050000",
+    "new_provider_cost_usd": "0.000000",
+    "new_reservation_usd": "0.000000",
+    "remaining_usd": "13.950000",
+    "unit_hold_retained_usd": "30.870000"
+  },
+  "checkpoint_before": "326bee6",
+  "improvement": {
+    "added_fields": [
+      "response_format"
+    ],
+    "all_existing_request_fields_unchanged": true,
+    "all_observation_states_retained": true,
+    "existing_quote_and_semantic_validation_still_required": true,
+    "new_payload_persisted_for_dispatch": false,
+    "new_run_or_send_identity_created": false,
+    "prompts_answers_generation_settings_unchanged": true,
+    "schema_has_no_score_fields": true
+  },
+  "official_contract": {
+    "api_revision": "2026-05-20",
+    "field": "top-level response_format: type=text, mime_type=application/json, schema=review structure",
+    "observed_at": "2026-11-12T11:37:23.729498+00:00",
+    "provider_acceptance_or_behavior_tested": false,
+    "references": [
+      "https://aistudio.google.com/docs/structured-output",
+      "https://aistudio.google.com/docs/interactions-breaking-changes-may-2026",
+      "https://aistudio.google.com/api-reference/interactions-api#Resource:ResponseFormat"
+    ]
+  },
+  "preservation": {
+    "closed_analysis_sha256": "361747606d67d1ef1c072123d230040b75f6d6685780cd8b3dec6254262d7b2d",
+    "closed_core_artifacts_unchanged": true,
+    "current_ledger_sha256": "55a71e79ec190277090657f6174277a6ccadade8b14bd8fe68902c012ec13ebc",
+    "frozen_execution_pins_verified": 136,
+    "historical_score_changes": false,
+    "original_replay_failure_sha256": "9f997c591431c8ce6522e287e0e3fd0d629ef987bfb93d5cb01621b2ecfd2d86",
+    "real_reservation_or_hold_release": false
+  },
+  "profile": {
+    "cumulative_times_overlap": true,
+    "live_send_latency_measured": false,
+    "metrics": [
+      {
+        "cumulative_seconds": 14.355067,
+        "file": "benchmark/partner_beta/owned_coordinator_v1.py",
+        "function": "_read",
+        "line": 381,
+        "primitive_calls": 1,
+        "self_seconds": 0.050154,
+        "total_calls": 1
+      },
+      {
+        "cumulative_seconds": 8.735399,
+        "file": "benchmark/partner_beta/owned_coordinator_v1.py",
+        "function": "_inventory",
+        "line": 74,
+        "primitive_calls": 2,
+        "self_seconds": 0.133966,
+        "total_calls": 2
+      },
+      {
+        "cumulative_seconds": 5.170405,
+        "file": "/opt/homebrew/Cellar/python@3.11/3.11.13/Frameworks/Python.framework/Versions/3.11/lib/python3.11/json/__init__.py",
+        "function": "loads",
+        "line": 299,
+        "primitive_calls": 8014,
+        "self_seconds": 0.019906,
+        "total_calls": 8014
+      },
+      {
+        "cumulative_seconds": 1.744713,
+        "file": "benchmark/partner_beta/owned_coordinator_v1.py",
+        "function": "_history",
+        "line": 143,
+        "primitive_calls": 4,
+        "self_seconds": 0.024916,
+        "total_calls": 4
+      }
+    ],
+    "optimization_installed": false,
+    "path": "work/calibration-offline-engineering/closed-replay-baseline.prof",
+    "profiled_wall_seconds": 24.168911166023463,
+    "python": "3.11.13",
+    "reason_two_inventory_scans": "Unchanged _baseline checks fresh inventory before and after baseline evidence validation to detect concurrent mutation; neither scan may simply be removed.",
+    "sha256": "689e571275d14e08c3270759892c5d0f145f2fbb6cb3540dc1fc2be687bdceca",
+    "workload": "one cold read-only replay of exact closed 15-request archive; not live send latency"
+  },
+  "recorded_at": "2026-11-12T11:37:23.728774+00:00",
+  "remaining_limits": [
+    "Prospective format has not been sent; no provider compliance or semantic-validation claim.",
+    "Historical rejected review and all 94 unsent jobs remain protected; a changed payload is not resend authority.",
+    "Profile identifies overhead in a cold saved replay only; no speedup or live-latency attribution is established.",
+    "No source/history/atomic-budget/no-resend or mutable-state check was skipped, cached or weakened."
+  ],
+  "saved_evidence": {
+    "original_fenced_response_still_rejected": true,
+    "original_format_control_present": false,
+    "original_request_body_sha256": "66fd0e0e9ef91af1cd89d0eff0f19134a49cad3b13aee7bb870b83745d84c510",
+    "original_response_body_sha256": "92f678fb8ddd6d7272101c7515005d02d6b414e59f950b4060053c58a9c05952",
+    "response_unwrapped_or_regraded": false,
+    "run_id": "fresh-interpretation-calibration-v1-corrected-entry"
+  },
+  "scope": "Prospective in-memory Google review format only; not enrolled in any executor or scientific unit.",
+  "sources_sha256": {
+    "benchmark/partner_beta/json_delivery.py": "d137b02b35e60f7bb7f124156e8134161d5ac5a40c78b0dbaaecaf5d2e837c2b",
+    "tests/test_json_delivery.py": "c7612a21d69ee40814808835fa60bd494dadcb4ea6320e34eb8fc382420cd4e1"
+  },
+  "tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_json_delivery -v",
+    "count": 5,
+    "errors": 0,
+    "failures": 0,
+    "not_in_portable_lane": "Native saved-wire test data and preinstalled jsonschema; no package dependency or installation added.",
+    "seconds": 0.007,
+    "software_only": true
+  },
+  "version": "json-delivery-offline-engineering-1"
+}
