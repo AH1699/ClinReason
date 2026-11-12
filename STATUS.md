@@ -15,10 +15,11 @@ python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta observations
 python3.11 -m scripts.beta report
+python3.11 -m scripts.beta report --model MiniMax-M3 --language zh-Hans
 ```
 
 No partner API/key is needed; Python 3.11.13 is installed. Add
-`--language zh-Hans` or `--json`. Family focus changes text, not the full data.
+`--language zh-Hans` or `--json`. Family/model focus changes text, not the full data.
 [Local submissions](docs/BETA_WORKFLOW.md#check-a-new-local-submission-without-a-partner-api)
 remain unverified calculation previews, not authenticated model results.
 Use `submission-report --input FILE --output-dir NEW_FOLDER` to export the
@@ -32,10 +33,10 @@ observations and proposed ordinal grades separate from canonical scores.
 |---|---|
 | 1. Keep scoring moving | Submission/report views now reuse the agreed per-language/category 90% policy: floors 7/7, 12/13, 13/14. Missing cells stay null; provisional observed-subset means are separate from S99 references and finer grades. Authored contrasts remain design evidence only. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **121 portable tests**; the earlier 117-test clean-checkout/extracted-package milestone is preserved. The four new tests cover observation display and closed-budget evidence. Unsealed mechanical fixes proceed normally. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **128 portable tests**; earlier 117/121-test milestones stay preserved. Seven new tests cover model evidence, exact source bindings, missingness and comparison orientation. Unsealed mechanical fixes proceed normally. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
-| 5. Evidence-led scoring | Existing item/ceiling/coverage diagnostics plus family inspection; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
-| 6. Safe Git/handoff | Scoring/report checkpoint `d96c55e` is now delivered in the new ZIP. Local checkpoints `329c0db` / `22c4a1a` preserve the handoff and four-review proposal; the latter passes clean-checkout proposal checks. No pruning, deletion, bulk staging or publication. |
+| 5. Evidence-led scoring | Five model profiles now connect all 60 saved category means, overall eligibility, criterion evidence, missingness and matched-case comparisons; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
+| 6. Safe Git/handoff | Completed four-review checkpoint `0849926` remains preserved. New model-report delivery keeps both earlier ZIPs unchanged. No pruning, deletion, bulk staging or publication. |
 
 [Evidence, accepted suggestions and limits](docs/BETA_WORKFLOW.md#accepted-six-step-workflow-and-suggestions) ·
 [Checkpoint and clean-checkout checks](docs/BETA_WORKFLOW.md#checks-completed).
@@ -59,53 +60,60 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
   stays inside its $0.23 outer hold. Prior $41.923258 liabilities, original $5
   and UNKNOWN A1 remain protected. This is not an invoice or fresh admission;
   use the status command to check the saved snapshot/local-ledger match.
-- [Current offline ZIP](work/offline-beta-deliveries/2026-11-11-coverage/clinreason-offline-beta.zip)
-  includes the completed coverage/report workflow, comparisons, diagnostics,
-  examples and `check`. SHA256 `a9aec0ca…1efcd`; all **117 tests pass in the
-  actual extracted package**, plus bilingual report/CLI smoke checks.
-  [Delivery receipt](work/offline-beta-deliveries/2026-11-11-coverage/receipt.json).
-  The [older ZIP](work/offline-beta-deliveries/2026-11-11/clinreason-offline-beta.zip)
-  remains unchanged (`2eb93418…e2e5`). Neither ZIP was published or transferred.
+- Current local model-evidence edition: [ZIP](work/offline-beta-deliveries/2026-11-12-model-report/clinreason-offline-beta.zip)
+  and [delivery receipt](work/offline-beta-deliveries/2026-11-12-model-report/receipt.json).
+  SHA256 `ef4c1dc7…2c5718`; 129 payload files. All **128 portable tests pass
+  in the actual extracted package**, plus bilingual model focus, full-scope JSON,
+  non-overwriting export, observation separation and absent-ledger smoke checks.
+  This adds the model profiles and text observations to the supported offline
+  workflow. The [coverage/report ZIP](work/offline-beta-deliveries/2026-11-11-coverage/clinreason-offline-beta.zip)
+  (`a9aec0ca…1efcd`) and [older ZIP](work/offline-beta-deliveries/2026-11-11/clinreason-offline-beta.zip)
+  (`2eb93418…e2e5`) remain byte-identical. No package was published or transferred.
   [Version distinction](docs/BETA_WORKFLOW.md#which-copy-are-you-using).
 
 ## Current work / next
 
-The approved four-review Google test is closed: **4 accepted, 0 rejected,
-0 unknown, 0 unsent**. Original order, request bodies and all nine inherited
-requests are preserved. Four focused checks passed before admission; independent
-read-only replay verifies the closure. No retry, replacement or successor ran.
-[English report](reports/four_text_reviews_v1/REPORT_EN.md) ·
-[中文报告](reports/four_text_reviews_v1/REPORT_ZH.md) ·
+The saved-data model report is implemented and checked: **five models, 60
+unchanged category means, 293/320 usable scores, 27 missing**. Each profile
+shows its overall eligibility, paired coverage, exact requirement text and
+original labels. Both-judge gaps, label differences and one-judge gaps remain
+separate; all source pointers and full inventories are included in JSON.
+[English report](reports/model_comparison_beta_v1/REPORT_EN.md) ·
+[中文报告](reports/model_comparison_beta_v1/REPORT_ZH.md) ·
+[Workflow](docs/BETA_WORKFLOW.md#consolidated-partner-handoff).
+
+`report --model MODEL_ID` also displays 48 model-minus-peer comparisons, keeping
+category, language, judge, common/planned counts and missing-score bounds
+explicit. Text focus never shrinks JSON or calculation scope. Earlier-cohort
+MiniMax M3.1 Flash retains 95.83 at 18/18, Gemini 3.5 Flash Lite remains withheld
+at 17/18, and the other three were not enrolled. The broad study has no overall
+score under its frozen policy; the separate 34-family local preview continues
+using the agreed 90% per-language/category rule. No cohort or settings are merged
+into a controlled ranking, and finer grades stay separate.
+
+**128 portable tests pass**, including source/score preservation and offline
+export checks. This increment made **zero paid calls**, changed no historical
+scores, and added no budget exposure: **$5.18 estimated/reserved, $44.82 remaining**.
+The local ledger still matches the saved closed snapshot; this is not an invoice.
+
+The earlier four-review unit remains **closed, 4/4 accepted**. Its ambiguity
+about unsteadiness versus faintness stays for later independent adjudication;
+no successor panel or tuning of those exposed examples occurred.
+[Four-review findings](reports/four_text_reviews_v1/REPORT_EN.md) ·
 [Verified closeout](data/audit/four_text_reviews_closeout.json).
 
-The beta now has `observations` in English/Chinese/JSON and uses the latest
-verified closed budget snapshot. **121 portable tests pass**. Observation and
-budget checks also cover the absence or alteration of a saved closeout. Category/
-overall previews retain the agreed 90% per-language/category policy; all original
-S99 fields, 293/320 historical scores, 60 category means and 27 missing scores
-stay unchanged. Neither delivered ZIP was replaced.
+**No engineering blocker.** The beta can be used locally without a partner API.
+The next useful product increment is comparison of two supplied local submissions
+under explicit common-scope/settings eligibility, reusing the existing overall,
+category and missing-score policy. This does not require another provider test.
+Clinical/semantic calibration remains provisional and independent review remains
+later work; this report does not settle it or authorize tuning exposed cases.
 
-**Finding:** both concise answers receive proposed ordinal level 4. For both
-ambiguous answers, the model treats unsteadiness as sufficient evidence of
-faintness and selects level 4; the pre-existing author hypothesis is 3–4.
-The selected level lies inside that range, but the model resolves an ambiguity
-the author retained. Neither interpretation is a clinical gold standard. These
-four exposed examples do not establish semantic accuracy or scoring calibration.
-
-**Next:** retain this equivalence question for later linguistic/clinical
-adjudication and specify any future boundary study prospectively on fresh
-examples. Keep the saved-data category/comparison/missing-score workflow moving;
-no target-mean fitting, tuning of exposed items or automatic successor calls.
-[Execution, findings and review question](docs/BETA_WORKFLOW.md#four-review-live-test).
-There is **no engineering blocker**. Partner API and professional review remain
-later dependencies. Clinical/semantic calibration remains provisional.
-
-中文：四份文字评审已结项并通过独立只读复核，4份全部接收，没有拒收、未知
-或未发送。保留原始九条请求和全部旧预留，没有重试或追加调用。纯 token
-估价0.022975美元，加保守费用余量后0.069869美元；外层0.72美元仍完整保留，
-额外预算估计／预留共5.18美元，剩余44.82美元。这不是账单。
-新增 observations 可查看中英文观察及作者事先假设，121项离线测试通过。
-简短等价回答两种语言均得到提议等级4；模糊回答也被模型判为4，但作者原先
-保留3–4范围。这里暴露的是“站不稳”是否足以代表晕厥感的解释边界，不据此
-宣布谁正确，也不改旧标签、历史分数、分类均分或缺分。这个问题记入后续
-专业复核；工程 beta 无阻塞，后续研究须使用事先设计的新示例。
+中文：本轮把五款已测模型的总分资格、60个原分类均值、具体要求标签和缺分
+连成一个可读报告。293/320份分数可用，27份缺分仍为空；按模型查看时还可看
+与另外四款模型在同病例、同语言、同评审下的分差及缺分范围。双方缺口、
+标签分歧和只剩一位评审的记录分别呈现，不能据此宣布临床优劣。128项离线
+测试通过，没有新增调用、费用或预留，也没改旧分数。预算仍估计／预留
+5.18美元，剩余44.82美元；四份文字评审已结项，解释边界留待后续独立复核。
+本地 beta 无工程阻塞；下一步可接两份本地提交的同范围比较，无须等合作方
+接口，也无须为此另跑模型。

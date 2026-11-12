@@ -1,0 +1,134 @@
+"""Saved model profiles: source identity, coverage and comparison boundaries."""
+from contextlib import redirect_stdout,redirect_stderr
+from copy import deepcopy
+import hashlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from benchmark.partner_beta import model_report as report
+from scripts import beta
+
+
+def resolve(value,pointer):
+    for part in pointer.split('/')[1:]:value=value[int(part)] if isinstance(value,list) else value[part]
+    return value
+
+
+class ModelReportTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source=json.loads((report.ROOT/report.legacy.item_diagnostics.SOURCE).read_bytes())
+        cls.value=report.build()
+
+    def test_original_scores_means_and_overall_eligibility_are_preserved(self):
+        v=self.value;original=report.legacy.build()
+        for key in ('historical_cohort','broad_study','elicitation_boundary','settings'):
+            self.assertEqual(v[key],original[key])
+        profiles={r['model']:r for r in v['model_profiles']}
+        self.assertEqual(len(profiles),5)
+        for name,row in profiles.items():
+            self.assertEqual(len(row['category_scores']),12)
+            self.assertIsNone(row['overall_eligibility']['sixteen_family_broad_study']['point'])
+            self.assertEqual(row['overall_eligibility']['sixteen_family_broad_study']['status'],'not_defined_by_frozen_policy')
+        old=lambda name:profiles[name]['overall_eligibility']['nine_family_earlier_cohort']['original']
+        self.assertEqual(old('MiniMax-M3.1-Flash')['point'],95.83)
+        self.assertIsNone(old('gemini-3.5-flash-lite')['point'])
+        self.assertEqual(old('gemini-4-argon')['status'],'not_in_cohort')
+        self.assertFalse(v['compatibility']['ninety_percent_preview_applied_retroactively'])
+        self.assertIsNone(v['ranking']);self.assertFalse(v['finer_grades_included'])
+
+    def test_every_criterion_label_and_definition_resolves_to_original_evidence(self):
+        files={n:json.loads((report.ROOT/n).read_bytes()) for n in self.value['definition_sources_sha256']}
+        for row in self.value['criterion_records']:
+            cell=resolve(self.source,row['source_pointer'])
+            self.assertEqual(cell['canonical_sha256'],row['canonical_sha256'])
+            for criterion in row['criteria']:
+                self.assertEqual(resolve(self.source,criterion['label_pointer']),
+                                 [criterion['stage'],criterion['criterion'],criterion['label']])
+                self.assertEqual(resolve(files[criterion['definition_source']],criterion['definition_pointer']),criterion['requirement'])
+
+    def test_gaps_agreement_and_missing_mates_never_conflate(self):
+        profiles=self.value['model_profiles']
+        self.assertEqual(sum(len(r['missing_conversations']) for r in profiles),27)
+        for profile in profiles:
+            self.assertEqual(sum(r['planned'] for r in profile['coverage']),64)
+            e=profile['evidence'];c=e['coverage']
+            self.assertEqual(c['planned_case_language_pairs'],32)
+            self.assertEqual(c['both_usable_pairs']+c['pairs_with_missing_score'],32)
+            self.assertLessEqual(c['jointly_observed_criterion_positions'],c['planned_criterion_positions'])
+            for row in e['criterion_gaps_in_both_judgments']:
+                self.assertEqual(set(row['original_labels']),set(report.legacy.JUDGES))
+                self.assertTrue(all(x in ('partial','missed') for x in row['original_labels'].values()))
+            for row in e['same_answer_label_disagreements']:
+                self.assertEqual(len(set(row['original_labels'].values())),2)
+            for row in e['unpaired_criterion_gaps']:
+                self.assertFalse(row['corroborated']);self.assertTrue(row['mate_missing_reasons'])
+            for row in profile['missing_conversations']:
+                self.assertIsNone(row['point']);self.assertEqual(row['criteria'],[])
+        self.assertEqual(sum(len(r['evidence']['fully_credited_by_both_judges']) for r in profiles),48)
+
+    def test_comparison_orientation_preserves_exact_bounds_and_missing(self):
+        for pair in self.value['paired_model_comparisons']['comparisons']:
+            left=report.orient(pair,pair['left_model']);right=report.orient(pair,pair['right_model'])
+            f=lambda v:report.Fraction(v['numerator'],v['denominator'])
+            self.assertEqual(f(left['full_planned_bounds']['lower']),-f(right['full_planned_bounds']['upper']))
+            self.assertEqual(f(left['full_planned_bounds']['upper']),-f(right['full_planned_bounds']['lower']))
+            if left['common_difference'] is None:self.assertIsNone(right['common_difference'])
+            else:self.assertEqual(f(left['common_difference']),-f(right['common_difference']))
+            self.assertFalse(left['controlled_model_comparison'])
+        pair=deepcopy(self.value['paired_model_comparisons']['comparisons'][0]);pair['common_case_difference']=None
+        self.assertIsNone(report.orient(pair,pair['left_model'])['common_difference'])
+        with self.assertRaises(ValueError):report.orient(pair,'unknown-model')
+
+    def test_model_focus_keeps_full_json_scope_and_non_overwriting_exports(self):
+        before=deepcopy(self.value)
+        with redirect_stdout(io.StringIO()) as out:
+            value=beta.main(['report','--model','MiniMax-M3','--json'])
+        self.assertEqual(value,before);self.assertEqual(json.loads(out.getvalue()),before)
+        text=report.render(value,model='MiniMax-M3')
+        self.assertIn('## MiniMax-M3\n',text);self.assertNotIn('## gemini-4-argon\n',text)
+        self.assertIn('selected model minus peer',text)
+        with tempfile.TemporaryDirectory() as root:
+            dest=Path(root)/'report';manifest=report.export(value,dest,model='MiniMax-M3')
+            self.assertTrue(manifest['json_full_scope']);self.assertEqual(manifest['display_model'],'MiniMax-M3')
+            self.assertEqual(json.loads((dest/'report.json').read_bytes()),before)
+            for n,sha in manifest['files'].items():self.assertEqual(hashlib.sha256((dest/n).read_bytes()).hexdigest(),sha)
+            with self.assertRaises(FileExistsError):report.export(value,dest)
+            with self.assertRaises(ValueError):report.export(value,Path(root)/'invalid',model='unknown')
+            self.assertFalse((Path(root)/'invalid').exists())
+        with redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):beta.main(['scores','--model','MiniMax-M3'])
+        self.assertEqual(self.value,before)
+
+    def test_unknown_labels_and_changed_family_evidence_fail(self):
+        families,_=report.family_definitions(self.source)
+        source=deepcopy(self.source);source['cells'][0]['canonical']['vector']['criteria'][0][2]='invented'
+        with self.assertRaises(ValueError):report.evidence_rows(source,families)
+        source=deepcopy(self.source);source['cells'][0]['canonical']['vector']['criteria'].pop()
+        with self.assertRaisesRegex(ValueError,'denominator'):report.evidence_rows(source,families)
+        source=deepcopy(self.source);next(iter(source['family_catalog'].values()))['family_sha256']='0'*64
+        with self.assertRaisesRegex(ValueError,'identity/content'):report.family_definitions(source)
+
+    def test_no_network_keys_ledger_or_new_grading_and_bilingual_output(self):
+        with patch('socket.socket',side_effect=AssertionError('No network')), \
+             patch('sqlite3.connect',side_effect=AssertionError('No ledger')), \
+             patch('benchmark.local_settings.read_setting',side_effect=AssertionError('No keys')):
+            value=report.build()
+        self.assertEqual(value['new_paid_calls'],0)
+        self.assertFalse(value['historical_scores_changed'] or value['missing_scores_filled'])
+        for lang in report.LANGUAGES:
+            text=report.render(value,lang)
+            self.assertIn('293/320',text)
+            self.assertIn('partial' if lang=='en' else '部分',text)
+            self.assertIn('not severity' if lang=='en' else '不按严重程度',text)
+            self.assertIn('95.83',text)
+            self.assertIn('not defined' if lang=='en' else '未定义',text)
+        saved=report.ROOT/'reports/model_comparison_beta_v1'
+        self.assertEqual(json.loads((saved/'report.json').read_bytes()),value)
+        for lang,name in [('en','REPORT_EN.md'),('zh-Hans','REPORT_ZH.md')]:
+            self.assertEqual((saved/name).read_text(),report.render(value,lang))
+        for name,sha in json.loads((saved/'manifest.json').read_bytes())['files'].items():
+            self.assertEqual(hashlib.sha256((saved/name).read_bytes()).hexdigest(),sha)

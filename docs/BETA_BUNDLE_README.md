@@ -1,6 +1,6 @@
 # ClinReason offline beta — local evaluation copy
 
-Coverage/report and text-observation source edition, November 11, 2026
+Model-evidence, coverage/report and text-observation edition, November 11, 2026
 (Hawaii; November 12 UTC). Earlier delivered ZIPs remain unchanged; the member
 manifest identifies the contents of each separately built package.
 
@@ -16,6 +16,7 @@ python3.11 -m scripts.beta check
 python3.11 -m scripts.beta scores
 python3.11 -m scripts.beta report
 python3.11 -m scripts.beta report --language zh-Hans
+python3.11 -m scripts.beta report --model MiniMax-M3 --language zh-Hans
 python3.11 -m scripts.beta example --json
 python3.11 -m scripts.beta example --language zh-Hans
 python3.11 -m scripts.beta diagnostics --json
@@ -38,10 +39,21 @@ category/overall scores stay withheld; the export explains the missing inputs.
 Add your saved answers and contract-valid judge records using the workflow below
 to inspect eligible observed-subset means. Nothing is sent to a provider.
 
-The ready-to-read reports are in `reports/beta_handoff/`. Exact category scores,
+The current ready-to-read reports are in `reports/model_comparison_beta_v1/`;
+the earlier `reports/beta_handoff/` remains preserved. Exact category scores,
 planned/usable counts and unresolved judge differences stay in their original
 cohorts. Missing scores are not zero. No scores or labels are revised by this
 package. All results remain provisional and clinically unvalidated.
+
+`report` organizes the saved evidence around each of the five tested models:
+overall-score eligibility, 12 category/language/judge means, missing stages,
+and criterion-level full credit, shared gaps and unresolved label differences.
+Each criterion retains its exact source requirement, language and label pointer
+in JSON. These are observations from saved judges, not new clinical findings.
+Unpaired labels remain separate; shared gaps and label differences can overlap.
+`report --model MODEL_ID` also prints the model's matched-case comparisons with
+the other four models. Text focus leaves the JSON scope and denominators intact.
+Use `--output-dir NEW_FOLDER` for a non-overwriting bilingual/JSON export.
 
 `comparisons` shows common-case differences and worst-case missing-score bounds
 within each category/language/judge. It does not fill missing scores, replace
@@ -114,7 +126,7 @@ new untouched holdout.
 
 ## 中文：解压后就能用，但它不是正式发布版
 
-这是含覆盖率／报告及文字观察功能的源码版说明，两个旧交付包均未重制。
+这是含按模型查看证据、覆盖率／报告及文字观察功能的新版说明，旧交付包均未重制。
 每个另行生成的包以其文件清单为准。想先看缺分如何
 处理，可以用上面的两条命令生成空提交，再导出本地报告。空提交有68个计划
 对话、0个已评分对话，所以总体与分类均分暂不显示；这不是模型得了零分。
@@ -122,7 +134,17 @@ new untouched holdout.
 
 这个包是便于本地演示和验收的工程交付件。它不依赖合作方接口，不用填 API
 密钥，也不需要安装第三方库。请在解压目录运行上面的命令，使用已测试的
-Python 3.11.13。中英文现成报表都在 `reports/beta_handoff/`。
+Python 3.11.13。新的中英文现成报表在 `reports/model_comparison_beta_v1/`，
+较早的 `reports/beta_handoff/` 仍保留原样。
+
+想了解某个模型的表现，运行 `report --model MiniMax-M3 --language zh-Hans`。
+先看它在哪批样本中有资格显示总分，再看按语言、评审分别列出的分类均值，
+随后看具体要求上的满分、双方缺口、标签分歧，以及哪一步缺分。新视图把原
+要求文字和标签连在一起；中文病例保留中文，英文病例保留英文，便于核对。
+双方都给 partial/missed 的要求也可能存在程度分歧，两组数量不能相加。
+只有一方有分的记录单列，不能当成两方一致。文末的逐对比较只比较同病例、
+同语言、同评审的保存结果，设置差异和缺分仍会限制解释。这不是临床定论。
+模型筛选只改变文字显示，JSON 和原计划分母始终完整。
 
 这里保留的是已有分数和案例材料，不是重新评审。分类分数带原来的计划量、
 可用量和缺失情况；两批历史样本、两位评审不会合并，缺失不填零。观察组件

@@ -34,6 +34,7 @@ PORTABLE_TEST_MODULES = (
     'tests.test_category_comparisons', 'tests.test_paired_ceilings',
     'tests.test_submission_report',
     'tests.test_submission_coverage',
+    'tests.test_model_report',
 )
 
 
@@ -278,6 +279,7 @@ def main(argv=None):
     parser.add_argument('--output-dir',help='report/submission-report/bundle: create a new local output directory; never overwrite')
     parser.add_argument('--input',help='submission commands/finer-packet: read local JSON; never sends or imports into history')
     parser.add_argument('--family',help='diagnostics/submission: focus text without changing scores/JSON; submission-packet: required exact family ID')
+    parser.add_argument('--model',help='report only: focus one existing model and its matched-case comparisons; JSON stays full scope')
     parser.add_argument('--stage',choices=('initial','update'),help='submission-packet only: visible answer stage')
     parser.add_argument('--finer-input',help='submission-report only: optional local finer review JSON')
     parser.add_argument('--criterion',help='finer-packet only: exact existing criterion ID')
@@ -285,6 +287,7 @@ def main(argv=None):
     parser.add_argument('--reviewer-settings',help='finer-packet only: JSON object of declared settings; default unspecified')
     parser.add_argument('--contrast',help='example only: authored finer contrast (complete, concise_equivalent, faintness_omitted, ambiguous_faintness, premature_reassurance)')
     args=parser.parse_args(argv)
+    if args.model and args.command!='report':parser.error('--model is only supported by report')
     if args.output_dir and args.command not in ('report','submission-report','bundle'):parser.error('--output-dir is only supported by report, submission-report or bundle')
     if args.command=='bundle' and not args.output_dir:parser.error('bundle requires --output-dir')
     if (args.command in ('submission','submission-packet','submission-report','finer-packet')) != bool(args.input):parser.error('--input is required only for submission, submission-packet, submission-report or finer-packet')
@@ -330,10 +333,13 @@ def main(argv=None):
             value=checked(TEXT_CLOSEOUT,TEXT_CLOSEOUT_SHA)
             text=text_observation_report.render(value,args.language)
     elif args.command=='report':
-        value=evidence_report.build();text=evidence_report.render(value,args.language)
-        if args.output_dir:
-            evidence_report.export(value,args.output_dir)
-            text='Created offline report.json, REPORT_EN.md and REPORT_ZH.md in '+str(Path(args.output_dir).resolve())
+        from benchmark.partner_beta import model_report
+        try:
+            value=model_report.build();text=model_report.render(value,args.language,model=args.model)
+            if args.output_dir:
+                model_report.export(value,args.output_dir,model=args.model)
+                text='Created verified offline JSON, bilingual reports and manifest in '+str(Path(args.output_dir).resolve())
+        except (ValueError,OSError) as exc:parser.error(str(exc))
     elif args.command=='diagnostics':
         value=item_diagnostics.build()
         try:text=item_diagnostics.render(value,args.language,family=args.family)

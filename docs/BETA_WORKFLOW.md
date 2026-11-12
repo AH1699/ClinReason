@@ -12,6 +12,7 @@ Read only the route needed:
   [commands](#current-native-checkout-commands),
   [local submissions](#check-a-new-local-submission-without-a-partner-api).
 - Understanding scores: [component example](#readable-offline-component-example),
+  [model evidence report](#consolidated-partner-handoff),
   [missingness](#what-missing-scores-do-to-category-comparisons),
   [ceiling effects](#where-the-saved-scores-actually-hit-the-ceiling),
   [calibration limits](#what-prevents-a-claim-of-finished-calibration).
@@ -65,8 +66,14 @@ financial/scoring/source contracts keep their exact bytes and safeguards.
 
 ## Which copy are you using?
 
-**The new coverage/report edition and the current checkout support the commands
-below.** The new package is
+**The current checkout and model-evidence edition add `report --model`, the
+criterion-backed model profiles and `observations`.** The new local package is
+`work/offline-beta-deliveries/2026-11-12-model-report/clinreason-offline-beta.zip`;
+its external `receipt.json` records actual extracted-package verification.
+The included report is `reports/model_comparison_beta_v1/`. Older ZIPs were not
+changed; their own README/manifest remain the correct capability reference.
+
+The earlier coverage/report package is
 `work/offline-beta-deliveries/2026-11-11-coverage/clinreason-offline-beta.zip`.
 Its external `receipt.json` records the ZIP hash and extracted-package checks;
 the internal manifest binds its build snapshot. Later native-only notes or
@@ -85,7 +92,7 @@ When using that extracted package, follow **its own bundled `README.md`** and
 command help. The repository's `docs/BETA_BUNDLE_README.md` is the current build
 template; it does not describe changes already made to that older ZIP.
 
-| Capability | Older ZIP (`2026-11-11`) | New coverage/report ZIP and current checkout |
+| Capability | Older ZIP (`2026-11-11`) | Coverage/report ZIP (`2026-11-11-coverage`) |
 |---|---|---|
 | Saved score/report views; local submission scoring preview | Available | Available |
 | `comparisons` | Not included | Available |
@@ -95,6 +102,7 @@ template; it does not describe changes already made to that older ZIP.
 | `check`; `diagnostics --family` | Not included | Available |
 | `submission-report`; separate `finer-packet` | Not included | Available |
 | Agreed 90% arithmetic in local submission/report views | Not included | Available; unverified local calculation, not run enrollment |
+| `report --model`, criterion-backed model profiles, four-review `observations` | Not included | Not included; use current checkout or model-evidence edition |
 
 The older ZIP still exposes detailed missing reasons in submission JSON. From
 its extracted directory, with an existing valid local submission, run:
@@ -118,7 +126,9 @@ for its advertised saved-report/local-submission workflow.
 
 ### 中文：先确认用的是解压包，还是当前仓库
 
-上面 SHA256 对应的已交付 ZIP 没有被替换。用解压包时，请按**包内的 README**
+上面两个 SHA256 对应的旧 ZIP 没有被替换。按模型查看证据的新版位于
+`2026-11-12-model-report` 目录；它额外提供 `report --model` 与 `observations`，
+不能把这些能力当成已加进旧包。用解压包时，请按**包内的 README**
 操作；当前仓库的这份工作流、以及用于未来打包的 README 模板，已经写入了
 后续新增功能，不能直接当成旧包的功能清单。
 
@@ -153,6 +163,7 @@ python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020 --language zh-H
 python3.11 -m scripts.beta trace
 python3.11 -m scripts.beta trace --language zh-Hans
 python3.11 -m scripts.beta report
+python3.11 -m scripts.beta report --model MiniMax-M3 --language zh-Hans
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta comparisons --language zh-Hans
 python3.11 -m scripts.beta submission-template --json
@@ -562,9 +573,10 @@ test, not use of the existing offline beta.
 ## Consolidated partner handoff
 
 Use `python3.11 -m scripts.beta report` or read the generated
-[English report](../reports/beta_handoff/REPORT_EN.md),
-[中文报告](../reports/beta_handoff/REPORT_ZH.md) and
-[JSON](../reports/beta_handoff/report.json).
+[English model report](../reports/model_comparison_beta_v1/REPORT_EN.md),
+[按模型查看中文报告](../reports/model_comparison_beta_v1/REPORT_ZH.md) and
+[complete JSON evidence](../reports/model_comparison_beta_v1/report.json).
+The earlier `reports/beta_handoff/` stays unchanged.
 `report --language zh-Hans` renders the Chinese version. To write a fresh copy,
 use `report --output-dir /absolute/path/to/a/new-directory`; existing directories
 are refused so prior artifacts are not overwritten.
@@ -576,6 +588,46 @@ Partial available-case means are explicitly marked—even 100.00 with only 3/5
 usable cases. The older fixed-coverage overall cards remain a separate cohort;
 their withheld scores stay withheld. The broad protocol defines no overall
 score, so the report does not manufacture one.
+
+The current view groups that evidence by the five originally requested models.
+Each model gets 12 category/language/judge rows and explicit overall eligibility:
+in the earlier nine-family cohort, MiniMax M3.1 Flash retains 95.83 at 18/18,
+Gemini 3.5 Flash Lite remains withheld at 17/18, and the other three models were
+not enrolled. None has a broad-study overall score under that frozen policy.
+These cohorts and settings cannot be combined into a controlled model ranking.
+
+Requirement-level evidence makes the category scores interpretable. Original
+criterion positions are joined to the original language-specific requirement
+after checking file/family hashes. Full-credit examples require both usable
+judgments, all criteria met, no recorded error/hard fail and no distinct
+observation failure. Gaps recorded by both judges, unresolved label differences
+and one-judge gaps with a missing counterpart stay separate. Groups can overlap;
+they are not additive defects or clinically adjudicated strengths/weaknesses.
+Every inventory has planned/observed denominators. Text displays at most three
+examples per group in stable ID order; JSON retains all examples and pointers.
+
+For instance, the saved English medication-safety means under the Gemini judge
+are 69.83 for Gemini 3.5 Flash Lite and 90.25 for Gemini 4 Argon, both 5/5.
+The former has shared partial labels on MEDSAFE-013 update criteria 2 and 3;
+the latter is fully credited on that English case, but both judges mark its
+MEDSAFE-018 English update criterion 4 missed. This is evidence to inspect,
+not proof of intrinsic model superiority or a newly adjudicated clinical error.
+
+`report --model MiniMax-M3` adds 48 model-minus-peer comparisons: four peers ×
+three categories × two languages × two judges. Only matched saved cases enter
+the descriptive common-case difference; original-plan bounds expose missing
+outcomes. Bounds preserve exact arithmetic and direction when the selected
+model was the right-hand member of the original comparison. JSON always keeps
+the full five-model, 320-cell scope, even when text focuses on one model.
+Finer proposed grades and the four-review experiment remain under `observations`.
+
+中文：现在可以从“某个模型表现如何”直接读起：先分清哪批样本有总分资格，
+再看分类均值及其缺分，最后逐条核对要求和原标签。已有分数一项不改，旧样本
+的总分也不会拼进广测。双方均有标签的缺口、标签不一致、只剩一位评审的
+记录分别列出，不能把缺分看成同意。示例按固定标识选前三条，完整清单在
+JSON；这不是按严重程度筛选，更不是临床专家已确认的优缺点。用
+`report --model 模型ID --language zh-Hans` 可查看它与另外四款模型的逐对
+分差和缺分范围，文字筛选不会缩小分母。原中文和英文要求都保留原文。
 
 A new descriptive comparison uses the unchanged saved first judgments on the
 same cells. Of 160 planned pairs, 133 have two usable scores and 27 are
@@ -2015,6 +2067,16 @@ unsealed mechanical defects in place with focused tests; do not rerun consumed
 sealing scripts. No new version/doc pair/receipt is required for every typo.
 
 ## Checks completed
+
+November 12 UTC model-evidence increment: **128 portable tests pass**, including
+seven focused tests for original score/category preservation, exact criterion
+and requirement source pointers, paired/unpaired denominators, reverse-oriented
+comparison bounds, full-scope JSON under model focus, non-overwriting exports,
+and offline behavior. Unknown labels or altered family bindings fail closed.
+The actual extracted edition's separate result is recorded in
+`work/offline-beta-deliveries/2026-11-12-model-report/receipt.json`.
+No native transaction or consumed acceptance test was rerun, and no provider
+call or paid admission occurred. Historical test counts below stay dated.
 
 This is a checkpoint record, not a live balance or whole-history certification.
 The previous long chronological test list remains recoverable in Git at
