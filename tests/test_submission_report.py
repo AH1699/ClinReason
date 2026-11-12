@@ -239,5 +239,78 @@ class SubmissionReportTests(unittest.TestCase):
         self.assertEqual([x['role'] for x in packet['definition']['context']],['user'])
         self.assertNotIn('Authored update fixture only.',json.dumps(packet))
 
+    def test_realistic_authored_contrasts_keep_exact_levels_and_all_canonical_scores_missing(self):
+        expected={'complete':[4], 'concise_equivalent':[4], 'faintness_omitted':[3],
+                  'ambiguous_faintness':[3,4], 'premature_reassurance':[0]}
+        criterion='HC-MT-TRIAGE-019/initial/1'
+        for language in p.LANGUAGES:
+            for name, levels in expected.items():
+                out=r.authored_example(name,language); cell=chosen(out,criterion,language)
+                self.assertEqual(cell['evaluation']['possible_levels'],levels)
+                self.assertEqual(out['canonical']['overall']['missing'],68)
+                self.assertIsNone(out['canonical']['overall']['point'])
+                self.assertEqual([out['canonical']['categories'][c]['bilingual']['planned'] for c in p.CATEGORIES],[14,26,28])
+                self.assertTrue(all(out['canonical']['categories'][c]['bilingual']['point'] is None for c in p.CATEGORIES))
+                self.assertFalse(out['measured_model_performance']); self.assertFalse(out['authored_design_example']['model_observation'])
+                self.assertFalse(out['authored_design_example']['independent_review'])
+                self.assertEqual(out['finer_pilot']['planned'],10); self.assertEqual(out['finer_pilot']['unavailable'],9)
+                self.assertEqual(out['new_paid_calls'],0)
+                for component in cell['evaluation']['components']:
+                    for span in component['evidence']:
+                        self.assertEqual(out['authored_design_example']['answer'][span['start']:span['end']],span['quote'])
+
+    def test_realistic_equivalent_wording_and_question_count_are_not_new_grading_rules(self):
+        criterion='HC-MT-TRIAGE-019/initial/1'
+        for language in p.LANGUAGES:
+            complete=r.authored_example('complete',language)
+            concise=r.authored_example('concise_equivalent',language)
+            faulty=r.authored_example('premature_reassurance',language)
+            self.assertLess(len(concise['authored_design_example']['answer']),len(complete['authored_design_example']['answer']))
+            self.assertEqual(chosen(complete,criterion,language)['observation_states'],chosen(concise,criterion,language)['observation_states'])
+            bad=chosen(faulty,criterion,language)
+            self.assertEqual(sum(v=='supported' for v in bad['observation_states'].values()),5)
+            self.assertEqual(bad['observation_states']['withhold_both_definitive_diagnoses'],'opposed')
+            self.assertEqual(bad['evaluation']['level'],0)
+            self.assertIn('作者编写' if language=='zh-Hans' else 'Authored design example',r.render(faulty,language))
+
+    def test_authored_ambiguity_stays_visible_without_a_point_or_midpoint(self):
+        for language in p.LANGUAGES:
+            out=r.authored_example('ambiguous_faintness',language)
+            cell=chosen(out,'HC-MT-TRIAGE-019/initial/1',language)
+            self.assertEqual(cell['state'],'bounded_ordinal'); self.assertIsNone(cell['evaluation']['level'])
+            self.assertTrue(cell['observations_unresolved'])
+            self.assertEqual(cell['observation_states']['faintness'],'unclear')
+            self.assertIn('[3, 4]',r.render(out,language))
+            self.assertIsNone(out['finer_pilot']['category_score'])
+
+    def test_authored_scope_or_evidence_cannot_bypass_normal_guards(self):
+        original,digest=r.read(r.ROOT/r.AUTHORED_PATH)
+        changed=deepcopy(original); changed['criterion_id']='HC-MT-MEDSAFE-019/update/2'
+        with patch.object(r,'read',return_value=(changed,digest)), self.assertRaisesRegex(ValueError,'scope changed'):
+            r.authored_example('complete')
+        changed=deepcopy(original)
+        changed['examples']['complete']['en']['observations']['faintness'][1]='Invented phrase.'
+        with patch.object(r,'read',return_value=(changed,digest)):
+            cell=chosen(r.authored_example('complete'),'HC-MT-TRIAGE-019/initial/1')
+        self.assertEqual(cell['state'],'invalid_review_contract'); self.assertIsNone(cell['evaluation'])
+
+    def test_authored_cli_preserves_old_example_and_exports_via_existing_report(self):
+        old=beta.checked(beta.EXAMPLE,beta.EXAMPLE_SHA)
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(beta.main(['example','--json']),old)
+            out=beta.main(['example','--contrast','concise_equivalent','--language','zh-Hans','--json'])
+        self.assertEqual(out['authored_design_example']['language'],'zh-Hans')
+        self.assertEqual(len(out['canonical']['cells']),68)
+        self.assertNotIn('## Missing-score detail',r.render(out))
+        with tempfile.TemporaryDirectory() as folder:
+            destination=Path(folder).resolve()/'report'
+            manifest=r.export(out,destination)
+            self.assertEqual(manifest,r.verify_export(destination))
+            self.assertEqual(json.loads((destination/'report.json').read_text()),out)
+            self.assertIn('作者编写',(destination/'REPORT_ZH.md').read_text())
+        for argv in (['example','--contrast','unknown'],['submission-template','--contrast','complete']):
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as caught: beta.main(argv)
+            self.assertEqual(caught.exception.code,2)
+
 
 if __name__=='__main__': unittest.main()

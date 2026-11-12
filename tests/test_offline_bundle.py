@@ -109,6 +109,10 @@ class OfflineBundleTests(unittest.TestCase):
                 self.assertIn('hypothesis_and_direct', example.stdout)
                 self.assertIn('missing_review', example.stdout)
             self.assertEqual(run('example', '--language', 'zh-Hans'), run('example'))
+            contrast = run('example', '--contrast', 'ambiguous_faintness', '--language', 'zh-Hans')
+            self.assertFalse(contrast['authored_design_example']['model_observation'])
+            self.assertEqual(contrast['canonical']['overall']['missing'], 68)
+            self.assertEqual(contrast['finer_pilot']['bounded_ordinal'], 1)
             self.assertEqual(run('diagnostics', '--family', 'HC-MT-TRIAGE-020'), run('diagnostics'))
             detail = subprocess.run([sys.executable, '-m', 'scripts.beta', 'diagnostics',
                 '--family', 'HC-MT-TRIAGE-020', '--language', 'zh-Hans'],

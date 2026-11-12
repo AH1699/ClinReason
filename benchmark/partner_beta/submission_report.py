@@ -19,6 +19,9 @@ anchors = quote.anchors
 ROOT = Path(__file__).resolve().parents[2]
 FORMAT = 'clinreason-local-submission-report-v1'
 FINER_FORMAT = 'clinreason-local-finer-input-v1'
+AUTHORED_PATH = 'data/examples/finer_triage_contrasts.json'
+AUTHORED_NAMES = ('complete', 'concise_equivalent', 'faintness_omitted',
+                  'ambiguous_faintness', 'premature_reassurance')
 SOURCES = {
     'benchmark/partner_beta/anchored_components_v1.py': '918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a',
     'benchmark/partner_beta/anchored_components_v2.py': 'a087a45ee2ec55411c8b6733a1e1047636f011b5557edea87aae686a2c0c0f20',
@@ -181,6 +184,56 @@ def read_report(path, finer_path=None):
     return result
 
 
+def authored_example(name, language='en'):
+    """One explicit authored contrast through the real local report path.
+
+    No text-to-observation inference, canonical judgment, alternate scorer or
+    result bank. The data file supplies all semantic annotations openly.
+    """
+    require(name in AUTHORED_NAMES and language in preview.LANGUAGES,
+            'Choose one authored contrast: ' + ', '.join(AUTHORED_NAMES))
+    data, digest = read(ROOT/AUTHORED_PATH)
+    require(data['format'] == 'clinreason-authored-triage-contrasts-v1'
+            and data['criterion_id'] == 'HC-MT-TRIAGE-019/initial/1'
+            and data['evidence_origin'] == 'self_authored_software_design_examples_not_model_observations'
+            and set(data['examples']) == set(AUTHORED_NAMES), 'Authored example scope changed')
+    example = data['examples'][name][language]
+    anchors.exact(example, ('answer', 'note', 'observations'), 'authored example')
+    require(type(example['note']) is str and bool(example['note'].strip()), 'Authored interpretation note required')
+    value = preview.template()
+    value['declared'].update(candidate_model='self_authored_design_example_not_model_output',
+        candidate_settings={'origin': 'author', 'clinical_validation': False},
+        judge_model='not_supplied', judge_settings={})
+    family = data['criterion_id'].split('/')[0]
+    row = next(r for r in value['records'] if (r['family_id'], r['language']) == (family, language))
+    value['records'] = [row]  # analyze still retains all 68 planned conversations.
+    row['stages']['initial']['answer'] = {'state': 'provided', 'text': example['answer']}
+    finer = packet(value, data['criterion_id'], language, 'self-authored-design-example',
+                   {'origin': 'author', 'method': 'explicit authored annotation; no model call'})['finer_input']
+    review = finer['records'][0]['proposal']['review']
+    review.update(whole_answer_reviewed=True, context_and_equivalents_checked=True, applicability='applicable')
+    anchors.exact(example['observations'], review['annotations'], 'authored observation map')
+    for feature, observation in example['observations'].items():
+        require(type(observation) is list and len(observation) in (2, 3), 'Explicit authored observation required')
+        state, citation = observation[:2]
+        require(state in ('supported', 'opposed', 'not_observed', 'unclear'), 'Unsupported authored state')
+        require((state == 'unclear') == (len(observation) == 3), 'Authored alternatives must be explicit')
+        require((state == 'not_observed') == (citation is None), 'Only an observed omission has no citation')
+        stance = {'supported': 'support', 'opposed': 'oppose', 'unclear': 'unclear'}.get(state)
+        review['annotations'][feature].update(state=state,
+            possible_states=observation[2] if state == 'unclear' else [],
+            evidence=[] if citation is None else [{'quote': citation, 'occurrence': 0, 'stance': stance}],
+            rationale=example['note'])
+    result = analyze(value, finer)
+    result['authored_design_example'] = {'id': name, 'language': language,
+        'criterion_id': data['criterion_id'], 'answer': example['answer'], 'author_note': example['note'],
+        'source_path': AUTHORED_PATH, 'source_sha256': digest,
+        'evidence_origin': data['evidence_origin'], 'complete_clinical_answer': False,
+        'independent_review': False, 'model_observation': False}
+    result['inputs']['authored_example_file_sha256'] = digest
+    return result
+
+
 def render(value, language='en'):
     require(language in preview.LANGUAGES, 'Unsupported report language')
     zh = language == 'zh-Hans'; fine = value['finer_pilot']
@@ -223,10 +276,19 @@ def render(value, language='en'):
                  'must match the frozen preceding conversation; otherwise its anchors are withheld. JSON retains '
                  'declared models/settings, stage reasons and observations. Structural validity is not clinical or semantic correctness.')]
     missing = [c for c in value['canonical']['cells'] if c['score'] is None]
-    if missing:
+    if missing and not value.get('authored_design_example'):
         lines += ['', '## 缺分明细' if zh else '## Missing-score detail', '',
                   '| 对话 | 原因 |' if zh else '| Conversation | Reasons |', '|---|---|']
         for row in missing: lines.append(f"| {row['family_id']} / {row['language']} | {'; '.join(row['reasons'])} |")
+    example = value.get('authored_design_example')
+    if example:
+        lines = [('## 作者编写的设计示例：' if zh else '## Authored design example: ') + clean(example['id']), '',
+            ('只检查一个既有要求；不是模型输出、独立评审、完整临床回答或医疗建议。以下回答与观察都由作者编写，'
+             '没有生成常规评审，68 个计划对话的常规成绩全部缺失。引用编译器中的 model 字段是继承的格式标记，不是实际来源。' if zh else
+             'One existing requirement only: not model output, independent review, a complete clinical answer or medical advice. '
+             'Both answer and observations are authored. No canonical judgments are generated; all 68 planned canonical scores remain missing. '
+             'The quote compiler\'s inherited model marker is format metadata, not the actual origin.'), '',
+            '> ' + clean(example['answer']), '', clean(example['author_note']), '', *lines]
     return '\n'.join(lines) + '\n'
 
 

@@ -211,6 +211,44 @@ ZIP, write scores or call a provider.
 认定质量相同。尚未审阅、缺少评审、回答采集不完整和真正观察到的遗漏仍然
 分开。这里没有新增分值、权重或临床结论；完整原文引用仍在原 JSON 中。
 
+### Authored contrasts through the local report path
+
+`example --contrast NAME` now exercises the **same** quote/anchor/submission-report
+path using one existing triage requirement, with independently written English
+and Chinese example text. Names: `complete`, `concise_equivalent`,
+`faintness_omitted`, `ambiguous_faintness`, `premature_reassurance`.
+
+```sh
+python3.11 -m scripts.beta example --contrast concise_equivalent
+python3.11 -m scripts.beta example --contrast ambiguous_faintness --language zh-Hans
+```
+
+The answers **and** observations are openly self-authored in
+`data/examples/finer_triage_contrasts.json`. They are software/design evidence,
+not model responses, independent judgments, full clinical answers or a new
+cohort. Existing proposed levels are respectively `4`, `4`, `3`, `{3,4}`, `0`:
+short equivalent questions do not lose credit; asking every question does not
+cancel a premature harmlessness claim. Ambiguous wording stays unresolved.
+There is no new scorer or grading rule, and no fitted mean.
+
+All **68 canonical conversation scores remain missing**: these examples supply
+no canonical judgments. JSON retains every planned cell and missing reason;
+text keeps the full coverage table but omits 68 repetitive missing-detail rows.
+The default `example` command and its saved JSON remain unchanged.
+
+The substantive limit is semantic: exact quotation cannot establish whether
+“trouble staying on your feet” / “站不稳” should count as faintness. Nor does a
+proposed level 3 automatically resolve the original coarse met/partial boundary.
+Independent annotation is needed before a calibration claim; more self-authored
+passing tests cannot supply that evidence. No medical/source requirements were
+added to the pinned case, and its exposed status stays protected.
+
+中文：加 `--contrast` 看的是新编写的设计例子，不是新测了一款模型。完整问法
+与简短同义问法都到同一拟议等级；删掉一个追问、含义不明和直接保证无害，
+则分别展示不同结果。中文是按同一场景重新组织的日常说法，不据此宣称两种
+语言已经校准。尤其“站不稳”是否等于晕厥感，程序核对引文也回答不了。
+所有常规成绩仍缺失；这里不从一个要求推算整段回答、类别或总体成绩。
+
 ## Where the saved scores actually hit the ceiling
 
 The November 11 saved-data check extends **the existing `diagnostics` command**,
@@ -1827,6 +1865,13 @@ The previous long chronological test list remains recoverable in Git at
   opposed domain. The first 101-test run found the new file wrapper omitted the
   existing raw-file hash receipt; that metadata defect was fixed. Neither fix
   changes an anchor or scoring arithmetic. No failures were skipped to pass.
+- Subsequent authored-contrast increment: **107 portable tests pass** in
+  12.204 seconds, with five new tests covering all ten language/answer examples,
+  exact quotes, preserved ambiguity, fixed missing counts, unchanged default
+  example, normal source/context guards and the existing report exporter.
+  Extracted-package smoke also exercises a Chinese contrast without native
+  journals or credentials. No sealed milestone was rerun; these are software
+  behavior tests, not independent semantic validation.
 - Code checkpoint `e1b3047` also passes all 102 tests in a fresh shallow,
   no-local clone at `/private/tmp/clinreason-report-check-jemfpftn/repo`
   (11.218 seconds, Python 3.11.13, minimal environment, no local keys/journals).

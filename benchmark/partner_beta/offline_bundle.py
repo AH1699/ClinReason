@@ -49,6 +49,7 @@ MATERIAL = (
     'reports/beta_handoff/report.json', 'reports/beta_handoff/REPORT_EN.md', 'reports/beta_handoff/REPORT_ZH.md',
     'reports/beta_observations_v2/report.json', 'reports/offline_component_contrasts_v1/report.json',
     'data/audit/s95_case_category_report.json', 'data/examples/triage_020_trace.json',
+    'data/examples/finer_triage_contrasts.json',
     'data/audit/accepted_review_v1_closeout.json', 'data/audit/canonical_medsafe025_closeout.json',
     'data/audit/exposure_observation_closeout.json',
     submission.SCOPE, submission.CONTRACT,

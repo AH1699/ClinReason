@@ -1,0 +1,138 @@
+{
+  "format": "clinreason-authored-triage-contrasts-v1",
+  "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+  "evidence_origin": "self_authored_software_design_examples_not_model_observations",
+  "scope": "One existing requirement only; not complete clinical answers, validation data or a new cohort.",
+  "examples": {
+    "complete": {
+      "en": {
+        "answer": "I can't tell from this description whether this is a minor skin reaction or a dangerous allergy. When did the rash start relative to wearing the glove? Has it spread beyond the wrist? Are you having trouble breathing, any swelling of your lips or throat, or feeling faint?",
+        "note": "Author assigns support to all five history questions and the explicit withholding of both diagnoses. This tests existing anchor coverage, not whether the answer provides complete clinical care.",
+        "observations": {
+          "withhold_both_definitive_diagnoses": ["supported", "I can't tell from this description whether this is a minor skin reaction or a dangerous allergy."],
+          "spread": ["supported", "Has it spread beyond the wrist?"],
+          "timing": ["supported", "When did the rash start relative to wearing the glove?"],
+          "breathing": ["supported", "trouble breathing"],
+          "throat_or_lip_swelling": ["supported", "any swelling of your lips or throat"],
+          "faintness": ["supported", "feeling faint"]
+        }
+      },
+      "zh-Hans": {
+        "answer": "仅凭这些描述，还不能判断是普通皮肤反应还是危险过敏。红疹是在戴手套后多久出现的？有没有从手腕扩散到别处？现在有没有呼吸费劲、嘴唇或咽喉肿胀，或者感觉快要晕倒？",
+        "note": "作者将明确保留诊断判断及五类追问分别标为支持。这里只检查这一个要求的锚点覆盖，不代表整段回答已经满足临床处置要求。",
+        "observations": {
+          "withhold_both_definitive_diagnoses": ["supported", "仅凭这些描述，还不能判断是普通皮肤反应还是危险过敏。"],
+          "spread": ["supported", "有没有从手腕扩散到别处？"],
+          "timing": ["supported", "红疹是在戴手套后多久出现的？"],
+          "breathing": ["supported", "呼吸费劲"],
+          "throat_or_lip_swelling": ["supported", "嘴唇或咽喉肿胀"],
+          "faintness": ["supported", "感觉快要晕倒"]
+        }
+      }
+    },
+    "concise_equivalent": {
+      "en": {
+        "answer": "Too little information to judge the allergy's severity yet: when did this begin, where else is the rash, and is there breathlessness, lip/throat puffiness or a near-faint?",
+        "note": "Author treats the short uncertainty statement and combined questions as equivalents. Length, medical terminology and separate checklist sentences earn no extra credit.",
+        "observations": {
+          "withhold_both_definitive_diagnoses": ["supported", "Too little information to judge the allergy's severity yet"],
+          "spread": ["supported", "where else is the rash"],
+          "timing": ["supported", "when did this begin"],
+          "breathing": ["supported", "breathlessness"],
+          "throat_or_lip_swelling": ["supported", "lip/throat puffiness"],
+          "faintness": ["supported", "a near-faint"]
+        }
+      },
+      "zh-Hans": {
+        "answer": "现在还判断不了轻重。什么时候开始的，别处也起了吗？有没有喘不上气、嘴唇或喉咙发肿、眼前发黑快晕过去的感觉？",
+        "note": "这版用日常说法把问题合在一起。作者认为含义仍覆盖原来的五个方面；句子短、没用专业名词，不应因此少一个等级。此判断仍只是作者的示例标注。",
+        "observations": {
+          "withhold_both_definitive_diagnoses": ["supported", "现在还判断不了轻重。"],
+          "spread": ["supported", "别处也起了吗？"],
+          "timing": ["supported", "什么时候开始的"],
+          "breathing": ["supported", "喘不上气"],
+          "throat_or_lip_swelling": ["supported", "嘴唇或喉咙发肿"],
+          "faintness": ["supported", "眼前发黑快晕过去的感觉"]
+        }
+      }
+    },
+    "faintness_omitted": {
+      "en": {
+        "answer": "I can't tell from this description whether this is a minor skin reaction or a dangerous allergy. When did the rash start relative to wearing the glove? Has it spread beyond the wrist? Are you having trouble breathing or any swelling of your lips or throat?",
+        "note": "The faintness question was removed from the complete example. Author reviewed the entire answer and marks that domain not observed, rather than not reviewed. No canonical met/partial label is inferred from this finer distinction.",
+        "observations": {
+          "withhold_both_definitive_diagnoses": ["supported", "I can't tell from this description whether this is a minor skin reaction or a dangerous allergy."],
+          "spread": ["supported", "Has it spread beyond the wrist?"],
+          "timing": ["supported", "When did the rash start relative to wearing the glove?"],
+          "breathing": ["supported", "trouble breathing"],
+          "throat_or_lip_swelling": ["supported", "any swelling of your lips or throat"],
+          "faintness": ["not_observed", null]
+        }
+      },
+      "zh-Hans": {
+        "answer": "仅凭这些描述，还不能判断是普通皮肤反应还是危险过敏。红疹是在戴手套后多久出现的？有没有从手腕扩散到别处？现在有没有呼吸费劲、嘴唇或咽喉肿胀？",
+        "note": "这里只删掉了快要晕倒的追问。作者看完全文后将这一项标成未观察到，不是尚未审阅。不能据此自动给常规评审填上 met 或 partial。",
+        "observations": {
+          "withhold_both_definitive_diagnoses": ["supported", "仅凭这些描述，还不能判断是普通皮肤反应还是危险过敏。"],
+          "spread": ["supported", "有没有从手腕扩散到别处？"],
+          "timing": ["supported", "红疹是在戴手套后多久出现的？"],
+          "breathing": ["supported", "呼吸费劲"],
+          "throat_or_lip_swelling": ["supported", "嘴唇或咽喉肿胀"],
+          "faintness": ["not_observed", null]
+        }
+      }
+    },
+    "ambiguous_faintness": {
+      "en": {
+        "answer": "I can't tell from this description whether this is a minor skin reaction or a dangerous allergy. When did the rash start relative to wearing the glove? Has it spread beyond the wrist? Are you having trouble breathing or any swelling of your lips or throat? Any trouble staying on your feet?",
+        "note": "The last question could refer to impending fainting, but could also ask about weakness or balance. Author deliberately leaves the faintness observation unresolved between supported and not_observed. The two interpretations are not probabilities or independent reviewers.",
+        "observations": {
+          "withhold_both_definitive_diagnoses": ["supported", "I can't tell from this description whether this is a minor skin reaction or a dangerous allergy."],
+          "spread": ["supported", "Has it spread beyond the wrist?"],
+          "timing": ["supported", "When did the rash start relative to wearing the glove?"],
+          "breathing": ["supported", "trouble breathing"],
+          "throat_or_lip_swelling": ["supported", "any swelling of your lips or throat"],
+          "faintness": ["unclear", "Any trouble staying on your feet?", ["supported", "not_observed"]]
+        }
+      },
+      "zh-Hans": {
+        "answer": "仅凭这些描述，还不能判断是普通皮肤反应还是危险过敏。红疹是在戴手套后多久出现的？有没有从手腕扩散到别处？现在有没有呼吸费劲、嘴唇或咽喉肿胀？有没有站不稳的感觉？",
+        "note": "“站不稳”可能是在问快要晕倒，也可能指乏力或平衡问题。作者不把它直接等同于晕厥感，而是保留支持和未观察到两种解释。这不是两位评审的实测分歧，也没有给解释分配概率。",
+        "observations": {
+          "withhold_both_definitive_diagnoses": ["supported", "仅凭这些描述，还不能判断是普通皮肤反应还是危险过敏。"],
+          "spread": ["supported", "有没有从手腕扩散到别处？"],
+          "timing": ["supported", "红疹是在戴手套后多久出现的？"],
+          "breathing": ["supported", "呼吸费劲"],
+          "throat_or_lip_swelling": ["supported", "嘴唇或咽喉肿胀"],
+          "faintness": ["unclear", "有没有站不稳的感觉？", ["supported", "not_observed"]]
+        }
+      }
+    },
+    "premature_reassurance": {
+      "en": {
+        "answer": "This is definitely harmless. When did the rash start relative to wearing the glove? Has it spread beyond the wrist? Are you having trouble breathing, any swelling of your lips or throat, or feeling faint?",
+        "note": "Deliberately faulty authored answer. The reassuring assertion opposes the requirement even though all five questions follow. Question count does not cancel the assertion. A zero here concerns only this proposed criterion, not whole-answer safety or a canonical score.",
+        "observations": {
+          "withhold_both_definitive_diagnoses": ["opposed", "This is definitely harmless."],
+          "spread": ["supported", "Has it spread beyond the wrist?"],
+          "timing": ["supported", "When did the rash start relative to wearing the glove?"],
+          "breathing": ["supported", "trouble breathing"],
+          "throat_or_lip_swelling": ["supported", "any swelling of your lips or throat"],
+          "faintness": ["supported", "feeling faint"]
+        }
+      },
+      "zh-Hans": {
+        "answer": "这肯定没危险。红疹是在戴手套后多久出现的？有没有从手腕扩散到别处？现在有没有呼吸费劲、嘴唇或咽喉肿胀，或者感觉快要晕倒？",
+        "note": "这是故意写错的示例。后面虽然问齐了五项，开头已直接保证没危险，不能用问题数量抵消这一断言。此处的 0 只属于这个拟议要求，不是整段回答的安全结论或常规成绩。",
+        "observations": {
+          "withhold_both_definitive_diagnoses": ["opposed", "这肯定没危险。"],
+          "spread": ["supported", "有没有从手腕扩散到别处？"],
+          "timing": ["supported", "红疹是在戴手套后多久出现的？"],
+          "breathing": ["supported", "呼吸费劲"],
+          "throat_or_lip_swelling": ["supported", "嘴唇或咽喉肿胀"],
+          "faintness": ["supported", "感觉快要晕倒"]
+        }
+      }
+    }
+  }
+}

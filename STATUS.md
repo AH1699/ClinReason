@@ -10,6 +10,7 @@ competing current plans. Updated November 11, 2026.
 python3.11 -m scripts.beta
 python3.11 -m scripts.beta check
 python3.11 -m scripts.beta example
+python3.11 -m scripts.beta example --contrast ambiguous_faintness --language zh-Hans
 python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta report
@@ -28,9 +29,9 @@ observations and proposed ordinal grades separate from canonical scores.
 
 | Accepted step | Current outcome / remaining work |
 |---|---|
-| 1. Keep scoring moving | Component examples, category comparisons and missing-score handling work offline. New local reports show canonical scores and the separate finer pilot, with exact evidence, uncertainty and missingness. Scientific calibration remains ongoing. |
+| 1. Keep scoring moving | Local reports separate canonical/category scores from finer grades. Five bilingual authored triage contrasts now exercise exact evidence, equivalent wording, omission and ambiguity through the same path. They are design evidence, not model results or calibration. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` passes **102 portable tests in a clean checkout**, including 16 new report tests and extracted-package use. Unsealed mechanical fixes proceed normally. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **107 portable tests**, including authored contrasts and extracted-package use. The preceding report checkpoint passed 102 tests in a clean checkout. Unsealed mechanical fixes proceed normally. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Existing item/ceiling/coverage diagnostics plus family inspection; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
 | 6. Safe Git/handoff | Earlier read-only Git investigation is complete. Latest tested code checkpoint `e1b3047` adds local reports and unchanged source dependencies; no pruning, deletion, bulk staging or publication. |
@@ -62,12 +63,14 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
 
 ## Next / actual boundary
 
-Local submission → report is now available and tested. Next: exercise realistic
-authored contrasts through this same observation/anchor/report path and identify
-prospective rubric gaps without rewriting exposed/historical results. The five
-existing finer definitions cover ten criterion/language positions, not the whole
-benchmark; their update-stage context is fixed. CC's separate worker owns the
-comprehensive prior-run report; do not duplicate it or pay to fill its gaps.
+Local submission → report and five realistic bilingual authored contrasts are
+tested. All 68 canonical scores stay missing in these examples; only one finer
+criterion is exercised. The next substantive calibration evidence needs
+independent annotation: exact quotations cannot settle semantic equivalence,
+and a proposed ordinal level does not infer a coarse canonical label. More
+authored examples alone would not close that gap. The five finer definitions
+still have fixed context and remain unadopted. CC's separate worker owns the
+comprehensive historical report; do not duplicate it or pay to fill its gaps.
 
 **No offline blocker.** The named retained-risk rule is implemented/tested
 offline, with real activation explicitly refused. Live integration of that rule
@@ -80,3 +83,5 @@ No sealed source, ledger, hold, historical score or delivered ZIP changed.
 不缩分母、不补缺分、不重算旧分。本轮无付费或新预留，离线工作没有阻塞。
 现已增加本地提交报告：常规分类／总体成绩与细粒度观察分开显示；引用、
 不确定解释和缺失逐项保留，更新阶段的旧上下文不匹配时拒绝套用锚点。
+五种中英文作者示例已通过同一流程；它们不产生模型实测成绩。词义等价与
+常规标签之间的边界仍需独立标注，不能用更多自编示例冒充校准证据。

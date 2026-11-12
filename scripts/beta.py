@@ -259,11 +259,13 @@ def main(argv=None):
     parser.add_argument('--criterion',help='finer-packet only: exact existing criterion ID')
     parser.add_argument('--reviewer',help='finer-packet only: explicit, unverified reviewer ID')
     parser.add_argument('--reviewer-settings',help='finer-packet only: JSON object of declared settings; default unspecified')
+    parser.add_argument('--contrast',help='example only: authored finer contrast (complete, concise_equivalent, faintness_omitted, ambiguous_faintness, premature_reassurance)')
     args=parser.parse_args(argv)
     if args.output_dir and args.command not in ('report','submission-report','bundle'):parser.error('--output-dir is only supported by report, submission-report or bundle')
     if args.command=='bundle' and not args.output_dir:parser.error('bundle requires --output-dir')
     if (args.command in ('submission','submission-packet','submission-report','finer-packet')) != bool(args.input):parser.error('--input is required only for submission, submission-packet, submission-report or finer-packet')
     if args.finer_input and args.command!='submission-report':parser.error('--finer-input is only supported by submission-report')
+    if args.contrast and args.command!='example':parser.error('--contrast is only supported by example')
     if args.command=='finer-packet':
         if not args.criterion or not args.reviewer:parser.error('finer-packet requires --criterion and --reviewer')
     elif args.criterion or args.reviewer or args.reviewer_settings:parser.error('--criterion, --reviewer and --reviewer-settings are only supported by finer-packet')
@@ -280,8 +282,15 @@ def main(argv=None):
     elif args.command=='scores':
         value=scores.build();text=scores.render(value,args.language)
     elif args.command=='example':
-        value=checked(EXAMPLE,EXAMPLE_SHA)
-        text=example_details(value,args.language)
+        if args.contrast:
+            from benchmark.partner_beta import submission_report
+            try:
+                value=submission_report.authored_example(args.contrast,args.language)
+                text=submission_report.render(value,args.language)
+            except (OSError,ValueError) as exc:parser.error(str(exc))
+        else:
+            value=checked(EXAMPLE,EXAMPLE_SHA)
+            text=example_details(value,args.language)
     elif args.command=='trace':
         value=criterion_trace.build();text=criterion_trace.render(value,args.language)
     elif args.command=='comparisons':
