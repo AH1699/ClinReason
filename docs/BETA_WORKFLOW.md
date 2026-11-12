@@ -1840,6 +1840,21 @@ PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_source_fidelity_bind
 Neither command is a paid entry. No new sender, accounting reset, score,
 category aggregation, ranking or clinical-validity claim is introduced.
 
+The later CC-directed production continuation has a separate
+[installation and explicit entry](../benchmark/partner_beta/source_fidelity_live.py),
+[bounded authority record](../data/proposals/source_fidelity_production_authority_v1.json)
+and [readiness receipt](../data/audit/source_fidelity_production_ready_v1.json).
+It keeps the offline gate unchanged and reuses the existing secure reader, HTTPS
+observer, coordinator, writer latch and authenticated archive. Four targeted checks
+pass; they do not authenticate a provider. The fresh read-only check verifies the
+same 16 slots, complete current parent, finite source exclusions and $2.481792
+conservative scenario inside $2.56. Public rates and limits were rechecked in the
+[evidence record](../data/proposals/source_fidelity_public_evidence_v1.json).
+The explicit `source_fidelity_live.activate()` entry is one serial hour, stops on
+first rejection/new uncertainty and has no retry, resume, refill or successor.
+Before activation, admissions/calls/reservations remain zero. Actual outcomes must
+be verified with `python3.11 -m benchmark.partner_beta.source_fidelity_live replay`.
+
 Offline checks verified the single-digit contrasts, deterministic facts,
 blinded eight contexts, 16-slot balance and decimal budget. A first readback
 comparison encountered Python tuple-to-JSON-list normalization; the saved

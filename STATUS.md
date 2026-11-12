@@ -148,6 +148,15 @@ screen: 2,939 original payloads plus 15 latest closed requests, with no matching
 record/answer/question. No real admission, reservation or paid call.
 [Design and exact boundary](docs/BETA_WORKFLOW.md#prospective-source-fidelity-contrast-not-admitted).
 
+**Production continuation prepared:** the [separate installation](benchmark/partner_beta/source_fidelity_live.py)
+preserves the offline binding and the same sixteen scientific slots. Four focused
+checks and the fresh real-parent/source/budget read-only check passed;
+[readiness receipt](data/audit/source_fidelity_production_ready_v1.json).
+CC's delegated continuation covers this one cycle: at most 16 serial requests,
+one hour and a $2.56 reservation. No admission or dispatch yet. Current exposure
+remains $36.05/$13.95; actual HTTP outcomes and authenticated closure are still
+pending. No repeat, resume, refill, replacement or successor is authorized.
+
 **New calibration finding — score gaps under identical-request repeats:** all
 four original repeat families were examined, preserving languages, judges,
 settings and exposed historical splits. Of **160 planned configuration-pair
