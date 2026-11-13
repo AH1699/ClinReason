@@ -101,6 +101,13 @@ class OfflineBundleTests(unittest.TestCase):
             self.assertFalse(status['budget']['fresh_admission_check'])
             for command in ('scores', 'example', 'diagnostics', 'trace', 'report', 'comparisons'):
                 self.assertIsInstance(run(command), dict)
+            self.assertEqual(run('comparisons','--model','MiniMax-M3','--peer','gemini-4-argon'),
+                             run('comparisons'))
+            focused_pair = subprocess.run([sys.executable, '-m', 'scripts.beta', 'comparisons',
+                '--model', 'MiniMax-M3', '--peer', 'gemini-4-argon', '--language', 'zh-Hans'],
+                cwd=extracted, env=env, capture_output=True, text=True, timeout=30, check=True)
+            self.assertIn('MiniMax-M3 − gemini-4-argon', focused_pair.stdout)
+            self.assertIn('同型号', focused_pair.stdout)
             for language, label in (('en', 'separate observations before scoring'),
                                     ('zh-Hans', '先区分观察到什么')):
                 example = subprocess.run([sys.executable, '-m', 'scripts.beta', 'example', '--language', language],

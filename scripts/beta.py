@@ -348,7 +348,8 @@ def main(argv=None):
     parser.add_argument('--input',help='submission commands/finer-packet/calibration: read local JSON; never sends or imports into history')
     parser.add_argument('--against',help='submission-compare only: second local submission; --input is the left side')
     parser.add_argument('--family',help='diagnostics/submission: focus text without changing scores/JSON; submission-packet: required exact family ID')
-    parser.add_argument('--model',help='report only: focus one existing model and its matched-case comparisons; JSON stays full scope')
+    parser.add_argument('--model',help='report: focus one model; comparisons: left model, requires --peer; JSON stays full scope')
+    parser.add_argument('--peer',help='comparisons only: right model for a saved pair; requires --model')
     parser.add_argument('--stage',choices=('initial','update'),help='submission-packet only: visible answer stage')
     parser.add_argument('--finer-input',help='submission-report only: optional local finer review JSON')
     parser.add_argument('--criterion',help='finer-packet only: exact existing criterion ID')
@@ -356,7 +357,9 @@ def main(argv=None):
     parser.add_argument('--reviewer-settings',help='finer-packet only: JSON object of declared settings; default unspecified')
     parser.add_argument('--contrast',help='example only: action_components, coverage, source_fidelity or authored finer contrast (complete, concise_equivalent, faintness_omitted, ambiguous_faintness, premature_reassurance)')
     args=parser.parse_args(argv)
-    if args.model and args.command!='report':parser.error('--model is only supported by report')
+    if args.model and args.command not in ('report','comparisons'):parser.error('--model is only supported by report or comparisons')
+    if args.peer and args.command!='comparisons':parser.error('--peer is only supported by comparisons')
+    if args.command=='comparisons' and bool(args.model)!=bool(args.peer):parser.error('comparisons pair focus requires both --model and --peer')
     if args.output_dir and args.command not in ('report','submission-report','bundle'):parser.error('--output-dir is only supported by report, submission-report or bundle')
     if args.command=='bundle' and not args.output_dir:parser.error('bundle requires --output-dir')
     if args.command!='calibration' and (args.command in ('submission','submission-packet','submission-report','submission-compare','finer-packet')) != bool(args.input):parser.error('--input is required for submission, submission-packet, submission-report, submission-compare or finer-packet; optional for calibration')
@@ -405,7 +408,9 @@ def main(argv=None):
         value=criterion_trace.build();text=criterion_trace.render(value,args.language)
     elif args.command=='comparisons':
         from benchmark.partner_beta import category_comparisons
-        value=category_comparisons.build();text=category_comparisons.render(value,args.language)
+        value=category_comparisons.build()
+        try:text=category_comparisons.render(value,args.language,model=args.model,peer=args.peer)
+        except (OSError,ValueError) as exc:parser.error(str(exc))
     elif args.command=='observations':
         from benchmark.partner_beta import text_observation_report
         if not (ROOT/TEXT_CLOSEOUT).exists():

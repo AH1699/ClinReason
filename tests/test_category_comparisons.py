@@ -1,5 +1,5 @@
 """Exact finite-cohort arithmetic on stored points, not new clinical judgments."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, redirect_stderr
 from copy import deepcopy
 from decimal import Decimal
 from fractions import Fraction
@@ -147,6 +147,68 @@ class CategoryComparisonTests(unittest.TestCase):
                 text = compare.render(value, language)
                 self.assertIn('120', text); self.assertIn('52', text); self.assertIn('38', text)
         with self.assertRaises(ValueError): compare.render(value, 'unsupported')
+
+    def test_pair_focus_explains_actual_saved_sign_reversal_and_missing_source(self):
+        value=compare.build(); before=deepcopy(value)
+        text=compare.render(value,model='gemini-3.5-flash-lite',peer='gemini-3.8-flash')
+        line=next(s for s in text.splitlines() if s.startswith('| triage/en/MiniMax-M3 |'))
+        self.assertIn('88.58 (5/5) | 88.23 (4/5) | 4/5 | 0.36 | -1.25 | [-2.00, 18.01]',line)
+        self.assertIn('HC-MT-MEDSAFE-019 · en · MiniMax-M3: initial=excluded, update=accepted',text)
+        self.assertIn('source=/cells/239',text)
+        self.assertIn('not authored software examples',text)
+        self.assertIn('34-family beta scope are not merged',text)
+        self.assertIn('Settings are not matched',text)
+        self.assertIn('| gemini-3.8-flash | same provider | same model |',text)
+        self.assertIn('not confidence intervals',text)
+        self.assertEqual(value,before)
+
+    def test_reverse_pair_swaps_saved_means_and_exact_outward_bounds_only(self):
+        value=compare.build();before=deepcopy(value)
+        for language in ('en','zh-Hans'):
+            text=compare.render(value,language,model='gemini-3.8-flash',peer='gemini-3.5-flash-lite')
+            line=next(s for s in text.splitlines() if s.startswith('| triage/en/MiniMax-M3 |'))
+            self.assertIn('88.23 (4/5) | 88.58 (5/5) | 4/5 | -0.36 | 1.25 | [-18.01, 2.00]',line)
+            self.assertIn('source=/cells/239',text)
+            self.assertEqual(sum(s.startswith('| '+cat+'/') for s in text.splitlines()
+                                 for cat in compare.report.CATEGORIES),12)
+            self.assertIn('同型号' if language=='zh-Hans' else 'same model',text)
+        self.assertEqual(value,before)
+
+    def test_every_pair_missing_cell_is_displayed_without_zero_or_case_selection(self):
+        value=compare.build()
+        for model in compare.report.MODELS:
+            for peer in compare.report.MODELS:
+                if model==peer:continue
+                text=compare.render(value,model=model,peer=peer)
+                records=[r for r in value['comparisons'] if {r['left_model'],r['right_model']}=={model,peer}]
+                missing=[]
+                for row in records:
+                    for cell in row['cells']:
+                        for side in ('left','right'):
+                            if cell['original_'+side] is None:
+                                saved=cell[side+'_source'];missing.append(saved)
+                                self.assertIn('source='+saved['portable_pointer'],text)
+                                self.assertIn(f"initial={saved['stage_status']['initial']}, update={saved['stage_status']['update']}",text)
+                self.assertEqual(sum('source=/cells/' in s for s in text.splitlines()),len(missing))
+                self.assertEqual(len(records),12)
+
+    def test_pair_cli_is_offline_keeps_full_json_and_refuses_invalid_selection(self):
+        value=compare.build()
+        with patch('socket.socket',side_effect=AssertionError('No network')), \
+             patch('sqlite3.connect',side_effect=AssertionError('No ledger')), \
+             patch('benchmark.local_settings.read_setting',side_effect=AssertionError('No keys')):
+            for language in ('en','zh-Hans'):
+                with redirect_stdout(io.StringIO()) as out:
+                    actual=beta.main(['comparisons','--model','MiniMax-M3','--peer','gemini-4-argon',
+                                      '--language',language,'--json'])
+                self.assertEqual(actual,value);self.assertEqual(json.loads(out.getvalue()),value)
+                self.assertEqual(len(actual['comparisons']),120)
+                self.assertIsNone(actual['ranking']);self.assertFalse(actual['historical_scores_changed'])
+        for args in (['comparisons','--model','MiniMax-M3'],['comparisons','--peer','MiniMax-M3'],
+                     ['report','--peer','MiniMax-M3'],['scores','--model','MiniMax-M3'],
+                     ['comparisons','--model','MiniMax-M3','--peer','MiniMax-M3'],
+                     ['comparisons','--model','unknown','--peer','MiniMax-M3']):
+            with redirect_stderr(io.StringIO()),self.assertRaises(SystemExit):beta.main(args)
 
 
 if __name__ == '__main__':

@@ -9,11 +9,19 @@ competing current plans. Updated November 12, 2026 (Hawaiʻi time).
 and intent; `example --contrast coverage` explains category/overall eligibility,
 true zeroes, intervals and missing scores. English/Chinese displays preserve the
 same underlying data. Local submission reports now name every blocking
-category/language group and its exact coverage shortfall. **162 portable checks
+category/language group and its exact coverage shortfall. **166 portable checks
 pass**, including both examples in an extracted temporary package. These are
 authored software fixtures, not new model evidence or adopted scoring changes.
 The existing eight-record adapter retains valid disagreement and leaves all
 eight positions unavailable if a response is malformed.
+
+**Saved comparison usability:** `comparisons --model MODEL --peer PEER` now
+focuses two recorded configurations across all 12 category/language/judge groups.
+It displays original means and denominators, matched-case differences,
+full-plan missingness bounds and every missing-stage source pointer, with settings
+and judge dependencies explicit. The full JSON remains identical to the original
+120-comparison result; this is a view over actual saved evidence, separate from
+the authored examples. [Usage](docs/BETA_WORKFLOW.md#what-missing-scores-do-to-category-comparisons).
 [Evidence](data/audit/action_observation_batch_offline_v1.json) ·
 [Commands and limits](docs/BETA_WORKFLOW.md#offline-eight-record-action-adapter).
 No paid calls, historical score changes or ledger mutations occurred. All 243
@@ -103,6 +111,7 @@ python3.11 -m scripts.beta example --contrast action_components
 python3.11 -m scripts.beta example --contrast coverage --language zh-Hans
 python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020
 python3.11 -m scripts.beta comparisons
+python3.11 -m scripts.beta comparisons --model MiniMax-M3 --peer gemini-4-argon
 python3.11 -m scripts.beta observations
 python3.11 -m scripts.beta calibration
 python3.11 -m scripts.beta calibration-template --json
@@ -133,7 +142,7 @@ the current checkout only, with no old report or ZIP rewritten.
 |---|---|
 | 1. Keep scoring moving | Submission/report views now reuse the agreed per-language/category 90% policy: floors 7/7, 12/13, 13/14. Missing cells stay null; provisional observed-subset means are separate from S99 references and finer grades. Authored contrasts remain design evidence only. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **162 portable tests**; earlier milestones stay preserved. Bilingual action/coverage examples and explicit blocking-group explanations join the existing scoring, comparison and missingness checks. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **166 portable tests**; earlier milestones stay preserved. Bilingual pair focus, source/missingness preservation, examples and blocking-group explanations are covered by the maintained lane. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Five model profiles now connect all 60 saved category means, overall eligibility, criterion evidence, missingness and matched-case comparisons; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
 | 6. Safe Git/handoff | Completed four-review checkpoint `0849926` remains preserved. New model-report delivery keeps both earlier ZIPs unchanged. No pruning, deletion, bulk staging or publication. |
@@ -231,7 +240,12 @@ values and all missing reasons. The frozen scoring arithmetic is unchanged.
 These additions are in the checkout and future bundle builder; all three existing
 delivery ZIPs remain unchanged. [Walkthrough](docs/BETA_WORKFLOW.md#action-components-and-coverage-walkthrough).
 
-**Next:** continue saved-data beta usability and local report comparisons. Keep
+**Pair-focused comparison completed:** 16 comparison tests and 166 portable checks
+pass, including reverse direction, all missing-cell pointers and execution in an
+extracted temporary package. The 120-comparison JSON and 243 protected paths are
+unchanged. No new delivery package, model evidence, spending or reservation.
+
+**Next:** continue bounded saved-data beta usability where a concrete gap exists. Keep
 authored observations separate from canonical scores; calibration remains
 provisional. Paid binding preparation remains inactive during this offline task.
 Preserve the captured mismatch, failed records and all holds; no old unit may be

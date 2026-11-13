@@ -178,8 +178,89 @@ def build():
     return analyze(json.loads(raw))
 
 
-def render(value, language='en'):
+def render_pair(value, language, model, peer):
+    """Focus existing records; orientation is display only, never reaggregation."""
+    require(model in report.MODELS and peer in report.MODELS and model != peer,
+            'Choose two distinct saved model IDs')
+    zh = language == 'zh-Hans'
+    rows = [r for r in value['comparisons'] if {r['left_model'], r['right_model']} == {model, peer}]
+    require(len(rows) == 12, 'Expected all 12 category/language/judge slices for the saved pair')
+    settings = report.criterion_trace.build()['historical_runtime_policy']
+    protocol = value['source_protocol']
+    lines = ['# 两个模型的保存结果：逐组比较' if zh else '# Two models: inspect saved comparisons', '',
+        f'{model} − {peer}', '',
+        ('这里读取的是已保存的16病例族广测结果，不是人工算例或新模型测试。'
+         '较早九病例族与当前34病例族beta范围均未合并；没有跨类别总分。' if zh else
+         'Actual saved results from the 16-family broad study, not authored software examples or a new model test. '
+         'The earlier nine-family cohort and current 34-family beta scope are not merged; no cross-category overall score is defined.'), '',
+        f"Scorer: `{protocol['scoring_version']}` · protocol SHA256 `{protocol['protocol_sha256']}`", '',
+        ('原运行设置：' if zh else 'Saved runtime settings: ') + settings['output_limit_policy'],
+        f"tools={settings['tools']}; grounding={settings['grounding']}; "
+        f"first_judge_blind_to_candidate_identity={settings['first_judge_blind_to_candidate_identity']}",
+        ('设置不匹配，差值只描述这些已记录配置。评审不是独立临床专家；同厂商或同型号的依赖关系另列如下。' if zh else
+         'Settings are not matched; differences describe these recorded configurations only. '
+         'Judges are not independent clinical experts; same-provider/model relationships are shown below.'), '',
+        '| 评审 | 与左侧的关系 | 与右侧的关系 |' if zh else '| Judge | Relation to left | Relation to right |',
+        '|---|---|---|']
+    def relation(judge, candidate):
+        if judge == candidate: return '同型号' if zh else 'same model'
+        if judge.split('-')[0].lower() == candidate.split('-')[0].lower():
+            return '同厂商' if zh else 'same provider'
+        return '不同厂商（不代表独立）' if zh else 'different provider (independence not established)'
+    for judge in report.JUDGES:
+        lines.append(f'| {judge} | {relation(judge,model)} | {relation(judge,peer)} |')
+    lines += ['', ('所有差值均为左侧减右侧。两侧原均值使用各自可用病例；共同病例差值使用双方都有分的病例，'
+        '两者可能符号不同。原计划上下界保留缺分的全部不确定性，不替代原均值。' if zh else
+        'Every difference is left minus right. Saved means use each side’s available cases; matched-case differences use '
+        'cases scored on both sides. Their signs can differ. Full-plan bounds preserve missing-score uncertainty without replacing original means.'), '',
+        '| 类别/语言/评审 | 左原均值（可用/计划） | 右原均值（可用/计划） | 共同/计划 | 原均值差 | 共同病例差 | 原计划上下界 |' if zh else
+        '| Category/language/judge | Left saved mean (usable/planned) | Right saved mean (usable/planned) | Common/planned | Saved-mean difference | Matched-case difference | Full-plan bounds |',
+        '|---|---:|---:|---:|---:|---:|---|']
+    missing = []
+    for row in rows:
+        forward = row['left_model'] == model
+        left, right = ('left', 'right') if forward else ('right', 'left')
+        sign = 1 if forward else -1
+        def signed(field):
+            v = row[field]
+            return '—' if v is None else number(sign * Fraction(v['numerator'], v['denominator']))['display']
+        bounds = row['full_planned_difference_bounds']
+        lo, hi = (Fraction(bounds[k]['numerator'], bounds[k]['denominator']) for k in ('lower', 'upper'))
+        if not forward: lo, hi = -hi, -lo
+        bound_text = f"[{number(lo,ROUND_FLOOR)['display']}, {number(hi,ROUND_CEILING)['display']}]"
+        a, b = (row['original_slices'][s]['saved'] for s in (left, right))
+        cell = lambda r: f"{r['available_case_mean_display'] if r['available_case_mean_display'] is not None else '—'} ({r['usable_denominator']}/{r['planned_families']})"
+        lines.append(f"| {row['category']}/{row['language']}/{row['judge']} | {cell(a)} | {cell(b)} | "
+                     f"{row['common_usable']}/{row['planned_families']} | {signed('available_case_difference')} | "
+                     f"{signed('common_case_difference')} | {bound_text} |")
+        for item in row['cells']:
+            for side, candidate in ((left, model), (right, peer)):
+                if item['original_' + side] is None:
+                    saved = item[side + '_source']
+                    reasons = '; '.join(f"{r['stage']}={r['status']}" for r in saved['missing_reasons'])
+                    missing.append(f"- {candidate} · {item['family_id']} · {row['language']} · {row['judge']}: "
+                        f"initial={saved['stage_status']['initial']}, update={saved['stage_status']['update']}; "
+                        f"{reasons}; source={saved['portable_pointer']}; split={item['historical_split']}")
+    lines += ['', '缺分明细（保存比较的固定顺序）：' if zh else 'Missing-score details (fixed saved-comparison order):', '']
+    lines += missing or ['此配对没有缺分；仍不构成受控模型排名。' if zh else
+                         'No missing scores in this pair; this still does not establish a controlled ranking.']
+    lines += ['', ('上下界向外保留两位小数；完整覆盖时也可能因显示取整而出现相邻端点，精确分数见JSON。'
+        '上下界只描述原计划中缺分可取0–100的极端情况，不是置信区间，也不覆盖评审误差或临床不确定性。'
+        '缺分未填零、未恢复；历史确认样本保持已暴露。--json仍返回全部120组，不按显示筛选。' if zh else
+        'Bounds round outward to two decimals, so adjacent displayed endpoints can occur even with complete coverage; exact fractions remain in JSON. '
+        'Bounds consider missing scores anywhere in 0–100 within the original plan. They are not confidence intervals '
+        'and do not cover judge error or clinical uncertainty. No missing score is zero-filled or recovered; '
+        'historical confirmation remains exposed. --json still returns all 120 comparisons without display filtering.'), '',
+        f"Source: `{value['source']}` · SHA256 `{value['source_sha256']}`",
+        f"Settings source: `{report.criterion_trace.SOURCE}` · SHA256 `{report.criterion_trace.SOURCE_SHA}`", '']
+    return '\n'.join(lines)
+
+
+def render(value, language='en', *, model=None, peer=None):
     require(language in LANGUAGES, 'Unsupported comparison language')
+    require((model is None) == (peer is None), 'Pair focus requires both model and peer')
+    if model is not None:
+        return render_pair(value, language, model, peer)
     zh = language == 'zh-Hans'; s = value['summary']
     names = dict(zip(report.CATEGORIES, ('分诊', '用药安全', '临床推理'))) if zh else dict(zip(report.CATEGORIES, report.CATEGORIES))
     lines = ['# 分类比较：缺分会改变什么？' if zh else '# Category comparisons: sensitivity to missing scores', '',

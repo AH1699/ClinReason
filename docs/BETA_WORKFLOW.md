@@ -175,6 +175,7 @@ python3.11 -m scripts.beta report
 python3.11 -m scripts.beta report --model MiniMax-M3 --language zh-Hans
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta comparisons --language zh-Hans
+python3.11 -m scripts.beta comparisons --model MiniMax-M3 --peer gemini-4-argon
 python3.11 -m scripts.beta submission-template --json
 ```
 
@@ -1292,6 +1293,35 @@ saved broad study: does a category difference survive unequal coverage? It
 compares each candidate pair **within the same category, language and judge**.
 `--json` exposes every original point, missing reason, historical split and
 source pointer. There is no new overall score or change to the 60 saved means.
+
+To inspect **two particular saved configurations** without parsing the full JSON:
+
+```sh
+python3.11 -m scripts.beta comparisons --model gemini-3.5-flash-lite --peer gemini-3.8-flash
+```
+
+Add `--language zh-Hans` for Chinese. The pair view retains all 12 original
+category/language/judge groups, both original means with usable/planned counts,
+common-case counts, separate available-mean and matched-case differences,
+full-plan bounds and every missing-stage source pointer. Differences are
+`--model` minus `--peer`; reversing them swaps the display direction and endpoints
+without reaggregating or changing saved records. Outward rounding can show
+adjacent cent endpoints even when the exact bounds coincide; JSON retains the
+exact fractions. Settings, scorer/protocol and same-model/provider judging
+remain explicit. The nine-family cohort and current 34-family scope are excluded.
+
+This is actual saved-study evidence, separate from authored `example` fixtures.
+`--json` still returns the complete, unchanged 120-comparison object; display
+focus never shrinks the data or denominator. Both model IDs must be supplied and
+distinct; unavailable IDs fail rather than silently selecting another model.
+Sixteen comparison tests and all 166 portable checks pass, including extracted
+package execution. Existing saved reports and delivery ZIPs remain unchanged.
+
+中文：指定 `--model` 和 `--peer` 就能直接看两款已测配置，不必翻大份JSON。
+差值始终是前者减后者，换顺序只调整显示方向，不重新评分。每组原均值、可用
+数量、共同病例数、原计划缺分范围和缺失阶段都保留；还会说明设置差异，以及
+评审和候选是否同厂商或同型号。这是历史广测证据，不是人工演算示例，也不
+混入另外两批样本。JSON仍完整返回120组；原报表、旧ZIP、预算及保留款不动。
 
 There are 120 overlapping comparisons from the same 320 planned score cells:
 68 have complete paired coverage and 52 have missing scores. For **38 of those

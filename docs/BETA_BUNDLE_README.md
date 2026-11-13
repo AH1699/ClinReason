@@ -24,6 +24,7 @@ python3.11 -m scripts.beta example --contrast coverage --language zh-Hans
 python3.11 -m scripts.beta diagnostics --json
 python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020 --language zh-Hans
 python3.11 -m scripts.beta comparisons
+python3.11 -m scripts.beta comparisons --model MiniMax-M3 --peer gemini-4-argon
 python3.11 -m scripts.beta observations
 python3.11 -m scripts.beta trace
 ```
@@ -69,6 +70,11 @@ Use `--output-dir NEW_FOLDER` for a non-overwriting bilingual/JSON export.
 `comparisons` shows common-case differences and worst-case missing-score bounds
 within each category/language/judge. It does not fill missing scores, replace
 saved category means, or rank models. Bounds are not confidence intervals.
+Add `--model LEFT --peer RIGHT` to inspect two saved configurations, including
+original means, matched-case counts/differences, missing-stage sources, settings
+and judge dependencies. All differences use LEFT minus RIGHT; JSON remains the
+full 120-comparison inventory. This reads actual saved results, separately from
+the authored `example` fixtures; old delivery ZIPs do not gain this new option.
 
 `observations` displays the separately saved four-review text test when its
 verified closeout is included. It preserves rejection, unknown, unsent and
