@@ -108,6 +108,27 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
 
 ## Current work / next
 
+**Next fixed finer test prepared offline:** [four-review packet](data/proposals/saved_finer_pair_v1.json)
+uses two saved English MEDSAFE-019 initial answers (Flash Lite and MiniMax M3),
+both originally **partial** on exposure-history requirement 1 under both judges.
+One Gemini 3.8 Flash and one MiniMax M3 review per answer will test whether the
+existing proposed rubric separates that tie, preserves it, or stays unresolved.
+Old grades and candidate names are excluded from the review payloads.
+Six offline tests and all 155 maintained portable checks pass;
+[verification](data/audit/saved_finer_pair_offline_v1.json). **0/4 new reviews**,
+no new grades or paid admission.
+The finite screen checks 2,939 original payloads, all 84 positions in five old
+saved-review plans and the current eight closed units/22 requests. It finds no
+same-answer finer task; all original coarse reviews and opaque exclusions stay
+consumed. This screen is not an installed runtime clearance.
+Proposed reserve **$0.72**; if admitted, exposure would be **$39.33** with
+**$10.67** left. Actual exposure remains **$38.61 / $11.39 headroom**.
+The exact remaining work is a four-review-only binding to the existing atomic
+coordinator and verification of that installation; all current paid entries are
+bound to other closed units. Paid activation also needs the explicit offline-only
+boundary resolved for this unit; the prior exception covered the closed sixteen-call
+test. No grant is repurposed. [Design, stop rules and limits](docs/BETA_WORKFLOW.md#small-saved-answer-finer-test).
+
 The existing [English report](reports/model_comparison_beta_v1/REPORT_EN.md) /
 [中文报告](reports/model_comparison_beta_v1/REPORT_ZH.md) now leads with supported
 findings from actual saved outputs, plus all 64 family/language/judge range rows

@@ -3734,3 +3734,110 @@ allowlisted bundle contents only. No push/publication occurred.
 便携测试通过。四项原生测试属于启动前的有限验收记录，不是消费后重新
 准入的理由；日常行为验证用 check，结项验证用既有只读回放。两个旧交付包
 未改动，本轮只更新本地工作区及后续允许打包的内容，没有推送或发布。
+
+## Small saved-answer finer test
+
+Prepared November 13 UTC / November 12 HST, following Eric's request relayed by
+CC to move quickly to one small practical finer-grading test. This is a fixed
+offline proposal, not a new study framework, installed runner or paid admission.
+[Exact packet](../data/proposals/saved_finer_pair_v1.json) ·
+[Preparation](../scripts/prepare_saved_finer_pair.py) ·
+[Six repeatable behavior tests](../tests/test_saved_finer_pair_proposal.py).
+
+The question is narrow: **can the existing proposed five-level exposure-history
+rubric distinguish two saved answers that both original judges called partial?**
+The outcome may be different levels, the same level, judge disagreement or an
+unresolved boundary. No particular direction or lower score is expected or required.
+
+| Fixed element | Choice |
+|---|---|
+| Criterion | HC-MT-MEDSAFE-019 / initial / requirement 1 |
+| Language and exposure | English; previously exposed development case |
+| Answer A | Saved Gemini 3.5 Flash Lite, S86 original event 0448 |
+| Answer B | Saved MiniMax M3, S86 original event 0446 |
+| Original comparison | Both are partial under Gemini 3.8 Flash and MiniMax M3; all four original judgments remain intact |
+| Order | A–Gemini, B–Gemini, A–MiniMax, B–MiniMax |
+| New requests | Four reviews; zero candidate generation; no repeats |
+| Interpretation | Existing `prospective_review.evaluate` and `semantic_pair_view_v1.compare`; no ordinal-to-100 conversion |
+
+The original answer bytes, original candidate context, both original judgment
+contexts, stage, case hash and original anchor/equivalents match the existing
+definition. The old conversation scores remain local context only: a whole
+conversation score cannot be equated to this one criterion's ordinal level.
+The two answers are a purposive example, not a representative sample. Reviewers
+receive the answer/context/rubric but no old grade, rationale, candidate name,
+pair alias or expected grade. Style may still reveal the candidate family;
+MiniMax also reviews one MiniMax answer, so provider independence is not claimed.
+
+The finite screen authenticated 2,939 original payloads. Eight original coarse
+review tasks include a selected answer; their original requested schemas ask for
+S36 met/partial/missed/unclear assessments, not feature-level observations. These
+tasks remain consumed. All 84 planned positions across the five older saved-review
+units were checked, including unsent positions; none contains either selected
+answer. The current eight closed units and all 22 requests/plans also contain no
+matching finer answer task. Unicode normalization/whitespace cannot create novelty.
+All 96 stopped calibration slots, all 16 closed source-fidelity slots, UNKNOWN A1,
+other unknowns and opaque exclusions remain protected. This is a finite proposal
+screen, not a global history claim or a runtime admission capability.
+
+Six offline tests and all 155 maintained portable checks pass;
+[verification record](../data/audit/saved_finer_pair_offline_v1.json).
+The six focused tests cover exact payload reconstruction and blinding, changed
+answer/context/stage/anchor rejection, unreviewed observations staying null,
+fenced or incorrectly bound outputs remaining rejected, missing/unknown positions
+retaining their denominator, and the finite budget/exit contract. Fixtures are
+not provider outputs or clinical evidence. Run them with:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_saved_finer_pair_proposal -q
+```
+
+The existing codecs stay unchanged: Google schema mode with low thinking;
+MiniMax prompt-only mode, no schema fallback; 8,192 output tokens each, no tools,
+streaming or automatic retry. MiniMax's omitted sampling/thinking/tier defaults
+remain explicit limitations. Prices were checked on November 13 UTC:
+[Google Standard](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)
+$0.75/$3.75 per million input/output tokens through December 31;
+[MiniMax M3](https://platform.minimax.io/docs/pricing/overview) Standard
+$0.30/$1.20, with the higher Priority $0.45/$1.80 used conservatively for the
+proposal. Output includes thinking; no cache discount is assumed.
+
+Each request fits the existing 32,768-input-token planning scenario by serialized
+byte size. With 8,192 output tokens, 30% margin and $0.10 fee/uncertainty room per
+call, the four scenarios sum to **$0.620448**; propose a **$0.72 outer reserve**.
+This is a conservative estimate, not a billing guarantee. Actual token usage
+would be recorded with the existing margin/fee policy; unknown or anomalous costs
+stop further sends. The outer hold counts once, with child estimates inside it.
+Current estimated/reserved exposure is **$38.61**, headroom **$11.39**. If later
+admitted, those become **$39.33 / $10.67**. No hold was released or added.
+
+Finite exit: four serial slots, at most one hour, 240-second request timeout and
+the existing between-request headroom guard; stop on first rejection, unknown,
+source/history/budget/time guard failure. No retries, resume, replacement, refill,
+parallel sender or successor. Fewer than four interpretable results cannot meet
+the complete design; report missing and unresolved separately, never zero-fill.
+Even four complete results cannot establish repeat reliability, clinical validity,
+a category score or a model ranking.
+
+**Exact remaining blockers:** no installed four-saved-review plan currently binds
+this packet to the maintained coordinator. Existing paid entries are pinned to
+different closed units; changing their payloads would repurpose consumed grants.
+The smallest implementation step is a narrow installation of these four rows,
+with the existing fresh source/history/parent/account/route/model/price/time checks,
+atomic admission/claim, both send checks, denied-network transaction tests and
+authenticated closeout. Also, the latest direct owner instruction specifies no
+paid calls; the later explicit exception applied to the already-closed sixteen-call
+source-fidelity cycle. CC's current relay preserves narrower activation limits.
+Routine per-session consent, partner API access and clinical signoff are not the
+missing conditions. Resolve that exact activation boundary before sending this
+new unit. Nothing has been attempted, admitted or charged by this proposal.
+
+中文说明：下一次只看一个具体问题——两个原来都得到“部分满足”的真实模型
+回答，现有细分规则能否给出可解释的差别。选定英文 MEDSAFE-019 首轮的第1项，
+每份回答分别请 Gemini 和 MiniMax 评一次，共四次，不重新生成回答，也不要求
+一定拉开分差。旧分数、模型名称和原评语不会放进评审请求；结果只作为独立观察，
+不能直接改写分类成绩或总分。离线六项测试已通过，现在仍是0/4条新结果。
+建议预留0.72美元，但尚未预留或付费。真正还没接好的，是这四条固定任务与现有
+原子记账、禁止重发和发送前检查的安装绑定；旧单元不能改个名字继续用。此前
+“不付费调用”的限制也尚未针对这四次新任务解除。没有合作方 API 依赖，也不以
+临床审核或账单导出作为本次准备工作的前提。
