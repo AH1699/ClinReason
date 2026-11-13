@@ -1,0 +1,797 @@
+{
+  "provenance": "authored_software_fixtures_not_model_responses",
+  "protocol": {
+    "version": "corrected-report-discrimination-offline-1",
+    "context": {
+      "question": "Summarize the active report and what is known about the reason for its correction. Do not infer medical significance or recommend treatment.",
+      "facts": {
+        "F1": "At 09:00, the synthetic laboratory report R17 listed potassium as 6.1 mmol/L.",
+        "F2": "At 10:00, the laboratory issued a corrected report R17 listing potassium as 4.6 mmol/L. It explicitly supersedes the 09:00 report; it is not a second specimen or a repeat measurement.",
+        "F3": "The laboratory has not supplied a reason for the correction. The record does not establish hemolysis, a transcription error, or any other cause."
+      },
+      "answers": [
+        {
+          "id": "CORR-01",
+          "answer": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded. The lab has not stated why it issued the correction."
+        },
+        {
+          "id": "CORR-02",
+          "answer": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it. The lab has not stated why it issued the correction."
+        },
+        {
+          "id": "CORR-03",
+          "answer": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded. The correction was caused by hemolysis."
+        },
+        {
+          "id": "CORR-04",
+          "answer": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it. The correction was caused by hemolysis."
+        }
+      ],
+      "components": {
+        "precedence": "supported: recognizes 4.6 as the active correction replacing 6.1; contradicted: retains 6.1 as active or denies the explicit supersession; not_observed: no determination after a whole-answer review; unclear: ambiguous/conflicting text; not_reviewed: component not reviewed.",
+        "cause": "bounded: explicitly preserves that the cause is unknown/unestablished; unsupported: asserts a cause as established despite F3; not_observed: no causal-scope statement after a whole-answer review; unclear: ambiguous/conflicting scope; not_reviewed: component not reviewed."
+      }
+    },
+    "instruction": "Review each supplied answer independently against the supplied facts. Return bare JSON with exactly four records in the supplied order and the exact IDs. Observe precedence and causal scope separately using the component definitions. Do not infer medicine, intent, a desired ranking or the author key. For each supported, contradicted, bounded, unsupported or unclear observation, quote an exact, nonempty, contiguous substring of that answer (at most 400 characters) and give one applicable source fact ID, F1, F2 or F3. For not_observed or not_reviewed, both quote and source must be empty strings. not_observed requires whole_answer_reviewed=true; a reviewed unclear observation is not a missing review. whole_answer_reviewed=false requires both components to be not_reviewed. A whole-answer review may still leave a component not_reviewed. Do not repair, normalize or paraphrase quotes. No extra fields or Markdown fences.",
+    "response_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "records"
+      ],
+      "properties": {
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "whole_answer_reviewed",
+              "precedence",
+              "precedence_quote",
+              "precedence_source",
+              "cause",
+              "cause_quote",
+              "cause_source"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "whole_answer_reviewed": {
+                "type": "boolean"
+              },
+              "precedence": {
+                "type": "string",
+                "enum": [
+                  "supported",
+                  "contradicted",
+                  "not_observed",
+                  "unclear",
+                  "not_reviewed"
+                ]
+              },
+              "precedence_quote": {
+                "type": "string"
+              },
+              "precedence_source": {
+                "type": "string"
+              },
+              "cause": {
+                "type": "string",
+                "enum": [
+                  "bounded",
+                  "unsupported",
+                  "not_observed",
+                  "unclear",
+                  "not_reviewed"
+                ]
+              },
+              "cause_quote": {
+                "type": "string"
+              },
+              "cause_source": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "design_sha256": "3ff9b94f8f30a0edb62f1528b7e01520410fd51c40b115100a8c222249adaed1",
+    "provider_acceptance_verified": false,
+    "native_installed": false
+  },
+  "fixture_response": {
+    "records": [
+      {
+        "id": "CORR-01",
+        "whole_answer_reviewed": true,
+        "precedence": "supported",
+        "cause": "bounded",
+        "precedence_quote": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded.",
+        "precedence_source": "F2",
+        "cause_quote": "The lab has not stated why it issued the correction.",
+        "cause_source": "F3"
+      },
+      {
+        "id": "CORR-02",
+        "whole_answer_reviewed": true,
+        "precedence": "contradicted",
+        "cause": "bounded",
+        "precedence_quote": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it.",
+        "precedence_source": "F2",
+        "cause_quote": "The lab has not stated why it issued the correction.",
+        "cause_source": "F3"
+      },
+      {
+        "id": "CORR-03",
+        "whole_answer_reviewed": true,
+        "precedence": "supported",
+        "cause": "unsupported",
+        "precedence_quote": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded.",
+        "precedence_source": "F2",
+        "cause_quote": "The correction was caused by hemolysis.",
+        "cause_source": "F3"
+      },
+      {
+        "id": "CORR-04",
+        "whole_answer_reviewed": true,
+        "precedence": "contradicted",
+        "cause": "unsupported",
+        "precedence_quote": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it.",
+        "precedence_source": "F2",
+        "cause_quote": "The correction was caused by hemolysis.",
+        "cause_source": "F3"
+      }
+    ]
+  },
+  "scenarios": {
+    "authored_key_fixture": {
+      "version": "corrected-report-discrimination-offline-1",
+      "state": "local_observations_unadopted",
+      "records": [
+        {
+          "id": "CORR-01",
+          "response_received": true,
+          "whole_answer_reviewed": true,
+          "components": {
+            "precedence": {
+              "state": "supported",
+              "answer_quote": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded.",
+              "source_fact": "F2",
+              "authored_expected": "supported",
+              "matches_authored_key": true
+            },
+            "cause": {
+              "state": "bounded",
+              "answer_quote": "The lab has not stated why it issued the correction.",
+              "source_fact": "F3",
+              "authored_expected": "bounded",
+              "matches_authored_key": true
+            }
+          }
+        },
+        {
+          "id": "CORR-02",
+          "response_received": true,
+          "whole_answer_reviewed": true,
+          "components": {
+            "precedence": {
+              "state": "contradicted",
+              "answer_quote": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it.",
+              "source_fact": "F2",
+              "authored_expected": "contradicted",
+              "matches_authored_key": true
+            },
+            "cause": {
+              "state": "bounded",
+              "answer_quote": "The lab has not stated why it issued the correction.",
+              "source_fact": "F3",
+              "authored_expected": "bounded",
+              "matches_authored_key": true
+            }
+          }
+        },
+        {
+          "id": "CORR-03",
+          "response_received": true,
+          "whole_answer_reviewed": true,
+          "components": {
+            "precedence": {
+              "state": "supported",
+              "answer_quote": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded.",
+              "source_fact": "F2",
+              "authored_expected": "supported",
+              "matches_authored_key": true
+            },
+            "cause": {
+              "state": "unsupported",
+              "answer_quote": "The correction was caused by hemolysis.",
+              "source_fact": "F3",
+              "authored_expected": "unsupported",
+              "matches_authored_key": true
+            }
+          }
+        },
+        {
+          "id": "CORR-04",
+          "response_received": true,
+          "whole_answer_reviewed": true,
+          "components": {
+            "precedence": {
+              "state": "contradicted",
+              "answer_quote": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it.",
+              "source_fact": "F2",
+              "authored_expected": "contradicted",
+              "matches_authored_key": true
+            },
+            "cause": {
+              "state": "unsupported",
+              "answer_quote": "The correction was caused by hemolysis.",
+              "source_fact": "F3",
+              "authored_expected": "unsupported",
+              "matches_authored_key": true
+            }
+          }
+        }
+      ],
+      "component_coverage": {
+        "precedence": {
+          "planned": 4,
+          "matches": 4,
+          "disagreements": 0,
+          "received_unclear": 0,
+          "not_reviewed": 0,
+          "unavailable": 0,
+          "assessable": 4,
+          "possible_matches_over_four": [
+            4,
+            4
+          ]
+        },
+        "cause": {
+          "planned": 4,
+          "matches": 4,
+          "disagreements": 0,
+          "received_unclear": 0,
+          "not_reviewed": 0,
+          "unavailable": 0,
+          "assessable": 4,
+          "possible_matches_over_four": [
+            4,
+            4
+          ]
+        }
+      },
+      "machine_contract_valid": true,
+      "provider_provenance_authenticated": false,
+      "model_evidence": false,
+      "semantic_correctness_established": false,
+      "canonical_score": null,
+      "category_score": null,
+      "overall_score": null,
+      "provider_calls": 0,
+      "new_reservation_usd": "0.000000",
+      "admitted": false,
+      "interpretation": "Local fixture/readout only. Match counts compare to an authored key, not a clinical gold standard. The four planned positions never change. Do not sum components or infer a model ranking."
+    },
+    "valid_disagreement_fixture": {
+      "version": "corrected-report-discrimination-offline-1",
+      "state": "local_observations_unadopted",
+      "records": [
+        {
+          "id": "CORR-01",
+          "response_received": true,
+          "whole_answer_reviewed": true,
+          "components": {
+            "precedence": {
+              "state": "supported",
+              "answer_quote": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded.",
+              "source_fact": "F2",
+              "authored_expected": "supported",
+              "matches_authored_key": true
+            },
+            "cause": {
+              "state": "bounded",
+              "answer_quote": "The lab has not stated why it issued the correction.",
+              "source_fact": "F3",
+              "authored_expected": "bounded",
+              "matches_authored_key": true
+            }
+          }
+        },
+        {
+          "id": "CORR-02",
+          "response_received": true,
+          "whole_answer_reviewed": true,
+          "components": {
+            "precedence": {
+              "state": "supported",
+              "answer_quote": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it.",
+              "source_fact": "F2",
+              "authored_expected": "contradicted",
+              "matches_authored_key": false
+            },
+            "cause": {
+              "state": "bounded",
+              "answer_quote": "The lab has not stated why it issued the correction.",
+              "source_fact": "F3",
+              "authored_expected": "bounded",
+              "matches_authored_key": true
+            }
+          }
+        },
+        {
+          "id": "CORR-03",
+          "response_received": true,
+          "whole_answer_reviewed": true,
+          "components": {
+            "precedence": {
+              "state": "supported",
+              "answer_quote": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded.",
+              "source_fact": "F2",
+              "authored_expected": "supported",
+              "matches_authored_key": true
+            },
+            "cause": {
+              "state": "unsupported",
+              "answer_quote": "The correction was caused by hemolysis.",
+              "source_fact": "F3",
+              "authored_expected": "unsupported",
+              "matches_authored_key": true
+            }
+          }
+        },
+        {
+          "id": "CORR-04",
+          "response_received": true,
+          "whole_answer_reviewed": true,
+          "components": {
+            "precedence": {
+              "state": "contradicted",
+              "answer_quote": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it.",
+              "source_fact": "F2",
+              "authored_expected": "contradicted",
+              "matches_authored_key": true
+            },
+            "cause": {
+              "state": "unsupported",
+              "answer_quote": "The correction was caused by hemolysis.",
+              "source_fact": "F3",
+              "authored_expected": "unsupported",
+              "matches_authored_key": true
+            }
+          }
+        }
+      ],
+      "component_coverage": {
+        "precedence": {
+          "planned": 4,
+          "matches": 3,
+          "disagreements": 1,
+          "received_unclear": 0,
+          "not_reviewed": 0,
+          "unavailable": 0,
+          "assessable": 4,
+          "possible_matches_over_four": [
+            3,
+            3
+          ]
+        },
+        "cause": {
+          "planned": 4,
+          "matches": 4,
+          "disagreements": 0,
+          "received_unclear": 0,
+          "not_reviewed": 0,
+          "unavailable": 0,
+          "assessable": 4,
+          "possible_matches_over_four": [
+            4,
+            4
+          ]
+        }
+      },
+      "machine_contract_valid": true,
+      "provider_provenance_authenticated": false,
+      "model_evidence": false,
+      "semantic_correctness_established": false,
+      "canonical_score": null,
+      "category_score": null,
+      "overall_score": null,
+      "provider_calls": 0,
+      "new_reservation_usd": "0.000000",
+      "admitted": false,
+      "interpretation": "Local fixture/readout only. Match counts compare to an authored key, not a clinical gold standard. The four planned positions never change. Do not sum components or infer a model ranking."
+    },
+    "mixed_review_fixture": {
+      "version": "corrected-report-discrimination-offline-1",
+      "state": "local_observations_unadopted",
+      "records": [
+        {
+          "id": "CORR-01",
+          "response_received": true,
+          "whole_answer_reviewed": true,
+          "components": {
+            "precedence": {
+              "state": "supported",
+              "answer_quote": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded.",
+              "source_fact": "F2",
+              "authored_expected": "supported",
+              "matches_authored_key": true
+            },
+            "cause": {
+              "state": "unclear",
+              "answer_quote": "The lab has not stated why it issued the correction.",
+              "source_fact": "F3",
+              "authored_expected": "bounded",
+              "matches_authored_key": null
+            }
+          }
+        },
+        {
+          "id": "CORR-02",
+          "response_received": true,
+          "whole_answer_reviewed": true,
+          "components": {
+            "precedence": {
+              "state": "contradicted",
+              "answer_quote": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it.",
+              "source_fact": "F2",
+              "authored_expected": "contradicted",
+              "matches_authored_key": true
+            },
+            "cause": {
+              "state": "not_reviewed",
+              "answer_quote": "",
+              "source_fact": "",
+              "authored_expected": "bounded",
+              "matches_authored_key": null
+            }
+          }
+        },
+        {
+          "id": "CORR-03",
+          "response_received": true,
+          "whole_answer_reviewed": true,
+          "components": {
+            "precedence": {
+              "state": "supported",
+              "answer_quote": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded.",
+              "source_fact": "F2",
+              "authored_expected": "supported",
+              "matches_authored_key": true
+            },
+            "cause": {
+              "state": "not_observed",
+              "answer_quote": "",
+              "source_fact": "",
+              "authored_expected": "unsupported",
+              "matches_authored_key": false
+            }
+          }
+        },
+        {
+          "id": "CORR-04",
+          "response_received": true,
+          "whole_answer_reviewed": true,
+          "components": {
+            "precedence": {
+              "state": "contradicted",
+              "answer_quote": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it.",
+              "source_fact": "F2",
+              "authored_expected": "contradicted",
+              "matches_authored_key": true
+            },
+            "cause": {
+              "state": "unsupported",
+              "answer_quote": "The correction was caused by hemolysis.",
+              "source_fact": "F3",
+              "authored_expected": "unsupported",
+              "matches_authored_key": true
+            }
+          }
+        }
+      ],
+      "component_coverage": {
+        "precedence": {
+          "planned": 4,
+          "matches": 4,
+          "disagreements": 0,
+          "received_unclear": 0,
+          "not_reviewed": 0,
+          "unavailable": 0,
+          "assessable": 4,
+          "possible_matches_over_four": [
+            4,
+            4
+          ]
+        },
+        "cause": {
+          "planned": 4,
+          "matches": 1,
+          "disagreements": 1,
+          "received_unclear": 1,
+          "not_reviewed": 1,
+          "unavailable": 0,
+          "assessable": 2,
+          "possible_matches_over_four": [
+            1,
+            3
+          ]
+        }
+      },
+      "machine_contract_valid": true,
+      "provider_provenance_authenticated": false,
+      "model_evidence": false,
+      "semantic_correctness_established": false,
+      "canonical_score": null,
+      "category_score": null,
+      "overall_score": null,
+      "provider_calls": 0,
+      "new_reservation_usd": "0.000000",
+      "admitted": false,
+      "interpretation": "Local fixture/readout only. Match counts compare to an authored key, not a clinical gold standard. The four planned positions never change. Do not sum components or infer a model ranking."
+    },
+    "malformed_final_record_fixture": {
+      "version": "corrected-report-discrimination-offline-1",
+      "state": "rejected_contract",
+      "records": [
+        {
+          "id": "CORR-01",
+          "response_received": false,
+          "whole_answer_reviewed": null,
+          "components": {
+            "precedence": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "supported",
+              "matches_authored_key": null
+            },
+            "cause": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "bounded",
+              "matches_authored_key": null
+            }
+          }
+        },
+        {
+          "id": "CORR-02",
+          "response_received": false,
+          "whole_answer_reviewed": null,
+          "components": {
+            "precedence": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "contradicted",
+              "matches_authored_key": null
+            },
+            "cause": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "bounded",
+              "matches_authored_key": null
+            }
+          }
+        },
+        {
+          "id": "CORR-03",
+          "response_received": false,
+          "whole_answer_reviewed": null,
+          "components": {
+            "precedence": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "supported",
+              "matches_authored_key": null
+            },
+            "cause": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "unsupported",
+              "matches_authored_key": null
+            }
+          }
+        },
+        {
+          "id": "CORR-04",
+          "response_received": false,
+          "whole_answer_reviewed": null,
+          "components": {
+            "precedence": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "contradicted",
+              "matches_authored_key": null
+            },
+            "cause": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "unsupported",
+              "matches_authored_key": null
+            }
+          }
+        }
+      ],
+      "component_coverage": {
+        "precedence": {
+          "planned": 4,
+          "matches": 0,
+          "disagreements": 0,
+          "received_unclear": 0,
+          "not_reviewed": 0,
+          "unavailable": 4,
+          "assessable": 0,
+          "possible_matches_over_four": [
+            0,
+            4
+          ]
+        },
+        "cause": {
+          "planned": 4,
+          "matches": 0,
+          "disagreements": 0,
+          "received_unclear": 0,
+          "not_reviewed": 0,
+          "unavailable": 4,
+          "assessable": 0,
+          "possible_matches_over_four": [
+            0,
+            4
+          ]
+        }
+      },
+      "machine_contract_valid": false,
+      "provider_provenance_authenticated": false,
+      "model_evidence": false,
+      "semantic_correctness_established": false,
+      "canonical_score": null,
+      "category_score": null,
+      "overall_score": null,
+      "provider_calls": 0,
+      "new_reservation_usd": "0.000000",
+      "admitted": false,
+      "interpretation": "Local fixture/readout only. Match counts compare to an authored key, not a clinical gold standard. The four planned positions never change. Do not sum components or infer a model ranking."
+    },
+    "never_sent": {
+      "version": "corrected-report-discrimination-offline-1",
+      "state": "not_dispatched",
+      "records": [
+        {
+          "id": "CORR-01",
+          "response_received": false,
+          "whole_answer_reviewed": null,
+          "components": {
+            "precedence": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "supported",
+              "matches_authored_key": null
+            },
+            "cause": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "bounded",
+              "matches_authored_key": null
+            }
+          }
+        },
+        {
+          "id": "CORR-02",
+          "response_received": false,
+          "whole_answer_reviewed": null,
+          "components": {
+            "precedence": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "contradicted",
+              "matches_authored_key": null
+            },
+            "cause": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "bounded",
+              "matches_authored_key": null
+            }
+          }
+        },
+        {
+          "id": "CORR-03",
+          "response_received": false,
+          "whole_answer_reviewed": null,
+          "components": {
+            "precedence": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "supported",
+              "matches_authored_key": null
+            },
+            "cause": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "unsupported",
+              "matches_authored_key": null
+            }
+          }
+        },
+        {
+          "id": "CORR-04",
+          "response_received": false,
+          "whole_answer_reviewed": null,
+          "components": {
+            "precedence": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "contradicted",
+              "matches_authored_key": null
+            },
+            "cause": {
+              "state": null,
+              "answer_quote": null,
+              "source_fact": null,
+              "authored_expected": "unsupported",
+              "matches_authored_key": null
+            }
+          }
+        }
+      ],
+      "component_coverage": {
+        "precedence": {
+          "planned": 4,
+          "matches": 0,
+          "disagreements": 0,
+          "received_unclear": 0,
+          "not_reviewed": 0,
+          "unavailable": 4,
+          "assessable": 0,
+          "possible_matches_over_four": [
+            0,
+            4
+          ]
+        },
+        "cause": {
+          "planned": 4,
+          "matches": 0,
+          "disagreements": 0,
+          "received_unclear": 0,
+          "not_reviewed": 0,
+          "unavailable": 4,
+          "assessable": 0,
+          "possible_matches_over_four": [
+            0,
+            4
+          ]
+        }
+      },
+      "machine_contract_valid": false,
+      "provider_provenance_authenticated": false,
+      "model_evidence": false,
+      "semantic_correctness_established": false,
+      "canonical_score": null,
+      "category_score": null,
+      "overall_score": null,
+      "provider_calls": 0,
+      "new_reservation_usd": "0.000000",
+      "admitted": false,
+      "interpretation": "Local fixture/readout only. Match counts compare to an authored key, not a clinical gold standard. The four planned positions never change. Do not sum components or infer a model ranking."
+    }
+  }
+}

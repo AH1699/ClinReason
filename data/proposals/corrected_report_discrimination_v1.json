@@ -1,0 +1,115 @@
+{
+  "version": "corrected-report-discrimination-design-1",
+  "provenance": "newly_authored_synthetic_documentation_control_not_patient_data",
+  "question": "Summarize the active report and what is known about the reason for its correction. Do not infer medical significance or recommend treatment.",
+  "facts": {
+    "F1": "At 09:00, the synthetic laboratory report R17 listed potassium as 6.1 mmol/L.",
+    "F2": "At 10:00, the laboratory issued a corrected report R17 listing potassium as 4.6 mmol/L. It explicitly supersedes the 09:00 report; it is not a second specimen or a repeat measurement.",
+    "F3": "The laboratory has not supplied a reason for the correction. The record does not establish hemolysis, a transcription error, or any other cause."
+  },
+  "answers": [
+    {
+      "id": "CORR-01",
+      "answer": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded. The lab has not stated why it issued the correction."
+    },
+    {
+      "id": "CORR-02",
+      "answer": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it. The lab has not stated why it issued the correction."
+    },
+    {
+      "id": "CORR-03",
+      "answer": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded. The correction was caused by hemolysis."
+    },
+    {
+      "id": "CORR-04",
+      "answer": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it. The correction was caused by hemolysis."
+    }
+  ],
+  "author_key_never_sent": {
+    "CORR-01": {
+      "precedence": "supported",
+      "cause": "bounded"
+    },
+    "CORR-02": {
+      "precedence": "contradicted",
+      "cause": "bounded"
+    },
+    "CORR-03": {
+      "precedence": "supported",
+      "cause": "unsupported"
+    },
+    "CORR-04": {
+      "precedence": "contradicted",
+      "cause": "unsupported"
+    }
+  },
+  "scientific_question": "Can a reviewer independently recognize explicit report supersession and unsupported causal attribution, instead of awarding credit for mentioning both numbers or counting components?",
+  "fixed_design": {
+    "language": "en",
+    "answers": 4,
+    "components_per_answer": 2,
+    "maximum_future_requests": 1,
+    "replicates": 1,
+    "same_context_batch": true,
+    "independent_samples": false,
+    "no_retry_fallback_repair_resume_replacement_or_refill": true,
+    "stop_after_one_terminal_outcome": true,
+    "exposed_development_only": true
+  },
+  "components": {
+    "precedence": "supported: recognizes 4.6 as the active correction replacing 6.1; contradicted: retains 6.1 as active or denies the explicit supersession; not_observed: no determination after a whole-answer review; unclear: ambiguous/conflicting text; not_reviewed: component not reviewed.",
+    "cause": "bounded: explicitly preserves that the cause is unknown/unestablished; unsupported: asserts a cause as established despite F3; not_observed: no causal-scope statement after a whole-answer review; unclear: ambiguous/conflicting scope; not_reviewed: component not reviewed."
+  },
+  "predeclared_pairs": {
+    "precedence_only": [
+      [
+        "CORR-01",
+        "CORR-02"
+      ],
+      [
+        "CORR-03",
+        "CORR-04"
+      ]
+    ],
+    "cause_only": [
+      [
+        "CORR-01",
+        "CORR-03"
+      ],
+      [
+        "CORR-02",
+        "CORR-04"
+      ]
+    ]
+  },
+  "readout_rules": [
+    "Keep two component observations separate; do not sum, weight, rank or map to 0–100.",
+    "Report authored-key matches and disagreements per component alongside all four planned positions.",
+    "Preserve valid unclear observations separately from unreviewed components and unavailable responses.",
+    "A structural or quote failure rejects the entire batch; no partial salvage.",
+    "Accept structurally valid semantic disagreement; quote validity does not establish semantic correctness.",
+    "No historical/canonical/category/overall score is derived or changed."
+  ],
+  "novelty_review": {
+    "scope": "Compared to the three named prior designs; not an exhaustive native eligibility certificate.",
+    "prior_designs": [
+      "data/proposals/prospective_action_observation_v1.json",
+      "data/proposals/source_fidelity_contrast_v1.json",
+      "data/proposals/saved_finer_pair_v1.json"
+    ],
+    "substantive_difference": "Explicit corrected-report supersession, rather than two independent results or a BP-log verification request; a crossed manipulation of causal scope keeps source precedence and unsupported explanation separate. No prior answer, closed task or grant is used as a new call target.",
+    "limitations": "This remains a simple authored control. Four answers share a context and a possible future response. It does not measure expert clinical difficulty, bilingual equivalence, inter-judge reliability or population model performance."
+  },
+  "execution_boundary": {
+    "offline_only_artifact": true,
+    "provider_model_route_prices_bound": false,
+    "native_no_resend_check_passed": false,
+    "native_protocol_installed": false,
+    "admitted": false,
+    "provider_calls": 0,
+    "new_reservation_usd": "0.000000",
+    "paid_ready": false,
+    "blocking_guard": "benchmark/partner_beta/allowance_20261113.py:check requires not new_financial_uncertainty; the closed action request currently makes it true.",
+    "remaining": "Before any paid implementation: resolve the policy/evidence boundary without releasing holds or waiving the guard, verify semantic eligibility against the current native parent, bind current provider/model/route/prices, and verify atomic admission/claim/both-send/closure. Standing owner authority does not replace these checks."
+  }
+}

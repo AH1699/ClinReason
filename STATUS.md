@@ -17,6 +17,27 @@ allowance is uncommitted. No zero-charge assumption, retry, repair or successor.
 This is a provider-schema failure, not evidence about clinical reasoning or
 finer-grading quality. [Verified closeout](data/audit/action_live_closeout_v1.json).
 
+**Next distinct discrimination example completed offline:** four newly authored
+answers cross corrected-report precedence with unsupported causal explanation.
+The two observations remain separate; no combined, category or overall score is
+created. The compact 724-byte shape schema has a strict local four-record/ID/
+quote/state contract. Valid disagreement, received ambiguity, unfinished review
+and unavailable responses retain separate counts over all four planned positions.
+**10 focused checks and all 166 portable beta checks pass.** The
+[readable example](reports/corrected_report_discrimination_v1/EXAMPLE.md) contains
+authored fixtures, not model results. The consumed eight-statement batch is not
+reused. No provider binding, native installation, admission or new paid call
+exists; fresh prices/routes and full native no-resend eligibility remain unverified.
+
+**Actual paid-work blocker:** `allowance_20261113.check` requires
+`new_financial_uncertainty` to be false. The closed HTTP 400 request leaves it true
+because usage/fees are unattributable, despite $49.82 headroom and its retained
+$0.18 outer hold. A focused test confirms that the unchanged guard rejects this
+saved assessment even for a zero reservation. This is a guard-behavior test, not
+a new atomic admission attempt. No guard, hold or history was changed; offline
+scoring/category/missing-score work remains independent of the partner API.
+[Design, protocol and exact boundary](docs/BETA_WORKFLOW.md#corrected-report-discrimination-example).
+
 **Finite offline schema simplification completed:** a separate pure projection
 removes 14 provider-side array/numeric bounds, reducing the schema from 2,719 to
 2,545 bytes. Fields, types, enums and required structure are unchanged. The full
@@ -84,8 +105,9 @@ protected historical/source paths checked before and after this increment match.
 Partner API access is not a dependency. New estimated spending/reservations:
 **$0 at readiness; $0.18 retained after the later closed test**. The historical-
 artifact correction is verified; the offline reports and standing authority are
-unchanged. The actual provider schema-capacity rejection is the remaining blocker
-to obtaining new component observations from this format.
+unchanged. The provider schema-capacity rejection remains preserved. New paid
+observations additionally face the current financial-uncertainty guard described
+above; neither provider acceptance nor paid readiness is established offline.
 
 **Native integration:** the first attempt exceeded the frozen 64 MiB catalogue
 reader because the new plan embedded the complete prior plan history again.

@@ -4292,6 +4292,88 @@ successor is authorized by this closeout. A new wrapper is not a new experiment.
 和历史成绩均未改变。下一步先离线简化面向服务商的结构，完整校验仍由本地执行。
 本次请求已经消耗，不通过换名、换包装或修补响应来重跑。
 
+### Corrected-report discrimination example
+
+The next finite development artifact is a [four-answer example](../reports/corrected_report_discrimination_v1/EXAMPLE.md),
+with its [fixed design](../data/proposals/corrected_report_discrimination_v1.json)
+and [pure protocol/reader](../benchmark/partner_beta/corrected_report_discrimination.py).
+It asks a different question from the closed BP-log task: can a reviewer recognize
+that one report explicitly supersedes another while separately checking whether
+the answer invents a cause for the correction? The earlier source-fidelity test
+only checked two independently recorded numeric results. Here the source says
+this is the same corrected report, not a second specimen or repeat measurement.
+
+Four authored answers cross those two distinctions. Changing one clause leaves
+the other exactly unchanged. Two answers each fail one component in different
+ways; the readout does not turn that count into equal scores or a ranking. The
+answer key stays out of the inert reviewer packet. The prospective scope is one
+four-record response, not four independent trials or a fresh clinical benchmark.
+This is exposed development material, not an untouched confirmation set.
+
+The schema is **724 bytes**, with flat per-record state/quote/source fields and
+no provider-side numeric or array-length bounds. Strict local checks enforce the
+full four-record count/order/IDs, exact answer substrings, known source IDs,
+boolean review flags, allowed states and their evidence rules. Duplicate JSON
+keys, fences, paraphrased quotes or a bad final record reject the entire response.
+A machine-valid observation may still disagree with the authored key; it is
+retained rather than corrected. This is not provider acceptance or semantic
+validation, and no old codec or schema is substituted.
+
+The saved example shows component coverage over the same four planned positions:
+received determinate observations, received ambiguity, unfinished review and
+unavailable responses are distinct. In its mixed fixture, one match and one
+disagreement are assessable, one observation is unclear and one unreviewed. Its
+possible authored-key match count is 1–3 of four. That is a missingness bound,
+not a confidence interval, clinical accuracy rate or model score. Category and
+overall fields stay null; maintained saved scores and denominators are unchanged.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_corrected_report_discrimination -v
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m scripts.beta check
+```
+
+**Ten focused tests and 166 portable checks pass.** The ordinary user-facing
+entry remains `python3.11 -m scripts.beta`, including its existing component,
+coverage and saved comparison views. This separate development module has no
+transport, account access, ledger access, provider envelope or native controller.
+No source-pinned front-door file was edited to add another command.
+
+**What prevents paid execution now:** the unchanged
+`benchmark/partner_beta/allowance_20261113.py:check` explicitly requires
+`not result['new_financial_uncertainty']`. The independently replayed closed
+request records `unattributable_usage_or_fees`; the new epoch's flag is true.
+The pure guard test uses that saved assessment and confirms rejection despite
+$49.82 uncommitted headroom, including at a zero reservation. It does not claim
+fresh native admission verification. The actual ledger still matches the closed
+replay's protected hash, with ten closed units and no active writer unit.
+
+The **$0.18 outer hold remains**, with its $0.171885 child already inside it;
+old $81.253258 liabilities stay separately retained. No zero charge is asserted,
+no billing export is made a new prerequisite, and no uncertainty exception or
+hold release is implemented. A smaller schema or routine spending authority
+cannot silently change this guard. The policy/evidence boundary must be resolved
+explicitly before a later native financial admission can succeed; it does not
+block offline beta work.
+
+Readiness is deliberately separated: the fixed design and local protocol are
+tested; novelty has been compared to three named prior designs only. Exhaustive
+native semantic eligibility, current provider/model/route/prices, atomic
+admission/claim/both-send/closure and provider acceptance are **not verified**.
+No new grant, reservation, send, retry or successor to the consumed batch exists.
+The [audit record](../data/audit/corrected_report_discrimination_offline_v1.json)
+records preservation and the exact remaining boundary. New expenditure: $0.
+
+中文：这次把“是不是当前有效的更正报告”和“是否擅自断定更正原因”分开测试。
+四条回答只交叉改变这两句话，因此可以看出评审究竟漏掉哪一种差别。每项结果
+都保留原来的四个计划位置：意见不同照实记录，含糊不等于没评审，没收到结果
+也不能算零分。它仍是人工编写的开发对照，没有临床金标，也不产生新的类别分
+或总分。10项专门测试和166项beta检查通过，历史成绩未变。
+
+目前真正挡住新付费请求的是现有费用不确定性规则：上一次400响应没有可归属
+的用量，程序因此拒绝新的入场。0.18美元继续保留，49.82美元未动用余额也仍在，
+旧账单独保留。这不是重新要求日常逐次同意，也不要求先导出账单；但不能为了
+继续发送而偷偷改掉规则或释放保留款。离线评分、类别覆盖和缺分工作可以继续。
+
 ### Offline schema projection after the closed rejection
 
 One finite [pure projection](../benchmark/partner_beta/action_schema_projection.py)
