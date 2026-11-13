@@ -22,6 +22,18 @@ full-plan missingness bounds and every missing-stage source pointer, with settin
 and judge dependencies explicit. The full JSON remains identical to the original
 120-comparison result; this is a view over actual saved evidence, separate from
 the authored examples. [Usage](docs/BETA_WORKFLOW.md#what-missing-scores-do-to-category-comparisons).
+
+**Finite evidence assessment completed:** the new
+[assessment beside the model report](reports/model_comparison_beta_v1/EVIDENCE_ASSESSMENT.md)
+connects category separation, coverage, ceilings, repeat stability and the closed
+finer experiments. Chinese medication safety under MiniMax has 18/25 usable
+scores and **10/10 model-pair directions unresolved** over the full plan; the
+Gemini slice has 25/25 and 10/10 complete pairs. Saved repeated judgments also
+contain four strict reversals among 115 assessable comparisons, with 45 missing.
+These support retaining uncertainty, not declaring calibration complete. All
+12 assessment rows and quoted counts were checked against saved artifacts;
+255 protected paths, including the existing reports, remain unchanged. This
+was documentation and saved-data analysis only; no new test run or model evidence.
 [Evidence](data/audit/action_observation_batch_offline_v1.json) ·
 [Commands and limits](docs/BETA_WORKFLOW.md#offline-eight-record-action-adapter).
 No paid calls, historical score changes or ledger mutations occurred. All 243
@@ -245,7 +257,10 @@ pass, including reverse direction, all missing-cell pointers and execution in an
 extracted temporary package. The 120-comparison JSON and 243 protected paths are
 unchanged. No new delivery package, model evidence, spending or reservation.
 
-**Next:** continue bounded saved-data beta usability where a concrete gap exists. Keep
+**Next:** use the assessment's evidence limits in the beta handoff; the remaining
+substantive calibration gap is semantically reviewed, completed evidence of fine
+distinctions and stability. More summaries of the same saved scores cannot close
+that gap. Keep
 authored observations separate from canonical scores; calibration remains
 provisional. Paid binding preparation remains inactive during this offline task.
 Preserve the captured mismatch, failed records and all holds; no old unit may be

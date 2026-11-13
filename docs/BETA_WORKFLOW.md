@@ -13,6 +13,7 @@ Read only the route needed:
   [local submissions](#check-a-new-local-submission-without-a-partner-api).
 - Understanding scores: [component example](#readable-offline-component-example),
   [action and coverage walkthrough](#action-components-and-coverage-walkthrough),
+  [saved-evidence assessment](../reports/model_comparison_beta_v1/EVIDENCE_ASSESSMENT.md),
   [eight-record action adapter](#offline-eight-record-action-adapter),
   [model evidence report](#consolidated-partner-handoff),
   [missingness](#what-missing-scores-do-to-category-comparisons),
@@ -1287,6 +1288,25 @@ confirmation and completed/uncertain request exclusions remain unchanged. This
 is a report from selected snapshots, not a full raw-journal archive.
 
 ## What missing scores do to category comparisons
+
+For the finite decision readout connecting category coverage, actual model
+differences, ceilings, repeat variation and the later closed finer experiments,
+read the [saved-evidence assessment](../reports/model_comparison_beta_v1/EVIDENCE_ASSESSMENT.md).
+It sits beside the existing model report without rewriting that report, its
+manifest or delivery ZIPs. Its English analysis and Chinese decision explanation
+distinguish actual saved results from authored examples. Twelve coverage rows and
+the quoted findings were checked directly against the existing artifacts; no
+new runtime layer, methodology, test run, call or historical score was introduced.
+The older report's future-looking 96-request paragraph is historical: that unit
+has since closed with 1/32 usable answers and 0/64 usable reviews, and cannot be
+restarted from the report. The new companion note is current-checkout only and
+is not added to the preserved package allowlist.
+
+中文：新增的证据评估把“哪些差异有完整覆盖支持”“哪些方向受缺分限制”以及
+重复评审、满分和细粒度试验的结果放在一起解释。没有重写旧报表或启动新实验。
+旧报表里尚未执行的96次计划已经成为历史，后续结项没有留下可用评审，不能
+按那段文字恢复任务。细微分差是否可靠仍有实际证据缺口，不能靠再次汇总旧分数
+宣称解决。新说明只放在当前仓库，不改变旧交付包。
 
 `python3.11 -m scripts.beta comparisons` answers a specific question about the
 saved broad study: does a category difference survive unequal coverage? It
