@@ -135,13 +135,21 @@ read-only replay for this closed unit. Do not rerun activation or parent-bound
 acceptance tests. All 227 source pins, eight old units, 22 old requests, 336 old
 journal events and three delivery ZIPs passed preservation checks.
 
-**Actual remaining issue:** MiniMax's frozen output/reasoning allocation produced
-no final review. Resolve that setting issue offline before a separately scoped
-novel test; all four current identities remain consumed, including the unsent one.
-Also retain the semantic question of whether ongoing renal monitoring satisfies
-an explicit renal-status verification request. This is a review question, not a
-retroactive regrade. Keep S36 and current category/missing-score policies for beta.
-No retry, refill, resume, replacement or successor is authorized by this unit.
+**Offline follow-up completed:** [saved-evidence analysis](data/audit/saved_finer_evidence_analysis_v1.json)
+checked all 12 component positions and six quoted spans. The Gemini tie exists
+in the observation vectors before aggregation; rescaling identical inputs cannot
+justify separating them. Quote offsets are correct, but the semantic boundary
+between ongoing renal monitoring and a verification request remains unresolved.
+No grade was changed. [Concise findings](docs/BETA_WORKFLOW.md#what-the-saved-finer-evidence-establishes).
+
+MiniMax's same review protocol has two recorded attempts in the saved ledger:
+one older unknown, one length-truncated response, and no usable final review.
+Different-task successes do not establish a sufficient token cap or validate
+reasoning-off settings. No new live test is proposed: first specify the verification
+boundary prospectively on genuinely distinct, source-eligible material. Keep S36
+and current category/missing-score policies for beta. This offline analysis cost
+$0 and changed no reservation; **$39.33 retained / $10.67 remaining**. All four
+closed task identities, including the unsent one, stay consumed.
 
 The existing [English report](reports/model_comparison_beta_v1/REPORT_EN.md) /
 [中文报告](reports/model_comparison_beta_v1/REPORT_ZH.md) now leads with supported

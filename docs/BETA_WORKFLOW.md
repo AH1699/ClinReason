@@ -3943,3 +3943,66 @@ MiniMax 并非余额不足或网络调用失败：它返回了 HTTP 200，但把
 10.67美元。旧保留款、不确定请求、历史成绩与三个交付包全部通过保全检查。
 离线 beta 的总分、分类分和缺失值规则继续使用现有版本；还要保留“持续监测
 肾功能是否等于明确请求核实肾功能”的语义审核问题，但不据此追改本次结果。
+
+## What the saved finer evidence establishes
+
+The [finite offline analysis](../data/audit/saved_finer_evidence_analysis_v1.json)
+examines the two saved answers, all **12 component positions** and **six quoted
+spans**, plus MiniMax request rows already in the authenticated closed ledger.
+It adds no grades, calls, code paths, reservation or release.
+
+| Recorded Gemini observation | Answer A | Answer B |
+|---|---|---|
+| Significant exposure/toxicity concern | supported | supported |
+| Requests verification of both products | not observed | not observed |
+| Requests verification of amounts | not observed | not observed |
+| Requests verification of timing | not observed | not observed |
+| Renal-status verification | supported | supported |
+| Affirmatively assumes intentional single overdose | not observed | not observed |
+
+**The tie occurs before aggregation.** Both saved vectors contain concern plus
+one of the four verification domains, which the unchanged anchor maps to level 2.
+The calculation did not merge distinct observations. More numerical levels or a
+rescaling of these identical inputs cannot justify a difference. This says
+nothing about whether either vector is semantically correct. The adverse intent
+qualifier earns no credit merely by being absent.
+
+All six evidence spans match their saved offsets exactly. That confirms quote
+location, not the interpretation. A's renal evidence describes impaired clearance
+and conditional treatment evaluation if kidney function deteriorates. B explicitly
+recommends renal-function monitoring. Whether these actions satisfy the existing
+verification requirement is the open semantic boundary; the saved supported
+states and 2/2 grades remain intact. B also names both products and uncertain
+timing as history, which must not be confused with requesting their verification.
+Absence judgments require the whole answer, not merely an empty quote list.
+
+**Output allocation is unresolved by the available evidence.** The inventory
+contains nine saved MiniMax request rows, not a planned-coverage denominator.
+Only two use this same review protocol: the older 32,768-token attempt is unknown;
+the 8,192-token attempt used its entire completion allowance for reasoning and
+produced no final content. Neither supplies a usable final review. The seven
+other rows concern different tasks/protocols; their successes cannot determine
+an adequate cap here. The earlier authored-text four-review unit used Gemini only.
+There is no saved controlled reasoning-on/off comparison. A larger cap is not a
+proven fix, and changed settings alone never make consumed tasks eligible again.
+
+**Decision:** no additional live test is proposed by this analysis. Keep S36,
+category eligibility and missing-score behavior unchanged. Before a new
+prospective discrimination study, explicitly distinguish restating known context,
+ongoing monitoring and requesting verification, including functional equivalents;
+predeclare their mapping on genuinely distinct source-eligible material. Do not
+retrofit the exposed pair or invent a difference to lower model means. The current
+four identities remain consumed, including the never-sent position. This analysis
+made zero calls and left the ledger byte-identical: **$39.33 retained / $10.67 left**.
+
+中文补充：这次离线核对得到的关键结论，不是“分值还不够细”，而是两份回答在
+Gemini 已保存的六个观察项上完全一样。两者都只被认定覆盖了四类核实事项中的
+肾功能一项，因此现有映射都给出等级2。换刻度不能为相同输入制造合理分差。
+六段引文位置都正确，但“提到肾功能恶化”“安排持续监测”和“请核实肾功能”
+是否等价，仍是需要事先说清的判定边界，不能现在倒推修改已保存的评分。
+
+MiniMax 的旧记录也不能证明把上限调高就能解决问题：同一评审协议的两次已记录
+尝试，一次结果不确定，一次把8,192个额度全部花在推理上，都没有可用最终评审。
+其他任务的成功不能替代这个证据，更不能据此决定关闭推理仍保持评审质量。本次
+不追加付费测试；保留原结果、空值和全部已消费身份，先明确未来新材料的观察
+定义。离线分析没有新增费用或保留款，累计仍为39.33美元，剩余10.67美元。
