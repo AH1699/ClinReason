@@ -16,6 +16,20 @@ or token-usage data was returned. The $0.18 hold remains; $49.82 of the fresh
 allowance is uncommitted. No zero-charge assumption, retry, repair or successor.
 This is a provider-schema failure, not evidence about clinical reasoning or
 finer-grading quality. [Verified closeout](data/audit/action_live_closeout_v1.json).
+
+**Finite offline schema simplification completed:** a separate pure projection
+removes 14 provider-side array/numeric bounds, reducing the schema from 2,719 to
+2,545 bytes. Fields, types, enums and required structure are unchanged. The full
+local observation/intent/missingness contract is preserved: invalid counts,
+offsets, quotes, IDs, states or evidence still reject the whole batch; valid
+ambiguity and disagreement remain distinct from missingness. **14 focused and
+166 portable tests pass.** This is fixture evidence, not verified provider
+acceptance or new scoring evidence. No request adapter, paid plan or successor
+was installed; the frozen decoder still refuses a substituted request body.
+All 271 protected paths and the ledger remain unchanged; new cost/reservation $0.
+[Evidence](data/audit/action_schema_projection_offline_v1.json) ·
+[Scope and next boundary](docs/BETA_WORKFLOW.md#offline-schema-projection-after-the-closed-rejection).
+
 **The corrected read-only preflight passed at 07:38 HST November 13**;
 36 focused checks passed. The earlier preflight failure remains recorded. Its
 four historical CLI/bundle/test artifacts now have exact preserved byte copies;
@@ -298,11 +312,14 @@ distinctions and stability. More summaries of the same saved scores cannot close
 that gap. Keep
 authored observations separate from canonical scores; calibration remains
 provisional. The exact approved activation is closed after Google's schema
-rejection; it supplied no observations and cannot be resent. Next, prepare a
-smaller provider-schema projection offline, keeping the full local validation
-contract and missing-score rules. A changed wrapper does not make this consumed
-batch eligible again. Any later distinct bounded test must preserve this hold and
-pass fresh source/no-resend/budget checks; no successor was launched here.
+rejection; it supplied no observations and cannot be resent. The bounded offline
+schema projection is now complete, with full local validation and missing-score
+rules retained. Provider acceptance and model discrimination remain untested.
+A changed wrapper does not make the consumed batch eligible again. The next
+evidence step needs a genuinely distinct bounded design, an exact protocol
+binding and fresh source/no-resend/budget checks retaining the $0.18 hold and
+its financial-uncertainty flag. Available headroom alone is not admission; no
+successor was prepared or launched in this increment.
 Preserve the captured mismatch, failed records and all holds; no old unit may be
 resumed or reinterpreted as new evidence.
 The allowance and live binding passed the corrected read-only preflight. The

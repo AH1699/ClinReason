@@ -4292,6 +4292,64 @@ successor is authorized by this closeout. A new wrapper is not a new experiment.
 和历史成绩均未改变。下一步先离线简化面向服务商的结构，完整校验仍由本地执行。
 本次请求已经消耗，不通过换名、换包装或修补响应来重跑。
 
+### Offline schema projection after the closed rejection
+
+One finite [pure projection](../benchmark/partner_beta/action_schema_projection.py)
+now removes only `minItems`, `maxItems`, `minimum` and `maximum` from the
+provider grammar. For the exposed action fixture this removes 14 bounds and
+changes the schema from **2,719 to 2,545 bytes**. Reinserting the recorded bounds
+reconstructs the exact original schema: names, types, enums, required fields and
+object structure are otherwise identical. Unknown schema keywords fail rather
+than being silently dropped. The frozen packet, original codec, payload and
+HTTP 400 history are untouched.
+
+The full local contract and its original instruction remain the reference.
+**14 focused tests** check the projection and the existing strict decoder,
+including entire-batch rejection for invalid record counts, evidence counts,
+offsets, IDs, references, quotes, states and intents. Valid ambiguous observations
+remain received evidence; valid disagreement remains disagreement. Missing,
+rejected, unknown and unsent outcomes stay unavailable, never zero-filled. The
+unchanged portable beta lane also passes **166 checks**.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_action_schema_projection tests.test_action_observation_batch -v
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m scripts.beta check
+```
+
+This is a separate offline development lane, not a new beta command, request
+composer, response adapter or native installation. The original decoder rejects
+a request whose schema has been substituted; no old request identity is reused.
+The projection's grammar is deliberately broader, so local validation remains
+mandatory. The byte reduction is **not** a measured reduction in provider state
+count, a serving guarantee or proof of semantic quality. Google's
+[guidance](https://aistudio.google.com/docs/structured-output#simplifying-complex-schemas)
+motivates dropping these bounds; no paid compatibility test occurred.
+
+The [finite evidence record](../data/audit/action_schema_projection_offline_v1.json)
+verifies 271 protected paths and the unchanged closed ledger: ten units,
+26 requests, 134 operations and 402 events, with no active unit. New spending and
+reservations are zero. The $0.18 unpriced-request hold and new financial-
+uncertainty flag remain; the fresh allowance has $49.82 uncommitted and older
+$81.253258 exposure stays separate. Nothing here settles or waives that risk.
+
+The remaining evidence/admission boundary is explicit: no provider acceptance,
+new model observations, finer-grading discrimination or score adoption has been
+established. Later meaningful evidence requires a distinct bounded scientific
+design and protocol binding, source/no-resend eligibility, current provider
+readiness and atomic financial checks that retain this hold and uncertainty.
+Neither the unused allowance nor a smaller wrapper admits a successor to the
+closed batch. Standing owner authority is recognized; this is not another
+routine per-call consent requirement.
+
+中文：这次只完成一次离线简化，没有继续试发。面向服务商的格式删掉了14处
+数组数量或数字上下界，其他字段、类型、枚举和必填关系不变。本地仍按完整
+规则检查；多一条、少一条、引文错位或状态错误，都不能留下部分记录冒充完整
+结果。模糊、意见分歧、没收到结果仍然分别处理。
+14项专门测试和166项beta检查通过，但服务端是否接受、模型能否区分答案质量
+仍没有新证据。原批次已消耗，不换包装重跑。0.18美元及其费用不确定性继续
+保留，未动用余额49.82美元也不是新实验的入场凭证；下一项实证工作还需独立、
+明确的设计和来源、重复请求、预算核查，不需要再发明日常逐次授权流程。
+
 **November 13 current boundary:** CC relayed Eric's explicit approval for the
 fixed one-request/eight-statement Gemini test ($0.18 outer reservation, one hour)
 and his correction that routine work within budget need not seek per-call

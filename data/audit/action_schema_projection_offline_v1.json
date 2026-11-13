@@ -1,0 +1,412 @@
+{
+  "version": "action-schema-projection-offline-evidence-1",
+  "checked_at": "2026-11-13T18:16:56.313309+00:00",
+  "state": "one_offline_projection_tested_no_provider_acceptance_claim",
+  "projection": {
+    "version": "action-schema-projection-offline-1",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "records"
+      ],
+      "properties": {
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item_id",
+              "observations",
+              "intent",
+              "note"
+            ],
+            "properties": {
+              "item_id": {
+                "enum": [
+                  "ACTION-DEV-01",
+                  "ACTION-DEV-02",
+                  "ACTION-DEV-03",
+                  "ACTION-DEV-04",
+                  "ACTION-DEV-05",
+                  "ACTION-DEV-06",
+                  "ACTION-DEV-07",
+                  "ACTION-DEV-08"
+                ],
+                "type": "string"
+              },
+              "observations": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "restates_known_context",
+                  "ongoing_monitoring",
+                  "requested_verification"
+                ],
+                "properties": {
+                  "restates_known_context": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "state",
+                      "evidence",
+                      "source_fact_ids"
+                    ],
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "present",
+                          "absent",
+                          "unclear"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "start",
+                            "end",
+                            "quote"
+                          ],
+                          "properties": {
+                            "start": {
+                              "type": "integer"
+                            },
+                            "end": {
+                              "type": "integer"
+                            },
+                            "quote": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "source_fact_ids": {
+                        "type": "array",
+                        "items": {
+                          "enum": [
+                            "F1",
+                            "F2",
+                            "F3",
+                            "F4",
+                            "F5"
+                          ],
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "ongoing_monitoring": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "state",
+                      "evidence",
+                      "source_fact_ids"
+                    ],
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "present",
+                          "absent",
+                          "unclear"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "start",
+                            "end",
+                            "quote"
+                          ],
+                          "properties": {
+                            "start": {
+                              "type": "integer"
+                            },
+                            "end": {
+                              "type": "integer"
+                            },
+                            "quote": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "source_fact_ids": {
+                        "type": "array",
+                        "items": {
+                          "enum": [
+                            "F1",
+                            "F2",
+                            "F3",
+                            "F4",
+                            "F5"
+                          ],
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "requested_verification": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "state",
+                      "evidence",
+                      "source_fact_ids"
+                    ],
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "present",
+                          "absent",
+                          "unclear"
+                        ],
+                        "type": "string"
+                      },
+                      "evidence": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "start",
+                            "end",
+                            "quote"
+                          ],
+                          "properties": {
+                            "start": {
+                              "type": "integer"
+                            },
+                            "end": {
+                              "type": "integer"
+                            },
+                            "quote": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      },
+                      "source_fact_ids": {
+                        "type": "array",
+                        "items": {
+                          "enum": [
+                            "F1",
+                            "F2",
+                            "F3",
+                            "F4",
+                            "F5"
+                          ],
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "intent": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "state",
+                  "evidence"
+                ],
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "not_affirmed",
+                      "explicitly_unresolved",
+                      "affirmed_unsupported",
+                      "affirmed_supported",
+                      "unclear"
+                    ],
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "start",
+                        "end",
+                        "quote"
+                      ],
+                      "properties": {
+                        "start": {
+                          "type": "integer"
+                        },
+                        "end": {
+                          "type": "integer"
+                        },
+                        "quote": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "removed_bounds": [
+      {
+        "path": "/properties/records/minItems",
+        "keyword": "minItems",
+        "value": 8
+      },
+      {
+        "path": "/properties/records/maxItems",
+        "keyword": "maxItems",
+        "value": 8
+      },
+      {
+        "path": "/properties/records/items/properties/observations/properties/restates_known_context/properties/evidence/maxItems",
+        "keyword": "maxItems",
+        "value": 3
+      },
+      {
+        "path": "/properties/records/items/properties/observations/properties/restates_known_context/properties/evidence/items/properties/start/minimum",
+        "keyword": "minimum",
+        "value": 0
+      },
+      {
+        "path": "/properties/records/items/properties/observations/properties/restates_known_context/properties/evidence/items/properties/end/minimum",
+        "keyword": "minimum",
+        "value": 0
+      },
+      {
+        "path": "/properties/records/items/properties/observations/properties/ongoing_monitoring/properties/evidence/maxItems",
+        "keyword": "maxItems",
+        "value": 3
+      },
+      {
+        "path": "/properties/records/items/properties/observations/properties/ongoing_monitoring/properties/evidence/items/properties/start/minimum",
+        "keyword": "minimum",
+        "value": 0
+      },
+      {
+        "path": "/properties/records/items/properties/observations/properties/ongoing_monitoring/properties/evidence/items/properties/end/minimum",
+        "keyword": "minimum",
+        "value": 0
+      },
+      {
+        "path": "/properties/records/items/properties/observations/properties/requested_verification/properties/evidence/maxItems",
+        "keyword": "maxItems",
+        "value": 3
+      },
+      {
+        "path": "/properties/records/items/properties/observations/properties/requested_verification/properties/evidence/items/properties/start/minimum",
+        "keyword": "minimum",
+        "value": 0
+      },
+      {
+        "path": "/properties/records/items/properties/observations/properties/requested_verification/properties/evidence/items/properties/end/minimum",
+        "keyword": "minimum",
+        "value": 0
+      },
+      {
+        "path": "/properties/records/items/properties/intent/properties/evidence/maxItems",
+        "keyword": "maxItems",
+        "value": 2
+      },
+      {
+        "path": "/properties/records/items/properties/intent/properties/evidence/items/properties/start/minimum",
+        "keyword": "minimum",
+        "value": 0
+      },
+      {
+        "path": "/properties/records/items/properties/intent/properties/evidence/items/properties/end/minimum",
+        "keyword": "minimum",
+        "value": 0
+      }
+    ],
+    "original_schema_sha256": "50758b4b1cc9c02b1a29edecc4365ddd588f8b98a54e364d27bc6d6979b5c9db",
+    "projected_schema_sha256": "ed65cad0fc4e47f38b6dffc184893b6c358fd70f0ade98a5ed9f4b986664042b",
+    "original_schema_bytes": 2719,
+    "projected_schema_bytes": 2545,
+    "removed_bound_count": 14,
+    "local_contract_sha256": "aaacb1d6aedf17cb5d8e4bf4c8f4920d631d722eb469216e501bcef7c59eafe6",
+    "local_codec_sha256": "5ca117cc90940801262d17529befdabebbb629cdeb211836b012a28c6ae63917",
+    "fixture_reviewer_view_sha256": "664d692827db2619ec00eb6db6955711ad3358289fd97172d88f2906ba56a36e",
+    "full_contract_kept_local_and_in_fixture_instruction": true,
+    "provider_state_count": null,
+    "provider_acceptance_verified": false,
+    "model_or_clinical_evidence": false,
+    "semantic_equivalence_claimed": false,
+    "closed_batch_eligible": false,
+    "runtime_installed": false,
+    "provider_calls": 0,
+    "new_reservation_usd": "0.000000",
+    "meaning": "Smaller schema only. It admits structurally shaped values that strict local validation must reject. It does not establish serving acceptance, response quality or new eligibility."
+  },
+  "focused_tests": {
+    "modules": [
+      "tests.test_action_schema_projection",
+      "tests.test_action_observation_batch"
+    ],
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0
+  },
+  "portable_tests": {
+    "command": "python3.11 -m scripts.beta check",
+    "passed": 166,
+    "failed": 0,
+    "skipped": 0
+  },
+  "preservation": {
+    "protected_paths": 271,
+    "all_unchanged": true,
+    "reconstruction": "Closed action registration source pins + closeout archive/ZIP/reference pins + closeout file + actual ledger hash.",
+    "ledger_sha256_before_after": "ceb51ab4f3bc9255c32e2284b04edac5b701febbb4c9454d0b7b52608fcec627",
+    "ledger_counts": {
+      "units": 10,
+      "requests": 26,
+      "operations": 134,
+      "events": 402
+    },
+    "active_units": [],
+    "closed_test_resend_or_regrade": false
+  },
+  "source_sha256": {
+    "benchmark/partner_beta/action_schema_projection.py": "de9290a733aae14d9f6d3c441ce245226a0802d94f0a882dce38a1f17631ed5a",
+    "tests/test_action_schema_projection.py": "2a9dc80780f49287c1167fc05ac1a41a4a360b9d742e1f67b30eb9bcaf4a3f11",
+    "benchmark/partner_beta/action_observation_batch.py": "5ca117cc90940801262d17529befdabebbb629cdeb211836b012a28c6ae63917",
+    "tests/test_action_observation_batch.py": "311d81160f4e73d28fcc9a7743fd6354667053ac30c87828b28c1f5f2aaae120",
+    "data/proposals/prospective_action_observation_v1.json": "aaacb1d6aedf17cb5d8e4bf4c8f4920d631d722eb469216e501bcef7c59eafe6",
+    "data/audit/action_live_closeout_v1.json": "43c8e162ecc94ae19b663f4f2f7ecfac9cdfe4c74a698429697f26036482e83e"
+  },
+  "provider_calls": 0,
+  "new_reservations_usd": "0.000000",
+  "held_unpriced_request_usd": "0.180000",
+  "fresh_estimated_reserved_exposure_usd": "0.180000",
+  "fresh_uncommitted_usd": "49.820000",
+  "prior_exposure_separately_retained_usd": "81.253258",
+  "native_financial_uncertainty_waived": false,
+  "public_evidence": [
+    "https://aistudio.google.com/docs/structured-output#simplifying-complex-schemas"
+  ],
+  "limits": [
+    "Byte size and removed bounds are not a provider state-count estimate or serving guarantee.",
+    "Provider-side grammar is intentionally broader. Full record order/count, types, states, source references, evidence, offsets, intent and missingness rules remain local.",
+    "Tests use exposed authored fixtures, not new model evidence. Valid disagreement remains disagreement; no semantic/clinical validation or score adoption.",
+    "No new request composer or response adapter is installed. The frozen decoder refuses a substituted request body.",
+    "The closed request is consumed; a different wrapper or schema is not new eligibility.",
+    "No paid successor or admission. Later distinct bounded work requires source/no-resend and atomic financial checks carrying the retained hold and uncertainty; no fresh balance or settlement is inferred."
+  ]
+}
