@@ -1,0 +1,36 @@
+{
+  "version": "action-native-catalogue-boundary-1",
+  "recorded_at": "2026-11-13T03:59:43.346764+00:00",
+  "original_attempt": {
+    "state": "failed_before_native_installation",
+    "exception": "ValueError: Response size/type rejected",
+    "location": "owned_coordinator_v1._load -> adapter.strict_json",
+    "old_catalogue_bytes": 61820254,
+    "attempted_catalogue_bytes": 124949144,
+    "reader_limit_bytes": 67108864,
+    "new_plan_bytes": 63128851,
+    "embedded_parent_bytes": 63090245,
+    "new_package_or_origin_created": false,
+    "paid_entries_installed": 0,
+    "new_units_admitted": 0,
+    "new_requests": 0,
+    "new_reservations_usd": "0.000000"
+  },
+  "cause": "The new plan recursively embedded the complete prior catalogue in new_grant.parent, duplicating already preserved history.",
+  "frozen_reader_changed": false,
+  "old_plan_changed": false,
+  "prior_results_or_holds_changed": false,
+  "remediation_under_test": "Only the unsealed new plan serializes an exact closed-parent archive reference; the full parent is resolved for unchanged carry guards. Native lifecycle acceptance is separate and not implied by this record.",
+  "preserved_ledger_sha256": "78c36ea6e0b022494e7d9be5e2e219f8d31059f18cb4b89ad0e3a849bb63b792",
+  "not_an_automatic_approval_denial": true,
+  "no_paid_activation": true,
+  "native_test_instrumentation_correction": {
+    "first_attempt": "interrupted_without_acceptance",
+    "reason": "Tracing captured the inner guard before the transaction latch was installed. Corrected to capture and call the latched guard after installation.",
+    "where_stopped": "disposable unit start acknowledgement, before the first request claim",
+    "real_project_mutation": false,
+    "real_provider_calls": 0,
+    "old_sources_or_limits_changed": false,
+    "new_test_attempt": "fresh disposable native copy; no real consumed identity resumed"
+  }
+}

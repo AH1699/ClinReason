@@ -2,7 +2,7 @@
 
 Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](AGENTS.md).
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
-competing current plans. Updated November 13, 2026 (UTC).
+competing current plans. Updated November 12, 2026 (Hawaiʻi time).
 
 **Current state:** the fixed eight-record action-observation adapter is complete
 offline: **8 focused tests and 155 portable beta checks pass**. It separates
@@ -13,8 +13,27 @@ authored software fixtures, not new model evidence or adopted scoring changes.
 [Commands and limits](docs/BETA_WORKFLOW.md#offline-eight-record-action-adapter).
 No paid calls, historical score changes or ledger mutations occurred.
 
-**Budget:** Eric authorized a fresh **$50** through CC. It is recorded but **not
-installed, reserved or spent**. The previous epoch's **$39.33** exposure and older
+**Native integration:** the first attempt exceeded the frozen 64 MiB catalogue
+reader because the new plan embedded the complete prior plan history again.
+The new plan now references the exact immutable closed parent; the full history
+is still checked by the original guards. Its 61,859,337-byte catalogue fits the
+unchanged limit. Native lifecycle acceptance is **not established**: two temporary
+tests failed on strict journal JSON reads; a third reached closure but was rejected
+by the original archive reader's real-installation identity check. The earlier
+read failures remain unexplained. No check was bypassed, no new unit or paid supplier
+was installed, and no paid call occurred. Offline beta reporting remains usable.
+[Preserved findings and next investigation](data/audit/action_native_integration_closeout_v1.json).
+
+**Offline reporting:** 21 focused decoder, budget and report tests pass, including
+five new missingness checks. A valid ambiguous observation is received evidence;
+rejected, unknown and unsent outcomes remain separate and unavailable. Even a
+plausible capture cannot promote an uncertain request. These observations cannot
+produce category or overall scores or rewrite saved values.
+
+**Budget:** Eric's fresh **$50** epoch definition is now explicitly source-bound
+and [verified against the native closed ledger](data/audit/allowance_20261113_native_verified.json).
+**$0 is reserved or spent; $50 remains uncommitted.** This does not admit a run.
+The previous epoch's **$39.33** exposure and older
 **$41.923258** liabilities remain separately retained (**$81.253258** combined old
 monitoring). Old unused $10.67 is not added to the new allowance; no hold is released.
 [Authority record](data/proposals/budget_authority_20261113_v1.json).
@@ -119,7 +138,8 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
   **$5.18 inherited estimated/reserved**. The closed calibration retains a $30.87
   outer hold. Source-fidelity retains $2.56 and the latest saved-answer finer test
   retains another $0.72: **$39.33 prior-epoch exposure; $10.67 unused**. The newly
-  authorized $50 remains uninstalled and separate. The $0.229119 child
+  authorized $50 has a verified separate epoch definition and remains wholly
+  uncommitted; no new unit has been admitted. The $0.229119 child
   stays inside its $0.23 outer hold. Prior $41.923258 liabilities, original $5
   and UNKNOWN A1 remain protected. This is not an invoice or fresh admission;
   use the status command to check the saved snapshot/local-ledger match.
@@ -183,11 +203,12 @@ missing review. A separate valid-disagreement fixture remains accepted. A broken
 batch keeps 8/8 planned positions unavailable, never zero-filled. No clinical,
 category or overall score is derived from these codes.
 
-**Next boundary:** bind this exact construct to the existing native source,
-request and atomic accounting controls, and install the separately authorized
-new allowance before any future paid admission. The pure adapter does not prove
-sender, capture, closure or billing robustness; no partner API is needed for the
-offline work. MiniMax's sufficient-output-cap question remains unsupported and
+**Next boundary:** isolate the copied-journal read failures and distinguish the
+temporary producer's archive checks from genuine real-installation acceptance.
+Preserve the failed records; do not waive archive identity or repeat the full
+cycle without a specific diagnostic reason. The new allowance definition passed
+a native read-only assessment, but the new paid integration remains unaccepted.
+No partner API is needed for offline work. MiniMax's sufficient-output-cap question remains unsupported and
 is outside this proposal. All four previous identities, including the unsent
 one, stay consumed. The source packet, ledger and three ZIPs remain byte-identical.
 

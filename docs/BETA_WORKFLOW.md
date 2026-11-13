@@ -4128,8 +4128,9 @@ mutation, persisted capture or native admission/closure path. These tests do not
 establish full running-process robustness or readiness for a broader study.
 [Finite evidence](../data/audit/action_observation_batch_offline_v1.json).
 
-Eric's subsequent fresh **$50 authorization** is [recorded separately](../data/proposals/budget_authority_20261113_v1.json),
-not installed or spent. The old epoch retains $39.33 and older liabilities retain
+Eric's subsequent fresh **$50 authorization** was [recorded separately](../data/proposals/budget_authority_20261113_v1.json),
+without installation or spending at that stage. The later native accounting
+check is described below. The old epoch retains $39.33 and older liabilities retain
 $41.923258; combined old monitoring is $81.253258. The old unused $10.67 is not
 transferred, and every hold remains. The frozen proposal's earlier budget
 scenario is preserved as planning history. Future admission needs a small
@@ -4142,5 +4143,72 @@ ritual follows from these implementation steps; no old grant can be reused.
 意见分歧会保留；含糊的行为标为空，但仍算已收到评审。若最后一条格式错误，
 整批八条都不可用，不能留下前七条造成分母变化，更不能把缺失算成零分。
 这一步没有接入发送器或账本，也不证明完整付费流程已就绪。新授权的50美元
-单独记载，尚未安装或占用；之前39.33美元及更早41.923258美元的风险敞口和
+当时只单独记载，未安装或占用；之后的原生预算核查见下节。之前39.33美元及更早41.923258美元的风险敞口和
 全部保留款不变。本次费用为零，旧成绩和交付包没有改动。
+
+## Native action integration and the second fresh allowance
+
+The [new epoch definition](../data/proposals/project_allowance_20261113_v1.json)
+binds Eric's authority to the complete latest closed ledger: nine units,
+25 requests and 381 journal events. The read-only native check verified **$50
+new headroom, $0 new exposure**, retaining the previous epoch's $39.33 and older
+$41.923258 separately. The new arithmetic reuses the frozen outer-versus-child
+calculation and checks old rows and the complete event prefix. Unknown new
+charges, unacknowledged writes, unbound units and cap excess still stop work.
+This accounting definition is installed in code; it creates no paid reservation,
+new admitted unit or permission to resend any consumed identity.
+[Native cutover read](../data/audit/allowance_20261113_native_verified.json).
+
+The initial native integration failed before admission: its catalogue was
+124,949,144 bytes against the preserved reader's 67,108,864-byte limit. The old
+catalogue was 61,820,254 bytes; embedding the complete prior parent again caused
+the growth. [Original failure and instrumentation correction](../data/audit/action_native_catalogue_boundary_v1.json)
+remain recorded. No frozen file, reader limit or historical plan was changed.
+
+Only the new plan now stores the exact parent archive path, byte hash, canonical
+parent hash and closure identity. Its guards resolve the **complete** parent and
+pass it to the original carry checks; this does not omit rows, shorten the event
+prefix or grant novelty through a new ID. The stored plan remains bound to those
+sources throughout admission, claim and both send phases. It has no paid entry
+or live supplier.
+
+The five epoch tests, three billing/observation seam tests, five saved-result
+summary tests and eight decoder tests pass (**21 focused tests**). All 155
+portable beta checks also pass. The summary distinguishes valid ambiguity from
+missing evidence, retains rejected/unknown/unsent counts and refuses changed saved
+values. Unknown outcomes remain unavailable even if they contain plausible text.
+Overall and category scores remain null for this observational construct.
+
+The separate native diagnostic is **closed without acceptance**, not running.
+The first two full attempts failed strict JSON reads during temporary setup or
+admission. The second identified an invalid control character in a 31,376,420-byte
+value. All 381 immutable original events passed a direct strict read, so the
+cause is unresolved; this is not evidence that original history should be repaired.
+The third diagnostic did not reproduce that parse error. It reached the original
+controller's closure path and then failed the archive reader's real-installation
+identity check: the disposable root was not the actual project root. This is an
+intact provenance boundary, not grounds to accept a fake production archive.
+[Bounded investigation and preserved failures](../data/audit/action_native_integration_closeout_v1.json).
+
+These diagnostics use a disposable copy, the original controller and HTTP attempt,
+an inert response and fake credential boundary. Real network, supplier lookup
+and real-ledger mutation are disabled. They do not establish supplier or live
+readiness. The original failure files remain unchanged; no frozen parser, reader
+limit or producer-identity check was relaxed. Next, isolate the copied-journal
+input discrepancy and establish an explicit temporary-producer replay test before
+claiming full lifecycle acceptance. Do not rerun old sealed acceptance scripts or
+repeat full native cycles without a focused diagnostic reason.
+
+中文：新50美元已绑定到最新结项账本，并完成只读核对；新增占用为零，旧的
+39.33美元和更早41.923258美元全部保留，旧余额不结转。原生接入第一次因为
+重复嵌入历史计划而超过64 MiB读取上限，在入账前停止。现在只调整新计划的
+存储方式，引用原始归档并核对完整内容，不删历史、不提高冻结上限。21项专门
+测试和155项便携测试通过；含糊的有效观察、格式不合格、结果不确定和未发送
+各自保留，不能混为零分，也不生成类别或总分。
+
+原生诊断已结束，尚未验收通过。前两次在临时副本读取日志时遇到JSON错误，
+原始381条日志直接检查均可解析，原因仍需定位。第三次没有重现该错误，流程
+走到结项后，归档读取器拒绝了临时目录的身份，因为它不是实际项目安装目录。
+这道校验没有被绕过。后续先缩小日志读取问题，再为临时测试明确归档验证边界，
+不能把一次走得更远的测试当成付费流程已稳定。真实调用和新增占用仍为零；
+新50美元完整可用，旧81.253258美元及全部保留款不动。离线beta报告不受此阻塞。

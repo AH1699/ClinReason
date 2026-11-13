@@ -1,0 +1,141 @@
+"""Finite native-copy acceptance: real controller/transactions, inert HTTP only.
+
+No real supplier, network or actual-project write. This is a separate native
+lane; the portable beta check does not run it. Does not activate a paid entry.
+"""
+from contextlib import contextmanager, ExitStack
+from dataclasses import replace
+import hashlib
+from pathlib import Path
+import tempfile
+from types import MappingProxyType
+import unittest
+from unittest.mock import patch
+
+from benchmark.partner_beta import action_observation_binding as b
+from tests.test_action_observation_batch import fixtures, envelope
+
+c, op, p = b.c, b.op, b.p
+LAST_EVIDENCE = None
+
+
+@contextmanager
+def native_copy():
+    protected = p.digest(p.ROOT / c.OWNED)
+    assert protected == b.PARENT_SHA
+    at = c._utc(); plan = b.build(at); fixed = b.facts(); meta = fixed['metadata']
+    with ExitStack() as stack:
+        forbidden = [stack.enter_context(patch(name, side_effect=AssertionError('Offline native copy only')))
+            for name in ('socket.socket', 'socket.create_connection', 'benchmark.local_settings.read_setting',
+                         'benchmark.partner_beta.semantic_suppliers_v1._read_claimed')]
+        root = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='clinreason-action-native-'))).resolve()
+        files = {**meta['baseline_snapshot']['actual_ledger_file_sha256'],
+            **meta['baseline_snapshot']['evidence_sha256'], **meta['history']['sources_sha256'], c.OWNED: protected}
+        for unit in fixed['parent']['tables']['units'].values():
+            ref = unit['plan'].get('allowance_cutover')
+            if ref: files[ref['path']] = ref['sha256']
+        for path, digest in files.items():
+            raw = c._read_file(p.ROOT, path); assert hashlib.sha256(raw).hexdigest() == digest
+            target = root / path; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(raw)
+        (root / c.LOCK).touch(exist_ok=False)
+        base = stack.enter_context(b.previous.installed(fixed['registration']['plan'], replay=True))['record']
+        plans = c._load(base.plans_json); assert b.UID not in plans; plans[b.UID] = plan
+        encoded = p.encoded(plans)
+        assert len(encoded.encode()) < 64 * 1024 * 1024
+        handles = MappingProxyType({a['supplier_handle']: b.denied for v in plans.values() for a in v['accounts'].values()})
+        marks = {path: op._marks(root if path == '.' else root / path)
+                 for path in ('.', str(Path(c.OWNED).parent), c.OWNED, c.LOCK)}
+        record = replace(base, root=root, clock=lambda: at, marks_json=p.encoded(marks),
+            plans_json=encoded, source_json=p.encoded(b.sources()), handles=handles)
+        c._ISOLATED_INSTALLATIONS[record.project_id] = record
+        try:
+            scope = stack.enter_context(b.hooks(record, plan, base, copy_test=True))
+            scope['store'] = op.JoinedStore(record, c._ISOLATED_INSTALLATIONS)
+            assert b.s.frozen_parent(scope['store'].snapshot()) == fixed['parent']
+            def resolve(_, project):
+                assert project == record.project_id and c._ISOLATED_INSTALLATIONS[project] is record
+                return c.OwnedCoordinator(record, c._ISOLATED_INSTALLATIONS)
+            stack.enter_context(patch.object(c.ApplicationResolver, 'resolve', resolve))
+            for name in ('BASE', 'ORIGINS'):
+                target = root / name.lower(); target.mkdir(); stack.enter_context(patch.object(op, name, target))
+            entry = stack.enter_context(b.production_entry(scope))
+            print('Native copy ready; real ledger and suppliers untouched.', flush=True)
+            yield scope, entry
+        finally:
+            c._ISOLATED_INSTALLATIONS.pop(record.project_id, None)
+        assert not op._RUNNING and not op._MUTEX.locked()
+        assert all(mock.call_count == 0 for mock in forbidden)
+    assert p.digest(p.ROOT / c.OWNED) == protected
+
+
+class ActionNativeTests(unittest.TestCase):
+    def test_real_controller_single_request_capture_closure_and_read_only_replay(self):
+        global LAST_EVIDENCE
+        with native_copy() as (scope, entry):
+            before = scope['store'].snapshot(); phases = set(); latched_guard = None
+            raw = b.batch.wire.encoded(envelope(fixtures()))
+            def observed_guard(record, snapshot, plan, at, *, reserve=0):
+                self.assertTrue(scope['store']._transaction_open)
+                own = [r for r in snapshot['tables']['requests'].values() if r['unit'] == b.UID]
+                phase = 'admit' if reserve else own[0]['state'] if own else 'before_claim'
+                if phase not in phases:
+                    print('Native atomic phase: ' + phase, flush=True)
+                phases.add(phase)
+                self.assertIsNotNone(latched_guard)
+                return latched_guard(record, snapshot, plan, at, reserve=reserve)
+            def fixture_supplier(runtime, profile):
+                # Explicit fake boundary; actual supplier remains denied. The
+                # real controller has already made its durable atomic claim.
+                runtime.admit(); reg = runtime.registry
+                claim = runtime.store.snapshot()['tables']['requests'][reg.pending_request]
+                self.assertEqual(claim['state'], 'reserved')
+                self.assertEqual(claim['account'], scope['plan']['accounts']['review_google'])
+                self.assertEqual(profile, b.s.profile(reg.manifest, reg.manifest['rows'][0]))
+                with self.assertRaises(ValueError):
+                    runtime.store.claim(reg.unit, 0, claim['context'], claim['account'])
+                runtime._credential = (claim['id'], 'INERT-TEST-ONLY')
+                print('Single native-copy claim recorded; no real credential lookup.', flush=True)
+                return 'INERT-TEST-ONLY'
+            def inert_request(connection, method, path, body=None, headers=None, **kwargs):
+                self.assertEqual(body, p.encoded(b.context(scope['plan'], b.rows()[0])['payload']).encode())
+                self.assertEqual(headers['Api-Revision'], '2026-05-20')
+            with self.assertRaises(ValueError):
+                b.epoch.guard(scope['record'], before, scope['plan'], scope['record'].clock())
+            with patch.object(b.latch, 'native', b), b.latch.bind_writer(scope):
+                # Capture AFTER installing the transaction latch. Trace calls
+                # through it, never directly to the inner budget predicate.
+                latched_guard = b.epoch.guard
+                with patch.object(b.epoch, 'guard', observed_guard), \
+                     patch.object(op.Runtime, 'credential_supplier', fixture_supplier), \
+                     patch.object(op._ORIGINAL_HTTPS, 'request', inert_request), \
+                     patch.object(op._ORIGINAL_HTTPS, 'getresponse',
+                                  return_value=op.http.MockResponse(raw, 200, None)):
+                    result = op.run(entry.record.project_id, b.UID)
+            self.assertEqual((result['accepted'], result['rejected'], result['unknown']), (1, 0, 0))
+            self.assertTrue(result['closed_verified']); self.assertTrue(result['offline_native_copy'])
+            self.assertEqual(result['observations']['coverage']['valid_records'], 8)
+            self.assertEqual(result['budget']['allowance_epoch']['new_remaining_usd'], '49.820000')
+            self.assertEqual(result['budget']['combined_usd'], '81.433258')
+            self.assertEqual(result['wire_entries'], 1)
+            self.assertTrue({'admit', 'before_claim', 'reserved', 'dispatched'} <= phases)
+            after = scope['store'].snapshot()
+            for table, old in before['tables'].items():
+                self.assertEqual({key: after['tables'][table][key] for key in old}, old)
+            self.assertEqual(after['tables']['units'][b.UID]['reserve'], 180000)
+            self.assertNotIn('INERT-TEST-ONLY', (op.BASE / b.UID / 'exchange-events.jsonl').read_text())
+            with patch.object(op, 'run', side_effect=AssertionError('Replay must not run')):
+                self.assertEqual(b.report(b.UID), result)
+            with self.assertRaisesRegex(ValueError, 'Consumed'):
+                op._execute(entry, transport=op._PRODUCTION_TRANSPORTS[(entry.record.project_id, b.UID)])
+            LAST_EVIDENCE = {'offline_copy_only': True, 'real_provider_calls': 0,
+                'exact_catalogue_bytes': len(scope['record'].plans_json.encode()),
+                'reader_limit_bytes_unchanged': 64 * 1024 * 1024,
+                'observed_atomic_phases': sorted(phases), 'original_controller_used': True,
+                'original_http_attempt_used': True, 'real_supplier_used': False,
+                'full_archive_readback_equal': True, 'duplicate_claim_and_entry_refused': True,
+                'all_parent_rows_preserved': True, 'report': result}
+            print('Native-copy closeout and independent archive read agree; real calls = 0.', flush=True)
+
+
+if __name__ == '__main__':
+    unittest.main()
