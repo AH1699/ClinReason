@@ -4292,6 +4292,89 @@ successor is authorized by this closeout. A new wrapper is not a new experiment.
 和历史成绩均未改变。下一步先离线简化面向服务商的结构，完整校验仍由本地执行。
 本次请求已经消耗，不通过换名、换包装或修补响应来重跑。
 
+### Carrying the closed schema rejection without settling it
+
+The [read-only assessment](../data/audit/closed_schema_rejection_risk_assessment_v1.json)
+finds a feasible prospective control, but no implemented or adopted exception.
+The [decision packet](../data/proposals/closed_schema_rejection_carry_v1.json)
+binds the exact unit, request, payload, outcome, closure, plan and ledger hashes.
+It does not create a new cutover, grant, sender, reservation or settlement.
+
+The actual ledger and immutable archive have identical raw unit/request/operation
+rows and events: ten closed units, 26 requests, 134 acknowledged operations and
+402 events. The sole request in the current allowance is a recorded HTTP 400
+schema rejection. It is not an unknown delivery; its **charge** is unknown.
+There are no active units, pending acknowledgements or children exceeding outer
+holds. All 280 protected files retain their hashes.
+
+The saved request is 14,980 UTF-8 bytes of text-only input/instructions/schema,
+with no tools, media or prior-interaction reference. It permitted one request,
+requested 8,192 output tokens and low thinking, and used a conservative local
+32,768-input-token scenario. That input scenario is neither measured usage nor
+a provider-enforced input cap. The full original estimate remains:
+
+`(32768 × $0.75 + 8192 × $3.75) / 1000000 = $0.055296`
+
+`ceil_to_microdollar($0.055296 × 1.30 + $0.10) = $0.171885`
+
+The $0.18 outer hold covers it with $0.008115 remaining **after** the 30% and
+ten-cent fee cushions. The child is already inside the outer hold. Current
+[published standard prices](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)
+agree with these frozen rates through December 31, 2026. No discount or free
+account credit is assumed.
+
+New public evidence strengthens the assessment: Google's
+[billing FAQ](https://aistudio.google.com/docs/billing#am-i-charged-for-failed-requests)
+states that HTTP 400/500 failures are not charged for tokens, though they use
+quota. Its [schema documentation](https://aistudio.google.com/docs/structured-output#simplifying-complex-schemas)
+explains the observed HTTP 400 constraint-state failure. These facts support a
+narrow retained-risk classification. They do **not** establish this account's
+actual charge, settle fees, release the hold or change the stored uncertainty.
+No hard invoice maximum is proved, and no billing export is made a prerequisite.
+
+**Why this still needs a policy decision:** the current
+`allowance_20261113.check` deliberately rejects any `new_financial_uncertainty`.
+The earlier named-unknown policy also explicitly kept unattributable usage/fees
+blocking and excluded further uncertainties. Eric's standing authority removes
+routine per-call consent and permits practical conservative accounting; CC's
+present request asks whether a prospective exception is appropriate, not to
+adopt it regardless of findings. Reclassifying this named item is a substantive
+prospective admission-policy choice. It must not be hidden as a bug fix, old-guard
+edit or automatic consequence of unused headroom. An explicit authorized-CC
+adoption can resolve the choice; this is not a renewed routine API-call question.
+
+The concrete recommended decision is:
+
+> Carry only the exact closed `action-observation-eight-records-v1` request named
+> in the packet as retained financial uncertainty for genuinely distinct work.
+> Preserve its $0.18 outer hold, contained $0.171885 child, unknown actual charge,
+> unresolved flags, original history and unconditional no-resend exclusions.
+> Count it in the same $50 allowance. Permit a separately versioned, source-bound
+> future policy to distinguish this item from blocking uncertainty. Every new or
+> changed uncertainty, explicit fee anomaly, pending acknowledgement, uncovered
+> liability, evidence mismatch or cap risk still stops. No settlement, release,
+> reset, zero-cost claim, retry, repair, replacement or old-grant reuse.
+
+If adopted, verify the finite positive/negative cases listed in the packet with
+unchanged old-source replay, then bind the genuinely distinct four-answer design
+to current provider/model/route/prices/time and the existing native atomic
+admission, claim, dispatch, send-consumption and closure checks. Neither this
+assessment nor adoption alone establishes installation, readiness or a send.
+No new runtime implementation was started while that policy choice is pending.
+This increment made no model/account API calls and reserved/spent $0. The fresh
+allowance retains $0.18 with $49.82 uncommitted; prior $81.253258 remains separate.
+
+中文：核查后确认，当前停住不是余额不足。那次400响应的完整保留款为0.18美元，
+原来把token上限、30%余量和0.10美元费用余量都算进去的估计为0.171885美元。
+Google公开说明400失败不收token费，这让“继续保留这笔风险、开展不同任务”更有
+依据，但并不等于我们已经核实实际账单。原始未知费用、标记和保留款都不改。
+
+需要明确的是一项很窄的规则选择：是否只将这一个已关闭、完整保留费用的请求
+作为可带入后续任务的已知风险；新出现的费用异常或未知请求仍停。它不是再次
+询问日常调用，也不是把当前规则偷偷绕过去。建议由已获授权的CC或用户明确采用
+这项规则后，再完成有限的离线验证和真实入场核查。现在仅完成核查与具体方案，
+没有安装例外、发出新请求或增加预留。
+
 ### Corrected-report discrimination example
 
 The next finite development artifact is a [four-answer example](../reports/corrected_report_discrimination_v1/EXAMPLE.md),

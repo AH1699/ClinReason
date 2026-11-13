@@ -38,6 +38,20 @@ a new atomic admission attempt. No guard, hold or history was changed; offline
 scoring/category/missing-score work remains independent of the partner API.
 [Design, protocol and exact boundary](docs/BETA_WORKFLOW.md#corrected-report-discrimination-example).
 
+**Retained-charge assessment completed:** the exact closed ledger and archive
+agree, all 280 protected paths are unchanged, and the full $0.18 hold exceeds the
+original padded $0.171885 scenario. Google's public billing FAQ also says HTTP
+400 failures do not incur token charges; this is policy evidence, not a statement
+of this request's actual charge. Its charge stays unknown and every flag/hold
+remains. A prospective policy can technically distinguish this exact held item
+from new blocking uncertainty. **It has not been adopted or implemented:** the
+current unattributable-usage/fees stop and earlier exception's narrower scope
+make this a policy decision, not a routine-call consent or mechanical fix.
+The [narrow decision packet](data/proposals/closed_schema_rejection_carry_v1.json)
+keeps the same $50 epoch, $49.82 headroom, $81.253258 older liabilities and all
+atomic/no-resend checks. No new admission, request or reservation occurred.
+[Evidence and rationale](docs/BETA_WORKFLOW.md#carrying-the-closed-schema-rejection-without-settling-it).
+
 **Finite offline schema simplification completed:** a separate pure projection
 removes 14 provider-side array/numeric bounds, reducing the schema from 2,719 to
 2,545 bytes. Fields, types, enums and required structure are unchanged. The full
