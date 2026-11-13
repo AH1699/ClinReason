@@ -43,6 +43,7 @@ PORTABLE_TEST_MODULES = (
     'tests.test_model_report',
     'tests.test_submission_comparison',
     'tests.test_interpretation_calibration',
+    'tests.test_offline_scoring_examples',
 )
 
 
@@ -353,7 +354,7 @@ def main(argv=None):
     parser.add_argument('--criterion',help='finer-packet only: exact existing criterion ID')
     parser.add_argument('--reviewer',help='finer-packet only: explicit, unverified reviewer ID')
     parser.add_argument('--reviewer-settings',help='finer-packet only: JSON object of declared settings; default unspecified')
-    parser.add_argument('--contrast',help='example only: source_fidelity or authored finer contrast (complete, concise_equivalent, faintness_omitted, ambiguous_faintness, premature_reassurance)')
+    parser.add_argument('--contrast',help='example only: action_components, coverage, source_fidelity or authored finer contrast (complete, concise_equivalent, faintness_omitted, ambiguous_faintness, premature_reassurance)')
     args=parser.parse_args(argv)
     if args.model and args.command!='report':parser.error('--model is only supported by report')
     if args.output_dir and args.command not in ('report','submission-report','bundle'):parser.error('--output-dir is only supported by report, submission-report or bundle')
@@ -378,7 +379,17 @@ def main(argv=None):
     elif args.command=='scores':
         value=scores.build();text=scores.render(value,args.language)
     elif args.command=='example':
-        if args.contrast=='source_fidelity':
+        if args.contrast in ('action_components','coverage'):
+            from benchmark.partner_beta import offline_scoring_examples
+            try:
+                if args.contrast=='action_components':
+                    value=offline_scoring_examples.actions()
+                    text=offline_scoring_examples.render_actions(value,args.language)
+                else:
+                    value=offline_scoring_examples.category_coverage()
+                    text=offline_scoring_examples.render_coverage(value,args.language)
+            except (OSError,ValueError) as exc:parser.error(str(exc))
+        elif args.contrast=='source_fidelity':
             value=checked(FIDELITY_EXAMPLE,FIDELITY_EXAMPLE_SHA)
             text=fidelity_details(value,args.language)
         elif args.contrast:

@@ -58,9 +58,18 @@ def from_preview(value):
                       'reasons': deepcopy(cell['reasons'])})
     config = policy.config_for(planned)
     result = policy.aggregate(units, config)
+    gaps = [{'category': cat, 'language': lang,
+             'complete': group['complete'], 'planned': group['planned'],
+             'minimum': group['minimum'],
+             'below_floor_by': group['minimum'] - group['complete'],
+             'missing_reasons': deepcopy(group['missing_reasons'])}
+            for cat in p.CATEGORIES for lang in p.LANGUAGES
+            for group in (result['categories'][cat]['languages'][lang],)
+            if not group['eligible']]
     result.update(mode='unverified_local_agreed_coverage_calculation',
         policy_version=policy.VERSION, policy_sha256=policy.POLICY_SHA256,
         floors=deepcopy(config['minimum_each_language']), source_sha256=pins,
+        eligibility_gaps=gaps,
         original_plan_sha256=policy.m.policy_hash(planned), scope_sha256=p.SCOPE_SHA,
         declared_unverified=deepcopy(value['declared_unverified']),
         completion_basis='both_local_stages_contract_valid_not_authenticated',
@@ -127,6 +136,16 @@ def render(value, language='en'):
             item = row['languages'][lang]
             lines.append(f"| {category}/{lang} | {display(item['value'],zh)} | {item['complete']}/{item['planned']} | "
                          f"{item['missing']} | {item['minimum']}/{item['planned']} |")
+    if value['eligibility_gaps']:
+        lines += ['', '总体分暂不显示的具体原因：' if zh else 'Groups preventing an overall score:', '']
+        for gap in value['eligibility_gaps']:
+            lines.append((f"- {gap['category']}/{gap['language']}：完整 {gap['complete']}/{gap['planned']}，"
+                          f"要求 {gap['minimum']}/{gap['planned']}，距门槛差 {gap['below_floor_by']} 项。" if zh else
+                          f"- {gap['category']}/{gap['language']}: {gap['complete']}/{gap['planned']} complete; "
+                          f"requires {gap['minimum']}/{gap['planned']}; {gap['below_floor_by']} below the floor."))
+        lines += ['', ('这些数量只解释当前证据为什么不足，不是补发或重试清单；未知及已消费请求仍受原规则保护。' if zh else
+                       'These counts explain the evidence gap; they are not a retry or replacement queue. '
+                       'Uncertain and consumed requests remain protected.')]
     lines += ['', ('门槛固定为每种语言：分诊7/7、用药安全12/13、临床推理13/14；不是把两种语言凑在一起，'
         '也不是只看总体完成率。类别内两种语言各占1/2，三个类别各占1/3；组内均分的分母是该组的完整观察数。'
         '缺失值仍为空，真零计入观察数；区间不取中点，也不是置信区间。' if zh else

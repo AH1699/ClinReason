@@ -101,6 +101,23 @@ class SubmissionCoverageTests(unittest.TestCase):
         self.assertEqual(row['languages']['en']['minimum'],12)
         self.assertEqual(c.display(row['languages']['zh-Hans']['value']),'50.00')
 
+    def test_report_explains_exact_blocking_groups_without_resend_or_new_scores(self):
+        value=deepcopy(self.complete)
+        self.exclude(value,'triage','en',state='unknown')
+        self.exclude(value,'medication_safety','zh-Hans',2,state='rejected')
+        view=self.evaluate(value)
+        gaps=view['eligibility_gaps']
+        self.assertEqual([(g['category'],g['language'],g['complete'],g['planned'],g['minimum'],g['below_floor_by'])
+                          for g in gaps], [('triage','en',6,7,7,1),('medication_safety','zh-Hans',11,13,12,1)])
+        self.assertEqual(gaps[0]['missing_reasons'],{'update:judgment:unknown':1})
+        self.assertEqual(gaps[1]['missing_reasons'],{'update:judgment:rejected':2})
+        self.assertIsNone(view['overall']); self.assertFalse(view['retry_authorized'])
+        for language in ('en','zh-Hans'):
+            text=c.render(view,language)
+            self.assertIn('triage/en',text);self.assertIn('6/7',text);self.assertIn('11/13',text)
+            self.assertIn('不是补发或重试清单' if language=='zh-Hans' else 'not a retry or replacement queue',text)
+        self.assertEqual(self.evaluate(self.complete)['eligibility_gaps'],[])
+
     def test_unequal_observed_counts_keep_equal_language_and_category_weights(self):
         value=deepcopy(self.complete)
         for row in value['records']:

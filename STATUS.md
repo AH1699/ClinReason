@@ -4,20 +4,29 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 12, 2026 (Hawaiʻi time).
 
-**Current state:** the fixed eight-record action-observation adapter is complete
-offline: **8 focused tests and 155 portable beta checks pass**. It separates
-context, monitoring, verification and intent, retains valid disagreement, and
-leaves all eight positions unavailable if a response is malformed. These are
+**Current state:** two readable offline examples now run through the beta entry:
+`example --contrast action_components` separates context, monitoring, verification
+and intent; `example --contrast coverage` explains category/overall eligibility,
+true zeroes, intervals and missing scores. English/Chinese displays preserve the
+same underlying data. Local submission reports now name every blocking
+category/language group and its exact coverage shortfall. **162 portable checks
+pass**, including both examples in an extracted temporary package. These are
 authored software fixtures, not new model evidence or adopted scoring changes.
+The existing eight-record adapter retains valid disagreement and leaves all
+eight positions unavailable if a response is malformed.
 [Evidence](data/audit/action_observation_batch_offline_v1.json) ·
 [Commands and limits](docs/BETA_WORKFLOW.md#offline-eight-record-action-adapter).
-No paid calls, historical score changes or ledger mutations occurred.
+No paid calls, historical score changes or ledger mutations occurred. All 243
+protected historical/source paths checked before and after this increment match.
+Current work follows the user's offline-only instruction; partner API access is
+not a dependency. New estimated spending/reservations: **$0**. No actual blocker
+for the offline beta work.
 
 **Native integration:** the first attempt exceeded the frozen 64 MiB catalogue
 reader because the new plan embedded the complete prior plan history again.
 The new plan now references the exact immutable closed parent; the full history
 is still checked by the original guards. Its 61,859,337-byte catalogue fits the
-unchanged limit. Native lifecycle acceptance is **not established**: two temporary
+unchanged limit. Initial lifecycle attempts failed: two temporary
 tests failed on strict journal JSON reads; a third reached closure but was rejected
 by the original archive reader's real-installation identity check. The finite
 correction adds exact inherited-event checks and a test-only producer adapter.
@@ -90,6 +99,8 @@ python3.11 -m scripts.beta check
 python3.11 -m scripts.beta example
 python3.11 -m scripts.beta example --contrast ambiguous_faintness --language zh-Hans
 python3.11 -m scripts.beta example --contrast source_fidelity
+python3.11 -m scripts.beta example --contrast action_components
+python3.11 -m scripts.beta example --contrast coverage --language zh-Hans
 python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020
 python3.11 -m scripts.beta comparisons
 python3.11 -m scripts.beta observations
@@ -122,7 +133,7 @@ the current checkout only, with no old report or ZIP rewritten.
 |---|---|
 | 1. Keep scoring moving | Submission/report views now reuse the agreed per-language/category 90% policy: floors 7/7, 12/13, 13/14. Missing cells stay null; provisional observed-subset means are separate from S99 references and finer grades. Authored contrasts remain design evidence only. |
 | 2. Safe checkpoint | Allowlisted commits plus a verified 1,786-file local source archive. Raw run/audit data stays in place; no claim of a full or off-machine backup. |
-| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **155 portable tests**; earlier milestones stay preserved. Signed comparison rendering now has bilingual CLI regressions, alongside status/audit, scoring and missingness checks. |
+| 3. Development workflow | Python 3.11.13 pinned; `check` now passes **162 portable tests**; earlier milestones stay preserved. Bilingual action/coverage examples and explicit blocking-group explanations join the existing scoring, comparison and missingness checks. |
 | 4. Front door and tests | This page is current; AGENTS stays short; workflow carries rationale. Portable checks fail on errors/skips and do not masquerade as historical/native certification. Pinned guides remain untouched. |
 | 5. Evidence-led scoring | Five model profiles now connect all 60 saved category means, overall eligibility, criterion evidence, missingness and matched-case comparisons; no target mean/spread, regrading or exposed-holdout reuse. Future grading changes remain prospective decisions. |
 | 6. Safe Git/handoff | Completed four-review checkpoint `0849926` remains preserved. New model-report delivery keeps both earlier ZIPs unchanged. No pruning, deletion, bulk staging or publication. |
@@ -213,11 +224,18 @@ missing review. A separate valid-disagreement fixture remains accepted. A broken
 batch keeps 8/8 planned positions unavailable, never zero-filled. No clinical,
 category or overall score is derived from these codes.
 
-**Next boundary:** bind the verified one-request, eight-record design to the
-existing guarded supplier under the current standing authority and fresh allowance.
-The offline lifecycle and actual read-only preflight passed; no real supplier or
-paid unit has been installed yet. Preserve the captured mismatch and failed
-records; do not normalize journal bytes, waive identity checks or repair history.
+**Current offline follow-up:** the small component example and coverage walkthrough
+are implemented and tested. `submission` and `submission-report` now explain the
+specific groups withholding an overall score, preserving unaffected category
+values and all missing reasons. The frozen scoring arithmetic is unchanged.
+These additions are in the checkout and future bundle builder; all three existing
+delivery ZIPs remain unchanged. [Walkthrough](docs/BETA_WORKFLOW.md#action-components-and-coverage-walkthrough).
+
+**Next:** continue saved-data beta usability and local report comparisons. Keep
+authored observations separate from canonical scores; calibration remains
+provisional. Paid binding preparation remains inactive during this offline task.
+Preserve the captured mismatch, failed records and all holds; no old unit may be
+resumed or reinterpreted as new evidence.
 The new allowance definition passed
 a native read-only assessment, but the new paid integration remains unaccepted.
 No partner API is needed for offline work. MiniMax's sufficient-output-cap question remains unsupported and

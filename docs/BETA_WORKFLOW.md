@@ -12,6 +12,7 @@ Read only the route needed:
   [commands](#current-native-checkout-commands),
   [local submissions](#check-a-new-local-submission-without-a-partner-api).
 - Understanding scores: [component example](#readable-offline-component-example),
+  [action and coverage walkthrough](#action-components-and-coverage-walkthrough),
   [eight-record action adapter](#offline-eight-record-action-adapter),
   [model evidence report](#consolidated-partner-handoff),
   [missingness](#what-missing-scores-do-to-category-comparisons),
@@ -162,6 +163,8 @@ python3.11 -m scripts.beta scores
 python3.11 -m scripts.beta example
 python3.11 -m scripts.beta example --language zh-Hans
 python3.11 -m scripts.beta example --json
+python3.11 -m scripts.beta example --contrast action_components
+python3.11 -m scripts.beta example --contrast coverage --language zh-Hans
 python3.11 -m scripts.beta diagnostics
 python3.11 -m scripts.beta diagnostics --json
 python3.11 -m scripts.beta diagnostics --language zh-Hans
@@ -216,6 +219,59 @@ unchanged; the separate CC report worker owns the comprehensive run analysis.
 标出标签不同。缺一位评审时显示无法比较，不填零。要求计数只包含完整对话，
 另行提示已接受但尚无完整对话分数的阶段。JSON 仍包含全部 320 个评分位置，
 没有借显示筛选去缩小总体，也不因此自动修改标签或设计。
+
+## Action components and coverage walkthrough
+
+```sh
+python3.11 -m scripts.beta example --contrast action_components
+python3.11 -m scripts.beta example --contrast coverage
+```
+
+Add `--language zh-Hans` for Chinese explanations or `--json` for the full data.
+The action example displays the eight fixed English statements and their
+**predeclared author annotations**, with known context, future monitoring,
+verification and intent in separate columns. It makes no new semantic judgment.
+Functional equivalents remain equivalent; ambiguous wording keeps a null code;
+unsupported intent is independent of a verification request. The 0/1 codes are
+descriptive labels, not clinical credit or inputs to category/overall scores.
+The Chinese interface keeps the original English evidence unchanged.
+
+The coverage example uses invented 100/50/0 inputs and the existing pure coverage
+arithmetic. These are calculation fixtures, not results from any candidate or
+judge, nor a target average. It preserves all 68 illustrative positions and
+the original scope's per-language category counts. Six scenarios demonstrate:
+complete coverage; every group just meeting its floor; one triage gap; misleading
+pooled-language coverage; an observed zero; and an interval without a midpoint.
+With floors 7/7, 12/13 and 13/14, 64/68 can be eligible while 67/68 with a triage
+gap is not. Other category values remain visible when one category is withheld.
+
+Actual local `submission` / `submission-report` previews now include
+`coverage_preview.eligibility_gaps`: category, language, complete/planned count,
+required minimum, shortfall and original missing reasons. Text explains each
+blocking group. This is an explanation of missing evidence, not a recovery queue
+or permission to resend an uncertain/consumed request. The original S99 view,
+adopted coverage arithmetic and historical scores remain unchanged.
+
+The maintained portable suite passes **162 tests** with network, credential and
+SQLite entry points denied. It includes six new example tests, a blocking-group
+regression and successful example execution in an extracted temporary package.
+All 243 protected paths match the pre-change snapshot, including the actual
+ledger, frozen scientific packet, native correction sources and three existing
+delivery ZIPs. No paid call, reservation, historical regrade or partner API is
+involved. These additions are available in the checkout/future builder; no new
+delivery ZIP was issued and no old ZIP was replaced.
+
+中文：现在可以直接运行两个小例子。`action_components`把“复述已有信息”、
+“继续监测”和“核对现有记录”拆开看，动机判断另列。展示的是预先写好的作者
+标注，不是假装模型已经评审过；中文说明不改英文证据，也不把0/1代码当成临床
+分数。`coverage`则用虚构分数演示缺分怎样影响显示资格：总完成率较高，仍可能
+因为某个类别、某种语言不达标而不能出总体分。真实零分、区间、缺失各自保留。
+
+本地提交报告也会明确指出哪一组阻止了总体分显示、该组还差多少完整观察。
+这只是解释当前材料的缺口，不能拿来重发旧请求。162项便携测试通过，实际解压
+副本也能运行新示例；243个受保护路径前后完全一致。历史评分、账本及旧ZIP
+未改，没有调用服务商或新增预留。离线beta工作目前没有外部阻塞，临床与语义
+校准仍不能因此宣称完成。
 
 ## Readable offline component example
 

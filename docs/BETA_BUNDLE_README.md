@@ -1,7 +1,7 @@
 # ClinReason offline beta — local evaluation copy
 
-Model-evidence, coverage/report and text-observation edition, November 11, 2026
-(Hawaii; November 12 UTC). Earlier delivered ZIPs remain unchanged; the member
+Model-evidence, coverage/report and authored-example build template, updated
+November 12, 2026 (Hawaii). Earlier delivered ZIPs remain unchanged; the member
 manifest identifies the contents of each separately built package.
 
 This package runs without a partner API, API keys, package installation or native
@@ -19,6 +19,8 @@ python3.11 -m scripts.beta report --language zh-Hans
 python3.11 -m scripts.beta report --model MiniMax-M3 --language zh-Hans
 python3.11 -m scripts.beta example --json
 python3.11 -m scripts.beta example --language zh-Hans
+python3.11 -m scripts.beta example --contrast action_components
+python3.11 -m scripts.beta example --contrast coverage --language zh-Hans
 python3.11 -m scripts.beta diagnostics --json
 python3.11 -m scripts.beta diagnostics --family HC-MT-TRIAGE-020 --language zh-Hans
 python3.11 -m scripts.beta comparisons
@@ -38,6 +40,15 @@ The blank demonstration deliberately has **0/68 scored conversations**. Its
 category/overall scores stay withheld; the export explains the missing inputs.
 Add your saved answers and contract-valid judge records using the workflow below
 to inspect eligible observed-subset means. Nothing is sent to a provider.
+
+`example --contrast action_components` displays eight fixed author annotations:
+known context, future monitoring, verification and intent remain separate.
+`example --contrast coverage` illustrates category/overall eligibility with
+invented scores, including missing, zero and interval cases. Neither is measured
+model performance. Add `--language zh-Hans` for Chinese explanations; English
+source statements stay unchanged. Submission reports also list the exact
+category/language groups blocking an overall score, with required counts and
+missing reasons. These are evidence gaps, not instructions to resend requests.
 
 The current ready-to-read reports are in `reports/model_comparison_beta_v1/`;
 the earlier `reports/beta_handoff/` remains preserved. Exact category scores,
