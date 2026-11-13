@@ -9,7 +9,14 @@ beta work within the fresh $50 allowance without routine per-call consent. The
 previous blanket attribution of an offline-only restriction is corrected; dated
 messages and narrower safeguards remain preserved. The exact one-request,
 eight-statement Gemini test has explicit approval for a $0.18 reservation and
-one hour. **The corrected read-only preflight passed at 07:38 HST November 13**;
+one hour. **The test is closed and independently replayed: one request sent,
+one HTTP 400 rejection, zero usable records out of eight.** Google rejected the
+response schema because it produced too many constraint states. No model answer
+or token-usage data was returned. The $0.18 hold remains; $49.82 of the fresh
+allowance is uncommitted. No zero-charge assumption, retry, repair or successor.
+This is a provider-schema failure, not evidence about clinical reasoning or
+finer-grading quality. [Verified closeout](data/audit/action_live_closeout_v1.json).
+**The corrected read-only preflight passed at 07:38 HST November 13**;
 36 focused checks passed. The earlier preflight failure remains recorded. Its
 four historical CLI/bundle/test artifacts now have exact preserved byte copies;
 all other proof entries still use their original paths. The imported current CLI
@@ -18,8 +25,10 @@ No global digest override, old-proof edit or runtime-source substitution occurs.
 The new binding reconstructs the exact original runtime source map and retains
 the existing native lifecycle. At readiness, no unit, request or reservation
 exists; the unchanged ledger has nine closed units, 25 requests and 381 events.
-The $0.171885 quote fits the approved $0.18 outer reservation. The next action is
-the single approved activation, with its original one-hour limit and no retry.
+The $0.171885 child quote remains inside the $0.18 outer hold, not added twice.
+All nine prior units, 25 requests, 127 operations and 381 journal events remain
+byte-identical; all 257 source pins and three delivery ZIPs passed preservation
+checks. The run is consumed and must not be reactivated.
 [Exact approval](data/proposals/action_observation_owner_approval_v1.json) ·
 [Preflight blocker](data/audit/action_live_readiness_stop_v1.json).
 [Corrected readiness](data/audit/action_live_readiness_v2.json).
@@ -59,8 +68,10 @@ was documentation and saved-data analysis only; no new test run or model evidenc
 No paid calls, historical score changes or ledger mutations occurred. All 243
 protected historical/source paths checked before and after this increment match.
 Partner API access is not a dependency. New estimated spending/reservations:
-**$0 at readiness**. The historical-artifact compatibility correction is verified;
-the offline reports and owner's standing authority remain unchanged.
+**$0 at readiness; $0.18 retained after the later closed test**. The historical-
+artifact correction is verified; the offline reports and standing authority are
+unchanged. The actual provider schema-capacity rejection is the remaining blocker
+to obtaining new component observations from this format.
 
 **Native integration:** the first attempt exceeded the frozen 64 MiB catalogue
 reader because the new plan embedded the complete prior plan history again.
@@ -91,7 +102,10 @@ produce category or overall scores or rewrite saved values.
 
 **Budget:** Eric's fresh **$50** epoch definition is now explicitly source-bound
 and [verified against the native closed ledger](data/audit/allowance_20261113_native_verified.json).
-**$0 is reserved or spent; $50 remains uncommitted.** This does not admit a run.
+**$0.18 is retained; $49.82 remains uncommitted.** The HTTP 400 response contains
+no token-usage data, so its token cost cannot be estimated and no zero charge is
+claimed. The native accounting uncertainty flag remains recorded; the full hold
+is retained without requiring a billing export or releasing earlier liabilities.
 The previous epoch's **$39.33** exposure and older
 **$41.923258** liabilities remain separately retained (**$81.253258** combined old
 monitoring). Old unused $10.67 is not added to the new allowance; no hold is released.
@@ -200,8 +214,8 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
   **$5.18 inherited estimated/reserved**. The closed calibration retains a $30.87
   outer hold. Source-fidelity retains $2.56 and the latest saved-answer finer test
   retains another $0.72: **$39.33 prior-epoch exposure; $10.67 unused**. The newly
-  authorized $50 has a verified separate epoch definition and remains wholly
-  uncommitted; no new unit has been admitted. The $0.229119 child
+  authorized $50 has a separate epoch definition. The later closed action test
+  retains $0.18, leaving $49.82 uncommitted. The $0.229119 child
   stays inside its $0.23 outer hold. Prior $41.923258 liabilities, original $5
   and UNKNOWN A1 remain protected. This is not an invoice or fresh admission;
   use the status command to check the saved snapshot/local-ledger match.
@@ -283,8 +297,12 @@ substantive calibration gap is semantically reviewed, completed evidence of fine
 distinctions and stability. More summaries of the same saved scores cannot close
 that gap. Keep
 authored observations separate from canonical scores; calibration remains
-provisional. The exact approved paid binding passed its corrected preflight and
-is ready for the one authorized activation.
+provisional. The exact approved activation is closed after Google's schema
+rejection; it supplied no observations and cannot be resent. Next, prepare a
+smaller provider-schema projection offline, keeping the full local validation
+contract and missing-score rules. A changed wrapper does not make this consumed
+batch eligible again. Any later distinct bounded test must preserve this hold and
+pass fresh source/no-resend/budget checks; no successor was launched here.
 Preserve the captured mismatch, failed records and all holds; no old unit may be
 resumed or reinterpreted as new evidence.
 The allowance and live binding passed the corrected read-only preflight. The

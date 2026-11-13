@@ -1,0 +1,70 @@
+{
+  "version": "action-live-closeout-1",
+  "checked_at": "2026-11-13T18:07:29.386221+00:00",
+  "run_id": "action-observation-eight-records-v1",
+  "state": "closed_independently_verified_provider_schema_rejection",
+  "terminal_reason": "halted_uncertainty_or_rejection",
+  "planned_requests": 1,
+  "physical_http_entries": 1,
+  "accepted_requests": 0,
+  "rejected_requests": 1,
+  "unknown_delivery_requests": 0,
+  "not_dispatched_requests": 0,
+  "planned_records": 8,
+  "valid_records": 0,
+  "unavailable_records": 8,
+  "planned_observations": 24,
+  "usable_observations": 0,
+  "planned_intents": 8,
+  "usable_intents": 0,
+  "http_status": 400,
+  "provider_error_code": "invalid_request",
+  "provider_error_message": "The specified schema produces a constraint that has too many states for serving. Typical causes of this error are schemas with lots of text (for example, very long property or enum names), schemas with long array length limits (especially when nested), or schemas using complex value matchers (for example, integers or numbers with minimum/maximum bounds or strings with complex formats like date-time)",
+  "usage_reported": false,
+  "token_cost_estimate_usd": null,
+  "known_charge_usd": null,
+  "zero_charge_asserted": false,
+  "outer_hold_usd": "0.180000",
+  "child_quote_usd": "0.171885",
+  "child_is_inside_outer": true,
+  "new_estimated_reserved_exposure_usd": "0.180000",
+  "fresh_allowance_remaining_usd": "49.820000",
+  "prior_epoch_retained_usd": "39.330000",
+  "older_liabilities_retained_usd": "41.923258",
+  "combined_monitoring_usd": "81.433258",
+  "native_new_financial_uncertainty_flag": true,
+  "holds_released": false,
+  "invoice_verified": false,
+  "current_source_pins_verified": 257,
+  "delivery_zip_sha256": {
+    "work/offline-beta-deliveries/2026-11-11/clinreason-offline-beta.zip": "2eb934181e9ab5c4e9ed92a622ffb793f960184807ace472b79b8c869287e2e5",
+    "work/offline-beta-deliveries/2026-11-11-coverage/clinreason-offline-beta.zip": "a9aec0cac2ed63d163cddc1755994d4edf4e1fa0d03d0be829244e3c1331efcd",
+    "work/offline-beta-deliveries/2026-11-12-model-report/clinreason-offline-beta.zip": "ef4c1dc7d9201c53edf3f7009a8395dc676c618d56d902c200d0449ba82c5718"
+  },
+  "independent_replay": {
+    "path": "data/audit/action_live_replay_v1.json",
+    "sha256": "6b979283ee1c5891c2638bcd3af91defc35b22bc1b425529a3e568337ddd0c35"
+  },
+  "parent_preservation": {
+    "path": "data/audit/action_live_preservation_v1.json",
+    "sha256": "02d4e67e8d01fc2757fed746ca82c2d67938a4882e57eaf10da4eb9eff3c7be7"
+  },
+  "closed_origin": {
+    "path": "data/provenance/shared_operator_v1/action-observation-eight-records-v1/closed.json",
+    "sha256": "151382f7a416c92fac162e9767d1de47457cb52866ba86b9b93b10998b1fd9ec"
+  },
+  "archive_artifact_sha256": {
+    "data/fixtures/shared_operator_v1/action-observation-eight-records-v1/analysis.json": "b6992fb5a82e7a46cadc0c67d454c434457e12a4811b73f21bfe4cfa0ff28343",
+    "data/fixtures/shared_operator_v1/action-observation-eight-records-v1/closure.json": "a4c5cf6c7a00f2638109a0eccd8ccbd5327a73355821ab7f8abbb8036d500bd4",
+    "data/fixtures/shared_operator_v1/action-observation-eight-records-v1/exchange-events.jsonl": "4667747e76788b5b8d38b4d2a35626f744e40743d9605ab1861956f74e00ff2d",
+    "data/fixtures/shared_operator_v1/action-observation-eight-records-v1/execution.sqlite": "ceb51ab4f3bc9255c32e2284b04edac5b701febbb4c9454d0b7b52608fcec627",
+    "data/fixtures/shared_operator_v1/action-observation-eight-records-v1/manifest.json": "f02002b4c320b9cd280215c4e286184d2125fb1c72747913bcdf8d7571abf133",
+    "data/fixtures/shared_operator_v1/action-observation-eight-records-v1/registration.json": "4b6273859b65c1d836e3b8b79700b44a1280bb7046ced72c09d3add91b1cf70e"
+  },
+  "no_resend_repair_retry_fallback_replacement_successor": true,
+  "historical_scores_changed": false,
+  "category_or_overall_score_adopted": false,
+  "clinical_or_finer_grading_evidence_added": false,
+  "public_documentation": "https://aistudio.google.com/docs/structured-output#simplifying-complex-schemas",
+  "next_step": "Offline only: design a smaller provider schema for future protocols while retaining complete strict local validation and observation semantics. This rejected consumed batch is not repaired, rerun or relabelled as new work. Any later distinct bounded paid design must pass source/no-resend and budget checks with this hold retained."
+}

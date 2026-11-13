@@ -4254,6 +4254,44 @@ ritual follows from these implementation steps; no old grant can be reused.
 
 ## Native action integration and the second fresh allowance
 
+**Closed outcome, November 13:** the authorized one-request test is closed and
+independently replayed. One HTTP entry received HTTP 400 `invalid_request`:
+Google reported that the schema generates too many constraint states. There is
+no model answer or token-usage data. The strict result is **0/8 usable records,
+0/24 observations and 0/8 intents**; these are unavailable, not zero-valued
+observations. No historical grade, category mean or overall score changed.
+[Verified closeout](../data/audit/action_live_closeout_v1.json).
+
+The full **$0.18** outer hold remains, including its $0.171885 child quote;
+they are not counted twice. The fresh allowance has **$49.82** remaining. Prior
+$39.33 and older $41.923258 liabilities remain separate; combined monitoring is
+$81.433258. Actual token cost is unknown, not zero, and the native financial-
+uncertainty flag remains recorded. Billing exports are not a prerequisite for
+offline progress. No hold is released or uncertainty silently cleared.
+
+All nine inherited units, 25 requests, 127 operations and the 381-event prefix
+are byte-identical. All 257 source pins and three delivery ZIPs match. The
+closed unit has one rejected request, no unknown delivery and no unsent request;
+unresolved billing is distinct from an unknown delivery. The nested pure decoder's
+zero-call/non-authentication flags describe that calculation helper, not the live
+run: authenticated request counts come from the closed runtime and its replay.
+
+The practical next step is offline provider-schema simplification for future
+protocols, retaining strict local cardinality, IDs, quotes, bounds and state
+validation. Google's [schema-complexity guidance](https://aistudio.google.com/docs/structured-output#simplifying-complex-schemas)
+explains why supported individual keywords can still exceed total serving
+complexity. Local schema validity did not establish provider acceptance. No
+server-side numeric complexity threshold is claimed. The current frozen payload,
+response and rejection remain intact; no retry, replacement, regrading or
+successor is authorized by this closeout. A new wrapper is not a new experiment.
+
+中文：本次已经结项并由独立只读流程复核。唯一一次请求收到Google的400错误：
+输出格式对应的约束状态过多，服务端拒绝接收。没有模型答案，也没有token用量。
+因此八条记录全部缺失，不能算作八个零分，更不能据此评价临床推理或细粒度评分。
+0.18美元继续保留，其中已包含子请求预留额；新预算还剩49.82美元。旧账、旧保留款
+和历史成绩均未改变。下一步先离线简化面向服务商的结构，完整校验仍由本地执行。
+本次请求已经消耗，不通过换名、换包装或修补响应来重跑。
+
 **November 13 current boundary:** CC relayed Eric's explicit approval for the
 fixed one-request/eight-statement Gemini test ($0.18 outer reservation, one hour)
 and his correction that routine work within budget need not seek per-call
