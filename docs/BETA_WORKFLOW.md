@@ -3738,11 +3738,29 @@ allowlisted bundle contents only. No push/publication occurred.
 ## Small saved-answer finer test
 
 Prepared November 13 UTC / November 12 HST, following Eric's request relayed by
-CC to move quickly to one small practical finer-grading test. This is a fixed
-offline proposal, not a new study framework, installed runner or paid admission.
+CC to move quickly to one small practical finer-grading test. The fixed proposal
+now has a verified installation through the existing coordinator and sender;
+the installation tests themselves make no paid admission or provider calls.
 [Exact packet](../data/proposals/saved_finer_pair_v1.json) ·
 [Preparation](../scripts/prepare_saved_finer_pair.py) ·
 [Six repeatable behavior tests](../tests/test_saved_finer_pair_proposal.py).
+
+The [installation readiness record](../data/audit/saved_finer_pair_readiness_v1.json)
+records four passing native-copy/sender tests, one separately passing partial-
+closeout projection test, ten packet/retained-reader checks and 155 portable
+behavior checks. All four original fixture slots traversed actual admission,
+claim, dispatch and consume-send guards with network and real keys denied.
+Old rows/holds, duplicate refusals and new-unknown stops remain intact. A fresh
+01:31:30 UTC check verified 227 source pins, the unchanged eight-unit/22-request
+parent and $38.61 retained exposure/$11.39 headroom. This is readiness evidence,
+not a provider result. The exact authorized activation may reserve $0.72; no
+retry, refill, resume, replacement or successor is permitted.
+
+本次安装验证已经通过：四个固定位置都在临时账本中走完准入、占位及两道发送
+检查，真实网络和密钥读取全程禁用。重复任务、预算或历史不符，以及新增不确定
+请求都能阻止继续。真实账本尚未变化，仍保留 38.61 美元、剩余 11.39 美元。
+这些结果证明软件约束可执行，不是模型评分证据；只有后续正式准入才会占用
+本次 0.72 美元额度，旧评分、旧保留款和已消费任务都不会重写或重发。
 
 The question is narrow: **can the existing proposed five-level exposure-history
 rubric distinguish two saved answers that both original judges called partial?**
@@ -3819,18 +3837,21 @@ the complete design; report missing and unresolved separately, never zero-fill.
 Even four complete results cannot establish repeat reliability, clinical validity,
 a category score or a model ranking.
 
-**Exact remaining blockers:** no installed four-saved-review plan currently binds
-this packet to the maintained coordinator. Existing paid entries are pinned to
-different closed units; changing their payloads would repurpose consumed grants.
-The smallest implementation step is a narrow installation of these four rows,
-with the existing fresh source/history/parent/account/route/model/price/time checks,
-atomic admission/claim, both send checks, denied-network transaction tests and
-authenticated closeout. Also, the latest direct owner instruction specifies no
-paid calls; the later explicit exception applied to the already-closed sixteen-call
-source-fidelity cycle. CC's current relay preserves narrower activation limits.
-Routine per-session consent, partner API access and clinical signoff are not the
-missing conditions. Resolve that exact activation boundary before sending this
-new unit. Nothing has been attempted, admitted or charged by this proposal.
+**Scope correction and current installation:** CC checked the actual owner
+direction and corrected the earlier carried-forward blanket offline-only claim.
+That restriction applied to the completed bounded throughput/stop diagnosis,
+not this later saved-answer test. The owner subsequently directed the small fixed
+test to proceed within existing authority and budget. No new routine approval is
+required. The unchanged proposal and its first audit preserve the earlier planning
+assertion; [the separate authority record](../data/proposals/saved_finer_pair_authority_v1.json)
+supersedes that assertion without altering scientific inputs or old history.
+
+The narrow installation of these exact four rows is now being verified against
+the maintained coordinator, writer latch, existing HTTPS observer and archive.
+It retains fresh source/history/parent/account/route/model/price/time checks,
+atomic admission/claim and both send checks. Existing closed grants are not reused.
+No paid request can precede successful verification and fresh actual admission.
+An automatic approval rejection stops the action without an alternative route.
 
 中文说明：下一次只看一个具体问题——两个原来都得到“部分满足”的真实模型
 回答，现有细分规则能否给出可解释的差别。选定英文 MEDSAFE-019 首轮的第1项，
@@ -3838,6 +3859,9 @@ new unit. Nothing has been attempted, admitted or charged by this proposal.
 一定拉开分差。旧分数、模型名称和原评语不会放进评审请求；结果只作为独立观察，
 不能直接改写分类成绩或总分。离线六项测试已通过，现在仍是0/4条新结果。
 建议预留0.72美元，但尚未预留或付费。真正还没接好的，是这四条固定任务与现有
-原子记账、禁止重发和发送前检查的安装绑定；旧单元不能改个名字继续用。此前
-“不付费调用”的限制也尚未针对这四次新任务解除。没有合作方 API 依赖，也不以
-临床审核或账单导出作为本次准备工作的前提。
+原子记账、禁止重发和发送前检查的安装绑定；旧单元不能改个名字继续用。
+CC 随后核对了原始指令：之前的离线限制只针对已经完成的耗时与终止原因诊断，
+不能沿用为这四次新评审的审批障碍。用户已要求继续推进这个固定小测试，因此
+按现有授权完成绑定与验证，所有准入检查通过后执行，不重复索取常规许可。
+原提案和首次检查记录保留，授权范围的更正另行记载。没有合作方 API 依赖，
+也不以临床审核或账单导出作为本次工作的前提。

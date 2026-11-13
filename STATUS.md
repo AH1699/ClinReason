@@ -123,11 +123,19 @@ same-answer finer task; all original coarse reviews and opaque exclusions stay
 consumed. This screen is not an installed runtime clearance.
 Proposed reserve **$0.72**; if admitted, exposure would be **$39.33** with
 **$10.67** left. Actual exposure remains **$38.61 / $11.39 headroom**.
-The exact remaining work is a four-review-only binding to the existing atomic
-coordinator and verification of that installation; all current paid entries are
-bound to other closed units. Paid activation also needs the explicit offline-only
-boundary resolved for this unit; the prior exception covered the closed sixteen-call
-test. No grant is repurposed. [Design, stop rules and limits](docs/BETA_WORKFLOW.md#small-saved-answer-finer-test).
+The exact four-review binding passed the existing atomic coordinator's native-copy
+tests: four original fixture slots, duplicate/parent/budget/source refusals, new
+uncertainty stops, exact sender checks and preclaim credential denial. The
+separate partial-closeout test also passes. The final read-only check at
+2026-11-13 01:31:30 UTC verified 227 source pins and the unchanged real parent;
+[installation readiness](data/audit/saved_finer_pair_readiness_v1.json).
+These are software fixtures, not provider results; actual admission remains pending.
+CC verified that the earlier offline-only direction covered the
+completed diagnosis increment, not this later test; the blanket approval blocker
+previously carried forward here was incorrect. The owner's subsequent direction
+authorizes this fixed test within standing budget and safeguards. The original
+packet/audit is preserved, with this [scope correction](data/proposals/saved_finer_pair_authority_v1.json).
+No old grant is repurposed. [Design, stop rules and limits](docs/BETA_WORKFLOW.md#small-saved-answer-finer-test).
 
 The existing [English report](reports/model_comparison_beta_v1/REPORT_EN.md) /
 [中文报告](reports/model_comparison_beta_v1/REPORT_ZH.md) now leads with supported
