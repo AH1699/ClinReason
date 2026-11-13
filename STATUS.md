@@ -19,13 +19,17 @@ The new plan now references the exact immutable closed parent; the full history
 is still checked by the original guards. Its 61,859,337-byte catalogue fits the
 unchanged limit. Native lifecycle acceptance is **not established**: two temporary
 tests failed on strict journal JSON reads; a third reached closure but was rejected
-by the original archive reader's real-installation identity check. The earlier
-read failures remain unexplained. No check was bypassed, no new unit or paid supplier
+by the original archive reader's real-installation identity check. The finite
+correction adds exact inherited-event checks and a test-only producer adapter.
+Its one lifecycle test stopped at **event 340 during temporary start acknowledgement**,
+before any request claim or send. The differing input and underlying cause are
+not yet established; there was no second cycle. No check was bypassed, no new unit or paid supplier
 was installed, and no paid call occurred. Offline beta reporting remains usable.
-[Preserved findings and next investigation](data/audit/action_native_integration_closeout_v1.json).
+[Earlier findings](data/audit/action_native_integration_closeout_v1.json) ·
+[Finite correction and remaining blocker](data/audit/action_read_boundary_correction_v1.json).
 
-**Offline reporting:** 21 focused decoder, budget and report tests pass, including
-five new missingness checks. A valid ambiguous observation is received evidence;
+**Offline reporting:** 27 focused decoder, budget, report and boundary tests pass,
+including five missingness and six journal/temporary-producer checks. A valid ambiguous observation is received evidence;
 rejected, unknown and unsent outcomes remain separate and unavailable. Even a
 plausible capture cannot promote an uncertain request. These observations cannot
 produce category or overall scores or rewrite saved values.
@@ -203,10 +207,12 @@ missing review. A separate valid-disagreement fixture remains accepted. A broken
 batch keeps 8/8 planned positions unavailable, never zero-filled. No clinical,
 category or overall score is derived from these codes.
 
-**Next boundary:** isolate the copied-journal read failures and distinguish the
-temporary producer's archive checks from genuine real-installation acceptance.
-Preserve the failed records; do not waive archive identity or repeat the full
-cycle without a specific diagnostic reason. The new allowance definition passed
+**Next boundary:** target the event-340 mismatch at the start/acknowledgement read,
+retaining the actual differing input before any further lifecycle attempt.
+The test-only producer adapter has passed focused checks, but full temporary
+archive replay was not reached. Preserve failed records; do not waive identity,
+normalize journal bytes or repeat a whole model cycle to investigate this read.
+The new allowance definition passed
 a native read-only assessment, but the new paid integration remains unaccepted.
 No partner API is needed for offline work. MiniMax's sufficient-output-cap question remains unsupported and
 is outside this proposal. All four previous identities, including the unsent

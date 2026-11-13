@@ -22,6 +22,7 @@ from unittest.mock import patch
 from . import saved_finer_pair_live as previous
 from . import action_observation_batch as batch
 from . import allowance_20261113 as allowance
+from .journal_prefix_identity import JournalPrefix
 
 c, s, p, op, epoch, h = previous.c, previous.s, previous.p, previous.op, previous.epoch, previous.h
 archive, closed, latch, offline = previous.archive, previous.closed, previous.latch, previous.offline
@@ -103,7 +104,8 @@ def sources():
     for path, digest in pins.items():
         p.require(p.digest(p.ROOT / path) == digest, 'Preserved source changed: ' + path)
     pins.update({path: p.digest(p.ROOT / path) for path in
-        (SELF, allowance.SELF, 'benchmark/partner_beta/action_observation_batch.py')})
+        (SELF, allowance.SELF, 'benchmark/partner_beta/action_observation_batch.py',
+         'benchmark/partner_beta/journal_prefix_identity.py')})
     p.require(c.OWNED not in pins, 'Mutable ledger cannot be a frozen source')
     return pins
 
@@ -219,6 +221,12 @@ def record_boundary(record):
               record.source_json == p.encoded(sources()), 'Uninstalled exact action scope')
 
 
+@lru_cache(maxsize=1)
+def journal_prefix():
+    return JournalPrefix.read(p.ROOT / PARENT_DIR / 'execution.sqlite', PARENT_SHA,
+                              381, facts()['parent']['journal_tail'])
+
+
 def production_record(record):
     # Used by the original transaction predicates ONLY in disposable native tests.
     record_boundary(record)
@@ -243,6 +251,7 @@ def bound(record, plan):
 
 def decision(record, snapshot, plan, at, *, reserve=0):
     record_boundary(record); bound(record, plan)
+    journal_prefix().check(snapshot['events'])
     p.require(plan == _scope['plan'] and type(reserve) is int and reserve in (0, ENVELOPE),
               'Only one exact batch reservation')
     result = allowance.check(snapshot, facts()['parent'], at, reserve=reserve)
@@ -322,7 +331,8 @@ def report(uid):
     finally:
         _scope['views'] = None
     claims = snap['requests']; ensure(registration['plan'])
-    return {'version': VERSION, 'run_id': UID, 'closed_verified': True,
+    return {'version': VERSION, 'run_id': UID, 'closed_verified': not _scope['copy_test'],
+        'copy_closed_verified': _scope['copy_test'],
         'offline_native_copy': _scope['record'].root != p.ROOT, **observation_summary(claims),
         'wire_entries': snap['dispatches'], 'terminal_reason': p.read(folder / 'closure.json')['terminal_reason'],
         'budget': snap['owned_accounting'], 'holds_released': False, 'replay_calls': 0}
@@ -345,6 +355,7 @@ def hooks(record, plan, base, *, copy_test=False):
             p.require(_scope.get('views') is not None, 'Uncertified accounting view')
             r = _scope['views'].resolve(r)
         record_boundary(r)
+        journal_prefix().check(snap['events'])
         return allowance.project(snap, facts()['parent'])
     values = {'identity': identity, 'context': lambda v, r, a: context(v, r, a) if selected(v) else _prior['context'](v, r, a),
         'evaluate': lambda m, r, x, y: evaluate(m, r, x, y) if m.get('action_batch_version') == VERSION else _prior['evaluate'](m, r, x, y),

@@ -1,0 +1,94 @@
+{
+  "version": "action-read-boundary-correction-1",
+  "checked_at": "2026-11-13T05:09:03.444109+00:00",
+  "state": "finite_offline_correction_done_native_lifecycle_blocked",
+  "new_paid_calls": 0,
+  "new_estimated_and_reserved_usd": "0.000000",
+  "new_remaining_usd": "50.000000",
+  "prior_epoch_retained_usd": "39.330000",
+  "older_liabilities_retained_usd": "41.923258",
+  "actual_ledger_counts": {
+    "units": 9,
+    "requests": 25,
+    "operations": 127,
+    "events": 381
+  },
+  "actual_ledger_sha256": "78c36ea6e0b022494e7d9be5e2e219f8d31059f18cb4b89ad0e3a849bb63b792",
+  "actual_new_unit_or_origin_exists": false,
+  "preserved_path_count": 237,
+  "protected_hash_reference": {
+    "path": "data/audit/action_native_integration_closeout_v1.json",
+    "sha256": "fd146d2b5567a0c65761f0faa180730a7a27a39613fa6465cd695543d2990767"
+  },
+  "current_implementation_sha256": {
+    "benchmark/partner_beta/action_observation_binding.py": "22ac12a999b55e9d5b09b571cf7db90dbbd6a9ebd0cc3baf8cd8a2e82a6d4c04",
+    "benchmark/partner_beta/journal_prefix_identity.py": "c2732f09ca54f9d309ec7277f3dad73282873a0a61b606c4563155251c2fdff7",
+    "tests/action_native_support.py": "d88e2e91c720d3850f95961fb017c0ac00ed4f12cd79a5736cb87c4a9c3914a3",
+    "tests/test_action_read_boundaries.py": "38aa976164c7f0a5b727b6df8e0779cd7c440d70818a1a2ea23e46bf0a567dd6",
+    "tests/test_action_observation_native.py": "031bf9a9f07ad2d2539c4483a9162dc6de9569b77d9860ecc00daa93f19e661d"
+  },
+  "focused_tests": {
+    "passed": true,
+    "count": 27,
+    "seconds": 0.168
+  },
+  "portable_tests": {
+    "passed": true,
+    "count": 155,
+    "seconds": 23.386
+  },
+  "saved_data_probe": {
+    "version": "action-read-boundary-probe-1",
+    "checked_at": "2026-11-13T04:56:11.083668+00:00",
+    "original_and_copy_sha256": "78c36ea6e0b022494e7d9be5e2e219f8d31059f18cb4b89ad0e3a849bb63b792",
+    "verified_prefix_events": 381,
+    "original_parser_limit_bytes": 33554432,
+    "largest_event_bytes": 31376487,
+    "same_decodes_in_64_and_32_MiB_readers": true,
+    "deepcopy_prefix_identical": true,
+    "deliberate_fault_detected": {
+      "seq": 340,
+      "observed_seq": 340,
+      "expected_event_hash": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+      "observed_event_hash": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+      "expected_raw_sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+      "observed_raw_sha256": "46f31877b907c2755fc7a1651dd1b950936755fe37e8d3abb7ba5d7791b906d2",
+      "expected_bytes": 31376426,
+      "observed_bytes": 31376426
+    },
+    "prior_failure_reproduced": false,
+    "prior_failure_cause_established": false,
+    "provider_calls": 0,
+    "real_ledger_mutated": false,
+    "elapsed_seconds": 5.838
+  },
+  "native_attempt": {
+    "record": "data/audit/action_native_corrected_copy_v1.json",
+    "sha256": "0738251f23361e66f84e54162c877e42a3b5b02253693c2b3ff8f8a04ced6f98",
+    "passed": false,
+    "seconds": 346.383,
+    "stage": "temporary_start_acknowledgement",
+    "exception": "PrefixMismatch",
+    "event_seq": 340,
+    "request_claim_reached": false,
+    "request_send_reached": false,
+    "archive_replay_reached": false,
+    "different_tuple_field_captured": false,
+    "raw_mismatching_body_captured": false,
+    "original_parse_failure_root_cause_established": false
+  },
+  "corrections": [
+    "complete immutable raw journal prefix is checked before new allowance projection and decisions",
+    "test-only producer predicate uses a local exact temporary installation; original verification logic retained",
+    "temporary closure is explicitly separate from actual project closure",
+    "safe mismatch identity details now persist in exception messages; journal body never logged"
+  ],
+  "limits": [
+    "new exception message detail was focused-tested after failed native attempt; no second lifecycle run",
+    "temporary archive adapter has focused tests only, not successful full lifecycle replay",
+    "no real supplier, paid entry or new actual unit installed; no live-readiness claim",
+    "no historical regrading, source alteration, parser relaxation, retry or hold release"
+  ],
+  "remaining_blocker": "Inherited event 340 fails exact identity during temporary start acknowledgement; the differing field/input and cause remain unresolved.",
+  "next_bounded_step": "Inspect only the start/acknowledgement read, capturing the mismatching event and same-transaction database value; do not launch another whole model cycle."
+}

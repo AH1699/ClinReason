@@ -1,0 +1,25 @@
+{
+  "version": "action-native-corrected-copy-1",
+  "checked_at": "2026-11-13T05:03:22.336060+00:00",
+  "passed": false,
+  "tests_run": 1,
+  "failures": 0,
+  "errors": 1,
+  "seconds": 346.383,
+  "implementation_sha256": {
+    "benchmark/partner_beta/action_observation_binding.py": "22ac12a999b55e9d5b09b571cf7db90dbbd6a9ebd0cc3baf8cd8a2e82a6d4c04",
+    "benchmark/partner_beta/journal_prefix_identity.py": "dfd0589f4cc6f51e11c875d90f4a1d6ed47158410922bc8b7bc0568209cd6a26",
+    "tests/action_native_support.py": "d88e2e91c720d3850f95961fb017c0ac00ed4f12cd79a5736cb87c4a9c3914a3",
+    "tests/test_action_observation_native.py": "031bf9a9f07ad2d2539c4483a9162dc6de9569b77d9860ecc00daa93f19e661d"
+  },
+  "strict_read_diagnostics": [],
+  "errors_text": [
+    "Traceback (most recent call last):\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/tests/test_action_observation_native.py\", line 114, in test_real_controller_single_request_capture_closure_and_read_only_replay\n    result = op.run(entry.record.project_id, b.UID)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/shared_operator_v1.py\", line 141, in run\n    return _execute(entry,transport=transport)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/shared_operator_v1.py\", line 442, in _execute\n    controller.execute_unit(reg,reg.iid,uid,credential_supplier=runtime.credential_supplier)\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/gated_controller_v3.py\", line 48, in execute_unit\n    reg.start_unit(iid,uid);reason='complete_intent';calls=0\n    ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/shared_operator_v1.py\", line 267, in start_unit\n    self.unit=self.store.admit(uid,self.plan);self.store.start(self.unit)\n                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/owned_coordinator_v1.py\", line 525, in start\n    self._write('start:' + token.unit_id, 'start', apply)\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/project_store_v5.py\", line 172, in _write\n    with self.transaction() as db: self._ack(db, op_id)\n                                   ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/project_store_v5.py\", line 155, in _ack\n    op['state'] = 'acknowledged'; self._set(db, 'operations', op_id, op); self._read(db)\n                                                                          ^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/owned_coordinator_v1.py\", line 453, in _read\n    return epoch.project(self.record, {'metadata': _load(self.record.metadata_json),\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/action_observation_binding.py\", line 358, in project\n    journal_prefix().check(snap['events'])\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/journal_prefix_identity.py\", line 50, in check\n    raise PrefixMismatch({'seq': seq, 'observed_seq': observed.get('seq'),\nbenchmark.partner_beta.journal_prefix_identity.PrefixMismatch: Immutable journal prefix differs at event 340\n"
+  ],
+  "failures_text": [],
+  "evidence": null,
+  "real_provider_calls": 0,
+  "real_ledger_sha256": "78c36ea6e0b022494e7d9be5e2e219f8d31059f18cb4b89ad0e3a849bb63b792",
+  "prior_failed_records_preserved": true,
+  "original_intermittent_read_cause_resolved": false
+}

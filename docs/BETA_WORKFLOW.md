@@ -4212,3 +4212,63 @@ repeat full native cycles without a focused diagnostic reason.
 这道校验没有被绕过。后续先缩小日志读取问题，再为临时测试明确归档验证边界，
 不能把一次走得更远的测试当成付费流程已稳定。真实调用和新增占用仍为零；
 新50美元完整可用，旧81.253258美元及全部保留款不动。离线beta报告不受此阻塞。
+
+### Focused correction of journal and temporary-producer boundaries
+
+The new prospective binding checks the complete **381-event immutable prefix**
+before its allowance projection and each reservation decision. The witness is
+read from the exact pinned closed archive; both its bytes and original event
+chain are checked. It compares every sequence, recorded hash, raw UTF-8 hash and
+byte count. A mismatch reports those non-secret identifiers and stops; it does
+not normalize text, replace an event, skip history or change a parser limit.
+The original coordinator replay and allowance-prefix reconstruction still run.
+
+The saved-data probe matched the original archive and a disposable byte-for-byte
+copy under both original parser limits, including the largest 31,376,487-byte
+event. A deliberately injected change at event 340 was detected precisely.
+This fault injection is **not a reproduction or explanation of the prior error**.
+The earlier malformed raw body was not retained, and the later diagnostic did
+not reproduce it. Those limitations remain explicit.
+
+The test-only producer adapter runs the original archive predicate with a local
+namespace containing the exact registered temporary installation and root.
+It preserves the original account, plan, metadata, marks, transport and complete
+history checks. It changes no actual application registry, global root, saved
+domain or frozen reader. It refuses the actual project root, an unregistered
+copy and any non-denied supplier. Its output is explicitly
+`copy_closed_verified`, never actual `closed_verified` or provider evidence.
+This adapter is available only in the native test helper, not the paid path.
+
+Six focused boundary tests pass alongside the earlier 21 checks; all 155
+portable beta checks pass. The one corrected lifecycle test **failed after
+346 seconds**: the new prefix guard detected an event-340 mismatch during the
+temporary unit's start acknowledgement, before any request claim or send.
+This is a more precise stop location, **not an established root cause**. The
+archive adapter was not reached end to end. No second cycle was launched.
+[Failed lifecycle record](../data/audit/action_native_corrected_copy_v1.json) ·
+[Correction outcome and preservation checks](../data/audit/action_read_boundary_correction_v1.json).
+
+That failure record contains the event sequence and call site, but not the
+different tuple field or raw body. Exception messages now retain safe hash/size
+details for a future targeted read diagnostic; this reporting change passed
+focused tests and was not followed by another native lifecycle run. The next
+investigation should stop at the start/ack read and retain the offending input,
+not drive another whole model cycle. Nothing here installs a paid supplier,
+admits the real project or establishes live readiness.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_action_read_boundaries tests.test_action_observation_summary
+```
+
+中文：这次没有重写历史日志。新增检查会逐条核对原始381条事件的序号、哈希、
+原始字节哈希和长度；不一致就指出具体事件并停止。原始账本与临时副本均通过
+只读核对，人工注入的第340条变更也被准确发现，但这不能解释前两次异常。
+临时归档测试仍执行原有身份、账户、计划、来源及完整历史校验，只在测试函数的
+局部环境中指定临时安装；不会修改实际安装或冒充真实模型结果。临时副本通过
+与真实付费流程就绪是两项不同结论。
+
+唯一一次修正后的完整测试已停止：在临时单元的启动确认阶段，第340条历史
+事件没有通过精确身份比对，尚未领取请求，更没有发送。已定位到事件和调用
+位置，但没有取得这次异常输入的原始内容，不能声称原因已查明。归档适配器
+只完成专门测试，完整流程还没有走到归档重放。下一步应只检查该读取阶段并
+保留异常输入，不再用整轮模型流程反复试探。所有旧失败记录及保留款不变。

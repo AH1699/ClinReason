@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 from benchmark.partner_beta import action_observation_binding as b
 from tests.test_action_observation_batch import fixtures, envelope
+from tests.action_native_support import archive_copy
 
 c, op, p = b.c, b.op, b.p
 LAST_EVIDENCE = None
@@ -101,7 +102,7 @@ class ActionNativeTests(unittest.TestCase):
                 self.assertEqual(headers['Api-Revision'], '2026-05-20')
             with self.assertRaises(ValueError):
                 b.epoch.guard(scope['record'], before, scope['plan'], scope['record'].clock())
-            with patch.object(b.latch, 'native', b), b.latch.bind_writer(scope):
+            with archive_copy(scope, entry), patch.object(b.latch, 'native', b), b.latch.bind_writer(scope):
                 # Capture AFTER installing the transaction latch. Trace calls
                 # through it, never directly to the inner budget predicate.
                 latched_guard = b.epoch.guard
@@ -112,7 +113,8 @@ class ActionNativeTests(unittest.TestCase):
                                   return_value=op.http.MockResponse(raw, 200, None)):
                     result = op.run(entry.record.project_id, b.UID)
             self.assertEqual((result['accepted'], result['rejected'], result['unknown']), (1, 0, 0))
-            self.assertTrue(result['closed_verified']); self.assertTrue(result['offline_native_copy'])
+            self.assertFalse(result['closed_verified']); self.assertTrue(result['copy_closed_verified'])
+            self.assertTrue(result['offline_native_copy'])
             self.assertEqual(result['observations']['coverage']['valid_records'], 8)
             self.assertEqual(result['budget']['allowance_epoch']['new_remaining_usd'], '49.820000')
             self.assertEqual(result['budget']['combined_usd'], '81.433258')
@@ -123,7 +125,7 @@ class ActionNativeTests(unittest.TestCase):
                 self.assertEqual({key: after['tables'][table][key] for key in old}, old)
             self.assertEqual(after['tables']['units'][b.UID]['reserve'], 180000)
             self.assertNotIn('INERT-TEST-ONLY', (op.BASE / b.UID / 'exchange-events.jsonl').read_text())
-            with patch.object(op, 'run', side_effect=AssertionError('Replay must not run')):
+            with archive_copy(scope, entry), patch.object(op, 'run', side_effect=AssertionError('Replay must not run')):
                 self.assertEqual(b.report(b.UID), result)
             with self.assertRaisesRegex(ValueError, 'Consumed'):
                 op._execute(entry, transport=op._PRODUCTION_TRANSPORTS[(entry.record.project_id, b.UID)])
@@ -132,7 +134,8 @@ class ActionNativeTests(unittest.TestCase):
                 'reader_limit_bytes_unchanged': 64 * 1024 * 1024,
                 'observed_atomic_phases': sorted(phases), 'original_controller_used': True,
                 'original_http_attempt_used': True, 'real_supplier_used': False,
-                'full_archive_readback_equal': True, 'duplicate_claim_and_entry_refused': True,
+                'temporary_archive_readback_equal': True, 'real_archive_acceptance': False,
+                'duplicate_claim_and_entry_refused': True,
                 'all_parent_rows_preserved': True, 'report': result}
             print('Native-copy closeout and independent archive read agree; real calls = 0.', flush=True)
 
