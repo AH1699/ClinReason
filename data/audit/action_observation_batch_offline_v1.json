@@ -1,0 +1,133 @@
+{
+  "version": "action-observation-batch-offline-check-1",
+  "checked_at": "2026-11-13T03:33:52Z",
+  "state": "finite_inert_codec_behavior_verified_not_runtime_ready",
+  "scientific_packet": {
+    "path": "data/proposals/prospective_action_observation_v1.json",
+    "sha256": "aaacb1d6aedf17cb5d8e4bf4c8f4920d631d722eb469216e501bcef7c59eafe6",
+    "unchanged": true
+  },
+  "implementation": {
+    "benchmark/partner_beta/action_observation_batch.py": "5ca117cc90940801262d17529befdabebbb629cdeb211836b012a28c6ae63917",
+    "tests/test_action_observation_batch.py": "311d81160f4e73d28fcc9a7743fd6354667053ac30c87828b28c1f5f2aaae120"
+  },
+  "inherited_helpers": {
+    "benchmark/partner_beta/prospective_review.py": "f9842ae4b2da3f733ae54a5721dd50ca5b07cbd2e68eb69d9859929422e1a98b",
+    "benchmark/partner_beta/semantic_quote_provider_v3.py": "915de0580828e0325641de8fcf64e64763db6da4bcc58bb3985605df6ea592db",
+    "benchmark/partner_beta/semantic_quote_contract_v2.py": "997020a84badd7b9f70f5a860cdfc5c04e9305d7a3ec9a6a51913389e3fdc0c9",
+    "benchmark/partner_beta/anchored_components_v2.py": "a087a45ee2ec55411c8b6733a1e1047636f011b5557edea87aae686a2c0c0f20",
+    "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+  },
+  "request": {
+    "body_sha256": "2042602ccbf9961a5f4f1d350c36f91c1cfb4141c5226dc6ed8d1561b4a712f1",
+    "reviewer_visible_sha256": "664d692827db2619ec00eb6db6955711ad3358289fd97172d88f2906ba56a36e",
+    "reviewer_visible_bytes": 10014,
+    "expected_labels_sent": false,
+    "provider": "google",
+    "model": "gemini-3.8-flash",
+    "schema_projection": "Only the known note.maxLength=240 is removed before the existing Google subset projection; the full input contract and all omitted constraints remain locally checked."
+  },
+  "tests": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_action_observation_batch -v",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 0.235,
+      "scope": "Repeatable authored software fixtures; network, credential lookup and SQLite connection denied."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3.11 -m scripts.beta check",
+      "passed": 155,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 22.254,
+      "scope": "Maintained portable beta behavior. New eight-test adapter lane is separate; no native or sealed acceptance rerun."
+    }
+  ],
+  "authored_example_only": {
+    "provider_outcome": false,
+    "coverage": {
+      "planned_records": 8,
+      "valid_records": 8,
+      "unavailable_records": 0,
+      "planned_observations": 24,
+      "observed_observations": 24,
+      "planned_intents": 8,
+      "observed_intents": 8,
+      "determinate_verification_indicators": 7,
+      "unclear_verification_records": 1
+    },
+    "verification_indicators": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      null,
+      1,
+      1
+    ],
+    "authored_agreement": {
+      "observation_matches": 24,
+      "observation_denominator": 24,
+      "intent_matches": 8,
+      "intent_denominator": 8
+    },
+    "valid_disagreement_fixture": {
+      "valid_records": 8,
+      "observation_matches": 23,
+      "observation_denominator": 24,
+      "intent_matches": 7,
+      "intent_denominator": 8,
+      "repaired": false
+    },
+    "malformed_or_missing_fixture": {
+      "planned_records": 8,
+      "valid_records": 0,
+      "unavailable_records": 8,
+      "observation_matches": null,
+      "canonical_score": null,
+      "category_score": null
+    }
+  },
+  "verified_behavior": [
+    "exact IDs and order",
+    "all-eight validation before exposing observations",
+    "exact codepoint quotes without normalization",
+    "source references and state/evidence consistency",
+    "present/absent/unclear retained",
+    "intent independent of verification",
+    "valid semantic disagreement retained",
+    "malformed/truncated/missing outputs stay null",
+    "known consistent usage retained on rejection",
+    "request/source/settings drift refused"
+  ],
+  "not_verified": [
+    "semantic correctness or clinical validity",
+    "provider compatibility or authentication",
+    "native admission/claim/both-send/closure",
+    "persistent raw capture or archive replay",
+    "financial settlement or billing ceiling",
+    "new allowance epoch installation",
+    "broad-study robustness"
+  ],
+  "usage_boundary": "Unknown extra usage fields are retained and flagged; even decoded observations establish no cost, reservation or paid admission. Native uncertainty guards are still required.",
+  "preserved_sha256": {
+    "data/proposals/prospective_action_observation_v1.json": "aaacb1d6aedf17cb5d8e4bf4c8f4920d631d722eb469216e501bcef7c59eafe6",
+    "data/audit/prospective_action_observation_eligibility_v1.json": "8a286ad2e0b1f080805a6dde585f80df2e7ff68ee8517774d1ee50964cfe0e19",
+    "work/partner-beta-project-ledger-v3/aggregate.sqlite": "78c36ea6e0b022494e7d9be5e2e219f8d31059f18cb4b89ad0e3a849bb63b792",
+    "work/offline-beta-deliveries/2026-11-11/clinreason-offline-beta.zip": "2eb934181e9ab5c4e9ed92a622ffb793f960184807ace472b79b8c869287e2e5",
+    "work/offline-beta-deliveries/2026-11-11-coverage/clinreason-offline-beta.zip": "a9aec0cac2ed63d163cddc1755994d4edf4e1fa0d03d0be829244e3c1331efcd",
+    "work/offline-beta-deliveries/2026-11-12-model-report/clinreason-offline-beta.zip": "ef4c1dc7d9201c53edf3f7009a8395dc676c618d56d902c200d0449ba82c5718"
+  },
+  "preservation_scope": "Targeted byte checks of scientific packet, existing eligibility record, ledger and three delivery ZIPs; inherited helper pins verified. No historical regrade or wider native replay claimed.",
+  "new_paid_calls": 0,
+  "new_cost_usd": "0.000000",
+  "new_reservation_usd": "0.000000",
+  "holds_released": false,
+  "new_authority_note": "data/proposals/budget_authority_20261113_v1.json",
+  "next_boundary": "Exact native source/protocol and accounting binding remains unimplemented. Use existing atomic controls and a separately recorded fresh allowance epoch; do not infer eligibility from this pure codec.",
+  "partner_api_dependency": false,
+  "external_blocker_for_this_offline_step": null
+}

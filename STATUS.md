@@ -4,7 +4,22 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 13, 2026 (UTC).
 
-**Current state:** the saved-answer finer test is **closed and independently
+**Current state:** the fixed eight-record action-observation adapter is complete
+offline: **8 focused tests and 155 portable beta checks pass**. It separates
+context, monitoring, verification and intent, retains valid disagreement, and
+leaves all eight positions unavailable if a response is malformed. These are
+authored software fixtures, not new model evidence or adopted scoring changes.
+[Evidence](data/audit/action_observation_batch_offline_v1.json) ·
+[Commands and limits](docs/BETA_WORKFLOW.md#offline-eight-record-action-adapter).
+No paid calls, historical score changes or ledger mutations occurred.
+
+**Budget:** Eric authorized a fresh **$50** through CC. It is recorded but **not
+installed, reserved or spent**. The previous epoch's **$39.33** exposure and older
+**$41.923258** liabilities remain separately retained (**$81.253258** combined old
+monitoring). Old unused $10.67 is not added to the new allowance; no hold is released.
+[Authority record](data/proposals/budget_authority_20261113_v1.json).
+
+The saved-answer finer test is **closed and independently
 replayed**: **2/4 accepted, one rejected, one never sent, no unknown charge in this
 unit**. Gemini assigned both saved answers proposed **level 2**, retaining their
 tie. MiniMax exhausted 8,192 output tokens on reasoning and supplied no final
@@ -13,7 +28,8 @@ two-judge design remains incomplete. No response was repaired or retried.
 [Verified closeout](data/audit/saved_finer_pair_closeout_v1.json) ·
 [Readout and replay](docs/BETA_WORKFLOW.md#saved-answer-finer-test-closeout).
 Token estimate **$0.027900**, or **$0.066270** with conservative fee room; the full
-**$0.72** hold remains. Refreshed exposure is **$39.33**, leaving **$10.67** of $50.
+**$0.72** hold remains. Its epoch retains **$39.33**, with **$10.67** unused; the
+new authorization above does not rewrite that accounting.
 
 The previous source-fidelity cycle is **closed and
 verified by a separate read-only reader**: **7/16 accepted, nine never dispatched,
@@ -102,7 +118,8 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
   conservative fee room **$0.069869**. The full **$0.72** envelope stays held:
   **$5.18 inherited estimated/reserved**. The closed calibration retains a $30.87
   outer hold. Source-fidelity retains $2.56 and the latest saved-answer finer test
-  retains another $0.72: **$39.33 current exposure; $10.67 remaining of $50**. The $0.229119 child
+  retains another $0.72: **$39.33 prior-epoch exposure; $10.67 unused**. The newly
+  authorized $50 remains uninstalled and separate. The $0.229119 child
   stays inside its $0.23 outer hold. Prior $41.923258 liabilities, original $5
   and UNKNOWN A1 remain protected. This is not an invoice or fresh admission;
   use the status command to check the saved snapshot/local-ledger match.
@@ -158,11 +175,21 @@ The proposed future check is one Google request containing eight fixed records,
 with no repeats, replacements or fallback. Cached-price planning suggests a $0.18 outer
 hold if separately admitted; **nothing is reserved or authorized here**.
 
-The scientific packet is ready; actual live eligibility, exact protocol binding
-and fresh guards remain a separate boundary. MiniMax's sufficient-output-cap
-question remains unsupported by saved evidence and is not tested by this proposal.
-No calls, runtime changes or ledger changes occurred: **$39.33 retained / $10.67
-remaining**. All four previous identities, including the unsent one, stay consumed.
+**Offline data path now tested:** the inert adapter composes the exact frozen
+reviewer view and validates eight ordered records, exact quotes and source
+references. An authored valid batch yields verification codes
+`[0, 0, 1, 1, 1, null, 1, 1]`; the null is a valid ambiguous observation, not a
+missing review. A separate valid-disagreement fixture remains accepted. A broken
+batch keeps 8/8 planned positions unavailable, never zero-filled. No clinical,
+category or overall score is derived from these codes.
+
+**Next boundary:** bind this exact construct to the existing native source,
+request and atomic accounting controls, and install the separately authorized
+new allowance before any future paid admission. The pure adapter does not prove
+sender, capture, closure or billing robustness; no partner API is needed for the
+offline work. MiniMax's sufficient-output-cap question remains unsupported and
+is outside this proposal. All four previous identities, including the unsent
+one, stay consumed. The source packet, ledger and three ZIPs remain byte-identical.
 
 The existing [English report](reports/model_comparison_beta_v1/REPORT_EN.md) /
 [中文报告](reports/model_comparison_beta_v1/REPORT_ZH.md) now leads with supported

@@ -12,6 +12,7 @@ Read only the route needed:
   [commands](#current-native-checkout-commands),
   [local submissions](#check-a-new-local-submission-without-a-partner-api).
 - Understanding scores: [component example](#readable-offline-component-example),
+  [eight-record action adapter](#offline-eight-record-action-adapter),
   [model evidence report](#consolidated-partner-handoff),
   [missingness](#what-missing-scores-do-to-category-comparisons),
   [ceiling effects](#where-the-saved-scores-actually-hit-the-ceiling),
@@ -4086,3 +4087,60 @@ checks. No production binding, sender, harness, schedule or package was added.
 同一提示中的八条不能当作八次独立试验。目前没有调用、保留款或执行授权。历史有限核查未发现相同来源或语句，但所有旧任务和不确定身份仍受保护。
 方案可用于开发验证，不能称为独立确认。下一道边界是另行绑定实际执行所需的
 资格与安全检查；本次到科学规格和资格评估为止，累计仍为39.33美元，余10.67美元。
+
+## Offline eight-record action adapter
+
+The fixed proposal now has a small [inert codec](../benchmark/partner_beta/action_observation_batch.py)
+and [repeatable behavior tests](../tests/test_action_observation_batch.py).
+It composes the exact 10,014-byte reviewer view without expected labels and
+reuses the existing strict Google response/usage helpers. The provider schema
+projection cannot express the note's 240-character limit; that one known keyword
+is removed from the projected schema and enforced locally. The full contract
+stays in the input. Unknown projection keywords still fail.
+
+Run the separate new lane and the maintained beta lane:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_action_observation_batch -v
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m scripts.beta check
+```
+
+**8 focused tests and 155 portable checks passed**, with no skips. The new tests
+deny network, credential lookup and SQLite connections. They are authored
+fixtures, not real reviewer outcomes. The complete fixture produces verification
+codes `[0, 0, 1, 1, 1, null, 1, 1]`: all eight reviews are present, while one action
+is genuinely unclear. A different, structurally valid fixture disagrees with
+the authored labels at one observation and one intent position; it remains
+valid, with 23/24 and 7/8 descriptive agreement. No repair or forced match occurs.
+
+Exact IDs/order, source references, quote offsets and all eight records must pass
+before any observation is exposed. A malformed last record rejects the batch:
+eight planned positions remain unavailable, with null agreement and scores.
+Explicit `unknown` and `not_dispatched` states preserve those same denominators.
+Absence, ambiguity and missing review remain distinct. Valid quoted text and
+source IDs alone do not prove semantic support. Intent earns no bonus and does
+not cancel a separately observed verification request.
+
+Consistent usage can survive a rejected response. Extra usage fields are retained
+and flagged for accounting review; this codec establishes no cost, reservation,
+provider authenticity or paid eligibility. It has no sender, key lookup, ledger
+mutation, persisted capture or native admission/closure path. These tests do not
+establish full running-process robustness or readiness for a broader study.
+[Finite evidence](../data/audit/action_observation_batch_offline_v1.json).
+
+Eric's subsequent fresh **$50 authorization** is [recorded separately](../data/proposals/budget_authority_20261113_v1.json),
+not installed or spent. The old epoch retains $39.33 and older liabilities retain
+$41.923258; combined old monitoring is $81.253258. The old unused $10.67 is not
+transferred, and every hold remains. The frozen proposal's earlier budget
+scenario is preserved as planning history. Future admission needs a small
+explicit new-epoch installation and the existing exact source/history,
+protocol, provider/route/model/price/time and atomic controls. No new approval
+ritual follows from these implementation steps; no old grant can be reused.
+
+中文：八条语句的离线处理已经通过8项专门测试，现有beta的155项便携测试也
+全部通过。测试数据是人工编写的程序样例，不是模型的新评审。正确格式中的
+意见分歧会保留；含糊的行为标为空，但仍算已收到评审。若最后一条格式错误，
+整批八条都不可用，不能留下前七条造成分母变化，更不能把缺失算成零分。
+这一步没有接入发送器或账本，也不证明完整付费流程已就绪。新授权的50美元
+单独记载，尚未安装或占用；之前39.33美元及更早41.923258美元的风险敞口和
+全部保留款不变。本次费用为零，旧成绩和交付包没有改动。
