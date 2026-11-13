@@ -2,7 +2,24 @@
 
 Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](AGENTS.md).
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
-competing current plans. Updated November 12, 2026 (Hawaiʻi time).
+competing current plans. Updated November 13, 2026 (Hawaiʻi time).
+
+**Current execution boundary:** Eric's authority, relayed by CC, permits continued
+beta work within the fresh $50 allowance without routine per-call consent. The
+previous blanket attribution of an offline-only restriction is corrected; dated
+messages and narrower safeguards remain preserved. The exact one-request,
+eight-statement Gemini test has explicit approval for a $0.18 reservation and
+one hour. Its **read-only preflight stopped before admission**: an older frozen
+acceptance record expects four CLI/bundle/test files at historical hashes, while
+approved beta maintenance updated those files. Thirty focused tests and all
+166 portable beta checks pass, but live readiness is not accepted. No activation,
+request, credential read or new
+reservation occurred; the ledger is unchanged. The next step is a narrow offline
+compatibility correction, preserving both the old proof and current beta.
+All four historical file versions were verified recoverable from Git; 250
+current source pins and the unchanged parent ledger were rechecked after the stop.
+[Exact approval](data/proposals/action_observation_owner_approval_v1.json) ·
+[Preflight blocker](data/audit/action_live_readiness_stop_v1.json).
 
 **Current state:** two readable offline examples now run through the beta entry:
 `example --contrast action_components` separates context, monitoring, verification
@@ -38,9 +55,9 @@ was documentation and saved-data analysis only; no new test run or model evidenc
 [Commands and limits](docs/BETA_WORKFLOW.md#offline-eight-record-action-adapter).
 No paid calls, historical score changes or ledger mutations occurred. All 243
 protected historical/source paths checked before and after this increment match.
-Current work follows the user's offline-only instruction; partner API access is
-not a dependency. New estimated spending/reservations: **$0**. No actual blocker
-for the offline beta work.
+Partner API access is not a dependency. New estimated spending/reservations:
+**$0**. The paid test's source-binding blocker above does not block the offline
+beta reports or change the owner's standing authority.
 
 **Native integration:** the first attempt exceeded the frozen 64 MiB catalogue
 reader because the new plan embedded the complete prior plan history again.
@@ -233,9 +250,10 @@ found no source/statement matches in 2,939 original payloads, 84 older planned
 positions and all 133 positions in nine current closed plans. Eight fixed English
 statements and their expected distinctions are predeclared; they are authored
 exposed development material, with no new model outcomes or confirmation claim.
-The proposed future check is one Google request containing eight fixed records,
-with no repeats, replacements or fallback. Cached-price planning suggests a $0.18 outer
-hold if separately admitted; **nothing is reserved or authorized here**.
+The later explicitly approved check is one Google request containing those eight
+fixed records, with no repeats, replacements or fallback. Published prices were
+rechecked at preparation; the $0.18 outer hold remains unreserved because the
+read-only preflight stopped. The scientific proposal itself grants no admission.
 
 **Offline data path now tested:** the inert adapter composes the exact frozen
 reviewer view and validates eight ordered records, exact quotes and source
@@ -262,11 +280,13 @@ substantive calibration gap is semantically reviewed, completed evidence of fine
 distinctions and stability. More summaries of the same saved scores cannot close
 that gap. Keep
 authored observations separate from canonical scores; calibration remains
-provisional. Paid binding preparation remains inactive during this offline task.
+provisional. The exact approved paid binding remains unadmitted after the
+documented source-binding failure.
 Preserve the captured mismatch, failed records and all holds; no old unit may be
 resumed or reinterpreted as new evidence.
-The new allowance definition passed
-a native read-only assessment, but the new paid integration remains unaccepted.
+The new allowance definition passed a native read-only assessment, but the latest
+live preflight is blocked by the four historical CLI/bundle/test hashes. The
+earlier successful preflight is dated evidence, not current readiness.
 No partner API is needed for offline work. MiniMax's sufficient-output-cap question remains unsupported and
 is outside this proposal. All four previous identities, including the unsent
 one, stay consumed. The source packet, ledger and three ZIPs remain byte-identical.

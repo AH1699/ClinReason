@@ -4254,6 +4254,39 @@ ritual follows from these implementation steps; no old grant can be reused.
 
 ## Native action integration and the second fresh allowance
 
+**November 13 current boundary:** CC relayed Eric's explicit approval for the
+fixed one-request/eight-statement Gemini test ($0.18 outer reservation, one hour)
+and his correction that routine work within budget need not seek per-call
+consent. The [owner record](../data/proposals/action_observation_owner_approval_v1.json)
+preserves both messages; it does not itself admit a run. The newer live binding
+uses the original guarded credential reader, sender and atomic controls. Thirty
+focused behavior tests passed without real credentials, network or ledger writes.
+
+Its actual read-only preflight then stopped at the old source-fidelity acceptance
+proof: `scripts/beta.py`, `benchmark/partner_beta/offline_bundle.py`,
+`tests/test_beta_workflow.py` and `tests/test_offline_bundle.py` no longer match
+that proof's historical hashes after approved beta maintenance. The earlier
+source-pin scan did not include these transitive acceptance-artifact entries.
+This is a catalogue compatibility blocker, not a budget or provider failure.
+No activation or paid request was attempted; the ledger retains nine closed units,
+25 requests and 381 events. The fresh allowance remains $0 used/reserved and $50
+available, with $81.253258 old exposure separately retained.
+[Exact failure and hashes](../data/audit/action_live_readiness_stop_v1.json).
+
+Do not rewrite the old proof, substitute expected hashes, revert current beta
+features or bypass the check. A prospective correction must distinguish verified
+historical acceptance artifacts from current executable sources, preserve the
+original history and test that boundary offline before admission. Earlier native
+successes below remain dated evidence. The existing offline examples, category
+reports and missing-score comparisons remain usable.
+
+中文：CC已转达本次单请求测试的明确授权，也澄清了预算内日常推进不需要逐次
+申请许可。本次真正卡住的是代码来源核查：历史验收记录固定了四个命令行、
+打包和测试文件的旧版本，而后续beta维护更新了它们。新预检在入账前停止，
+没有读取密钥、发送请求或占用预算。这不是服务商报错，也不是缺少用户授权。
+旧验收记录和当前beta功能都保留；修复必须明确历史证据与当前执行代码的边界，
+不能改旧哈希来通过检查。离线成绩、分类覆盖和缺分报告仍可正常使用。
+
 The [new epoch definition](../data/proposals/project_allowance_20261113_v1.json)
 binds Eric's authority to the complete latest closed ledger: nine units,
 25 requests and 381 journal events. The read-only native check verified **$50
