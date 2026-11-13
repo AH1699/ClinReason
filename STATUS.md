@@ -21,15 +21,21 @@ unchanged limit. Native lifecycle acceptance is **not established**: two tempora
 tests failed on strict journal JSON reads; a third reached closure but was rejected
 by the original archive reader's real-installation identity check. The finite
 correction adds exact inherited-event checks and a test-only producer adapter.
-Its one lifecycle test stopped at **event 340 during temporary start acknowledgement**,
-before any request claim or send. The differing input and underlying cause are
-not yet established; there was no second cycle. No check was bypassed, no new unit or paid supplier
+The targeted follow-up captured **an 8,192-byte NUL block in the retained event-340
+snapshot**; SQLite TEXT and BLOB reads in the same transaction both matched the
+immutable archive. A prospective reader now retains exact SQLite bytes from the
+outset, with all original checks unchanged. Its bounded admission/start/ack probe
+and **full offline lifecycle passed**, including independent temporary archive
+replay and duplicate-entry refusal. The real-project read-only source, no-resend
+and budget preflight also passed. These do not invoke the real supplier.
+The OS/library cause is not claimed. No check was bypassed, no new unit or paid supplier
 was installed, and no paid call occurred. Offline beta reporting remains usable.
 [Earlier findings](data/audit/action_native_integration_closeout_v1.json) ·
-[Finite correction and remaining blocker](data/audit/action_read_boundary_correction_v1.json).
+[Earlier finite correction](data/audit/action_read_boundary_correction_v1.json) ·
+[Verified exact-byte correction](data/audit/action_exact_journal_correction_v1.json).
 
-**Offline reporting:** 27 focused decoder, budget, report and boundary tests pass,
-including five missingness and six journal/temporary-producer checks. A valid ambiguous observation is received evidence;
+**Offline reporting:** 33 focused decoder, budget, report and boundary tests pass,
+including the transaction-capture and exact-byte reader checks. A valid ambiguous observation is received evidence;
 rejected, unknown and unsent outcomes remain separate and unavailable. Even a
 plausible capture cannot promote an uncertain request. These observations cannot
 produce category or overall scores or rewrite saved values.
@@ -207,11 +213,11 @@ missing review. A separate valid-disagreement fixture remains accepted. A broken
 batch keeps 8/8 planned positions unavailable, never zero-filled. No clinical,
 category or overall score is derived from these codes.
 
-**Next boundary:** target the event-340 mismatch at the start/acknowledgement read,
-retaining the actual differing input before any further lifecycle attempt.
-The test-only producer adapter has passed focused checks, but full temporary
-archive replay was not reached. Preserve failed records; do not waive identity,
-normalize journal bytes or repeat a whole model cycle to investigate this read.
+**Next boundary:** bind the verified one-request, eight-record design to the
+existing guarded supplier under the current standing authority and fresh allowance.
+The offline lifecycle and actual read-only preflight passed; no real supplier or
+paid unit has been installed yet. Preserve the captured mismatch and failed
+records; do not normalize journal bytes, waive identity checks or repair history.
 The new allowance definition passed
 a native read-only assessment, but the new paid integration remains unaccepted.
 No partner API is needed for offline work. MiniMax's sufficient-output-cap question remains unsupported and

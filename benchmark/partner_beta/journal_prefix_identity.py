@@ -5,6 +5,7 @@ import json
 import sqlite3
 
 from . import owned_coordinator_v1 as c
+from .exact_journal_bytes import JournalBytes
 
 
 class PrefixMismatch(ValueError):
@@ -29,8 +30,7 @@ class JournalPrefix:
         rows = []; previous = 'genesis'
         with sqlite3.connect(path.as_uri() + '?mode=ro&immutable=1', uri=True) as db:
             db.execute('PRAGMA query_only=ON'); db.execute('PRAGMA trusted_schema=OFF')
-            for seq, text, event_hash in db.execute('SELECT seq,body,hash FROM events ORDER BY seq'):
-                raw = text.encode('utf-8')
+            for seq, raw, event_hash in db.execute('SELECT seq,CAST(body AS BLOB),hash FROM events ORDER BY seq'):
                 body = c.strict_json(raw, 32 * 1024 * 1024)
                 c.p.require(type(body) is dict and {'seq', 'previous'} <= set(body) and
                             seq == len(rows) + 1 == body['seq'] and
@@ -47,7 +47,7 @@ class JournalPrefix:
         for expected, observed in zip(self.rows, events):
             seq, event_hash, raw_hash, size = expected
             text = observed.get('body')
-            raw = text.encode('utf-8') if type(text) is str else None
+            raw = text.encode('utf-8') if type(text) in (str, JournalBytes) else None
             digest = hashlib.sha256(raw).hexdigest() if raw is not None else None
             if (observed.get('seq'), observed.get('hash'), digest,
                 len(raw) if raw is not None else None) != expected:

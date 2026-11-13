@@ -23,6 +23,7 @@ from . import saved_finer_pair_live as previous
 from . import action_observation_batch as batch
 from . import allowance_20261113 as allowance
 from .journal_prefix_identity import JournalPrefix
+from .exact_journal_bytes import JournalReadConnection
 
 c, s, p, op, epoch, h = previous.c, previous.s, previous.p, previous.op, previous.epoch, previous.h
 archive, closed, latch, offline = previous.archive, previous.closed, previous.latch, previous.offline
@@ -106,6 +107,8 @@ def sources():
     pins.update({path: p.digest(p.ROOT / path) for path in
         (SELF, allowance.SELF, 'benchmark/partner_beta/action_observation_batch.py',
          'benchmark/partner_beta/journal_prefix_identity.py')})
+    pins['benchmark/partner_beta/exact_journal_bytes.py'] = p.digest(
+        p.ROOT / 'benchmark/partner_beta/exact_journal_bytes.py')
     p.require(c.OWNED not in pins, 'Mutable ledger cannot be a frozen source')
     return pins
 
@@ -346,6 +349,7 @@ def hooks(record, plan, base, *, copy_test=False):
         ('enabled', s, 'enabled'), ('no_resend', s, 'no_resend'), ('carry_guard', s, 'carry_guard'),
         ('validate', c, 'validate_plan'),
         ('bound', epoch, 'bound'), ('guard', epoch, 'guard'), ('project', epoch, 'project'),
+        ('native_read', c.OwnedCoordinator, '_read'), ('archive_read', archive._ArchivedCoordinator, '_read'),
         ('capture', op.Registry, 'capture_wire'), ('exchanges', archive, 'exchanges'), ('report', archive, 'report')]
     _prior = {k: getattr(obj, name) for k, obj, name in targets}
     _scope = {'record': record, 'plan': plan, 'live': copy_test, 'copy_test': copy_test,
@@ -357,10 +361,21 @@ def hooks(record, plan, base, *, copy_test=False):
         record_boundary(r)
         journal_prefix().check(snap['events'])
         return allowance.project(snap, facts()['parent'])
+    def read_with_exact_bytes(reader, db, key):
+        if reader.record is not record:
+            views = _scope.get('views')
+            if views is None or not any(reader.record is item for item in views.allowed):
+                return _prior[key](reader, db)
+            views.resolve(reader.record)
+        # Same original coordinator/archive reader and every original check.
+        # Only this prospective scope retains the exact SQLite bytes as bodies.
+        return _prior[key](reader, JournalReadConnection(db))
     values = {'identity': identity, 'context': lambda v, r, a: context(v, r, a) if selected(v) else _prior['context'](v, r, a),
         'evaluate': lambda m, r, x, y: evaluate(m, r, x, y) if m.get('action_batch_version') == VERSION else _prior['evaluate'](m, r, x, y),
         'enabled': lambda v: selected(v) or _prior['enabled'](v), 'no_resend': no_resend, 'carry_guard': carry_guard,
         'validate': validate, 'bound': bound, 'guard': guard, 'project': project,
+        'native_read': lambda reader, db: read_with_exact_bytes(reader, db, 'native_read'),
+        'archive_read': lambda reader, db: read_with_exact_bytes(reader, db, 'archive_read'),
         'capture': capture, 'exchanges': exchanges, 'report': report}
     try:
         with ExitStack() as stack:

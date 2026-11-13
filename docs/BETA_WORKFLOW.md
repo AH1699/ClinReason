@@ -4272,3 +4272,55 @@ PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_action_read_boundari
 位置，但没有取得这次异常输入的原始内容，不能声称原因已查明。归档适配器
 只完成专门测试，完整流程还没有走到归档重放。下一步应只检查该读取阶段并
 保留异常输入，不再用整轮模型流程反复试探。所有旧失败记录及保留款不变。
+
+### Same-transaction capture and exact-byte reader correction
+
+The next bounded probe stopped inside the admission acknowledgement read before
+any request claim. It retained the exact failing event-340 input **before the
+transaction unwound**. Both snapshot encodings contained one 8,192-byte NUL block,
+beginning at byte 14,908,202. Fresh SQLite TEXT and `CAST(body AS BLOB)` values from
+that same active transaction matched the immutable archive exactly. Their strict
+JSON and canonical hashes passed; the retained snapshot did not. The stored
+journal is intact. This isolates a retained in-memory representation discrepancy;
+it does not identify an OS, Python or SQLite defect.
+
+The prospective correction reads the frozen journal query as exact SQLite BLOB
+bytes from the outset and retains an immutable byte representation. The original
+reader, strict parsers, event hashes, transitions, complete parent reconstruction,
+source checks and budget logic still execute. The small byte class supports the
+original `body.encode()` and `json.loads(body)` consumers without transcoding or
+repair. Only the new prospective installation and its certified archive views
+use it; historical readers and stored archives are unchanged. A mismatching or
+malformed byte body still fails. The failed TEXT snapshot is never substituted
+or rehabilitated.
+
+All 33 focused tests and 155 portable checks pass. The corrected, startup-only
+native probe passed admission, start acknowledgement and post-start read in
+331 seconds, then deliberately stopped without claiming a request. The subsequent
+full offline rehearsal **passed in 1,039 seconds**: 1/1 authored fixture response,
+8/8 observations, both atomic send guards, capture, closure, independent temporary
+archive replay and duplicate claim/entry refusal. All old rows were preserved.
+Its explicit `copy_closed_verified` result is not real-provider evidence.
+The real-project read-only source/no-resend/budget preflight then passed in
+78 seconds, confirming $0 new exposure and $50 available. Real suppliers and
+paid entries remain disabled in this offline binding.
+[Verified correction](../data/audit/action_exact_journal_correction_v1.json) ·
+[Native copy result](../data/audit/action_native_byte_reader_v1.json) ·
+[Actual read-only preflight](../data/audit/action_native_read_only_ready_v1.json).
+
+The original capture and corrected probe are retained locally at
+`work/action-start-ack-diagnostic-v1/result.json` and
+`work/action-start-ack-diagnostic-v2/result.json`. The raw comparison captures
+remain local under the first directory and are not staged for Git. Do not rerun
+either output directory: the diagnostic requires a new explicit destination and
+cannot resume, claim requests or enable a supplier.
+
+中文：这次在同一事务退出前取得了实际异常输入。第340条事件的内存快照中
+有连续8192字节变成了零；同一SQLite事务重新读出的TEXT、BLOB及原始归档
+三者完全一致且可正常解析。因此已区分出“保存在内存中的输入异常”和“存储
+日志损坏”，但没有证据指认操作系统或具体库。新读取方式从首次查询就保留
+原始字节，继续执行全部旧校验，不修补失败快照、不改历史。33项专门测试和
+155项便携测试通过，启动确认及完整离线流程也通过：单次领取、两次原子发送
+校验、响应保存、结项、独立归档重放及重复执行拒绝均得到验证。实际项目的
+只读来源、禁止重发和预算核查随后通过。结果仍是临时副本的程序验证，不是
+真实模型评审；尚未发生真实请求或新增占用，新50美元完整可用。

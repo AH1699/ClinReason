@@ -1,0 +1,148 @@
+{
+  "version": "action-exact-journal-correction-1",
+  "checked_at": "2026-11-13T06:07:25.672540+00:00",
+  "state": "offline_lifecycle_and_real_read_only_preflight_passed",
+  "real_provider_calls": 0,
+  "new_estimated_reserved_usd": "0.000000",
+  "new_remaining_usd": "50.000000",
+  "prior_epoch_retained_usd": "39.330000",
+  "older_liabilities_retained_usd": "41.923258",
+  "preserved_paths": 237,
+  "preservation_reference": {
+    "path": "data/audit/action_native_integration_closeout_v1.json",
+    "sha256": "fd146d2b5567a0c65761f0faa180730a7a27a39613fa6465cd695543d2990767"
+  },
+  "baseline_failure": {
+    "path": "work/action-start-ack-diagnostic-v1/result.json",
+    "sha256": "3bd960f80b4252ae81438a9f86e56484220d34e5ce1dd70903bfb69b7bc862bd",
+    "comparison": {
+      "seq": 340,
+      "db_in_transaction": true,
+      "snapshot_event_hash": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+      "same_transaction_event_hash": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+      "archive_event_hash": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+      "representations": {
+        "snapshot_checked_raw": {
+          "bytes": 31376426,
+          "sha256": "76f51ac6e4dc9832af740bdc9950e860b99c1f12c3a7259dad08f1f18b1e5a0e",
+          "strict_json_valid": false,
+          "error_type": "ValueError",
+          "local_file": "76f51ac6e4dc9832af740bdc9950e860b99c1f12c3a7259dad08f1f18b1e5a0e.bin"
+        },
+        "snapshot_reencoded": {
+          "bytes": 31376426,
+          "sha256": "76f51ac6e4dc9832af740bdc9950e860b99c1f12c3a7259dad08f1f18b1e5a0e",
+          "strict_json_valid": false,
+          "error_type": "ValueError",
+          "local_file": "76f51ac6e4dc9832af740bdc9950e860b99c1f12c3a7259dad08f1f18b1e5a0e.bin"
+        },
+        "same_transaction_text": {
+          "bytes": 31376426,
+          "sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+          "strict_json_valid": true,
+          "canonical_sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+          "local_file": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264.bin"
+        },
+        "same_transaction_blob": {
+          "bytes": 31376426,
+          "sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+          "strict_json_valid": true,
+          "canonical_sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+          "local_file": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264.bin"
+        },
+        "immutable_archive_blob": {
+          "bytes": 31376426,
+          "sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+          "strict_json_valid": true,
+          "canonical_sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+          "local_file": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264.bin"
+        }
+      },
+      "comparisons": {
+        "snapshot_checked_raw": {
+          "equal_to_archive": false,
+          "first_differing_byte": 14908202
+        },
+        "snapshot_reencoded": {
+          "equal_to_archive": false,
+          "first_differing_byte": 14908202
+        },
+        "same_transaction_text": {
+          "equal_to_archive": true,
+          "first_differing_byte": null
+        },
+        "same_transaction_blob": {
+          "equal_to_archive": true,
+          "first_differing_byte": null
+        },
+        "immutable_archive_blob": {
+          "equal_to_archive": true,
+          "first_differing_byte": null
+        }
+      },
+      "no_body_printed": true,
+      "no_repair": true
+    },
+    "failed_read": {
+      "index": 8,
+      "stage": "admit_and_start_ack",
+      "in_transaction": true,
+      "passed": false,
+      "exception": "PrefixMismatch",
+      "message": "Immutable journal prefix differs at event 340: {\"expected_bytes\": 31376426, \"expected_event_hash\": \"dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264\", \"expected_raw_sha256\": \"dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264\", \"observed_bytes\": 31376426, \"observed_event_hash\": \"dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264\", \"observed_raw_sha256\": \"76f51ac6e4dc9832af740bdc9950e860b99c1f12c3a7259dad08f1f18b1e5a0e\", \"observed_seq\": 340, \"seq\": 340}",
+      "caller": "_ack",
+      "operation_id": "admit:action-observation-eight-records-v1"
+    },
+    "changed_segment_bytes": 8192,
+    "changed_segment_value": 0,
+    "raw_captures_local_only": true
+  },
+  "corrected_startup": {
+    "path": "work/action-start-ack-diagnostic-v2/result.json",
+    "sha256": "1d2d83df34012509e097d4dc43de6213b426fc1e8decbd41a0cea97730200932",
+    "passed": true,
+    "seconds": 331.013,
+    "successful_reads": 14,
+    "request_claims": 0
+  },
+  "native_lifecycle": {
+    "path": "data/audit/action_native_byte_reader_v1.json",
+    "sha256": "38f299dcd5e0b2c3c6b92e1335cdfce92e3d8fd29572a33168ea4f982a32b99a",
+    "passed": true,
+    "seconds": 1039.27,
+    "real_installation_acceptance": false
+  },
+  "actual_read_only_preflight": {
+    "path": "data/audit/action_native_read_only_ready_v1.json",
+    "sha256": "bdaac5f7bc3f4873f456c2aa223d09ba36706b18016fd658edb258d7a7f6b5d8",
+    "state": "epoch_bound_native_read_only_not_admitted",
+    "admitted": false
+  },
+  "implementation_sha256": {
+    "benchmark/partner_beta/action_observation_binding.py": "0ee3873d5284283e54df402c8fa7807b1f18248c5a3bf1554a8641ebf3ca7980",
+    "benchmark/partner_beta/journal_prefix_identity.py": "7fbe18ac4980b7373768eb1dc9785cfbfaa6b73f2e2fa97b0b3978a74222d438",
+    "benchmark/partner_beta/exact_journal_bytes.py": "d81cfe7ef48f79aa272be1fb916f9cfcfbb044974a8a9fc5395a56206754c58b",
+    "tests/action_native_support.py": "d88e2e91c720d3850f95961fb017c0ac00ed4f12cd79a5736cb87c4a9c3914a3",
+    "tests/test_action_observation_native.py": "031bf9a9f07ad2d2539c4483a9162dc6de9569b77d9860ecc00daa93f19e661d",
+    "scripts/action_start_ack_diagnostic.py": "1fde7d31df7864ec6c5b0bcae1c5544c53d63743acfd8135d8fca9a3fbba171f"
+  },
+  "focused_tests": {
+    "count": 33,
+    "passed": true,
+    "seconds": 0.188
+  },
+  "portable_tests": {
+    "count": 155,
+    "passed": true,
+    "seconds": 26.664
+  },
+  "scope": [
+    "exact BLOB bytes retained from first journal read",
+    "unchanged original parsers, hashes, transitions, history and accounting",
+    "no normalization or repair of failed snapshot",
+    "historical readers, results, holds and archives unchanged",
+    "no OS or library root-cause claim",
+    "temporary-copy verification is separate from real-provider evidence"
+  ],
+  "next": "Prepare the guarded one-request eight-record grading installation under existing authority; no actual admission yet."
+}
