@@ -9,17 +9,20 @@ beta work within the fresh $50 allowance without routine per-call consent. The
 previous blanket attribution of an offline-only restriction is corrected; dated
 messages and narrower safeguards remain preserved. The exact one-request,
 eight-statement Gemini test has explicit approval for a $0.18 reservation and
-one hour. Its **read-only preflight stopped before admission**: an older frozen
-acceptance record expects four CLI/bundle/test files at historical hashes, while
-approved beta maintenance updated those files. Thirty focused tests and all
-166 portable beta checks pass, but live readiness is not accepted. No activation,
-request, credential read or new
-reservation occurred; the ledger is unchanged. The next step is a narrow offline
-compatibility correction, preserving both the old proof and current beta.
-All four historical file versions were verified recoverable from Git; 250
-current source pins and the unchanged parent ledger were rechecked after the stop.
+one hour. **The corrected read-only preflight passed at 07:38 HST November 13**;
+36 focused checks passed. The earlier preflight failure remains recorded. Its
+four historical CLI/bundle/test artifacts now have exact preserved byte copies;
+all other proof entries still use their original paths. The imported current CLI
+is separately pinned, and its history interface is checked against the old one.
+No global digest override, old-proof edit or runtime-source substitution occurs.
+The new binding reconstructs the exact original runtime source map and retains
+the existing native lifecycle. At readiness, no unit, request or reservation
+exists; the unchanged ledger has nine closed units, 25 requests and 381 events.
+The $0.171885 quote fits the approved $0.18 outer reservation. The next action is
+the single approved activation, with its original one-hour limit and no retry.
 [Exact approval](data/proposals/action_observation_owner_approval_v1.json) ·
 [Preflight blocker](data/audit/action_live_readiness_stop_v1.json).
+[Corrected readiness](data/audit/action_live_readiness_v2.json).
 
 **Current state:** two readable offline examples now run through the beta entry:
 `example --contrast action_components` separates context, monitoring, verification
@@ -56,8 +59,8 @@ was documentation and saved-data analysis only; no new test run or model evidenc
 No paid calls, historical score changes or ledger mutations occurred. All 243
 protected historical/source paths checked before and after this increment match.
 Partner API access is not a dependency. New estimated spending/reservations:
-**$0**. The paid test's source-binding blocker above does not block the offline
-beta reports or change the owner's standing authority.
+**$0 at readiness**. The historical-artifact compatibility correction is verified;
+the offline reports and owner's standing authority remain unchanged.
 
 **Native integration:** the first attempt exceeded the frozen 64 MiB catalogue
 reader because the new plan embedded the complete prior plan history again.
@@ -252,8 +255,8 @@ statements and their expected distinctions are predeclared; they are authored
 exposed development material, with no new model outcomes or confirmation claim.
 The later explicitly approved check is one Google request containing those eight
 fixed records, with no repeats, replacements or fallback. Published prices were
-rechecked at preparation; the $0.18 outer hold remains unreserved because the
-read-only preflight stopped. The scientific proposal itself grants no admission.
+rechecked at preparation; the corrected read-only preflight passed without
+reserving the $0.18 outer hold. The scientific proposal itself grants no admission.
 
 **Offline data path now tested:** the inert adapter composes the exact frozen
 reviewer view and validates eight ordered records, exact quotes and source
@@ -280,13 +283,13 @@ substantive calibration gap is semantically reviewed, completed evidence of fine
 distinctions and stability. More summaries of the same saved scores cannot close
 that gap. Keep
 authored observations separate from canonical scores; calibration remains
-provisional. The exact approved paid binding remains unadmitted after the
-documented source-binding failure.
+provisional. The exact approved paid binding passed its corrected preflight and
+is ready for the one authorized activation.
 Preserve the captured mismatch, failed records and all holds; no old unit may be
 resumed or reinterpreted as new evidence.
-The new allowance definition passed a native read-only assessment, but the latest
-live preflight is blocked by the four historical CLI/bundle/test hashes. The
-earlier successful preflight is dated evidence, not current readiness.
+The allowance and live binding passed the corrected read-only preflight. The
+earlier failed preflight remains evidence of the artifact/runtime distinction;
+no historical result was rewritten.
 No partner API is needed for offline work. MiniMax's sufficient-output-cap question remains unsupported and
 is outside this proposal. All four previous identities, including the unsent
 one, stay consumed. The source packet, ledger and three ZIPs remain byte-identical.

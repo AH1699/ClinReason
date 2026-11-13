@@ -4273,6 +4273,25 @@ No activation or paid request was attempted; the ledger retains nine closed unit
 available, with $81.253258 old exposure separately retained.
 [Exact failure and hashes](../data/audit/action_live_readiness_stop_v1.json).
 
+**Correction verified:** the prospective
+[artifact view](../benchmark/partner_beta/action_historical_artifacts.py) reads
+the four exact historical files from a separately pinned fixture. It verifies
+every other old-proof entry at its original path and returns the identical
+original runtime source map. The current CLI is imported by the history reader,
+so its actual current bytes are separately pinned; its `CLOSEOUT`, `CLOSEOUT_SHA`
+and `checked` definitions match the old versions. Other acceptance-only files
+cannot be imported into this runtime. No digest function is overridden and the
+old proof remains byte-identical. Corrupt artifacts, changed current executable
+code, a changed interface or a nested/foreign view are refused. The view is
+scoped to catalogue reconstruction/validation and restored on exit.
+
+Thirty-six focused tests pass. The actual read-only preflight passed at
+2026-11-13T17:38:16Z: unchanged parent, no-resend/source/budget checks, quote
+$0.171885 within the $0.18 hold, $0 new exposure and $50 available. It made no
+admission or provider call. The prior full native lifecycle evidence is retained;
+this correction does not replace the sender, transactions or closure mechanism.
+[Current readiness](../data/audit/action_live_readiness_v2.json).
+
 Do not rewrite the old proof, substitute expected hashes, revert current beta
 features or bypass the check. A prospective correction must distinguish verified
 historical acceptance artifacts from current executable sources, preserve the

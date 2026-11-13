@@ -15,6 +15,7 @@ from types import FunctionType, MappingProxyType, SimpleNamespace
 from unittest.mock import patch
 
 from . import action_observation_binding as prototype
+from . import action_historical_artifacts as history_artifacts
 
 c, s, p, op, epoch, h = prototype.c, prototype.s, prototype.p, prototype.op, prototype.epoch, prototype.h
 archive, closed, latch, offline = prototype.archive, prototype.closed, prototype.latch, prototype.offline
@@ -73,7 +74,8 @@ def sources():
     for name, digest in proof['implementation_sha256'].items():
         p.require(p.digest(p.ROOT / name) == digest, 'Verified offline implementation changed')
         pins[name] = digest
-    pins.update({AUTH: AUTH_SHA, OWNER: OWNER_SHA, SELF: p.digest(p.ROOT / SELF)})
+    pins.update({AUTH: AUTH_SHA, OWNER: OWNER_SHA, SELF: p.digest(p.ROOT / SELF),
+                 **history_artifacts.sources()})
     p.require(c.OWNED not in pins, 'Mutable actual ledger must not be a frozen source')
     return pins
 
@@ -151,7 +153,8 @@ def installed(plan, *, live=False, replay=False):
     if not replay:
         p.require(p.digest(p.ROOT / c.OWNED) == PARENT_SHA and not (op.BASE / UID).exists() and
                   not (op.ORIGINS / UID).exists(), 'Changed cutover or consumed origin; no resume')
-    with prototype.previous.installed(facts()['registration']['plan'], replay=True) as old:
+    with history_artifacts.catalogue(), \
+         prototype.previous.installed(facts()['registration']['plan'], replay=True) as old:
         base = old['record']; plans = c._load(base.plans_json)
         p.require(UID not in plans, 'Already installed'); plans[UID] = plan
         encoded = p.encoded(plans)
