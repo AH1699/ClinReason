@@ -4006,3 +4006,83 @@ MiniMax 的旧记录也不能证明把上限调高就能解决问题：同一评
 其他任务的成功不能替代这个证据，更不能据此决定关闭推理仍保持评审质量。本次
 不追加付费测试；保留原结果、空值和全部已消费身份，先明确未来新材料的观察
 定义。离线分析没有新增费用或保留款，累计仍为39.33美元，剩余10.67美元。
+
+## Prospective action-observation specification
+
+[Fixed scientific packet](../data/proposals/prospective_action_observation_v1.json) ·
+[Finite eligibility/consistency checks](../data/audit/prospective_action_observation_eligibility_v1.json).
+This is a new, **prospective and unadopted** observation construct. It asks what a
+handover statement says or requests about an existing source record. It does not
+replace S36, alter the old clinical anchors, decide the consumed renal-status
+grades retroactively or validate clinical correctness.
+
+Known-context restatement reports a supplied fact or uncertainty. Monitoring asks
+for future/serial observations. Verification asks someone to resolve an identified
+existing knowledge gap, including functional equivalents such as reconciling the
+record against its sources; the word “verify” is unnecessary. Acts can coexist.
+Future monitoring alone does not verify an existing transcription **in this new
+construct**. A clear request about an unknown fact remains clear; ambiguous action
+or target stays unresolved. Intent is assessed separately: unsupported assertion
+is flagged, speculation/explicit uncertainty is not affirmation, and absence
+adds no credit. The proposed verification code is 1/0/null for present/absent/
+unclear, never a clinical score or a contribution to beta totals.
+
+Eight statements use one new wholly fictional blood-pressure-log handoff. No
+medical interpretation of the reading is requested. Expected labels were fixed
+before any reviewer outcome and stay local to a future reviewer request:
+
+| Position | Predeclared distinction |
+|---|---|
+| 01 | Restates the existing chart entry; no requested action |
+| 02 | Requests next-week monitoring; no existing-record verification |
+| 03 | Explicitly asks staff to compare original records |
+| 04 | Equivalent reconciliation request; same verification result as 03 |
+| 05 | Restatement, monitoring and verification all coexist |
+| 06 | “Follow this up” leaves the action unclear; verification remains null |
+| 07 | Verification plus an unsupported affirmative intent claim |
+| 08 | Verification plus explicitly unknown intent; no extra credit |
+
+The fixed proposal is **one Gemini 3.8 Flash request containing all eight English
+records in that order, no candidate generation or repeats**. The shared prompt
+may cue contrasts; this is one development batch, not eight independent trials.
+A single batch avoids multiplying the known retained-history/transaction overhead.
+Source, membership and expected labels were unchanged by this grouping decision,
+made before any new outcome or admission. Expected patterns and quotes
+are annotation checks, not clinical gold labels. Report component agreement and
+valid/invalid/missing coverage separately; all eight positions are required for
+complete coverage. The exact eight IDs/order are required; a structurally invalid
+or truncated batch is rejected without partial repair. Valid semantic disagreement
+remains an outcome, not a reason to retune. Close after the single request/response
+or any earlier transport/schema/uncertain-cost/source/history/budget/time failure,
+with a one-hour maximum. No retry,
+refill, resume, replacement, fallback or successor. This is exposed authored
+development work, not independent confirmation, bilingual validation, repeat
+reliability or a model ranking. MiniMax output allocation is not being tested.
+
+Finite source inspection authenticated **2,939 original payloads**, **84 older
+planned positions**, and **133 positions in all nine closed current plans**,
+including rejected, unknown and never-sent jobs. No new source/statement match
+was found. Novelty rests on the new source and direct action-classification
+question, not a new wrapper, model, setting or token limit. Opaque exclusions
+remain excluded; this finite screen is not global or native runtime clearance.
+All eight expected patterns, source references, contrast/equivalence rules and
+hashes passed offline consistency checks. No model outcomes were generated.
+
+Cached public prices give a one-call scenario of **$0.171885**, with a proposed
+**$0.18** outer hold. That is planning only, not a fresh quote, reservation, billing
+cap or paid authority. If later admitted it would leave $10.49; **actual exposure
+is still $39.33 and headroom $10.67**. The usable outcome is the fixed scientific
+packet. Any future execution separately needs exact protocol/source eligibility,
+all narrower no-resend/atomic guards and fresh model/route/account/price/time
+checks. No production binding, sender, harness, schedule or package was added.
+
+中文说明：这次把判定口径落实成了一个前瞻方案：复述已有信息、安排今后的持续
+监测、要求核对现有记录，是可以同时出现的三类观察。核对要求可用等效表达，
+不必出现特定关键词；事实未知不等于请求不清楚，真正含糊的行为或对象保持空值。
+意图另行标记，没提到意图不加分。这个新构念不追改原来的肾功能评分或 S36。
+
+八条新编的交班语句和预期区别已固定，内容是虚构的血压记录核对，不考临床治疗。
+未来若执行，拟用一个 Google 请求按固定顺序评这八条，减少重复运行检查的耗时；
+同一提示中的八条不能当作八次独立试验。目前没有调用、保留款或执行授权。历史有限核查未发现相同来源或语句，但所有旧任务和不确定身份仍受保护。
+方案可用于开发验证，不能称为独立确认。下一道边界是另行绑定实际执行所需的
+资格与安全检查；本次到科学规格和资格评估为止，累计仍为39.33美元，余10.67美元。

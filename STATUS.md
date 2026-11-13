@@ -142,14 +142,27 @@ justify separating them. Quote offsets are correct, but the semantic boundary
 between ongoing renal monitoring and a verification request remains unresolved.
 No grade was changed. [Concise findings](docs/BETA_WORKFLOW.md#what-the-saved-finer-evidence-establishes).
 
-MiniMax's same review protocol has two recorded attempts in the saved ledger:
-one older unknown, one length-truncated response, and no usable final review.
-Different-task successes do not establish a sufficient token cap or validate
-reasoning-off settings. No new live test is proposed: first specify the verification
-boundary prospectively on genuinely distinct, source-eligible material. Keep S36
-and current category/missing-score policies for beta. This offline analysis cost
-$0 and changed no reservation; **$39.33 retained / $10.67 remaining**. All four
-closed task identities, including the unsent one, stay consumed.
+**Prospective specification ready offline:** the
+[eight-item action proposal](data/proposals/prospective_action_observation_v1.json)
+separates known context, future monitoring and requests to resolve an existing
+record. Functional equivalents count; ambiguity stays null; intent is independent
+and its absence earns no credit. This new documentation construct does not replace
+S36 or decide the old renal-status interpretation retroactively.
+
+[Finite eligibility and consistency checks](data/audit/prospective_action_observation_eligibility_v1.json)
+found no source/statement matches in 2,939 original payloads, 84 older planned
+positions and all 133 positions in nine current closed plans. Eight fixed English
+statements and their expected distinctions are predeclared; they are authored
+exposed development material, with no new model outcomes or confirmation claim.
+The proposed future check is one Google request containing eight fixed records,
+with no repeats, replacements or fallback. Cached-price planning suggests a $0.18 outer
+hold if separately admitted; **nothing is reserved or authorized here**.
+
+The scientific packet is ready; actual live eligibility, exact protocol binding
+and fresh guards remain a separate boundary. MiniMax's sufficient-output-cap
+question remains unsupported by saved evidence and is not tested by this proposal.
+No calls, runtime changes or ledger changes occurred: **$39.33 retained / $10.67
+remaining**. All four previous identities, including the unsent one, stay consumed.
 
 The existing [English report](reports/model_comparison_beta_v1/REPORT_EN.md) /
 [中文报告](reports/model_comparison_beta_v1/REPORT_ZH.md) now leads with supported
