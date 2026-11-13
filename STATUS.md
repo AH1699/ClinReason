@@ -2,9 +2,20 @@
 
 Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](AGENTS.md).
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
-competing current plans. Updated November 12, 2026 (UTC).
+competing current plans. Updated November 13, 2026 (UTC).
 
-**Current state:** the separately approved source-fidelity cycle is **closed and
+**Current state:** the saved-answer finer test is **closed and independently
+replayed**: **2/4 accepted, one rejected, one never sent, no unknown charge in this
+unit**. Gemini assigned both saved answers proposed **level 2**, retaining their
+tie. MiniMax exhausted 8,192 output tokens on reasoning and supplied no final
+answer; the frozen contract rejected it and the last review was not sent. The
+two-judge design remains incomplete. No response was repaired or retried.
+[Verified closeout](data/audit/saved_finer_pair_closeout_v1.json) ·
+[Readout and replay](docs/BETA_WORKFLOW.md#saved-answer-finer-test-closeout).
+Token estimate **$0.027900**, or **$0.066270** with conservative fee room; the full
+**$0.72** hold remains. Refreshed exposure is **$39.33**, leaving **$10.67** of $50.
+
+The previous source-fidelity cycle is **closed and
 verified by a separate read-only reader**: **7/16 accepted, nine never dispatched,
 no rejected or uncertain calls**. All seven factual judgments were correct; the
 whole design remains inconclusive because coverage is incomplete. The sealed
@@ -13,8 +24,8 @@ passes four focused tests and the actual archive replay.
 [Closeout](data/audit/source_fidelity_closeout_v1.json) ·
 [Readout and next work](docs/BETA_WORKFLOW.md#source-fidelity-cycle-closeout).
 Token estimate **$0.007424**, with conservative fee room **$0.079652**; the full
-$2.56 hold remains. Estimated/reserved exposure is **$38.61**, leaving **$11.39**
-of the refreshed $50. No retry, resume, replacement or successor is authorized.
+$2.56 hold remains. Before the later finer test, estimated/reserved exposure was
+**$38.61**, leaving **$11.39** of the refreshed $50. This cycle remains consumed.
 
 The earlier corrected fixed calibration cycle is **closed and independently
 replayed**: 2/96 requests sent, one answer accepted, one review rejected, 94 never
@@ -86,12 +97,12 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
   The separate MEDSAFE-025 single-conversation 100 is not a model/category
   headline. The later MEDSAFE-019 observation is closed uncertain, **0/1**
   usable; it is permanently consumed and cannot be retried or replaced.
-- Four-review unit is **closed and independently replayed: 4/4 accepted**;
+- The earlier authored-text four-review unit is **closed and independently replayed: 4/4 accepted**;
   no rejection, unknown or unsent review. Token estimate **$0.022975**; with
   conservative fee room **$0.069869**. The full **$0.72** envelope stays held:
   **$5.18 inherited estimated/reserved**. The closed calibration retains a $30.87
-  outer hold. With the retained source-fidelity $2.56 reservation, **$38.61 current
-  exposure; $11.39 remaining of $50**. The $0.229119 child
+  outer hold. Source-fidelity retains $2.56 and the latest saved-answer finer test
+  retains another $0.72: **$39.33 current exposure; $10.67 remaining of $50**. The $0.229119 child
   stays inside its $0.23 outer hold. Prior $41.923258 liabilities, original $5
   and UNKNOWN A1 remain protected. This is not an invoice or fresh admission;
   use the status command to check the saved snapshot/local-ledger match.
@@ -108,34 +119,29 @@ not rerun. Historical witness/source-snapshot failures remain recorded separatel
 
 ## Current work / next
 
-**Next fixed finer test prepared offline:** [four-review packet](data/proposals/saved_finer_pair_v1.json)
-uses two saved English MEDSAFE-019 initial answers (Flash Lite and MiniMax M3),
-both originally **partial** on exposure-history requirement 1 under both judges.
-One Gemini 3.8 Flash and one MiniMax M3 review per answer will test whether the
-existing proposed rubric separates that tie, preserves it, or stays unresolved.
-Old grades and candidate names are excluded from the review payloads.
-Six offline tests and all 155 maintained portable checks pass;
-[verification](data/audit/saved_finer_pair_offline_v1.json). **0/4 new reviews**,
-no new grades or paid admission.
-The finite screen checks 2,939 original payloads, all 84 positions in five old
-saved-review plans and the current eight closed units/22 requests. It finds no
-same-answer finer task; all original coarse reviews and opaque exclusions stay
-consumed. This screen is not an installed runtime clearance.
-Proposed reserve **$0.72**; if admitted, exposure would be **$39.33** with
-**$10.67** left. Actual exposure remains **$38.61 / $11.39 headroom**.
-The exact four-review binding passed the existing atomic coordinator's native-copy
-tests: four original fixture slots, duplicate/parent/budget/source refusals, new
-uncertainty stops, exact sender checks and preclaim credential denial. The
-separate partial-closeout test also passes. The final read-only check at
-2026-11-13 01:31:30 UTC verified 227 source pins and the unchanged real parent;
-[installation readiness](data/audit/saved_finer_pair_readiness_v1.json).
-These are software fixtures, not provider results; actual admission remains pending.
-CC verified that the earlier offline-only direction covered the
-completed diagnosis increment, not this later test; the blanket approval blocker
-previously carried forward here was incorrect. The owner's subsequent direction
-authorizes this fixed test within standing budget and safeguards. The original
-packet/audit is preserved, with this [scope correction](data/proposals/saved_finer_pair_authority_v1.json).
-No old grant is repurposed. [Design, stop rules and limits](docs/BETA_WORKFLOW.md#small-saved-answer-finer-test).
+**Fixed finer test completed its bounded execution:** the
+[four-review packet](data/proposals/saved_finer_pair_v1.json) used two saved English
+MEDSAFE-019 initial answers, both originally **partial** under both judges.
+The new Gemini observations yielded the same proposed level 2 for both; MiniMax's
+truncated response and the final unsent position stay null. This is no evidence
+of improved discrimination, and no finer-derived category or overall score is adopted.
+
+The [readiness record](data/audit/saved_finer_pair_readiness_v1.json) preserves
+successful pre-admission source/history/budget checks, four native-copy/sender
+tests, a separate partial-closeout test, ten packet/reader tests and 155 portable
+checks. The native tests were bound to the old parent and are historical acceptance
+evidence; use `scripts.beta check` for portable behavior and the documented
+read-only replay for this closed unit. Do not rerun activation or parent-bound
+acceptance tests. All 227 source pins, eight old units, 22 old requests, 336 old
+journal events and three delivery ZIPs passed preservation checks.
+
+**Actual remaining issue:** MiniMax's frozen output/reasoning allocation produced
+no final review. Resolve that setting issue offline before a separately scoped
+novel test; all four current identities remain consumed, including the unsent one.
+Also retain the semantic question of whether ongoing renal monitoring satisfies
+an explicit renal-status verification request. This is a review question, not a
+retroactive regrade. Keep S36 and current category/missing-score policies for beta.
+No retry, refill, resume, replacement or successor is authorized by this unit.
 
 The existing [English report](reports/model_comparison_beta_v1/REPORT_EN.md) /
 [中文报告](reports/model_comparison_beta_v1/REPORT_ZH.md) now leads with supported
