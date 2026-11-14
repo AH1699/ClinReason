@@ -5369,3 +5369,51 @@ close still needs a separately designed recovery-only state transition and
 consumer that distinguish derivative evidence from original capture/seal. The
 current documentary record cannot authorize or implement either. Category and
 missing-score exports can continue independently using their existing evidence.
+
+### Exact unsent selection does not create a continuation permit
+
+The read-only `saved_assessment_unsent.py` assessment derives the original
+unit-independent logical/request identities for slots 1–13 using the unchanged
+identity formula. It checks the pinned panel/scope/owner records, current ledger
+hash and all protected sources, the accepted slot 0, acknowledgement state and
+exchange history, and rejects collisions with existing requests or historical
+exclusions. Payloads, judges and order remain exact. Its output is explicitly
+blocked; it does not install a catalogue, acquire ownership, reserve funds,
+claim, dispatch, close or release anything. It does not replace the complete
+source/history checks that must run atomically during any future admission.
+
+The direct [owner record](../data/proposals/conservative_estimate_authority_v1.json)
+allows distinct bounded calls without per-call reapproval. The frozen
+[native scope](../data/proposals/saved_assessment_native_scope_v2.json) separately
+sets `no_retry_fallback_resume_replacement_refill_successor` to true; the original
+proposal also prohibits an automatic successor. The old native entry only admits
+its unused origin against the old closed parent. A budget record is not a runtime
+permit, and a read-only snapshot is not exclusive ownership. This assessment does
+not infer a successor exception from either remaining headroom or broad authority.
+
+The concrete decision to resolve before a new native unit is: **may exactly the
+thirteen never-dispatched positions use a separately bounded prospective unit,
+with no reopening of the original unit, no completed/uncertain request reused,
+and every existing hold retained, despite the original no-successor scope?**
+This concerns the finite scope, not a renewal of the $50 allowance or individual
+call approvals. The assessment grants no exception. It records the direct owner
+authority and the narrower installed rule separately so the owner/authorized
+coordination can resolve them explicitly rather than changing a frozen file.
+
+If resolved, the smallest implementation still needs a new source-bound native
+entry accepting explicitly interrupted-parent provenance, a fresh exclusive owner
+under the existing lock, and atomic source/history/duplicate/budget rechecks for
+only these identities. The current entry and missing original evidence remain
+unchanged. Seven targeted selection tests are complete; no native ownership,
+admission transaction or send-path proof has been claimed:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_saved_assessment_unsent
+```
+
+The frozen thirteen-row estimate totals $2.402239. A separate prospective $2.66
+hold, with no reuse/release of the old one, would make $5.86 retained and $44.14
+available. This is only a budget scenario. Current exposure remains $3.20/$46.80;
+actual charges are unknown. Existing price evidence expires November 15 at
+10:15:20 UTC; a full eight-hour window would need to start by 02:15:20 UTC.
+This assessment did not refresh public prices or query provider accounts.

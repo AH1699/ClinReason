@@ -4,6 +4,31 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 14, 2026 (Hawaiʻi time).
 
+**Bounded unsent-route assessment completed — not activation-ready:** the
+read-only selector verifies original positions **1–13: six Google and seven
+MiniMax judgments**, retaining the original request identities/payloads/order
+and excluding completed position 0. Seven targeted tests pass, including
+foreign/historical duplicates, new uncertain claims, unclaimed wire evidence,
+pending acknowledgement and source/hold changes. [Exact remaining rows and gates](reports/saved_assessment_discrimination_v1/UNSENT_ROUTE.json)
+· [Limited offline proof](data/audit/saved_assessment_unsent_route_verified_v1.json).
+
+Standing owner budget authority is present. Separately, the frozen native scope
+explicitly says `no_retry_fallback_resume_replacement_refill_successor: true`,
+and the old entry requires the closed 444-event parent and unused origin.
+No supported prospective admission accepts the current interrupted 462-event
+parent. The exact scope decision is whether these thirteen unsent positions may
+use a separately bounded prospective unit despite that no-successor scope;
+headroom alone is not that decision. This is not per-call budget reapproval.
+Fresh exclusive ownership, source-bound native installation and atomic admission
+still need implementation/proof if that scope is resolved; this selector supplies
+none of them. No frozen denial was weakened and no historical permit recreated.
+
+Frozen quote total for the thirteen is **$2.402239**. A hypothetical separate
+$2.66 hold would retain the old hold and yield $5.86 retained / $44.14 available,
+but **nothing was admitted or reserved**. Actual state remains **$3.20 retained /
+$46.80 available**, charges unknown. No paid calls, closure, release, broad
+lifecycle test or consumed-worker restart. The bounded assessment is finished.
+
 **Saved-results analysis completed:** the [complete model/category comparison](reports/model_comparison_beta_v1/SAVED_RESULTS_ANALYSIS.md)
 now brings together all 60 saved category/language/judge cells, model-specific
 strengths and gaps, paired coverage, and the limits on differentiation. The

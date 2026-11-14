@@ -161,3 +161,34 @@ transition and provenance consumer; the documentary proof is complete.
 缺失”的事实，不能靠修改字段取得发送、关闭或释放预留的能力。真实账本没有
 变动。另一项可直接使用的改进是分类导出能定位到具体缺分案例和失败阶段；
 这不依赖旧单元结项，也不会把这条试验观察加入历史成绩。
+
+## Prospective unsent-route assessment: precise boundary
+
+The [read-only assessment](UNSENT_ROUTE.json) identifies exactly thirteen
+never-dispatched positions, six Google and seven MiniMax, using the unchanged
+logical/request/payload identities. The accepted position 0 stays excluded.
+[Seven targeted checks](../../data/audit/saved_assessment_unsent_route_verified_v1.json)
+reject changed/uncertain claims, historical or foreign duplicates, contradictory
+wire evidence, pending acknowledgement and altered order/payload/hold.
+
+This is not a working admission or send route. The standing $50 authority permits
+distinct bounded calls, but the frozen native scope forbids a successor and the
+old entry requires its original closed parent/unused origin. A separate unit for
+the thirteen therefore needs an explicit resolution of that scope and a new
+source-bound admission implementation with fresh exclusive ownership and atomic
+checks. No caller-supplied boolean or budget headroom can create that permit.
+The exact decision is limited to the thirteen unsent positions; it is not a
+request to reopen the original unit, resend its accepted request or release a hold.
+
+The frozen thirteen-row estimate is $2.402239. A hypothetical fresh $2.66 envelope
+would preserve the existing $3.20 and leave $44.14 available after admission.
+No such admission occurred: retained/available is still $3.20/$46.80. Price and
+time evidence is only the saved snapshot, not a fresh provider/account check.
+No native lifecycle or broad harness was run; the finite assessment ends here.
+
+目前已核对清楚：剩余十三条从未发送，包含六条Google和七条MiniMax，原请求
+标识与内容不变，第一条已完成的请求明确排除。已有预算授权不等于旧进程的权限
+可以复原。旧单元的冻结范围写明不能启动后继单元，入口也只接受原来的已结项
+父状态。因此真正推进前，要明确是否允许这十三条进入一个单独限定的新单元，
+再实现并验证新的独占执行归属与原子准入；不是逐条重新要预算批准。本次只是
+离线核对和有限测试，没有准入、调用、释放预留或重启旧进程。
