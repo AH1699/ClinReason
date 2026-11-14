@@ -143,6 +143,19 @@ financial/scoring/source contracts keep their exact bytes and safeguards.
 
 ## Which copy are you using?
 
+**November 14 UTC local handoff:**
+`work/offline-beta-deliveries/2026-11-14-estimated-cost/` contains the current
+offline beta ZIP, a separate authored-component example ZIP and an English/Chinese
+`READ_THIS_FIRST.md`. Its extracted main ZIP passes **166 portable checks** and
+the report/comparison/action/coverage commands. It includes current comparison
+and local-submission features without a paid runner. The supplement is data and
+documentation, not a measured model result. Existing ZIPs were preserved.
+[Exact artifact hashes and verification](../data/audit/beta_handoff_20261114_verified.json).
+The main ZIP hash is `a8aaa417542f2162f76b83cba74746fadf271b63c3850c61d4b4d857348ac4c9`.
+Its internal source documentation is a dated snapshot; this later delivery note
+was added to the native workflow after packaging. The older delivery descriptions
+below retain their original capability boundaries.
+
 **The current checkout and model-evidence edition add `report --model`, the
 criterion-backed model profiles and `observations`.** The new local package is
 `work/offline-beta-deliveries/2026-11-12-model-report/clinreason-offline-beta.zip`;

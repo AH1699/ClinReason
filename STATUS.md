@@ -4,6 +4,13 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 13, 2026 (Hawaiʻi time).
 
+**New local handoff:** the [offline beta package and quickstart](work/offline-beta-deliveries/2026-11-14-estimated-cost/READ_THIS_FIRST.md)
+passed **166 portable checks in an extracted temporary directory**, plus report,
+comparison and English/Chinese example command checks. It preserves current
+saved scores and includes a separate authored bilingual example supplement.
+No credentials, financial ledgers, raw purchased assets, paid calls or publication.
+[Package verification](data/audit/beta_handoff_20261114_verified.json).
+
 **Latest result:** the separately authorized corrected-report test is **closed
 and independently replayed**: one Google request accepted, four of four answer
 records usable, and both observable components match the authored key **4/4**.
@@ -31,9 +38,13 @@ native-routing and usage-reader checks pass**, along with all **166 portable bet
 checks**. The first full preflight stopped before admission because the new
 duplicate check also flagged three frozen, previously planned repeats. That
 unsealed check now preserves exact old rows while rejecting any new identity or
-payload collision; its regression passes. The failed preflight is preserved,
-and the corrected full preflight is underway. No reservation or paid call has
-occurred; native transaction readiness is not yet established.
+payload collision; its regression passes. The failed preflight is preserved.
+The [corrected full preflight](data/audit/record_completeness_preflight_attempt_v2.json)
+passed at **06:06 UTC November 14**: 290 source pins, complete inherited history,
+no-resend and budget checks, with a **$0.171885** quote inside the proposed **$0.18**
+outer hold. The native temporary-ledger lifecycle is running, with real credentials
+and network denied. No actual reservation or paid call has occurred; native
+transaction readiness is not yet established.
 
 **Current budget:** fresh estimated/reserved exposure is **$0.36**, leaving
 **$49.64** of the $50 allowance. Both $0.18 holds remain; older **$81.253258** stays
