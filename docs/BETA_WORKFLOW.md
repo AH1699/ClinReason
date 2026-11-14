@@ -5739,3 +5739,15 @@ No automatic retry or successor was added. All 31 focused checks passed; the six
 driver checks also passed after changing its proof pointer. Public prices were
 [rechecked](../data/audit/saved_assessment_continuation_price_recheck_20261114.json)
 without changing the frozen rates or expiry.
+
+The real one-shot driver subsequently passed `check` and was launched under the
+direct thirteen-call approval. Its start marker is
+`data/audit/saved_assessment_continuation_started_v1.json`; runtime log is
+`work/saved-assessment-continuation/live_v1.log`. Executor 50954/PID 13928 owns
+this consumed entry. Do not run `run` again or use `check` as a resume operation.
+Saved start metadata is not evidence that a hold or model call occurred. A
+read-only follow-up watches result/closeout/error records and reports terminal
+counts, retained exposure, actual-estimate uncertainty and missing observations;
+it cannot spend, modify the writer or authorize a successor. On confirmed closure,
+the existing `python3.11 -m scripts.run_saved_assessment_continuation replay`
+command is the explicit saved-data verification path.
