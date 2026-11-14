@@ -5158,7 +5158,7 @@ partner-API access. Preserve the existing package and report scores throughout.
 发出十四次请求。当前没有新增花费或预留，也不需要您再逐条批准；现有预算和
 禁止重发规则继续有效。
 
-### Native integration of the fixed panel
+### Initial native integration of the fixed panel (v1 history)
 
 `benchmark/partner_beta/saved_assessment_live.py` binds the existing controller,
 suppliers, atomic transaction latch and source/no-resend guards to the exact
@@ -5181,7 +5181,8 @@ Five repeatable native contract checks pass. The separate one-shot acceptance
 runner is `work/saved-assessment-readiness/verify_v1.py`; its started/result
 records must never be overwritten or the consumed runner rerun. Native readiness
 requires its successful proof plus unchanged sources and current-parent hashes.
-As of preparation, that acceptance is running, with no actual reservation/call.
+At preparation, that acceptance was running, with no actual reservation/call;
+its later failed outcome and corrected v2 design are recorded below.
 The module's `check` and `replay` operations are read-only; `activate` is one-shot
 and gated on this proof. No automatic retry, resume, refill or successor exists.
 
@@ -5238,3 +5239,30 @@ reservation or call follows until the new exact proof passes. The maintained
 十四项专门检查已通过。新一轮离线验收使用一次Google成功模拟和一次带费用
 警示的MiniMax模拟，确认能继续、能停止，并完成只读归档检查。真实十四次
 评审的范围和预算不变，当前真实占用仍为0.54美元，可用49.46美元。
+
+### One-shot continuation after exact native proof
+
+`work/saved-assessment-readiness/finish_v2_once.py` waits for this exact v2
+attempt and proof. Seven offline gate checks cover incomplete/failed/invalid
+proof, cancellation, expiry and readiness. The worker authenticates the proof,
+scope and fixed local activation wrapper; the wrapper then repeats the complete
+source, inherited-history, no-resend, time and budget checks. Nothing is sent
+while it waits. A successful proof permits only the unchanged 14-request panel
+under standing owner authority. Its unique started file prevents a second worker;
+any error requires saved-metadata review, never a retry or automatic resume.
+
+Saved progress is `work/saved-assessment-readiness/pipeline_v1_STATUS.json`, with
+an append-only event journal and exclusive log beside it. `awaiting_native_proof`
+does not mean paid admission; even entering the wrapper does not prove admission.
+Only the native transaction owns the new $2.66 reservation. At admission, the
+existing $0.54 remains and combined fresh exposure becomes $3.20, leaving $46.80.
+The full eight-hour window must fit before the fixed evidence expiry; otherwise
+this worker stops. A closed result is independently replayed read-only before
+it is reported as verified. Neither worker nor proof authorizes another panel.
+
+中文：现在已有一次性后续执行进程等待本次离线验收。验收不通过、来源有变化、
+时间过期或预算检查失败都会停止；等待期间不发送请求。只有验证通过后，才按
+已有授权执行这十四项固定评审，不重试、不恢复、不补位，也不接着启动新批次。
+启动等待进程不等于已经扣费或预留。真正准入后新增2.66美元预留，连同原来的
+0.54美元共占用3.20美元，可用46.80美元；实际账单仍未知。执行结束还要完成
+只读复核，缺失结果保留为空，不补成零分。

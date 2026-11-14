@@ -24,6 +24,17 @@ for this source version; the disposable native stage is now running.
 The seven-answer/14-judgment paid design, prices, $2.66 hold and eight-hour
 bound are unchanged. Native readiness is **not yet established**.
 
+**Continuation is running, awaiting proof:** at 12:12 UTC November 14, the
+one-shot worker began waiting for this exact native acceptance. Its seven
+offline gate checks pass. After successful proof and unchanged source/history/
+budget checks, it can launch the fixed paid panel once under standing authority.
+Failure, cancellation or expired evidence stops it; no retry, resume or successor.
+The saved [worker status](work/saved-assessment-readiness/pipeline_v1_STATUS.json)
+currently says `awaiting_native_proof`; no paid entry has started. Executors
+6075 (offline acceptance) and 16507 (continuation) must not be restarted.
+If admitted, the $2.66 hold raises fresh exposure to **$3.20**, leaving **$46.80**.
+Until then the actual balance below remains unchanged. CC has the handoff.
+
 The earlier version's [read-only preflight](data/audit/saved_assessment_native_preflight_v1.json)
 passed, but did not certify the corrected source version. The proposed $2.66
 is still **unreserved**. Actual exposure stays **$0.54 retained / $49.46
@@ -41,7 +52,7 @@ anchors and old missing scores are preserved. [Readable fixed plan](reports/save
 
 **A real multi-call defect was isolated:** the historical loop projection stops
 after the first accepted call when the two approved retained risks remain in the
-raw accounting map. A separate, uninstalled prospective adapter passes real-loop
+raw accounting map. A separate prospective adapter passes real-loop
 fixtures for continued accepted requests and stopping on new uncertainty. It
 preserves the map/holds and delegates historical plans unchanged. The new readout
 keeps all 14 positions, both judges and languages separate. A new strict outcome/
@@ -49,9 +60,10 @@ cost contract handles both providers without changing the observation compiler.
 **51 focused/regression checks and all 170 portable beta checks pass.** These are
 behavior tests, not full native readiness or new provider evidence.
 
-**Next execution work:** bind the fixed plan to the complete 12-unit parent and
-original allowance cutover; verify native transactions/no-resend, archive
-readback, catalogue size and time bounds before installing a paid entry. Standing
+**Next execution work:** finish the active native transaction/no-resend and
+archive verification, then run the fixed panel through the waiting one-shot
+worker if the proof passes. The complete 12-unit parent, original allowance
+cutover, catalogue size and time bounds passed read-only preflight. Standing
 authority covers routine bounded work; no new consent or billing export is
 needed. The proposed $2.66 hold is **not reserved**. Current fresh exposure stays
 **$0.54**, remaining **$49.46**, with actual charges unknown and all old holds
