@@ -4,6 +4,24 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 14, 2026 (Hawaiʻi time).
 
+**Saved-results analysis completed:** the [complete model/category comparison](reports/model_comparison_beta_v1/SAVED_RESULTS_ANALYSIS.md)
+now brings together all 60 saved category/language/judge cells, model-specific
+strengths and gaps, paired coverage, and the limits on differentiation. The
+16-family run supports specific contrasts, including complete English medication
+separation between Flash Lite and M3, but no calibrated overall ranking. All ten
+Chinese medication comparisons under MiniMax remain unresolved under the saved
+full-planned bounds. Earlier-cohort cards, authored controls and the one recovered
+finer observation are explicitly separate; missing and withheld values stay null.
+[Source verification](data/audit/saved_model_analysis_verified_v1.json) checks every
+table entry. No source export was regenerated, scorer/code changed, or recovery
+harness started. All 571 protected paths and the ledger remain unchanged.
+
+The 13 unsent positions still lack a supported recovery-only handoff/admission
+operation that preserves the interrupted history and liabilities while excluding
+the completed request. This analysis supplies no such capability or new execution
+authority. The bounded step is complete: **zero calls, $0 new cost, $3.20 retained /
+$46.80 available**, actual charges unknown; no closure or hold release.
+
 **Offline recovery-evidence design and category drilldown completed:** a small
 snapshot-bound [documentary record](data/audit/saved_assessment_recovery_evidence_v1.json)
 now explicitly preserves the missing permit, original capture and producer seal.

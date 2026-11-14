@@ -168,6 +168,14 @@ rows/events match. The closeout and subsequent reporting work make no paid calls
 
 ### Export scores with explicit display and missingness fields
 
+For a concise reading of the verified saved export, see the
+[complete model/category analysis](../reports/model_comparison_beta_v1/SAVED_RESULTS_ANALYSIS.md).
+It covers all five configurations and 60 category/language/judge cells, with
+paired comparisons and explicit missingness. Earlier cards, authored controls
+and the recovered finer observation remain separate. Every table entry is
+checked against saved sources; this analysis does not regenerate old exports,
+define an overall score or authorize any execution.
+
 ```sh
 python3.11 -m scripts.beta report --output-dir NEW_FOLDER
 ```
