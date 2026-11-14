@@ -1,0 +1,17 @@
+{
+  "version": "corrected-report-native-attempt-1",
+  "checked_at": "2026-11-13T23:51:28.801551+00:00",
+  "elapsed_seconds": 869.7128346660174,
+  "passed": false,
+  "tests_run": 1,
+  "failures": [],
+  "errors": [
+    [
+      "tests.test_corrected_report_native.CorrectedReportNativeTests.test_real_controller_single_request_capture_closure_and_read_only_replay",
+      "Traceback (most recent call last):\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/tests/test_corrected_report_native.py\", line 120, in test_real_controller_single_request_capture_closure_and_read_only_replay\n    result = op.run(entry.record.project_id, b.UID)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/shared_operator_v1.py\", line 141, in run\n    return _execute(entry,transport=transport)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/shared_operator_v1.py\", line 442, in _execute\n    controller.execute_unit(reg,reg.iid,uid,credential_supplier=runtime.credential_supplier)\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/gated_controller_v3.py\", line 48, in execute_unit\n    reg.start_unit(iid,uid);reason='complete_intent';calls=0\n    ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/shared_operator_v1.py\", line 267, in start_unit\n    self.unit=self.store.admit(uid,self.plan);self.store.start(self.unit)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/owned_coordinator_v1.py\", line 513, in admit\n    self._write('admit:' + uid, 'admit', apply, fault=fault)\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/project_store_v5.py\", line 166, in _write\n    result = mutate(db, before)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/owned_coordinator_v1.py\", line 506, in apply\n    expected = self._ready(snap, uid, starting=True)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/owned_coordinator_v1.py\", line 493, in _ready\n    p.require(not snap['accounting']['financial_uncertainty'], 'Unresolved financial outcome blocks new work; no settlement or retry')\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/budget.py\", line 21, in require\n    raise ValueError(message)\nValueError: Unresolved financial outcome blocks new work; no settlement or retry\n"
+    ]
+  ],
+  "skips": [],
+  "evidence": null,
+  "real_provider_calls": 0
+}

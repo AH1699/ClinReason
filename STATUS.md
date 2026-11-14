@@ -7,7 +7,15 @@ competing current plans. Updated November 13, 2026 (Hawaiʻi time).
 **Current execution boundary:** Eric's authority, relayed by CC, permits continued
 beta work within the fresh $50 allowance without routine per-call consent. The
 previous blanket attribution of an offline-only restriction is corrected; dated
-messages and narrower safeguards remain preserved. The exact one-request,
+messages and narrower safeguards remain preserved. The distinct four-answer
+corrected-report design is in offline native verification; **no new real
+admission, reservation or send has occurred**. Its first disposable rehearsal
+found that the coordinator still used its original blanket uncertainty predicate.
+The new integration now applies the approved named policy at four native decision
+sites, preserving every other statement and the original uncertainty map. Seven
+focused boundary checks pass; revised read-only and full-copy checks are running.
+
+**Earlier consumed test:** the exact one-request,
 eight-statement Gemini test has explicit approval for a $0.18 reservation and
 one hour. **The test is closed and independently replayed: one request sent,
 one HTTP 400 rejection, zero usable records out of eight.** Google rejected the
@@ -26,17 +34,32 @@ and unavailable responses retain separate counts over all four planned positions
 **10 focused checks and all 166 portable beta checks pass.** The
 [readable example](reports/corrected_report_discrimination_v1/EXAMPLE.md) contains
 authored fixtures, not model results. The consumed eight-statement batch is not
-reused. No provider binding, native installation, admission or new paid call
-exists; fresh prices/routes and full native no-resend eligibility remain unverified.
+reused. The later prospective provider binding uses one Google request and a
+$0.18 outer hold, pending full native verification. The original pure artifact
+remains offline and does not itself confer provider origin or readiness.
 
-**Actual paid-work blocker:** `allowance_20261113.check` requires
+**Preserved original guard:** `allowance_20261113.check` requires
 `new_financial_uncertainty` to be false. The closed HTTP 400 request leaves it true
 because usage/fees are unattributable, despite $49.82 headroom and its retained
 $0.18 outer hold. A focused test confirms that the unchanged guard rejects this
 saved assessment even for a zero reservation. This is a guard-behavior test, not
-a new atomic admission attempt. No guard, hold or history was changed; offline
-scoring/category/missing-score work remains independent of the partner API.
+a new atomic admission attempt. The approved prospective policy below handles
+only this named risk; the original guard, hold and history remain unchanged.
+Offline scoring/category/missing-score work is independent of the partner API.
 [Design, protocol and exact boundary](docs/BETA_WORKFLOW.md#corrected-report-discrimination-example).
+
+**Named carry policy approved; verification underway:** Eric explicitly approved
+retaining the full $0.18, keeping its actual charge unknown and permitting distinct
+work within the remaining $49.82, with every new uncertainty still stopping.
+The [separate approval record](data/proposals/closed_schema_rejection_carry_approval_v1.json)
+preserves the original proposal. A new prospective policy now passes eight focused
+positive/negative tests; the original guard, uncertainty flag, holds and ledger
+are unchanged. The distinct four-record Google protocol passes 15 observation/
+wire checks. The initial read-only preflight passed; the first native-copy failure
+is [preserved](data/audit/corrected_report_native_attempt_v1.json). A subsequent
+copy attempt was intentionally stopped before admission to correct its inert
+supplier fixture. Revised checks remain in progress. **No new real admission,
+reservation or send has occurred.**
 
 **Retained-charge assessment completed:** the exact closed ledger and archive
 agree, all 280 protected paths are unchanged, and the full $0.18 hold exceeds the
@@ -44,9 +67,9 @@ original padded $0.171885 scenario. Google's public billing FAQ also says HTTP
 400 failures do not incur token charges; this is policy evidence, not a statement
 of this request's actual charge. Its charge stays unknown and every flag/hold
 remains. A prospective policy can technically distinguish this exact held item
-from new blocking uncertainty. **It has not been adopted or implemented:** the
-current unattributable-usage/fees stop and earlier exception's narrower scope
-make this a policy decision, not a routine-call consent or mechanical fix.
+from new blocking uncertainty. The assessment correctly identified a policy decision, not a routine-call
+consent or mechanical fix; the later explicit adoption is recorded above.
+The original proposal and assessment remain preserved as dated evidence.
 The [narrow decision packet](data/proposals/closed_schema_rejection_carry_v1.json)
 keeps the same $50 epoch, $49.82 headroom, $81.253258 older liabilities and all
 atomic/no-resend checks. No new admission, request or reservation occurred.

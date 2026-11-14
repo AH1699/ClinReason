@@ -4294,8 +4294,34 @@ successor is authorized by this closeout. A new wrapper is not a new experiment.
 
 ### Carrying the closed schema rejection without settling it
 
+**Later adoption, November 13:** Eric approved the exact question recorded in
+[the separate owner record](../data/proposals/closed_schema_rejection_carry_approval_v1.json).
+The proposal and assessment below remain dated evidence of the earlier decision
+boundary. The prospective implementation in `schema_rejection_carry.py` carries
+only the named closed request; it preserves the original uncertainty flag,
+$0.18 hold, unknown actual charge and unconditional no-resend status. It keeps
+the original allowance cutover. A separate blocking classification permits only
+the distinct corrected-report design; every new or changed risk still blocks.
+Eight positive/negative policy checks pass. The actual-ledger read-only preflight
+passed at 23:46 UTC; it did not admit a unit or reserve money. The first disposable
+native rehearsal exposed another blanket predicate in the coordinator. Its
+failure is preserved. The prospective integration now projects exactly four
+source-pinned financial decisions—readiness, send permission, slot selection and
+credential access—through the named predicate. An AST equality check confirms
+every other statement remains unchanged; no original file or snapshot is edited.
+Seven focused projection/routing tests pass. Revised native checks are in progress,
+including actual projected credential gating with one inert fixture handle.
+No provider acceptance, paid request or real reservation has occurred.
+
+中文：用户随后明确同意了这一个具名请求的保留风险方案。现在的实现仍保留
+原来的未知费用标记与全部0.18美元，不释放、不结算，也不重发旧请求。另设的
+判断只允许开展不同的更正报告实验；新增风险仍须停止。首轮临时交易测试发现，
+底层入场处仍使用一律拒绝未知费用的旧判断，失败记录已保留。新的接入只替换四处
+具名费用判断，其余原语句和账本原始标记不变；七项接入检查通过，完整副本测试
+与修订后的只读核查还在进行，尚无真实入场、预留或调用。
+
 The [read-only assessment](../data/audit/closed_schema_rejection_risk_assessment_v1.json)
-finds a feasible prospective control, but no implemented or adopted exception.
+found a feasible prospective control before an exception was adopted.
 The [decision packet](../data/proposals/closed_schema_rejection_carry_v1.json)
 binds the exact unit, request, payload, outcome, closure, plan and ledger hashes.
 It does not create a new cutover, grant, sender, reservation or settlement.
@@ -4332,7 +4358,7 @@ narrow retained-risk classification. They do **not** establish this account's
 actual charge, settle fees, release the hold or change the stored uncertainty.
 No hard invoice maximum is proved, and no billing export is made a prerequisite.
 
-**Why this still needs a policy decision:** the current
+**Why the original assessment required a policy decision:** the original
 `allowance_20261113.check` deliberately rejects any `new_financial_uncertainty`.
 The earlier named-unknown policy also explicitly kept unattributable usage/fees
 blocking and excluded further uncertainties. Eric's standing authority removes
@@ -4355,12 +4381,12 @@ The concrete recommended decision is:
 > liability, evidence mismatch or cap risk still stops. No settlement, release,
 > reset, zero-cost claim, retry, repair, replacement or old-grant reuse.
 
-If adopted, verify the finite positive/negative cases listed in the packet with
+The assessment's next steps were to adopt and verify the finite positive/negative cases listed in the packet with
 unchanged old-source replay, then bind the genuinely distinct four-answer design
 to current provider/model/route/prices/time and the existing native atomic
 admission, claim, dispatch, send-consumption and closure checks. Neither this
 assessment nor adoption alone establishes installation, readiness or a send.
-No new runtime implementation was started while that policy choice is pending.
+No new runtime implementation was started while that policy choice was pending.
 This increment made no model/account API calls and reserved/spent $0. The fresh
 allowance retains $0.18 with $49.82 uncommitted; prior $81.253258 remains separate.
 
@@ -4421,7 +4447,7 @@ coverage and saved comparison views. This separate development module has no
 transport, account access, ledger access, provider envelope or native controller.
 No source-pinned front-door file was edited to add another command.
 
-**What prevents paid execution now:** the unchanged
+**Original offline boundary (before the later adoption above):** the unchanged
 `benchmark/partner_beta/allowance_20261113.py:check` explicitly requires
 `not result['new_financial_uncertainty']`. The independently replayed closed
 request records `unattributable_usage_or_fees`; the new epoch's flag is true.
@@ -4438,7 +4464,7 @@ cannot silently change this guard. The policy/evidence boundary must be resolved
 explicitly before a later native financial admission can succeed; it does not
 block offline beta work.
 
-Readiness is deliberately separated: the fixed design and local protocol are
+At that offline checkpoint, readiness was deliberately separated: the fixed design and local protocol were
 tested; novelty has been compared to three named prior designs only. Exhaustive
 native semantic eligibility, current provider/model/route/prices, atomic
 admission/claim/both-send/closure and provider acceptance are **not verified**.
