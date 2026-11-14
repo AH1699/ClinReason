@@ -11,13 +11,21 @@ No category/overall score is derived, and historical scores are unchanged.
 [Readable result](reports/corrected_report_discrimination_v1/LIVE_RESULT.md) ·
 [Verified closeout](data/audit/corrected_report_live_closeout_v1.json).
 
-**Actual blocker:** the frozen accounting reader did not recognize four standard
-Google usage metadata fields. It accepted the observations, then closed with
-`guard_or_transport_stop` and retained financial uncertainty. A separate offline
-projection now handles this exact documented text-only shape and passes **nine
-focused tests**, including adverse cases. It is not installed in a paid runtime;
-the closed decoder, flags, holds and results remain unchanged. No further call,
-retry or broader cycle is running. Offline beta work does not need a partner API.
+**Prospective accounting integration completed offline:** a source-bound wrapper
+now connects the tested usage reader to the existing evaluator/native dispatcher
+and outcome method. **14 integration checks, nine reader checks and all 166 portable
+beta checks pass.** Historical manifests delegate unchanged. Valid disagreement,
+rejected/missing observations, explicit fee warnings and unknown usage remain
+distinct; the wrapper changes no scoring value. No paid installation or successor
+was created. [Verification](data/audit/google_usage_accounting_offline_v1.json).
+
+**Actual remaining blocker:** the closed test's newer financial uncertainty is
+still outside the earlier one-request carry exception. Neither that flag nor
+either $0.18 hold was waived or reclassified. The original financial gate still
+refuses the saved risk; an offline metadata explanation does not admit another
+run. A future distinct design would also need its own native source/history and
+atomic lifecycle verification. No billing export is required for offline beta
+work, which remains independent of the partner API.
 
 **Current budget:** fresh estimated/reserved exposure is **$0.36**, leaving
 **$49.64** of the $50 allowance. Both $0.18 holds remain; older **$81.253258** stays
@@ -26,11 +34,12 @@ separate. This accepted call's reported-token estimate is **$0.001827**, or
 release. CC has the result and remaining boundary. Standing owner/CC authority
 remains recognized; this is not a new routine per-call consent requirement.
 
-**Next:** keep component evidence separate from category/overall arithmetic and
-use the existing offline coverage/comparison views. The next native engineering
-step is prospective usage-metadata integration with unchanged source, no-resend
-and atomic budget safeguards. The current test is consumed. Clinical validation,
-repeatability and substantive calibration remain unproven by this narrow result.
+**Next:** use the existing component, category-coverage and missing-score comparison
+views, keeping the narrow observation result separate from score adoption. The
+finite accounting adapter is now tested; no repeated infrastructure loop or paid
+successor follows automatically. CC has the exact unresolved financial-policy and
+native-readiness boundaries. The closed test remains consumed. Clinical validation,
+repeatability and substantive calibration remain unproven by its narrow result.
 
 **Preservation:** independent replay agrees with activation; 273 source pins and
 281 immutable protected paths match. All prior 10 units, 26 requests, 134 operations

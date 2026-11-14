@@ -4419,6 +4419,64 @@ Google公开说明400失败不收token费，这让“继续保留这笔风险、
 这项规则后，再完成有限的离线验证和真实入场核查。现在仅完成核查与具体方案，
 没有安装例外、发出新请求或增加预留。
 
+### Prospective usage accounting integration
+
+The later finite integration is implemented in
+[`google_usage_accounting.py`](../benchmark/partner_beta/google_usage_accounting.py).
+It wraps the existing action evaluator only when a future manifest explicitly
+binds the new source descriptor, generation, recipient, dates and rates. Without
+that opt-in it delegates unchanged; historical generations cannot opt in. The
+original observation value, failure, retry flag, raw response and decoder warning
+remain intact. A separate accounting field records the metadata classification.
+
+Only the documented, internally consistent text-only shape can avoid a new
+metadata-only accounting warning in a **future** outcome. Missing/new fields,
+fee warnings, model/usage attribution failures, quote overflow, cache/tool usage
+and unsupported context retain blocking behavior. No original reader, source
+file, financial predicate, hold, recorded result or score is changed. This module
+has no installer, activation command, sender or budget-policy exception.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_google_usage_accounting tests.test_google_text_usage_projection -v
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m scripts.beta check
+```
+
+**14 integration tests, nine reader tests and 166 portable beta tests pass.**
+The integration checks exercise the original native evaluator dispatcher and
+`record_outcome` method with an in-memory transaction host. They also isolate the
+original financial/no-resend predicates. Network, credentials and SQLite access
+are denied. These are method-level checks, **not** a new admitted transaction
+lifecycle, production installation or provider test. No sealed acceptance suite
+was rerun. [Verification record](../data/audit/google_usage_accounting_offline_v1.json).
+
+All 292 protected evidence/source files and 273 pinned sources match; the actual
+ledger is byte-identical to the independently verified closed run. The two
+financial-uncertainty entries and both $0.18 holds remain, giving $0.36 fresh
+estimated/reserved exposure and $49.64 remaining; older $81.253258 stays separate.
+This increment added **$0** estimated spending or reservations.
+
+The exact remaining boundary is not routine per-call consent or a billing-export
+prerequisite. The newer closed uncertainty is outside the earlier named carry
+exception; this handoff explicitly does not permit waiving or reclassifying it.
+The existing native gate still stops. No distinct paid successor design or
+installation has been prepared, and its full source/no-resend/atomic readiness is
+not established by these tests. Offline scoring, category coverage, missing-score
+and report work can continue through `python3.11 -m scripts.beta` independently.
+
+中文：本次把用量识别接到了前瞻性的评估接口，而不是改掉旧批次。只有未来方案
+明确绑定新代码、版本、接收方、日期和价格时才使用；旧方案继续走原路径。评分
+结果、分歧、缺项与原始错误标记不变。新增字段、额外费用、无法归属的用量和超额
+仍须保留风险，不能因为识别了四个字段就一律放行。
+
+14项接入检查、9项用量读取检查和166项beta检查通过。接入检查覆盖原有分发接口
+与结果记录方法，但使用内存测试宿主，并非新的真实交易或付费就绪证明。292个
+保护文件、273个固定来源及真实账本未变，新增费用和预留均为零。
+
+两笔各0.18美元及其不确定性继续保留，新预算余49.64美元，旧账单独保留。当前
+仍挡住付费入场的是后一次费用标记不在上次具名例外内；本次交接没有授权放弃
+或重分类该风险，也没有创建下一轮实验。离线的评分、类别覆盖、缺分和报告工作
+不受影响，不需要先取得合作方API或导出账单。
+
 ### Corrected-report provider closeout and offline usage diagnosis
 
 The later distinct test is **closed and independently replayed**. One Gemini
