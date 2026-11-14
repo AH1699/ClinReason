@@ -186,6 +186,58 @@ class ModelReportTests(unittest.TestCase):
         row['saved']['available_case_mean_display']='0.00'
         with self.assertRaisesRegex(ValueError,'null'):score_display.category(row,model,'/fixture')
 
+    def test_category_missing_drilldown_resolves_to_original_records(self):
+        from collections import Counter
+        before=deepcopy(self.value);view=score_display.project(before)
+        total=0
+        for model in view['models']:
+            for row in model['categories']:
+                self.assertEqual(len(row['missing_details']),row['coverage']['missing'])
+                total+=len(row['missing_details'])
+                expected=Counter()
+                for detail in row['missing_details']:
+                    original=resolve(self.source,detail['source_pointer'])
+                    # Pointers address the original broad-study source, not this
+                    # display projection. The profile retains the same pointer.
+                    self.assertIsNone(detail['point'])
+                    self.assertIn(detail['family_id'],row['planned_family_ids'])
+                    self.assertNotIn(detail['family_id'],row['usable_family_ids'])
+                    match=next(m for m in model['missing_scores'] if
+                        (m['family_id'],m['language'],m['judge']) ==
+                        (detail['family_id'],row['language'],row['judge']))
+                    self.assertEqual(detail,{k:match[k] for k in detail})
+                    self.assertEqual(original['canonical']['family_id'],detail['family_id'])
+                    self.assertEqual(original['canonical']['stage_status'],detail['stage_status'])
+                    self.assertEqual(original['missing_reasons'],detail['missing_reasons'])
+                    expected.update({reason['status'] for reason in detail['missing_reasons']})
+                self.assertEqual(row['missing_reason_counts'],dict(sorted(expected.items())))
+        self.assertEqual(total,27)
+        self.assertTrue(view['policy']['missing_reason_counts_may_overlap'])
+        self.assertEqual(before,self.value)
+
+    def test_missing_family_cannot_masquerade_as_usable_or_unplanned(self):
+        for replacement in ('unplanned', 'usable'):
+            value=deepcopy(self.value)
+            profile=next(p for p in value['model_profiles'] if p['missing_conversations'])
+            missing=profile['missing_conversations'][0]
+            category=next(r['saved'] for r in profile['category_scores'] if
+                all(r['saved'][k]==missing[k] for k in ('category','language','judge')))
+            missing['family_id']=('invented-family' if replacement=='unplanned' else category['usable_family_ids'][0])
+            with self.subTest(replacement=replacement),self.assertRaisesRegex(ValueError,'Missing family'):
+                score_display.project(value)
+
+    def test_repeated_reason_is_not_an_extra_missing_family(self):
+        value=deepcopy(self.value)
+        profile=next(p for p in value['model_profiles'] if p['missing_conversations'])
+        missing=profile['missing_conversations'][0]
+        before=score_display.project(value)
+        missing['missing_reasons']*=2
+        after=score_display.project(value)
+        for left,right in zip(before['models'],after['models']):
+            for a,b in zip(left['categories'],right['categories']):
+                self.assertEqual(a['missing_reason_counts'],b['missing_reason_counts'])
+                self.assertEqual(a['coverage'],b['coverage'])
+
     def test_compact_rejects_denominator_group_and_missing_inventory_drift(self):
         for mode in ('duplicate_model','duplicate_group','counts','missing','null','nonfinite'):
             v=deepcopy(self.value);p=v['model_profiles'][0];s=p['category_scores'][0]['saved']

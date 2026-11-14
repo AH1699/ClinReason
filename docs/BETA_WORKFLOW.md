@@ -190,11 +190,26 @@ unit is closed and must not be relaunched. Use STATUS.md and the closed-result
 section above for current execution state. `SCORE_DISPLAY.json` contains no
 spending authority or inferred clinical validation.
 
+Each category now also has `missing_details` and `missing_reason_counts`.
+For example, Gemini 3.5 Flash Lite's Chinese triage slice judged by MiniMax has
+four usable scores out of five. Its missing detail points to HC-MT-TRIAGE-019:
+the initial judgment was accepted but the update was rejected. The point stays
+null, and the original `/cells/187` and `/all_rejections/5` pointers are retained.
+This identifies what prevents a complete category without inventing a score or
+changing the partial mean. Reason counts use each saved status once per missing
+family; multiple statuses can overlap and must not be summed as extra families.
+Unplanned or already-usable families cannot appear as missing in a category.
+
 中文：用同一条导出命令，新目录会多出一个`SCORE_DISPLAY.json`。以后做界面时，
 可以直接读取每款模型、每种语言、每位评审对应的分类分与覆盖数量，不必从
 长报告里猜哪个数字能显示。缺分原因保留到具体阶段；缺失总分仍为空，真正
 的零分仍是零。原报告、旧导出目录和历史评分都不变，也不把不同评审批次拼成
 新总分。完整报告中的旧96次请求计划只是历史记录，不是现在可以恢复的任务。
+
+现在每个分类还会直接列出具体缺分案例、哪一阶段失败、原始状态及来源位置。
+例如某个分类有五例、可用四例，可以直接看到第五例是“首次评审已接受，更新
+评审被拒绝”，而不是只显示一个缺分数字。缺分原因可能重叠，不能把原因数量
+相加当成更多缺失案例；已有分数和平均值不变。
 
 ## Accepted six-step workflow and suggestions
 
@@ -5312,3 +5327,37 @@ position. One accepted observation reproduces exactly; 13 unsent observations
 remain null. No paid execution or scorer change is involved. A future recovery
 closure needs its own explicit recovery-evidence design and independent offline
 proof; the report itself grants no permit, resume, successor or budget release.
+
+### Offline documentary recovery evidence
+
+`benchmark/partner_beta/saved_recovery_evidence.py` defines one small derivative
+record for this exact interrupted snapshot. It accepts only the pinned recovered
+readout and its independent verification, preserves all 14 planned positions and
+the event-462 ledger identity, and explicitly records original capture/seal as
+missing and runtime permit/return token as not recovered. It has no database,
+provider, capture-building, admission or closure method. Its saved budget is
+labeled as a snapshot; validating it does not verify fresh budget or liveness.
+
+The [record](../data/audit/saved_assessment_recovery_evidence_v1.json) is local
+documentary evidence, not an original receipt or authenticated archive. The
+validator rejects modified positions, raw-response identity, holds, missing
+provenance and any added authority field. Even a verified record remains invalid
+as an original runtime permit. The original archive probe refused at an earlier
+`No such code-owned run origin` gate in the offline process. The initial probe
+expected the absent producer-seal check instead; its exit-1 outcome is retained
+in the [probe record](../data/audit/saved_recovery_archive_probe_v1.json). No origin
+was installed and the reader was not retried or bypassed. The absent seal was
+independently confirmed on disk.
+
+Repeatable focused behavior checks (not a native transaction or one-time seal):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_saved_recovery_evidence tests.test_model_report
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m scripts.beta check
+```
+
+This finite proof ends without touching the interrupted unit. A real recovery
+close still needs a separately designed recovery-only state transition and
+consumer that distinguish derivative evidence from original capture/seal. The
+current documentary record cannot authorize or implement either. Category and
+missing-score exports can continue independently using their existing evidence.

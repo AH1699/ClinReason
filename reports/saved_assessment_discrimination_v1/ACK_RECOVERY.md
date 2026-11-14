@@ -138,3 +138,26 @@ another routine paid approval.
 后续有限检查已经完成：现有代码没有能保留全部权限及来源校验的恢复结项入口，
 因此没有改账本状态或补造捕获记录。另行完成的可读报告展示一条已有评审和十三条
 未发送位置，缺失仍为空。它属于恢复资料，不是原始回执或认证归档；所有预留不变。
+
+## Offline recovery-evidence design completed
+
+The next bounded increment adds a [documentary recovery record](../../data/audit/saved_assessment_recovery_evidence_v1.json)
+and a pure validator. Original permit, capture, return token and producer seal
+remain missing/unrecovered. Source hashes, event 462, all positions and the full
+retained budget are bound to the verified snapshot; changing them or adding
+execution/closure/release authority fails validation. The record has no runtime
+transition or original-archive consumer. The original reader refuses it at its
+code-owned-origin gate; that probe was retained without installing a replacement
+origin. No real closure or API call occurred.
+
+[Verification and tests](../../data/audit/saved_recovery_increment_verified_v1.json)
+also cover a separate improvement in the existing category export: each cell
+now carries its saved missing-family/stage/reason details. This reporting work
+does not depend on closing the interrupted panel or adopting its observation.
+The remaining boundary is implementing and proving a distinct recovery-only
+transition and provenance consumer; the documentary proof is complete.
+
+离线恢复资料的格式与校验已完成：明确保留“原权限未恢复、原捕获和结项凭据
+缺失”的事实，不能靠修改字段取得发送、关闭或释放预留的能力。真实账本没有
+变动。另一项可直接使用的改进是分类导出能定位到具体缺分案例和失败阶段；
+这不依赖旧单元结项，也不会把这条试验观察加入历史成绩。

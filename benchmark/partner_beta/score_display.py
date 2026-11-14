@@ -4,6 +4,7 @@ No scorer, file reader, provider or ledger. Keep cohort, language and judge
 boundaries explicit; retain nulls and original rounded display strings.
 """
 from copy import deepcopy
+from collections import Counter
 from decimal import Decimal, InvalidOperation
 
 FORMAT = 'clinreason-saved-score-display-v1'
@@ -78,6 +79,20 @@ def project(value):
             observed = [r for r in missing if
                 (r['category'], r['language'], r['judge']) == (row['category'], row['language'], row['judge'])]
             require(len(observed) == row['coverage']['missing'], 'Missing-score inventory differs from category')
+            require(all(r['family_id'] in row['planned_family_ids'] and
+                        r['family_id'] not in row['usable_family_ids'] for r in observed),
+                    'Missing family is outside the planned slice or already usable')
+            # A dashboard can explain this specific cell without joining a
+            # model-wide list. Reasons may overlap; count each once per family.
+            require(all(type(reason) is dict and type(reason.get('status')) is str and
+                        reason['status'] for r in observed for reason in r['missing_reasons']),
+                    'Missing reason needs its saved status code')
+            reasons = Counter(status for r in observed for status in
+                              {reason['status'] for reason in r['missing_reasons']})
+            row['missing_details'] = [{k: deepcopy(r[k]) for k in
+                ('family_id', 'point', 'stage_status', 'missing_reasons', 'source_pointer')}
+                for r in observed]
+            row['missing_reason_counts'] = dict(sorted(reasons.items()))
         models.append({'model': model, 'overall_by_cohort': deepcopy(profile['overall_eligibility']),
                        'categories': rows, 'missing_scores': [
                            {k: deepcopy(r[k]) for k in ('family_id', 'language', 'judge', 'category',
@@ -97,6 +112,7 @@ def project(value):
                             'definitions_sha256': deepcopy(value['definition_sources_sha256'])},
         'comparison_artifact': 'report.json#/paired_model_comparisons',
         'policy': {'historical_scores_changed': False, 'new_aggregation': False, 'missing_is_zero': False,
+            'missing_reason_counts_may_overlap': True,
             'languages_pooled': False, 'judges_pooled': False, 'cohorts_merged': False,
             'score_display_preserves_original_rounding': True, 'ranking': None,
             'clinical_validation': False, 'new_paid_calls': 0,

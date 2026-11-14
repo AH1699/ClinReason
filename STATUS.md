@@ -4,6 +4,32 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 14, 2026 (Hawaiʻi time).
 
+**Offline recovery-evidence design and category drilldown completed:** a small
+snapshot-bound [documentary record](data/audit/saved_assessment_recovery_evidence_v1.json)
+now explicitly preserves the missing permit, original capture and producer seal.
+Its validator rejects added authority, invented results, altered sources and
+reduced holds. It supplies no closure transaction or execution capability. The
+original archive probe rejects it at the code-owned-origin gate; that exact
+result and the absent seal are recorded, with no gate bypass or restored origin.
+
+The existing `python3.11 -m scripts.beta report --output-dir NEW_FOLDER` export
+now gives each category its missing families, affected stages, original reason
+codes and source pointers. This is a working display improvement, independent
+of interrupted-run closure: all **60 saved slices / 320 planned / 293 usable /
+27 missing** remain intact, with existing score fields exactly unchanged.
+[Fresh score display](work/offline-beta-deliveries/2026-11-14-missing-detail/report/SCORE_DISPLAY.json).
+**21 focused checks and all 173 portable checks pass.**
+[Finite verification](data/audit/saved_recovery_increment_verified_v1.json).
+
+No native transaction or sealed acceptance was rerun. The actual ledger remains
+at event 462 / `running` / closure null, with one accepted observation and 13
+unsent positions. All 571 protected paths and the old beta package are unchanged.
+No calls, new spending, execution authority or hold release: **$3.20 retained /
+$46.80 available**; charges unknown. The residual engineering boundary is an
+unimplemented recovery-only ledger transition and distinct provenance consumer.
+This increment finishes at documentary proof and usable reporting; it performs
+no real closure, resume, successor or paid work.
+
 **Finite closeout assessment completed — saved-data report available:** the
 existing closure methods require the lost runtime unit permit; the original
 archive path also requires a terminal capture event and producer seal that were
