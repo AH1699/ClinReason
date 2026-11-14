@@ -116,3 +116,25 @@ event. No further operation is part of this bookkeeping step.
 11月14日凌晨4:45完成：只新增第462条确认事件，原有461条事件、请求、单元、
 预留和响应均未变化。目前没有待确认操作，但单元仍未关闭，也没有认证归档。
 前后数据库副本都已保留；本次没有API调用、没有释放预留，也没有恢复旧执行器。
+
+## Subsequent finite closure assessment
+
+The existing known and uncertain closure methods both require the original
+current unit permit. Reconciliation explicitly recreates none; consumed-unit
+re-admission is rejected. Independently, the archive requires the original
+terminal capture sequence and authenticated closure seal. Both are absent.
+No existing supported recovery-close route was found, so the actual unit,
+ledger prefix through event 462, missing capture and all holds remain intact.
+
+The [separate saved-data report](RECOVERED_READOUT.md) now makes the one accepted
+judgment and all 13 unsent positions inspectable. It uses the unchanged pure
+readout and matches the stored observation exactly. It is recovery evidence,
+not an original receipt, restored return token or authenticated closed archive.
+No provider call, closure, release, resume or successor occurred. The initiating
+exception remains unconfirmed. Future closure needs an explicit recovery record
+and offline verification; this is an engineering boundary, not a requirement for
+another routine paid approval.
+
+后续有限检查已经完成：现有代码没有能保留全部权限及来源校验的恢复结项入口，
+因此没有改账本状态或补造捕获记录。另行完成的可读报告展示一条已有评审和十三条
+未发送位置，缺失仍为空。它属于恢复资料，不是原始回执或认证归档；所有预留不变。

@@ -4,6 +4,26 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 14, 2026 (Hawaiʻi time).
 
+**Finite closeout assessment completed — saved-data report available:** the
+existing closure methods require the lost runtime unit permit; the original
+archive path also requires a terminal capture event and producer seal that were
+never persisted. Acknowledgement recovery creates neither. No supported existing
+recovery-close route was found, so no unit closure or archive was manufactured.
+The [separate recovered readout](reports/saved_assessment_discrimination_v1/RECOVERED_READOUT.md)
+preserves all 14 positions: **one accepted Google Chinese observation, zero
+rejected/unknown outcomes, 13 never dispatched**. It reproduces the stored ordinal
+observation exactly but adopts no score and supports no paired judge/model
+comparison. The ledger including event 462, original artifacts and all **571
+immutable paths** remain identical. No paid work, new permit, restart, successor
+or release; **$3.20 retained / $46.80 available**, actual charges unknown.
+[Independent saved-data verification](data/audit/saved_assessment_recovery_readout_v1.json).
+
+The useful readout is complete independently of closure. Any later recovery-close
+implementation must explicitly represent recovery evidence and preserve the
+missing original capture; it cannot silently bypass permit/provenance checks.
+This assessment changes no historical scoring or scientific protocol. The
+initiating production exception remains unknown.
+
 **Real acknowledgement completed:** at **4:45:13 a.m. HST November 14**, the
 original coordinator reconciled the single existing outcome acknowledgement.
 Exactly one event was appended (**461 → 462**); all unit/request/hold/other-operation
@@ -70,14 +90,15 @@ fee room, already covered by the hold rather than added twice. Actual charges
 remain unknown. Older $81.253258 exposure, original $5 and UNKNOWN A1 stay separate
 and protected. No hold was released; no retry, resume, refill or successor ran.
 
-**Next boundary:** the authorized real reconciliation returned
+**Archive boundary:** the authorized real reconciliation returned
 `committed_consumed`, with no recreated permit or resend; this is not the
 original lost return token. The real journal is acknowledged but unclosed.
 The original capture event was not persisted. A verified archive therefore
 needs an explicitly designed recovery record, not an invented original receipt
-or silent closure. This step did not authorize closure, remaining calls, paid
-work or a successor. The initiating exception remains unknown. CC receives the
-actual result and ledger hashes. The completed terminal monitor remains removed.
+or silent closure. The subsequent finite assessment above found no supported
+existing closure route and completed an independent descriptive readout. No
+remaining calls, paid work or successor ran. CC receives the result and the
+precise technical boundary. The completed terminal monitor remains removed.
 
 **Readiness history:** the canonical-context correction passed 14 focused tests.
 The separate [native v2 acceptance](data/audit/saved_assessment_native_readiness_v2.json)

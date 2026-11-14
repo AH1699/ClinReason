@@ -5296,3 +5296,19 @@ and an [explicit receipt](../data/audit/saved_outcome_ack_real_v1.json) are pres
 This resolves the pending acknowledgement only. It neither recreates a permit
 nor closes the interrupted unit, authenticates an archive, releases a hold or
 authorizes any remaining call. The initiating exception still has no established cause.
+
+The subsequent finite closure assessment found no existing supported route:
+`JoinedStore.close_known` and `OwnedCoordinator.close_uncertain` require the
+current exact unit permit, which reconciliation does not recreate. The original
+archive also requires the terminal capture sequence and producer closure seal;
+neither was saved. Do not fabricate either or relabel a reconstructed response
+as its missing original capture. The unit remains unclosed with every hold intact.
+
+The [recovered saved-data readout](../reports/saved_assessment_discrimination_v1/RECOVERED_READOUT.md)
+is a separate reporting artifact, not a replacement archive. Its finite builder
+reads the preserved after-acknowledgement snapshot, checks the current ledger and
+571 immutable paths, and uses the existing pure readout to retain every planned
+position. One accepted observation reproduces exactly; 13 unsent observations
+remain null. No paid execution or scorer change is involved. A future recovery
+closure needs its own explicit recovery-evidence design and independent offline
+proof; the report itself grants no permit, resume, successor or budget release.
