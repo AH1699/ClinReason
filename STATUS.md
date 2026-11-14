@@ -4,42 +4,69 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 14, 2026 (Hawaiʻi time).
 
-**Native integration correction in progress:** the first native acceptance
-closed with **one unknown inert request**, zero accepted reviews and 13 unsent
-positions. Canonical JSON storage reordered feature-object keys; the frozen
-decoder then rebuilt ordered schema arrays differently and reported request
-drift. The captured payload still matches the proposal. The [failed attempt](data/audit/saved_assessment_native_attempt_v1.json)
-and exact closed fixture/source copy remain preserved; no outcome was regraded.
+**Finite offline recovery verified; real state unchanged:** the exact-copy
+acknowledgement test **passed in 267.850 seconds** at 4:32 a.m. HST November 14.
+The original coordinator acknowledged the existing committed outcome on a
+temporary copy, appending exactly one event. Every unit, request, hold, historical
+event and other operation stayed unchanged. No permit, resend, release or closure
+was created. All **572 protected original paths match**; real provider calls and
+real state transitions were both zero. [Readable diagnosis](reports/saved_assessment_discrimination_v1/ACK_RECOVERY.md)
+· [Finite copy proof](data/audit/saved_outcome_ack_copy_v1.json).
 
-The prospective adapter now authenticates canonical context equality against
-the frozen source and restores only its in-memory order before strict decoding.
-**14 focused checks pass**, including all 14 payload/context round trips and
-rejection of actual value, type, payload and array changes. [Correction record](data/audit/saved_assessment_context_fix_v1.json).
-The new finite native acceptance is running at
-`work/saved-assessment-readiness/verify_v2.log`: one successful inert Google
-exchange, then a MiniMax fee-warning exchange, with continuation, stop,
-duplicate refusal and the original archive reader under a no-write guard.
-The [corrected full preflight passed](data/audit/saved_assessment_native_preflight_v2.json)
-for this source version; the disposable native stage is now running.
-The seven-answer/14-judgment paid design, prices, $2.66 hold and eight-hour
-bound are unchanged. Native readiness is **not yet established**.
+The saved response re-evaluates identically, and a separate original read-only
+coordinator reconstruction passes. Two focused injected failures reproduce the
+capture/exception-reporting gap, but the original initiating exception was not
+retained and its cause remains **unconfirmed**. The current recovery uses the
+existing acknowledgement method; no frozen runtime was rewritten or broad
+harness rerun. [Diagnosis evidence](data/audit/saved_outcome_ack_diagnosis_v1.json).
 
-**Continuation is running, awaiting proof:** at 12:12 UTC November 14, the
-one-shot worker began waiting for this exact native acceptance. Its seven
-offline gate checks pass. After successful proof and unchanged source/history/
-budget checks, it can launch the fixed paid panel once under standing authority.
-Failure, cancellation or expired evidence stops it; no retry, resume or successor.
-The saved [worker status](work/saved-assessment-readiness/pipeline_v1_STATUS.json)
-currently says `awaiting_native_proof`; no paid entry has started. Executors
-6075 (offline acceptance) and 16507 (continuation) must not be restarted.
-If admitted, the $2.66 hold raises fresh exposure to **$3.20**, leaving **$46.80**.
-Until then the actual balance below remains unchanged. CC has the handoff.
+**Current real blocker — paid executor stopped, closure incomplete:** at
+14:04:42 UTC November 14 (4:04 a.m. HST), the fixed seven-answer panel stopped
+with `Unresolved acknowledgement or active request: no closed archive`.
+Executor 16507 exited 1; its one-shot entry is consumed and must not restart.
+The actual ledger contains **one accepted Google response out of 14 planned
+judgments**, zero rejected/unknown request outcomes, and **13 never dispatched**.
+The accepted outcome operation remains `pending_ack`; the unit is still marked
+`running` in storage, with no closure or verified replay. This is a confirmed
+executor stop, not a completed benchmark. [Saved failure](data/audit/saved_assessment_activation_v1_error.json)
+· [Worker status](work/saved-assessment-readiness/pipeline_v1_STATUS.json).
 
-The earlier version's [read-only preflight](data/audit/saved_assessment_native_preflight_v1.json)
-passed, but did not certify the corrected source version. The proposed $2.66
-is still **unreserved**. Actual exposure stays **$0.54 retained / $49.46
-available**, with unknown actual charges, no real calls and an unchanged actual
-ledger. No routine owner consent or billing export is needed after safeguards pass.
+**Preserved evidence and missingness:** the HTTP 200 Google response, decoded
+observation and usage are saved. It concerns Chinese answer 0441; Google has
+one saved observation among five planned Chinese and none among two English
+positions. MiniMax has none among its seven positions. The 13 missing judgments
+stay missing, never zero. The saved proposed ordinal observation is unadopted
+and pending transactional closeout; no overall/category score or clinical
+validation follows. All **560 immutable source pins match**, the 12 inherited
+units remain closed and their 28 requests remain present. Historical scores and
+the first failed offline acceptance are preserved.
+
+**Current budget:** the full **$2.66 new hold remains**, plus the prior $0.54
+(including the protected original $0.36): **$3.20 retained / $46.80 available**
+within the refreshed $50 allowance. The one response reports 5,335 input + 1,163
+output + zero thought tokens = 6,498 total. At the bound prices this is
+**$0.0083625** in token estimate, or **$0.020872** rounded conservatively with
+fee room, already covered by the hold rather than added twice. Actual charges
+remain unknown. Older $81.253258 exposure, original $5 and UNKNOWN A1 stay separate
+and protected. No hold was released; no retry, resume, refill or successor ran.
+
+**Next boundary:** actual acknowledgement reconciliation would be a separate,
+explicit local state transition on the exact pending operation. The successful
+copy returned `committed_consumed`, with no recreated permit or resend; this is
+not the original lost return token. The real journal remains pending/unclosed.
+Its response bytes are recoverable, but its original capture event was not
+persisted. A verified archive therefore needs an explicitly designed recovery
+record, not an invented original receipt or silent closure. This increment was
+offline only; no real reconciliation, restart or later paid work occurred.
+CC receives the finite outcome. The completed terminal monitor was removed.
+
+**Readiness history:** the canonical-context correction passed 14 focused tests.
+The separate [native v2 acceptance](data/audit/saved_assessment_native_readiness_v2.json)
+passed at 13:17:57 UTC after 5,483.333 seconds including preflight, using inert
+Google/MiniMax responses, continuation, fee stopping, duplicate refusal and
+guarded archive readback. No real call occurred in that rehearsal. The sole
+continuation then entered paid activation at 13:18:30 UTC under existing authority.
+This successful software rehearsal does not override the later production stop.
 
 **Current increment — harder real-answer panel prepared offline:** seven accepted
 S86 MEDSAFE-019 initial answers (five Chinese, two English), existing requirement
@@ -60,15 +87,12 @@ cost contract handles both providers without changing the observation compiler.
 **51 focused/regression checks and all 170 portable beta checks pass.** These are
 behavior tests, not full native readiness or new provider evidence.
 
-**Next execution work:** finish the active native transaction/no-resend and
-archive verification, then run the fixed panel through the waiting one-shot
-worker if the proof passes. The complete 12-unit parent, original allowance
-cutover, catalogue size and time bounds passed read-only preflight. Standing
-authority covers routine bounded work; no new consent or billing export is
-needed. The proposed $2.66 hold is **not reserved**. Current fresh exposure stays
-**$0.54**, remaining **$49.46**, with actual charges unknown and all old holds
-intact. This increment made **zero provider calls** and changed no ledger or
-historical score. [Offline verification](data/audit/saved_assessment_offline_verified_v1.json).
+**Preparation checkpoint (superseded by the interruption above):** the complete
+12-unit parent, original allowance cutover, catalogue size and time bounds passed
+read-only preflight before the one-shot activation. The earlier zero-call,
+$0.54/$49.46 balance describes preparation only. Standing authority remains in
+effect, but this consumed executor cannot resume and its pending acknowledgement
+must be resolved before further paid work. [Offline preparation verification](data/audit/saved_assessment_offline_verified_v1.json).
 
 **New local handoff:** the [offline beta package and quickstart](work/offline-beta-deliveries/2026-11-14-score-display/READ_THIS_FIRST.md)
 passed **170 portable checks in an extracted temporary directory**, plus report

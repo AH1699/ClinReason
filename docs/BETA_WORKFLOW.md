@@ -5266,3 +5266,23 @@ it is reported as verified. Neither worker nor proof authorizes another panel.
 启动等待进程不等于已经扣费或预留。真正准入后新增2.66美元预留，连同原来的
 0.54美元共占用3.20美元，可用46.80美元；实际账单仍未知。执行结束还要完成
 只读复核，缺失结果保留为空，不补成零分。
+
+### A committed response is distinct from its acknowledgement and archive
+
+The saved-answer worker later stopped after its first accepted Google response,
+with that outcome operation still pending acknowledgement. `Registry.complete`
+commits the outcome before persisting the ordinary capture event. If that local
+step fails, subsequent snapshot/closure errors can obscure the initiating
+exception. The saved response can therefore be intact while the original capture
+event and a final archive are absent. Neither rereading a response nor completing
+an acknowledgement creates a send permit or proves a closed benchmark.
+
+One finite recovery test used the original coordinator's acknowledgement method
+on an exact temporary copy. It appended one acknowledgement event and changed
+no request, unit, hold or historical event; all 572 original protected paths stayed
+identical. The copied unit remained unclosed. The actual ledger was not reconciled.
+The initiating production error was not retained and was not reproduced by the
+original read-only coordinator check, so its root cause remains unconfirmed.
+See the [recovery note](../reports/saved_assessment_discrimination_v1/ACK_RECOVERY.md)
+for evidence and the explicit real-state/archive boundary. Never rerun either
+consumed worker or replay the accepted provider request to recover local state.
