@@ -2,7 +2,7 @@
 from copy import deepcopy
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from benchmark.partner_beta import estimated_cost_native as n
 from tests.test_schema_rejection_native import NamedNativePolicyTests
@@ -42,6 +42,21 @@ class EstimatedNativeTests(unittest.TestCase):
             with n.installed(new):pass
         new._scope=None
         with self.assertRaises(ValueError):n.blocking(new,actor,snap,plan,'test',Mock())
+
+    def test_real_ready_calls_current_validator_before_budget_or_claim(self):
+        old,new,*_=self.fixture()
+        actor=object.__new__(n.c.OwnedCoordinator)
+        actor.record=SimpleNamespace(plans_json='{"future":{"run_id":"future"}}',clock=lambda:'time')
+        old_validator=Mock(side_effect=AssertionError('stale validator used'))
+        current_validator=Mock(side_effect=ValueError('current validation reached'))
+        with patch.object(n.c,'_history',return_value={}), patch.object(n.c,'validate_plan',old_validator):
+            with n.prior.installed(old):
+                with patch.object(n.c,'validate_plan',current_validator), n.installed(new):
+                    with self.assertRaisesRegex(ValueError,'current validation reached'):
+                        actor._ready({},'future',starting=True)
+                    self.assertIs(n.c.OwnedCoordinator._advance.__globals__['validate_plan'],current_validator)
+                old_validator.assert_not_called()
+                current_validator.assert_called_once_with(actor.record,'future',{'run_id':'future'},'time')
 
 
 if __name__ == '__main__':unittest.main()

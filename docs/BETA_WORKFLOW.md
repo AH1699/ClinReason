@@ -91,12 +91,19 @@ PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_record_completeness 
 PYTHONDONTWRITEBYTECODE=1 python3.11 -m scripts.beta check
 ```
 
-At the offline implementation checkpoint, **50 combined component, policy,
+At the offline implementation checkpoint, **51 combined component, policy,
 native-routing and usage checks and 166 portable checks pass**. The first full
 preflight caught a scope error: the new duplicate check also flagged three
 frozen planned repeats. The original failed attempt remains saved. The corrected
 check permits those exact immutable old rows but rejects every new collision
-against old or new requests; a regression covers both outcomes. The source-bound
+against old or new requests; a regression covers both outcomes. The next native
+copy caught a second mechanical issue before admission: projected controller
+functions retained the prior validator callback. The new adapter now binds the
+current installed validator, which delegates historical plans to their prior
+handlers. The real `_ready` method is exercised by a focused regression; no
+validator is bypassed or historical method body changed. Both failures remain
+recorded, and the revised full preflight/native attempt is a separate witness.
+The source-bound
 native transaction lane is separate; passing
 these small fixtures does not admit a call. Current readiness, actual spending
 and any later terminal result are recorded in [STATUS.md](../STATUS.md).

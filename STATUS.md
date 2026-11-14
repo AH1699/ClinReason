@@ -33,18 +33,26 @@ remaining $49.64 without per-call consent when documented metadata/totals are
 consistent. Inconsistency, unexpected fees, unbounded/cap-risk exposure, uncertain
 delivery and duplicates still stop. Closed requests cannot be resent.
 [Exact authority](data/proposals/conservative_estimate_authority_v1.json).
-The former policy-decision blocker is resolved. **50 focused policy, component,
+The former policy-decision blocker is resolved. **51 focused policy, component,
 native-routing and usage-reader checks pass**, along with all **166 portable beta
 checks**. The first full preflight stopped before admission because the new
 duplicate check also flagged three frozen, previously planned repeats. That
 unsealed check now preserves exact old rows while rejecting any new identity or
 payload collision; its regression passes. The failed preflight is preserved.
 The [corrected full preflight](data/audit/record_completeness_preflight_attempt_v2.json)
-passed at **06:06 UTC November 14**: 290 source pins, complete inherited history,
+passed for that source version at **06:06 UTC November 14**: 290 source pins, complete inherited history,
 no-resend and budget checks, with a **$0.171885** quote inside the proposed **$0.18**
-outer hold. The native temporary-ledger lifecycle is running, with real credentials
-and network denied. No actual reservation or paid call has occurred; native
-transaction readiness is not yet established.
+outer hold. The first full native attempt then stopped before admission because
+the copied controller functions retained the previous validator callback.
+The [failed native attempt](data/audit/record_completeness_native_attempt_v1.json)
+is preserved. The new adapter now binds the current validator (including the
+inner send function), and a regression executes the real readiness method to
+verify that callback. A **new offline preflight v3 / native attempt v2** is running
+from `work/record-completeness-readiness/verify_native_v2.py`, with log
+`work/record-completeness-readiness/native-v2.log`; the earlier acceptance script
+is not rerun. Real credentials/network are denied. No actual reservation or paid
+call has occurred; native transaction readiness remains unverified. No new owner
+decision is needed. CC is coordinating continuation after this terminal result.
 
 **Current budget:** fresh estimated/reserved exposure is **$0.36**, leaving
 **$49.64** of the $50 allowance. Both $0.18 holds remain; older **$81.253258** stays

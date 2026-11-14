@@ -42,6 +42,13 @@ def installed(native):
             def predicate(actor, snapshot, plan, site, previous_predicate=previous_predicate):
                 return blocking(native, actor, snapshot, plan, site, previous_predicate)
             namespace = {**current.__globals__, '_named_financial_block': predicate}
+            if owner is c.OwnedCoordinator:
+                # The prior projection copied module globals at its installation.
+                # Both controller methods (including _advance's inner apply)
+                # must see the currently installed validator, just as the original
+                # module-backed methods do. The current validator delegates old
+                # plans to their original handlers; no validation is bypassed.
+                namespace['validate_plan'] = c.validate_plan
             projected = FunctionType(current.__code__, namespace, current.__name__,
                                      current.__defaults__, current.__closure__)
             projected.__kwdefaults__ = current.__kwdefaults__
