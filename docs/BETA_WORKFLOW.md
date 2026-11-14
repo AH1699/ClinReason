@@ -5079,3 +5079,81 @@ cannot resume, claim requests or enable a supplier.
 校验、响应保存、结项、独立归档重放及重复执行拒绝均得到验证。实际项目的
 只读来源、禁止重发和预算核查随后通过。结果仍是临时副本的程序验证，不是
 真实模型评审；尚未发生真实请求或新增占用，新50美元完整可用。
+
+## Harder saved-answer panel: November 14, 2026
+
+The current [fixed panel](../reports/saved_assessment_discrimination_v1/PLAN.md)
+uses seven real saved S86 answers and the unchanged MEDSAFE-019 initial
+requirement-3 component/qualifier definitions. Two consumed finer-pair answers
+and the entire answer linked to uncertain original470 are excluded. The resulting
+five-Chinese/two-English imbalance is disclosed. Fourteen prospective judgments
+are planned, with no new candidate generation, score fitting, missing-score
+replacement or claim of untouched validation.
+
+The preparation command is read-only except for a **new output file**:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m scripts.prepare_saved_assessment_panel --output NEW_PROPOSAL.json
+```
+
+It authenticates original accepted captures, exact candidate/judge contexts,
+original anchors and full-score records, then screens 2,939 original payloads,
+84 old fine-plan positions and all current closed plans plus 30 referenced
+proposal files. Nested JSON and joined assistant chunks are inspected. The
+saved proposal is a finite source audit, not atomic runtime history clearance.
+No consumed sealing script is run. The current proposal remains at
+`data/proposals/saved_assessment_panel_v1.json`.
+
+`saved_assessment_readout.summarize` preserves every planned position and returns
+component evidence, ordinal possibilities, coverage by judge/language and all
+same-language comparisons. It neither authenticates provider origin nor creates
+a canonical, category or overall score. `UNRUN_READOUT.json` demonstrates fourteen
+not-dispatched positions, never fourteen zeros.
+
+The existing loop's `projection_snapshot` unconditionally marks progress halted
+when the inherited raw financial-risk map is nonempty. That explains the last
+single-call unit's preserved halt label and would prematurely stop a multi-call
+unit. The separate **uninstalled** `estimated_cost_progress` adapter scopes a
+policy decision to this new run only. The raw map and original halt flag remain
+visible; old plans and closed projections delegate unchanged. Repeatable tests
+execute the real loop with inert exchanges, verify multiple accepted steps and
+stop before the next slot after new fee uncertainty. They do not prove native
+admission, real transport, full-history performance or archive closure.
+
+The new `saved_assessment_accounting.evaluate` keeps strict observation decoding
+and cost classification separate. Its Google reader is unchanged. Its MiniMax
+reader prices all output once at conservative priority rates, assumes no cache
+discount, and checks counters/breakdowns/tiers against the finite text scope.
+The reasoning-breakdown interpretation uses the published compatible schema,
+not a MiniMax invoice; sources and limits are in the readable plan. Missing or
+inconsistent usage produces no billing estimate and retains the full hold.
+Explicit fee warnings stop even when the semantic review is usable. A rejected
+semantic response does not discard independently attributable usage. None of
+this reinterprets a closed request or changes an old ledger row.
+
+Verification commands (repeatable behavior lane, not consumed acceptance scripts):
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_saved_assessment_panel tests.test_estimated_cost_progress tests.test_minimax_text_usage_projection tests.test_saved_assessment_accounting tests.test_estimated_cost_admission tests.test_estimated_cost_native tests.test_google_text_usage_projection
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m scripts.beta check
+```
+
+The focused/regression command passes 51 checks; the maintained portable beta
+suite passes 170. All 309 protected historical paths and 345 proposal source
+pins match. The real ledger remains 12 closed units, 28 requests, 148 acknowledged
+operations and 444 events. New calls/reservations are zero; fresh exposure stays
+$0.54 and remaining budget $49.46. The $2.66 prospective hold is not admitted.
+
+Next, compose a new native plan against this full 12-unit parent while retaining
+the original nine-unit allowance cutover, all excluded identities and existing
+holds. Integrate the tested adapters; verify both atomic send guards, no-resend,
+native closure/readback, catalogue size and real-clock bounds before admission.
+This is a technical readiness boundary, not missing routine owner consent or
+partner-API access. Preserve the existing package and report scores throughout.
+
+中文：这一步已经把较复杂的真实模型答案整理成固定方案，并完成来源排查、
+缺失值展示和运行保护的离线测试。原来的运行循环会因历史未结费用标记而在
+第一条成功请求后停止；新适配器只针对这次新方案区分已批准保留的风险与新风险，
+不删除标记、不释放预留、不改旧结果。还需要完成本机完整事务与归档验证后才能
+发出十四次请求。当前没有新增花费或预留，也不需要您再逐条批准；现有预算和
+禁止重发规则继续有效。

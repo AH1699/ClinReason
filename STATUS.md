@@ -2,7 +2,35 @@
 
 Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](AGENTS.md).
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
-competing current plans. Updated November 13, 2026 (Hawaiʻi time).
+competing current plans. Updated November 14, 2026 (Hawaiʻi time).
+
+**Current increment — harder real-answer panel prepared offline:** seven accepted
+S86 MEDSAFE-019 initial answers (five Chinese, two English), existing requirement
+3 only, with 14 planned Google/MiniMax judgments. The two consumed finer-pair
+answers and the answer linked to uncertain original470 are excluded in full.
+The source audit checked 2,939 original payloads, 84 old fine-plan positions
+including unsent, all 12 closed units and 30 source-bound proposals. Exact answers,
+anchors and old missing scores are preserved. [Readable fixed plan](reports/saved_assessment_discrimination_v1/PLAN.md)
+· [Machine-readable proposal](data/proposals/saved_assessment_panel_v1.json).
+
+**A real multi-call defect was isolated:** the historical loop projection stops
+after the first accepted call when the two approved retained risks remain in the
+raw accounting map. A separate, uninstalled prospective adapter passes real-loop
+fixtures for continued accepted requests and stopping on new uncertainty. It
+preserves the map/holds and delegates historical plans unchanged. The new readout
+keeps all 14 positions, both judges and languages separate. A new strict outcome/
+cost contract handles both providers without changing the observation compiler.
+**51 focused/regression checks and all 170 portable beta checks pass.** These are
+behavior tests, not full native readiness or new provider evidence.
+
+**Next execution work:** bind the fixed plan to the complete 12-unit parent and
+original allowance cutover; verify native transactions/no-resend, archive
+readback, catalogue size and time bounds before installing a paid entry. Standing
+authority covers routine bounded work; no new consent or billing export is
+needed. The proposed $2.66 hold is **not reserved**. Current fresh exposure stays
+**$0.54**, remaining **$49.46**, with actual charges unknown and all old holds
+intact. This increment made **zero provider calls** and changed no ledger or
+historical score. [Offline verification](data/audit/saved_assessment_offline_verified_v1.json).
 
 **New local handoff:** the [offline beta package and quickstart](work/offline-beta-deliveries/2026-11-14-score-display/READ_THIS_FIRST.md)
 passed **170 portable checks in an extracted temporary directory**, plus report
