@@ -5280,9 +5280,19 @@ an acknowledgement creates a send permit or proves a closed benchmark.
 One finite recovery test used the original coordinator's acknowledgement method
 on an exact temporary copy. It appended one acknowledgement event and changed
 no request, unit, hold or historical event; all 572 original protected paths stayed
-identical. The copied unit remained unclosed. The actual ledger was not reconciled.
+identical. The copied unit remained unclosed. That test did not reconcile the actual ledger.
 The initiating production error was not retained and was not reproduced by the
 original read-only coordinator check, so its root cause remains unconfirmed.
 See the [recovery note](../reports/saved_assessment_discrimination_v1/ACK_RECOVERY.md)
 for evidence and the explicit real-state/archive boundary. Never rerun either
 consumed worker or replay the accepted provider request to recover local state.
+
+The separately coordinated real acknowledgement then used that same original
+method under its original writer lock, with execution/supplier/closure paths
+disabled. Fresh source, ledger, raw-response, terminated-worker and lock checks
+preceded the one transition. Exactly event 462 was appended; all earlier events,
+requests, units, holds and other operations were unchanged. Before/after snapshots
+and an [explicit receipt](../data/audit/saved_outcome_ack_real_v1.json) are preserved.
+This resolves the pending acknowledgement only. It neither recreates a permit
+nor closes the interrupted unit, authenticates an archive, releases a hold or
+authorizes any remaining call. The initiating exception still has no established cause.

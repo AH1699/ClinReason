@@ -1,7 +1,8 @@
 # Saved response and acknowledgement recovery
 
 The first Google judgment is saved and marked accepted. The executor stopped
-before its local outcome acknowledgement completed. This is an interrupted run,
+before its local outcome acknowledgement completed. That acknowledgement has
+now been explicitly reconciled, as recorded below. The run remains interrupted,
 with one saved judgment and 13 never dispatched; it is not a verified archive.
 
 The response is for Chinese answer 0441. No MiniMax request was sent. Historical
@@ -31,7 +32,7 @@ The exact interrupted ledger is preserved at
 | Item | Meaning in this incident |
 |---|---|
 | Accepted observation | The response and decoded observation are already committed; do not resend the request. |
-| Pending acknowledgement | A separate local operation has not completed its acknowledgement. This blocks normal continuation. |
+| Outcome acknowledgement | It was pending at interruption; the discrete real recovery now acknowledges it. The consumed worker still cannot resume. |
 | Reconciliation return value | The existing recovery method can report whether the operation was committed. Its return explicitly creates no permit, resend or release. It is not the original lost return token. |
 | Authenticated archive | Requires legitimate closure and the original archive checks. Neither an accepted response nor an acknowledgement alone establishes this. |
 
@@ -56,8 +57,32 @@ no complete harness or consumed executor was rerun.
 
 [Copy verification](../../data/audit/saved_outcome_ack_copy_v1.json) ·
 [Diagnosis evidence](../../data/audit/saved_outcome_ack_diagnosis_v1.json).
-The real acknowledgement remains pending. The successful copy result does not
-modify the actual journal, establish production recovery or provide an archive.
+At that copy-only checkpoint the real acknowledgement remained pending. The
+copy result itself modified no actual state and provided no archive.
+
+## Explicit real acknowledgement completed
+
+CC subsequently coordinated the discrete real bookkeeping step under the owner's
+standing authority. At **4:45:13 a.m. HST November 14**, the original method
+completed in 284.089 seconds including catalogue/read verification. The original
+nonblocking writer lock covered fresh exact-state checks, the acknowledgement and
+after-snapshot preservation. The old worker PID was absent; no competing writer
+held that lock. Provider, supplier, claim, start, dispatch, outcome-write and
+closure entry points were denied throughout.
+
+Exactly event **462** acknowledges the existing operation; events 1–461 and all
+unit/request/hold/other-operation rows and metadata are identical. No pending
+acknowledgements remain. There is no new permit, dispatch, paid call or released
+amount. The real unit is still `running`, with closure null; its initiating
+exception remains unknown. The frozen interrupted history was not rewritten.
+
+- Before SHA-256: `b312b35847a1d1ec7119166c9fb89f61f9139bffe595c20a08c2d8a617dd7e15`.
+- After SHA-256: `a8300b0ba1285dbfccc9a22987d42b532cf3388e0a772483dbbde77727c5ddd3`.
+
+The [real recovery receipt](../../data/audit/saved_outcome_ack_real_v1.json)
+binds the action and verification. Both database snapshots are preserved locally;
+the after-snapshot is
+`data/fixtures/saved_outcome_ack_real_v1/after_acknowledgement.sqlite`.
 
 ## Budget and next boundary
 
@@ -67,10 +92,11 @@ The one response's raw token estimate is $0.0083625; its conservative $0.020872
 estimate is covered by the reservation, not added twice. Actual charges remain
 unknown. Older liabilities and UNKNOWN A1 are unchanged. This diagnosis costs $0.
 
-Actual acknowledgement reconciliation would be an explicit, separate local
-state transition using saved evidence. It would not authorize resending,
+The discrete real acknowledgement is complete. It did not authorize resending,
 restarting the consumed worker, sending the remaining 13 requests, releasing a
-hold or claiming a closed archive. This increment is offline only.
+hold or claiming a closed archive. Any archive recovery must explicitly preserve
+the distinction between saved response evidence and the missing original capture
+event. No further operation is part of this bookkeeping step.
 
 中文：第一条Google中文评审已经保存在账本中，并标记为接受；未完成的是本地
 事务的确认步骤。其余十三条没有发送。重新读取原始响应，得到的观察项和费用
@@ -85,3 +111,8 @@ hold or claiming a closed archive. This increment is offline only.
 也没有生成新的发送权限。572个受保护的原始文件保持一致。真实账本仍待确认，
 未归档；如要实际恢复，需要明确记录这次本地状态变更，并另外处理缺失的原始
 捕获记录，不能伪装成旧执行器已经正常结项。
+
+随后，CC按已有授权协调了单独的真实账本确认操作。该操作已于夏威夷时间
+11月14日凌晨4:45完成：只新增第462条确认事件，原有461条事件、请求、单元、
+预留和响应均未变化。目前没有待确认操作，但单元仍未关闭，也没有认证归档。
+前后数据库副本都已保留；本次没有API调用、没有释放预留，也没有恢复旧执行器。

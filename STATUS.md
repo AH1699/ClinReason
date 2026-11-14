@@ -4,7 +4,26 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 14, 2026 (Hawaiʻi time).
 
-**Finite offline recovery verified; real state unchanged:** the exact-copy
+**Real acknowledgement completed:** at **4:45:13 a.m. HST November 14**, the
+original coordinator reconciled the single existing outcome acknowledgement.
+Exactly one event was appended (**461 → 462**); all unit/request/hold/other-operation
+rows, metadata, old events, raw response and immutable sources were unchanged.
+There are now **zero pending acknowledgements**. No permit, dispatch, reservation
+release, worker restart or unit closure occurred. This bookkeeping step cost $0;
+the balance remains **$3.20 retained / $46.80 available**, with actual charges unknown.
+[Explicit recovery receipt](data/audit/saved_outcome_ack_real_v1.json).
+
+The preserved before-ledger hash is
+`b312b35847a1d1ec7119166c9fb89f61f9139bffe595c20a08c2d8a617dd7e15`;
+the actual and preserved after-ledger hash is
+`a8300b0ba1285dbfccc9a22987d42b532cf3388e0a772483dbbde77727c5ddd3`.
+Both snapshots remain local. The original worker was confirmed terminated and
+the original writer lock covered fresh checks, transition and after-snapshot
+preservation. The unit remains `running`/closure null in storage; no verified
+archive or completed benchmark is claimed. One saved accepted judgment and
+13 unsent positions remain, with no historical score changes.
+
+**Earlier offline recovery checkpoint:** the exact-copy
 acknowledgement test **passed in 267.850 seconds** at 4:32 a.m. HST November 14.
 The original coordinator acknowledged the existing committed outcome on a
 temporary copy, appending exactly one event. Every unit, request, hold, historical
@@ -20,13 +39,14 @@ retained and its cause remains **unconfirmed**. The current recovery uses the
 existing acknowledgement method; no frozen runtime was rewritten or broad
 harness rerun. [Diagnosis evidence](data/audit/saved_outcome_ack_diagnosis_v1.json).
 
-**Current real blocker — paid executor stopped, closure incomplete:** at
+**Remaining blocker — interrupted unit has no authenticated closure:** at
 14:04:42 UTC November 14 (4:04 a.m. HST), the fixed seven-answer panel stopped
 with `Unresolved acknowledgement or active request: no closed archive`.
 Executor 16507 exited 1; its one-shot entry is consumed and must not restart.
 The actual ledger contains **one accepted Google response out of 14 planned
 judgments**, zero rejected/unknown request outcomes, and **13 never dispatched**.
-The accepted outcome operation remains `pending_ack`; the unit is still marked
+At that stop, the accepted outcome operation was `pending_ack`; the discrete
+recovery above has now acknowledged it. The unit is still marked
 `running` in storage, with no closure or verified replay. This is a confirmed
 executor stop, not a completed benchmark. [Saved failure](data/audit/saved_assessment_activation_v1_error.json)
 · [Worker status](work/saved-assessment-readiness/pipeline_v1_STATUS.json).
@@ -50,15 +70,14 @@ fee room, already covered by the hold rather than added twice. Actual charges
 remain unknown. Older $81.253258 exposure, original $5 and UNKNOWN A1 stay separate
 and protected. No hold was released; no retry, resume, refill or successor ran.
 
-**Next boundary:** actual acknowledgement reconciliation would be a separate,
-explicit local state transition on the exact pending operation. The successful
-copy returned `committed_consumed`, with no recreated permit or resend; this is
-not the original lost return token. The real journal remains pending/unclosed.
-Its response bytes are recoverable, but its original capture event was not
-persisted. A verified archive therefore needs an explicitly designed recovery
-record, not an invented original receipt or silent closure. This increment was
-offline only; no real reconciliation, restart or later paid work occurred.
-CC receives the finite outcome. The completed terminal monitor was removed.
+**Next boundary:** the authorized real reconciliation returned
+`committed_consumed`, with no recreated permit or resend; this is not the
+original lost return token. The real journal is acknowledged but unclosed.
+The original capture event was not persisted. A verified archive therefore
+needs an explicitly designed recovery record, not an invented original receipt
+or silent closure. This step did not authorize closure, remaining calls, paid
+work or a successor. The initiating exception remains unknown. CC receives the
+actual result and ledger hashes. The completed terminal monitor remains removed.
 
 **Readiness history:** the canonical-context correction passed 14 focused tests.
 The separate [native v2 acceptance](data/audit/saved_assessment_native_readiness_v2.json)
@@ -91,8 +110,9 @@ behavior tests, not full native readiness or new provider evidence.
 12-unit parent, original allowance cutover, catalogue size and time bounds passed
 read-only preflight before the one-shot activation. The earlier zero-call,
 $0.54/$49.46 balance describes preparation only. Standing authority remains in
-effect, but this consumed executor cannot resume and its pending acknowledgement
-must be resolved before further paid work. [Offline preparation verification](data/audit/saved_assessment_offline_verified_v1.json).
+effect, but this consumed executor cannot resume. Its acknowledgement is now
+resolved; unit/archive recovery remains separate and no additional calls were
+authorized by that bookkeeping step. [Offline preparation verification](data/audit/saved_assessment_offline_verified_v1.json).
 
 **New local handoff:** the [offline beta package and quickstart](work/offline-beta-deliveries/2026-11-14-score-display/READ_THIS_FIRST.md)
 passed **170 portable checks in an extracted temporary directory**, plus report
