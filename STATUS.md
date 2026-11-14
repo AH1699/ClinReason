@@ -4,6 +4,23 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 14, 2026 (Hawaiʻi time).
 
+**Native integration in progress:** the exact seven-answer/14-judgment plan is
+now bound to all 12 closed units while preserving the original nine-unit
+allowance baseline. Five read-only contract checks pass. The finite acceptance
+run is at `work/saved-assessment-readiness/verify_v1.log`. The complete-parent
+[read-only preflight passed](data/audit/saved_assessment_native_preflight_v1.json)
+at 00:31:43 HST November 14: all 14 no-resend checks, 559 source pins and
+62,051,922 catalogue bytes within the unchanged 64 MiB limit. Quotes total
+$2.574124 within the proposed $2.66. The next running stage uses a disposable
+native ledger with two successful inert
+responses and an injected fee warning on the third. It checks continuation,
+both provider roles, stopping, duplicate refusal and archive readback with a
+real clock. This is software verification, not provider or clinical evidence.
+Readiness is **not yet established**. The exact $2.66 envelope remains
+unreserved; actual exposure is **$0.54 retained / $49.46 available**, with
+actual charges unknown. No routine owner approval or billing export is needed
+once the fixed design and native safeguards pass.
+
 **Current increment — harder real-answer panel prepared offline:** seven accepted
 S86 MEDSAFE-019 initial answers (five Chinese, two English), existing requirement
 3 only, with 14 planned Google/MiniMax judgments. The two consumed finer-pair

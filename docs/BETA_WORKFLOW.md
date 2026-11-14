@@ -5157,3 +5157,36 @@ partner-API access. Preserve the existing package and report scores throughout.
 不删除标记、不释放预留、不改旧结果。还需要完成本机完整事务与归档验证后才能
 发出十四次请求。当前没有新增花费或预留，也不需要您再逐条批准；现有预算和
 禁止重发规则继续有效。
+
+### Native integration of the fixed panel
+
+`benchmark/partner_beta/saved_assessment_live.py` binds the existing controller,
+suppliers, atomic transaction latch and source/no-resend guards to the exact
+proposal. The complete 12-unit parent is distinct from the original nine-unit
+allowance cutover; neither is replaced. All 559 runtime source pins are checked,
+and the mutable actual ledger is not treated as a frozen source file. The
+planned $2.66 outer hold remains separate from attributable token estimates.
+At preparation, $0.54 remains retained and $49.46 available; invoices are unknown.
+
+The finite native acceptance uses a disposable full parent copy and actual clock.
+It traverses the unchanged 14-slot plan, receives two successful **inert**
+responses through both provider routes, and injects a fee warning in the third.
+The required outcome is a stop before slot four, 11 unsubmitted positions,
+unchanged inherited rows/holds, duplicate refusal and matching archive readback.
+Inert reviews leave all features unreviewed; they are not new clinical labels.
+This tests continuation and the fee-stop path, not 14 successful live responses.
+The existing pure tests cover the other usage/uncertainty branches.
+
+Five repeatable native contract checks pass. The separate one-shot acceptance
+runner is `work/saved-assessment-readiness/verify_v1.py`; its started/result
+records must never be overwritten or the consumed runner rerun. Native readiness
+requires its successful proof plus unchanged sources and current-parent hashes.
+As of preparation, that acceptance is running, with no actual reservation/call.
+The module's `check` and `replay` operations are read-only; `activate` is one-shot
+and gated on this proof. No automatic retry, resume, refill or successor exists.
+
+中文：现在把固定的十四项评审接到现有事务、来源核验和禁止重发机制上。离线
+验收使用完整账本的临时副本，先模拟两条成功响应，再在第三条加入费用不确定
+标记，确认后续十一项不会发送，旧记录和预留全部保留。模拟评审不填写临床
+结论，不计入成绩。当前验收尚未完成，真实占用仍为0.54美元、可用49.46美元；
+通过后可按现有授权执行，不另设逐次审批或账单导出门槛。
