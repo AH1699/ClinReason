@@ -4,7 +4,35 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 14, 2026 (Hawaiʻi time).
 
-**Current blocker — native offline integrity check failed; activation stopped:** CC
+**Latest finite checkpoint proof — structural equivalence passed; native
+accounting integration unresolved:** the offline parent-projection prototype
+verifies the exact inherited prefix and rows, then the complete new event chain
+and table equality. **14 focused tests passed**, including changed sources/context,
+history/rows, missing events, invalid transitions and foreign units. The sole
+original read-only native validation passed, and the compact projection matched
+the actual **462-event parent** under the same native global lock.
+[Proof receipt](data/audit/parent_projection_checkpoint_v1.json).
+
+The prototype is deliberately not a native snapshot or execution authority.
+An explicit compatibility check found that the unchanged conservative-cost
+validator rejects a compact index at its required historical `body` replay
+(423 events). The allowance validator has the same full-body dependency.
+Structural projection alone does not prove plan/envelope, complete no-resend,
+usage/fee accounting or atomic-admission equivalence. No compact consumer was
+installed, no source gate weakened, and no fake historical body supplied.
+
+This task ends at that captured invariant. The next implementation must make
+the prospective cost/allowance consumers validate the certified historical
+projection plus fresh mutable financial/request state, then prove equivalence
+and retain the original atomic owner/claim path. The failed native attempt is
+still preserved; the original event-340 cause remains unknown. The single
+read-only comparison took 167.808 seconds total; its 0.372-second compact data
+check is **not** an end-to-end runtime or complete safety result. All 571 protected
+files and the actual ledger are unchanged: **zero new calls/admissions/reservations,
+$3.20 held / $46.80 available**, actual charges unknown. CC receives this finite
+result; no auto-activation or further full-history rehearsal runs.
+
+**Preserved blocker — native offline integrity check failed; activation stopped:** CC
 resolved the project-authored successor restriction prospectively for exactly
 original slots **1–13**, permanently excluding accepted slot 0. The old scope,
 interrupted unit, missing capture/seal/permit and all holds remain unchanged.

@@ -5583,3 +5583,66 @@ No new scoring evidence was produced, so existing overall/category comparisons
 and missing-score reports remain unchanged. The next finite engineering step is
 the read-only equivalence proof and focused safeguards above, not another broad
 native lifecycle or paid retry.
+
+### Focused parent-projection implementation: verified part and exact limit
+
+The next finite task implemented
+`benchmark/partner_beta/parent_projection_checkpoint.py` as an **offline data
+projection**, without adding a native reader hook, installation, permission,
+ledger or sender. It binds immutable row bytes and event identities to a parent
+projection obtained from the original semantic validator. On each read it checks
+the source/installation context binding, exact prefix bytes, inherited rows,
+schema and metadata, then parses the entire mutable event tail using the original
+strict codec, hash chain and transition checks. The resulting complete rows must
+equal storage. Missing or changed history is rejected; it is never replaced by
+a later good read. Returned data uses immutable byte values and grants no runtime
+authority. The caller still owes fresh native source, baseline and ownership
+checks; caller-supplied digest strings alone are not those checks.
+
+Fourteen small in-memory tests passed, covering context changes, changed or
+truncated prefix, altered inherited rows, unlogged/missing rows, corrupt tail,
+retry transitions, foreign units and executable schema. They also demonstrate
+the limit: a structurally valid positive reserve can still differ from the plan's
+required envelope. Consequently the projection exposes neither accounting nor
+an admission method. It cannot replace the original financial/identity checks.
+
+The one [actual-parent comparison](../data/audit/parent_projection_checkpoint_v1.json)
+ran with native writes, execution, credential lookup and network denied. It
+performed **exactly one** original native read-only validation, then bound and
+compared the compact projection under the **same original native global lock**.
+The metadata, all unit/request/operation rows and all 462 event identities matched
+the existing `a8300b…ddd3` parent. Existing native accounting independently
+returned $3.20 retained/$46.80 available; the thirteen original unsent identities
+were unchanged. No parent certificate was used to create a new runtime permit.
+
+The original parent read took 60.347 seconds; the compact data read took 0.372
+seconds; setup and the entire comparison took 167.808 seconds. These are different
+scopes: the compact timing omits the original semantic/accounting validation,
+installation and fresh atomic-admission work. It is not a demonstrated end-to-end
+speedup or equivalent-safety result.
+
+**Captured unresolved invariant:** passing the exact table projection and event
+identity index to the unchanged `estimated_cost_admission.classify` fails with
+`KeyError: body` where it rebuilds the 423-event protected historical state.
+`allowance_epoch_v1._assess` also rebuilds its cutover state from event bodies.
+No replacement bodies, fabricated events or checkpoint exception were inserted.
+The earlier 14 tests also make clear why journal/table equivalence alone cannot
+certify plan/envelope consistency, all historical exclusions, new request
+identity/usage/fee checks or exclusive atomic admission. Thus the receipt says
+`complete_equivalent_safety_proven: false` and `native_activation_ready: false`.
+
+The direct next implementation boundary is a **prospective accounting consumer**
+that validates the certified historical state and unchanged retained risks,
+applies the same original allowance and outer-versus-child arithmetic to the
+fully checked new state, and keeps fresh plan, no-resend, source, ownership and
+time checks inside the existing atomic path. It needs comparison and negative
+tests for those actual predicates, not a shortcut around the missing `body`
+check. The original frozen cost/allowance code, historical results, current paid
+driver and failed attempt remain unchanged. This finite task ends without
+installing such a consumer or repeating the original full-parent read.
+
+All 571 protected files and the real ledger still match. No model calls, real
+admission, reservation, closure or hold release occurred; **$3.20 held / $46.80
+available**, with the prospective new maximum still $2.66 and actual charges
+unknown. The event-340 cause remains unknown; the successful comparison does not
+claim to fix it. The standalone proof runner is consumed and must not be rerun.
