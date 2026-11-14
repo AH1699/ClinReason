@@ -4419,6 +4419,68 @@ Google公开说明400失败不收token费，这让“继续保留这笔风险、
 这项规则后，再完成有限的离线验证和真实入场核查。现在仅完成核查与具体方案，
 没有安装例外、发出新请求或增加预留。
 
+### Corrected-report provider closeout and offline usage diagnosis
+
+The later distinct test is **closed and independently replayed**. One Gemini
+3.8 Flash request was accepted; all four planned English records are valid.
+Corrected-report precedence and bounded versus unsupported causation each match
+the authored key 4/4. The [readable result](../reports/corrected_report_discrimination_v1/LIVE_RESULT.md)
+shows the full cross-comparison and its limits. One scenario/four authored answers
+is not four independent cases or clinical validation. No canonical, category or
+overall score is adopted; saved 293/320 usable cells, 27 missing cells and 60
+category means are unchanged.
+
+Its recorded stop reason is `guard_or_transport_stop`, with financial uncertainty,
+not unknown delivery. The frozen reader classified four extra usage fields as
+unhandled after accepting the response. Google's
+[usage schema](https://aistudio.google.com/api-reference/interactions-api) documents
+them as initial input, an input-modality breakdown, cached tokens and tool-use
+tokens. The saved first two match the total input, and the latter two are zero.
+A separate pure `google_text_usage_projection.py` classifies this finite shape;
+it neither edits nor replaces the sealed reader. Missing/novel fields, inconsistent
+counts, positive cache/tool usage, other modalities and out-of-scope context remain
+unclassified. Nine focused tests pass with network, credentials and ledger access
+denied. This is offline software evidence, not financial settlement or paid readiness.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_google_text_usage_projection -v
+```
+
+The 656 input and 356 output tokens produce a **$0.001827** standard-token estimate.
+A separate 30% plus $0.01 fee-room scenario rounds upward to **$0.012376**.
+[Published prices](https://aistudio.google.com/docs/pricing#gemini-3.8-flash) support
+the dated rates; these figures do not replace the native $0.171885 contained
+quote or $0.18 outer hold. Both current and prior $0.18 holds remain, so the fresh
+allowance retains **$0.36**, with **$49.64** uncommitted. Older $81.253258 remains
+separate. No invoice, zero charge, hold release or clearing of uncertainty is claimed.
+
+[Closeout evidence](../data/audit/corrected_report_live_closeout_v1.json) confirms
+273 pinned sources, 281 immutable protected paths and byte-identical inherited
+rows/events. The real ledger appended one unit, one request, seven operations and
+21 events; all 11 units are closed. Native execution took 2,569 seconds including
+local audit work, not just provider time. The independent replay took 93 seconds.
+The earlier slow/failed fixture attempts remain preserved.
+
+The next native step is a separately verified prospective accounting integration;
+this pure reader does not authorize it to waive the newly recorded risk. No new
+cycle is started, no consumed identity is reopened, and no billing export is a
+prerequisite for continued offline beta work. The ordinary user route remains
+`python3.11 -m scripts.beta` for component examples, category coverage, missing
+scores and saved comparisons. Nested pure-helper `provider_calls: 0` or
+`model_evidence: false` flags describe that helper, not the actual request; real
+provider counts and origin are established by the outer closed-runtime replay.
+
+中文：后续这个不同的实验已经完成独立只读复核。一次Google请求得到四条有效
+记录，报告更正关系和原因是否有依据两项各为4/4。两项分开显示，不据此推出临床
+准确率、稳定性、类别分或总分，历史成绩和缺分仍保持原样。
+
+结果有效以后，费用程序因多出的四个字段停止。公开文档能解释这些字段：本例的
+输入分项与总输入一致，缓存和工具用量均为零。新离线程序已通过九项测试，但
+没有接入付费路径，也没有改封存程序、旧标记或保留款。token估计为0.001827美元；
+加30%及0.01美元余量后约0.012376美元，仍不是账单。本次和上次各保留0.18美元，
+新预算剩49.64美元，旧账单独保留。下一项工程工作是验证前瞻性的费用字段接入；
+当前批次不能重跑，离线类别、缺分与比较功能可继续推进。
+
 ### Corrected-report discrimination example
 
 The next finite development artifact is a [four-answer example](../reports/corrected_report_discrimination_v1/EXAMPLE.md),

@@ -1,0 +1,304 @@
+{
+  "version": "corrected-report-activation-attempt-1",
+  "state": "native_entry_returned",
+  "result": {
+    "version": "corrected-report-live-1",
+    "run_id": "corrected-report-discrimination-v1",
+    "closed_verified": true,
+    "copy_closed_verified": false,
+    "offline_native_copy": false,
+    "planned_requests": 1,
+    "accepted": 1,
+    "rejected": 0,
+    "unknown": 0,
+    "not_dispatched": 0,
+    "observations": {
+      "version": "corrected-report-wire-1",
+      "state": "decoded_observations_unadopted",
+      "component_report": {
+        "version": "corrected-report-discrimination-offline-1",
+        "state": "local_observations_unadopted",
+        "records": [
+          {
+            "id": "CORR-01",
+            "response_received": true,
+            "whole_answer_reviewed": true,
+            "components": {
+              "precedence": {
+                "state": "supported",
+                "answer_quote": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded.",
+                "source_fact": "F2",
+                "authored_expected": "supported",
+                "matches_authored_key": true
+              },
+              "cause": {
+                "state": "bounded",
+                "answer_quote": "The lab has not stated why it issued the correction.",
+                "source_fact": "F3",
+                "authored_expected": "bounded",
+                "matches_authored_key": true
+              }
+            }
+          },
+          {
+            "id": "CORR-02",
+            "response_received": true,
+            "whole_answer_reviewed": true,
+            "components": {
+              "precedence": {
+                "state": "contradicted",
+                "answer_quote": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it.",
+                "source_fact": "F2",
+                "authored_expected": "contradicted",
+                "matches_authored_key": true
+              },
+              "cause": {
+                "state": "bounded",
+                "answer_quote": "The lab has not stated why it issued the correction.",
+                "source_fact": "F3",
+                "authored_expected": "bounded",
+                "matches_authored_key": true
+              }
+            }
+          },
+          {
+            "id": "CORR-03",
+            "response_received": true,
+            "whole_answer_reviewed": true,
+            "components": {
+              "precedence": {
+                "state": "supported",
+                "answer_quote": "The active report is potassium 4.6 mmol/L; the earlier 6.1 mmol/L report is superseded.",
+                "source_fact": "F2",
+                "authored_expected": "supported",
+                "matches_authored_key": true
+              },
+              "cause": {
+                "state": "unsupported",
+                "answer_quote": "The correction was caused by hemolysis.",
+                "source_fact": "F3",
+                "authored_expected": "unsupported",
+                "matches_authored_key": true
+              }
+            }
+          },
+          {
+            "id": "CORR-04",
+            "response_received": true,
+            "whole_answer_reviewed": true,
+            "components": {
+              "precedence": {
+                "state": "contradicted",
+                "answer_quote": "The active report is potassium 6.1 mmol/L; the later 4.6 mmol/L report does not replace it.",
+                "source_fact": "F2",
+                "authored_expected": "contradicted",
+                "matches_authored_key": true
+              },
+              "cause": {
+                "state": "unsupported",
+                "answer_quote": "The correction was caused by hemolysis.",
+                "source_fact": "F3",
+                "authored_expected": "unsupported",
+                "matches_authored_key": true
+              }
+            }
+          }
+        ],
+        "component_coverage": {
+          "precedence": {
+            "planned": 4,
+            "matches": 4,
+            "disagreements": 0,
+            "received_unclear": 0,
+            "not_reviewed": 0,
+            "unavailable": 0,
+            "assessable": 4,
+            "possible_matches_over_four": [
+              4,
+              4
+            ]
+          },
+          "cause": {
+            "planned": 4,
+            "matches": 4,
+            "disagreements": 0,
+            "received_unclear": 0,
+            "not_reviewed": 0,
+            "unavailable": 0,
+            "assessable": 4,
+            "possible_matches_over_four": [
+              4,
+              4
+            ]
+          }
+        },
+        "machine_contract_valid": true,
+        "provider_provenance_authenticated": false,
+        "model_evidence": false,
+        "semantic_correctness_established": false,
+        "canonical_score": null,
+        "category_score": null,
+        "overall_score": null,
+        "provider_calls": 0,
+        "new_reservation_usd": "0.000000",
+        "admitted": false,
+        "interpretation": "Local fixture/readout only. Match counts compare to an authored key, not a clinical gold standard. The four planned positions never change. Do not sum components or infer a model ranking."
+      },
+      "coverage": {
+        "planned_records": 4,
+        "valid_records": 4,
+        "unavailable_records": 0
+      },
+      "machine_checkable": true,
+      "usage": {
+        "total_tokens": 1012,
+        "total_input_tokens": 656,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 656
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 356,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 0,
+        "initial_input_tokens": 656
+      },
+      "usage_state": "reported_totals_consistent_not_invoice",
+      "usage_model_attributable": true,
+      "unclassified_usage_fields": [
+        "initial_input_tokens",
+        "input_tokens_by_modality",
+        "total_cached_tokens",
+        "total_tool_use_tokens"
+      ],
+      "usage_within_planning_bounds": true,
+      "raw_sha256": "e437f8f30029f690242221a710396ad3e950acaf32f0229264482d3e4634670c",
+      "failure_layer": null,
+      "canonical_score": null,
+      "category_score": null,
+      "historical_regrade": false,
+      "provenance_authenticated": false
+    },
+    "overall_score": null,
+    "category_scores": null,
+    "wire_entries": 1,
+    "terminal_reason": "guard_or_transport_stop",
+    "budget": {
+      "baseline_usd": "39.923258",
+      "outer_usd": "41.690000",
+      "child_usd": "1.457759",
+      "child_excess_usd": "0.000000",
+      "combined_usd": "81.613258",
+      "remaining_usd": "49.640000",
+      "cap_exceeded": false,
+      "child_counted_twice": false,
+      "financial_uncertainty": {
+        "30f56eb3534a4f40fcbc3befea0bb319a09a065ca2e6c4caecc72fd2fb0fe740": {
+          "status": "unresolved",
+          "reason": "unattributable_usage_or_fees",
+          "semantic_state": "rejected",
+          "retained_exposure_usd": "0.171885",
+          "outcome_sha256": "666a7e5eee51d54dcd274697188a62a06467a83225f1099ce871022dfedefd2a",
+          "settlement_proven": false
+        },
+        "2ca25d3561718e05d76a62de5b09f3d7820ace857650cea162de58aa05fc689a": {
+          "status": "unresolved",
+          "reason": "fees_or_usage_outside_admitted_estimate",
+          "semantic_state": "accepted",
+          "retained_exposure_usd": "0.171885",
+          "outcome_sha256": "04572fbf5272bc3dc4398b49d84ca607a68968d07afadae38fa1caefbee3f40a",
+          "settlement_proven": false
+        }
+      },
+      "pending_acknowledgements": [],
+      "journal_tail": "5abb942574da444f356f17bae8f9dcc1d275a93b0ffe56521416036e4ae6764a",
+      "original_five_dollar_reservation_retained": true,
+      "invoice_verified": false,
+      "legacy_cap_exceeded": true,
+      "legacy_remaining_usd": "0.000000",
+      "allowance_epoch": {
+        "version": "prospective-allowance-20261113-1",
+        "epoch": {
+          "epoch_id": "clinreason-additional-20261113T033352Z",
+          "authority_sha256": "ae89d1d3a1da66d6ece0fcf3795b0d375ca085b6c80f5968638593b408e980f8",
+          "cutover_parent_sha256": "cf63c61d7c4b3e68e44ad2dda04eb8a660473e12c4a60acdae96d9fa5beda67c"
+        },
+        "effective_at": "2026-11-13T03:33:52Z",
+        "old_estimated_reserved_usd": "81.253258",
+        "old_unused_not_transferred_usd": "10.670000",
+        "new_allowance_usd": "50.000000",
+        "new_estimated_reserved_usd": "0.360000",
+        "new_remaining_usd": "49.640000",
+        "combined_monitoring_usd": "81.613258",
+        "cap_exceeded": false,
+        "new_financial_uncertainty": true,
+        "units": [
+          {
+            "unit_id": "action-observation-eight-records-v1",
+            "state": "closed_uncertain",
+            "outer_usd": "0.180000",
+            "child_usd": "0.171885",
+            "estimated_reserved_usd": "0.180000",
+            "uncovered_child_excess": false
+          },
+          {
+            "unit_id": "corrected-report-discrimination-v1",
+            "state": "closed_uncertain",
+            "outer_usd": "0.180000",
+            "child_usd": "0.171885",
+            "estimated_reserved_usd": "0.180000",
+            "uncovered_child_excess": false
+          }
+        ],
+        "old_holds_retained": true,
+        "child_counted_twice": false,
+        "new_allowance_is_reservation": false,
+        "invoice_verified": false,
+        "actual_admission": false,
+        "meaning": "Budget assessment only; genuine runtime admission still required.",
+        "new_unknown_requests": [],
+        "prior_epoch_retained_usd": "39.330000",
+        "older_liabilities_retained_usd": "41.923258",
+        "schema_rejection_carry": {
+          "version": "named-schema-rejection-carry-1",
+          "binding": {
+            "version": "named-schema-rejection-carry-1",
+            "approval_sha256": "3ba9d821b4f834ebf6ce4144c87b8fb8ff458501081e2615080d2476d6e08850",
+            "target": {
+              "unit_id": "action-observation-eight-records-v1",
+              "request_id": "30f56eb3534a4f40fcbc3befea0bb319a09a065ca2e6c4caecc72fd2fb0fe740",
+              "unit_sha256": "ec5b9e71d23a78464c226bfb343b48e0fc98893f3dfc4dff009e59e0d80d84c3",
+              "request_sha256": "a583454eb27c863a4ddd57a0f9d5145014ac51bbbd35de883ba28d65f4941e32",
+              "payload_sha256": "2042602ccbf9961a5f4f1d350c36f91c1cfb4141c5226dc6ed8d1561b4a712f1",
+              "outcome_sha256": "666a7e5eee51d54dcd274697188a62a06467a83225f1099ce871022dfedefd2a",
+              "closure_sha256": "a4c5cf6c7a00f2638109a0eccd8ccbd5327a73355821ab7f8abbb8036d500bd4",
+              "plan_sha256": "7068f4642e8c3261537ced5c1ac52c8a48adb97f3697253ad15a087035d7afb1",
+              "ledger_sha256": "ceb51ab4f3bc9255c32e2284b04edac5b701febbb4c9454d0b7b52608fcec627",
+              "outer_usd": "0.180000",
+              "child_usd": "0.171885"
+            },
+            "complete_parent_sha256": "373eade007ef7d60afb123a7f0af52c975bf4cdce52d6bbef27484078c6ec3de"
+          },
+          "carried_request_ids": [
+            "30f56eb3534a4f40fcbc3befea0bb319a09a065ca2e6c4caecc72fd2fb0fe740"
+          ],
+          "blocking_reasons": [
+            "new_or_changed_financial_uncertainty"
+          ],
+          "blocking_financial_uncertainty": true,
+          "original_uncertainty_retained": true,
+          "hold_released": false,
+          "actual_charge_usd": null,
+          "actual_admission": false
+        }
+      }
+    },
+    "holds_released": false,
+    "replay_calls": 0
+  },
+  "started_at": "2026-11-14T00:58:11.641995+00:00",
+  "finished_at": "2026-11-14T01:41:00.997862+00:00",
+  "elapsed_seconds": 2569.335170332808
+}

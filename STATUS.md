@@ -4,23 +4,44 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 13, 2026 (Hawaiʻi time).
 
-**Current execution boundary:** Eric's authority, relayed by CC, permits continued
-beta work within the fresh $50 allowance without routine per-call consent. The
-previous blanket attribution of an offline-only restriction is corrected; dated
-messages and narrower safeguards remain preserved. The distinct four-answer
-corrected-report design is in offline native verification; **no new real
-admission, reservation or send has occurred**. Its first disposable rehearsal
-found that the coordinator still used its original blanket uncertainty predicate.
-The new integration now applies the approved named policy at four native decision
-sites, preserving every other statement and the original uncertainty map. Seven
-focused boundary checks pass. The revised read-only preflight passed with 273
-source pins and the unchanged real ledger. The full temporary lifecycle passed,
-including all four atomic phases, one accepted inert response, independent archive
-replay and duplicate-entry refusal. All 282 protected paths remain unchanged.
-[Readiness evidence](data/audit/corrected_report_native_readiness_v1.json).
-This is fixture evidence, not provider acceptance or actual admission. The single
-authorized Google test may now enter its existing atomic checks with a $0.18
-outer hold, no retry/replacement and an unchanged one-hour limit.
+**Latest result:** the separately authorized corrected-report test is **closed
+and independently replayed**: one Google request accepted, four of four answer
+records usable, and both observable components match the authored key **4/4**.
+No category/overall score is derived, and historical scores are unchanged.
+[Readable result](reports/corrected_report_discrimination_v1/LIVE_RESULT.md) ·
+[Verified closeout](data/audit/corrected_report_live_closeout_v1.json).
+
+**Actual blocker:** the frozen accounting reader did not recognize four standard
+Google usage metadata fields. It accepted the observations, then closed with
+`guard_or_transport_stop` and retained financial uncertainty. A separate offline
+projection now handles this exact documented text-only shape and passes **nine
+focused tests**, including adverse cases. It is not installed in a paid runtime;
+the closed decoder, flags, holds and results remain unchanged. No further call,
+retry or broader cycle is running. Offline beta work does not need a partner API.
+
+**Current budget:** fresh estimated/reserved exposure is **$0.36**, leaving
+**$49.64** of the $50 allowance. Both $0.18 holds remain; older **$81.253258** stays
+separate. This accepted call's reported-token estimate is **$0.001827**, or
+**$0.012376** with the separate offline fee-room scenario, not an invoice or hold
+release. CC has the result and remaining boundary. Standing owner/CC authority
+remains recognized; this is not a new routine per-call consent requirement.
+
+**Next:** keep component evidence separate from category/overall arithmetic and
+use the existing offline coverage/comparison views. The next native engineering
+step is prospective usage-metadata integration with unchanged source, no-resend
+and atomic budget safeguards. The current test is consumed. Clinical validation,
+repeatability and substantive calibration remain unproven by this narrow result.
+
+**Preservation:** independent replay agrees with activation; 273 source pins and
+281 immutable protected paths match. All prior 10 units, 26 requests, 134 operations
+and 402 events are byte-identical. Only the authorized new unit's records were
+appended. The ledger now has 11 closed units, 27 requests and 423 events.
+The native lifecycle took about 43 minutes, including local audit work; this is
+not a provider-latency measure. The pre-activation native fixture and 166 portable
+checks passed; their receipts remain dated evidence, not new live outcomes.
+
+The preparation and earlier balances below are historical milestones; the latest
+closeout and budget above govern the current state.
 
 **Earlier consumed test:** the exact one-request,
 eight-statement Gemini test has explicit approval for a $0.18 reservation and
@@ -55,7 +76,7 @@ only this named risk; the original guard, hold and history remain unchanged.
 Offline scoring/category/missing-score work is independent of the partner API.
 [Design, protocol and exact boundary](docs/BETA_WORKFLOW.md#corrected-report-discrimination-example).
 
-**Named carry policy approved; verification underway:** Eric explicitly approved
+**Named carry policy approved and verified before the later test:** Eric explicitly approved
 retaining the full $0.18, keeping its actual charge unknown and permitting distinct
 work within the remaining $49.82, with every new uncertainty still stopping.
 The [separate approval record](data/proposals/closed_schema_rejection_carry_approval_v1.json)
@@ -185,9 +206,10 @@ produce category or overall scores or rewrite saved values.
 
 **Budget:** Eric's fresh **$50** epoch definition is now explicitly source-bound
 and [verified against the native closed ledger](data/audit/allowance_20261113_native_verified.json).
-**$0.18 is retained; $49.82 remains uncommitted.** The HTTP 400 response contains
+**$0.36 is held; $49.64 remains uncommitted** after the distinct corrected-report
+unit's closed $0.18 hold. The original HTTP 400 hold remains $0.18. That earlier response contains
 no token-usage data, so its token cost cannot be estimated and no zero charge is
-claimed. The native accounting uncertainty flag remains recorded; the full hold
+claimed. The native accounting uncertainty flag remains recorded; the full original hold
 is retained without requiring a billing export or releasing earlier liabilities.
 The previous epoch's **$39.33** exposure and older
 **$41.923258** liabilities remain separately retained (**$81.253258** combined old
@@ -375,28 +397,17 @@ pass, including reverse direction, all missing-cell pointers and execution in an
 extracted temporary package. The 120-comparison JSON and 243 protected paths are
 unchanged. No new delivery package, model evidence, spending or reservation.
 
-**Next:** use the assessment's evidence limits in the beta handoff; the remaining
-substantive calibration gap is semantically reviewed, completed evidence of fine
-distinctions and stability. More summaries of the same saved scores cannot close
-that gap. Keep
-authored observations separate from canonical scores; calibration remains
-provisional. The exact approved activation is closed after Google's schema
-rejection; it supplied no observations and cannot be resent. The bounded offline
-schema projection is now complete, with full local validation and missing-score
-rules retained. Provider acceptance and model discrimination remain untested.
-A changed wrapper does not make the consumed batch eligible again. The next
-evidence step needs a genuinely distinct bounded design, an exact protocol
-binding and fresh source/no-resend/budget checks retaining the $0.18 hold and
-its financial-uncertainty flag. Available headroom alone is not admission; no
-successor was prepared or launched in this increment.
-Preserve the captured mismatch, failed records and all holds; no old unit may be
-resumed or reinterpreted as new evidence.
-The allowance and live binding passed the corrected read-only preflight. The
-earlier failed preflight remains evidence of the artifact/runtime distinction;
-no historical result was rewritten.
-No partner API is needed for offline work. MiniMax's sufficient-output-cap question remains unsupported and
-is outside this proposal. All four previous identities, including the unsent
-one, stay consumed. The source packet, ledger and three ZIPs remain byte-identical.
+**Next:** the distinct corrected-report unit has now supplied a narrow positive
+component result, preserved in the [live readout](reports/corrected_report_discrimination_v1/LIVE_RESULT.md).
+It does not resolve clinical validation, repeated-judgment stability or overall
+calibration. The former eight-record HTTP 400 remains a separate consumed failure.
+Neither unit may be resumed or repackaged as a retry. The new offline usage reader
+explains the accepted response's metadata but does not alter its financial stop.
+Future native integration must retain both holds and protect every unknown or
+completed request. The ordinary component, category and missing-score workflows
+continue offline; partner API access and billing exports are not prerequisites.
+No further paid cycle has been prepared or launched by this closeout. MiniMax's
+sufficient-output-cap question remains unsupported and outside this unit.
 
 The existing [English report](reports/model_comparison_beta_v1/REPORT_EN.md) /
 [中文报告](reports/model_comparison_beta_v1/REPORT_ZH.md) now leads with supported
