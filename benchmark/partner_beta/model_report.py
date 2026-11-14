@@ -329,7 +329,9 @@ def findings_text(value,zh=False):
 
 
 def export(value,destination,*,model=None):
+    from . import score_display
     files={'report.json':json.dumps(value,ensure_ascii=False,indent=2)+'\n',
+           'SCORE_DISPLAY.json':json.dumps(score_display.project(value),ensure_ascii=False,indent=2)+'\n',
            'REPORT_EN.md':render(value,model=model),'REPORT_ZH.md':render(value,'zh-Hans',model=model)}
     path=Path(destination);path.mkdir(parents=True,exist_ok=False)
     for name,content in files.items():

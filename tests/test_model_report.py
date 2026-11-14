@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 from benchmark.partner_beta import model_report as report
+from benchmark.partner_beta import score_display
 from scripts import beta
 
 
@@ -96,6 +97,7 @@ class ModelReportTests(unittest.TestCase):
             dest=Path(root)/'report';manifest=report.export(value,dest,model='MiniMax-M3')
             self.assertTrue(manifest['json_full_scope']);self.assertEqual(manifest['display_model'],'MiniMax-M3')
             self.assertEqual(json.loads((dest/'report.json').read_bytes()),before)
+            self.assertEqual(json.loads((dest/'SCORE_DISPLAY.json').read_bytes()), score_display.project(before))
             for n,sha in manifest['files'].items():self.assertEqual(hashlib.sha256((dest/n).read_bytes()).hexdigest(),sha)
             with self.assertRaises(FileExistsError):report.export(value,dest)
             with self.assertRaises(ValueError):report.export(value,Path(root)/'invalid',model='unknown')
@@ -155,3 +157,51 @@ class ModelReportTests(unittest.TestCase):
             self.assertEqual((saved/name).read_text(),report.render(value,lang))
         for name,sha in json.loads((saved/'manifest.json').read_bytes())['files'].items():
             self.assertEqual(hashlib.sha256((saved/name).read_bytes()).hexdigest(),sha)
+
+    def test_compact_export_preserves_all_means_nulls_and_missing_pointers(self):
+        before=deepcopy(self.value); view=score_display.project(before)
+        self.assertEqual(view['broad_coverage'],{'planned':320,'usable':293,'missing':27})
+        self.assertEqual(sum(len(p['categories']) for p in view['models']),60)
+        for profile in view['models']:
+            source=resolve(before,profile['source_pointer'])
+            self.assertEqual(profile['overall_by_cohort'],source['overall_eligibility'])
+            self.assertIsNone(profile['overall_by_cohort']['sixteen_family_broad_study']['point'])
+            for row in profile['categories']:
+                original=resolve(before,row['source_pointer'])
+                self.assertEqual(row['saved_mean_display'],original['saved']['available_case_mean_display'])
+                self.assertEqual(row['coverage']['usable'],original['saved']['usable_denominator'])
+            self.assertEqual(len(profile['missing_scores']),len(source['missing_conversations']))
+            self.assertTrue(all(r['point'] is None and r['missing_reasons'] for r in profile['missing_scores']))
+        self.assertEqual(before,self.value)
+
+    def test_compact_true_zero_and_absent_mean_are_distinct(self):
+        row=deepcopy(self.value['model_profiles'][0]['category_scores'][0]);model=row['saved']['candidate_model']
+        row['saved']['available_case_mean_display']='0.00'
+        self.assertEqual(score_display.category(row,model,'/fixture')['saved_mean_display'],'0.00')
+        row['saved'].update(available_case_mean_display=None,usable_denominator=0,complete_scores=0,
+                            missing_scores=row['saved']['planned_families'],usable_family_ids=[])
+        row['display_kind']='no_usable_point_mean'
+        empty=score_display.category(row,model,'/fixture')
+        self.assertIsNone(empty['saved_mean_display']);self.assertEqual(empty['coverage']['state'],'no_usable_scores')
+        row['saved']['available_case_mean_display']='0.00'
+        with self.assertRaisesRegex(ValueError,'null'):score_display.category(row,model,'/fixture')
+
+    def test_compact_rejects_denominator_group_and_missing_inventory_drift(self):
+        for mode in ('duplicate_model','duplicate_group','counts','missing','null','nonfinite'):
+            v=deepcopy(self.value);p=v['model_profiles'][0];s=p['category_scores'][0]['saved']
+            if mode=='duplicate_model':v['model_profiles'].append(deepcopy(p))
+            if mode=='duplicate_group':p['category_scores'][1]=deepcopy(p['category_scores'][0])
+            if mode=='counts':s['usable_denominator']=True
+            if mode=='missing':p['missing_conversations']=[]
+            if mode=='null':s['available_case_mean_display']=None
+            if mode=='nonfinite':s['available_case_mean_display']='NaN'
+            with self.subTest(mode=mode),self.assertRaises(ValueError):score_display.project(v)
+
+    def test_compact_projection_is_offline_and_does_not_adopt_component_grades(self):
+        with patch('socket.socket',side_effect=AssertionError('No network')), \
+             patch('sqlite3.connect',side_effect=AssertionError('No ledger')), \
+             patch('benchmark.local_settings.read_setting',side_effect=AssertionError('No keys')):
+            view=score_display.project(self.value)
+        self.assertFalse(view['policy']['new_aggregation'] or view['policy']['historical_scores_changed'])
+        self.assertIsNone(view['policy']['ranking'])
+        self.assertNotIn('component_report',view)

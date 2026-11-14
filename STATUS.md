@@ -4,19 +4,23 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 13, 2026 (Hawaiʻi time).
 
-**New local handoff:** the [offline beta package and quickstart](work/offline-beta-deliveries/2026-11-14-estimated-cost/READ_THIS_FIRST.md)
-passed **166 portable checks in an extracted temporary directory**, plus report,
-comparison and English/Chinese example command checks. It preserves current
-saved scores and includes a separate authored bilingual example supplement.
-No credentials, financial ledgers, raw purchased assets, paid calls or publication.
-[Package verification](data/audit/beta_handoff_20261114_verified.json).
+**New local handoff:** the [offline beta package and quickstart](work/offline-beta-deliveries/2026-11-14-score-display/READ_THIS_FIRST.md)
+passed **170 portable checks in an extracted temporary directory**, plus report
+export, focused comparison and Chinese missing-score checks. New exports include
+`SCORE_DISPLAY.json`; the package separates authored component examples from the
+closed live readout. Existing report JSON/text and historical scores are unchanged.
+No credentials, financial ledgers, raw purchased assets or publication. Packaging
+made zero calls. [Package verification](data/audit/score_display_beta_verified_v1.json).
+The earlier [166-check handoff](data/audit/beta_handoff_20261114_verified.json) is preserved.
 
-**Latest result:** the separately authorized corrected-report test is **closed
-and independently replayed**: one Google request accepted, four of four answer
-records usable, and both observable components match the authored key **4/4**.
-No category/overall score is derived, and historical scores are unchanged.
-[Readable result](reports/corrected_report_discrimination_v1/LIVE_RESULT.md) ·
-[Verified closeout](data/audit/corrected_report_live_closeout_v1.json).
+**Latest result:** the bilingual incomplete-record control is **closed and
+independently replayed**. One Google request was accepted; **8/8 answer records**
+are usable. Each of the two components matches the authored key **4/4 in English
+and 4/4 in Chinese**, with no disagreement, ambiguity, unreviewed or missing item.
+This is one simple scenario and one replicate, not a benchmark score of 100 or
+clinical calibration. No category/overall score is derived or historical score
+changed. [Readable result](reports/record_completeness_bilingual_v1/LIVE_RESULT.md) ·
+[Verified closeout](data/audit/record_completeness_live_closeout_v1.json).
 
 **Prospective accounting integration completed offline:** a source-bound wrapper
 now connects the tested usage reader to the existing evaluator/native dispatcher
@@ -69,44 +73,45 @@ it is not a throughput guarantee. Standing authority covers the next one-call
 activation. At this readiness checkpoint there is no actual new reservation or
 paid call, and no new owner decision is needed.
 
-**One-shot execution started at 10:27:42 p.m. HST November 13** under the standing
-authority. The sole executor handle is `27564`; the exclusive launch marker is
-`work/record-completeness-live/launch.json`, with log
-`work/record-completeness-readiness/live.log`. At the **10:29:07 p.m. HST** saved
-metadata check, the new unit/request was not yet recorded and no terminal file
-existed. This is an active preparation checkpoint, not evidence of a paid call,
-completion or process liveness. Do not launch or resume it again. The actual
-controller must still reserve $0.18 atomically; if admitted, fresh reserved exposure
-becomes $0.54 with $49.46 remaining. CC has the handle and read-only follow-up scope.
-After terminal executor records, use the timing module's read-only `replay` and
-preserve any failure. No historical scores change, and missing results stay missing.
+**One-shot execution completed at 11:15:59 p.m. HST November 13**, after 2,897.225
+seconds including local audit work. Executor `27564` exited 0. The existing
+read-only replay exited 0 and equals activation and archived analysis exactly;
+closeout was verified at **11:32:06 p.m. HST**. No writer was restarted. The saved
+`halted_uncertainty_or_rejection` label refers to the two inherited charge risks;
+this request was accepted and its unit is closed. The only prospective policy
+blocker is now `consumed_unit`, which correctly prevents reopening it.
 
-**Current budget:** fresh estimated/reserved exposure is **$0.36**, leaving
-**$49.64** of the $50 allowance. Both $0.18 holds remain; older **$81.253258** stays
-separate. This accepted call's reported-token estimate is **$0.001827**, or
-**$0.012376** with the separate offline fee-room scenario, not an invoice or hold
-release. CC has the result and remaining boundary. Standing owner/CC authority
-remains recognized; this is not a new routine per-call consent requirement.
+**Current budget:** fresh estimated/reserved exposure is **$0.54**, leaving
+**$49.46** of the $50 allowance. All three $0.18 outer holds remain; older
+**$81.253258** stays separate. This call reported 928 input + 714 output + 0
+thought tokens: **$0.0033735** in token-price estimate, or **$0.014386** with the
+conservative fee room. This sits inside the new hold, not added twice. Actual
+charges remain unknown; no invoice or release is inferred. The original $5 hold,
+UNKNOWN A1 and closed identities stay protected. Standing owner/CC authority
+remains recognized; no routine per-call consent requirement was added.
 
-**Next bounded test:** eight newly authored English/Chinese answers cross an
-unwarranted negative inference from an incomplete medication record with follow-up
-that does or does not resolve the missing information. One planned Google batch,
-separate component/language counts, no category/overall score adoption. The fixed
-design is in `data/proposals/record_completeness_bilingual_v1.json` and the
-[readable bilingual example](reports/record_completeness_bilingual_v1/EXAMPLE.md)
-includes complete, mixed and missing authored fixtures. Source,
-no-resend and native budget/lifecycle checks passed offline and remain mandatory
-at real admission and dispatch. The existing
-offline category/missing-score views remain usable; clinical calibration and
-repeatability are not established by these small development controls.
+**Beta export increment completed:** existing `report --output-dir NEW_FOLDER`
+now also exports a compact `SCORE_DISPLAY.json` for later integration. It keeps
+all 60 category/language/judge means, their exact saved display values, coverage,
+missing-stage causes and cohort-specific overall eligibility. It introduces no
+new score, aggregation or ranking. Existing report JSON/text and all historical
+files remain unchanged. **170 portable checks pass**, both natively and in the
+fresh extracted package. The compact export preserves all 60 rows (43 complete,
+17 partial), 293/320 usable scores and 27 explicit missing scores. The new ZIP
+is `work/offline-beta-deliveries/2026-11-14-score-display/clinreason-offline-beta.zip`,
+SHA256 `620abbc91d25a667fb352bb809b57ba939cca2dc2a1b54ad3555be24fce343a0`.
+The ready [score-display export](work/offline-beta-deliveries/2026-11-14-score-report/SCORE_DISPLAY.json)
+is available locally. No new calls/reservations for this increment and no external
+blocker. Next: use the stable score/coverage contract for local integration and
+define a distinct, harder prospective discrimination panel; no closed request
+or exposed control is an untouched validation set. Clinical calibration and
+repeatability remain open.
 
-**Preservation:** independent replay agrees with activation; 273 source pins and
-281 immutable protected paths match. All prior 10 units, 26 requests, 134 operations
-and 402 events are byte-identical. Only the authorized new unit's records were
-appended. The ledger now has 11 closed units, 27 requests and 423 events.
-The native lifecycle took about 43 minutes, including local audit work; this is
-not a provider-latency measure. The pre-activation native fixture and 166 portable
-checks passed; their receipts remain dated evidence, not new live outcomes.
+**Preservation:** all **309 protected paths** match. Every original **11-unit,
+27-request, 141-operation** row and the **423-event** prefix is byte-identical.
+The closed ledger now has **12 units, 28 requests, 148 operations and 444 events**,
+and its bytes match the closed archive. The core native rehearsal was not rerun;
+the new replay and saved-data closeout made zero provider calls.
 
 The preparation and earlier balances below are historical milestones; the latest
 closeout and budget above govern the current state.

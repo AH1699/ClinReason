@@ -1,7 +1,7 @@
 # ClinReason offline beta — local evaluation copy
 
 Model-evidence, coverage/report and authored-example build template, updated
-November 12, 2026 (Hawaii). Earlier delivered ZIPs remain unchanged; the member
+November 13, 2026 (Hawaii). Earlier delivered ZIPs remain unchanged; the member
 manifest identifies the contents of each separately built package.
 
 This package runs without a partner API, API keys, package installation or native
@@ -66,6 +66,22 @@ Unpaired labels remain separate; shared gaps and label differences can overlap.
 `report --model MODEL_ID` also prints the model's matched-case comparisons with
 the other four models. Text focus leaves the JSON scope and denominators intact.
 Use `--output-dir NEW_FOLDER` for a non-overwriting bilingual/JSON export.
+
+New exports also include `SCORE_DISPLAY.json`: five models, all 60 saved category
+slices, the original mean display strings, explicit usable/planned/missing counts
+and missing-stage causes. Cohort-specific overall eligibility stays separate;
+undefined or withheld scores remain null. This is a compact display contract for
+later integration, not a new scorer or ranking. The existing report JSON and
+text remain unchanged. The manifest covers the new file. The old 96-request
+proposal paragraph in the full report is preserved history; that unit is closed
+and is not a runnable next step.
+
+The separately included `reports/record_completeness_bilingual_v1/` distinguishes
+authored examples from the verified result of one simple bilingual control:
+8/8 usable records and 4/4 author-key matches per component/language. It adds no
+category or overall score and does not establish clinical validity or repeat
+stability. `observations.json` is the compact saved readout; native audit links
+in the explanation require the source checkout, whose ledger is not shipped.
 
 `comparisons` shows common-case differences and worst-case missing-score bounds
 within each category/language/judge. It does not fill missing scores, replace
@@ -142,6 +158,16 @@ separate sharing/release decision is made. Do not represent exposed cases as a
 new untouched holdout.
 
 ## 中文：解压后就能用，但它不是正式发布版
+
+新导出的报告目录中增加了`SCORE_DISPLAY.json`。它把五款模型的60个分类分层、
+原始显示数值、有效／计划／缺失数量和具体缺分原因放在一起，便于以后接界面。
+没有总分定义或条件不足时仍保留空值，不把缺分补零，不合并语言或评审。旧报告
+里的96次调用计划只是历史记录，那个单元已关闭，不能恢复执行。
+
+另附的中英文材料不完整对照已经得到一次真实评审：八条回答可用，两个观察项
+在每种语言中各四项，都与作者预设一致。它是简单的组件区分检查，不是100分
+的模型成绩，也不表示临床校准完成。人工示例和实际读数分别存放，原有总分与
+分类分没有变化；完整的原生审计数据库不包含在此便携包中。
 
 这是含按模型查看证据、覆盖率／报告及文字观察功能的新版说明，旧交付包均未重制。
 每个另行生成的包以其文件清单为准。想先看缺分如何

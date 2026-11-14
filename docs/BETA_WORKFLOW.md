@@ -142,6 +142,60 @@ operation is read-only after closure. Neither operation authorizes a successor.
 八项时间边界测试和新的只读预检均通过，309个受保护文件未变。正式发送仍须
 经过原有原子预算、去重和真实时钟检查；不重跑已封存演练，也不重发任何旧请求。
 
+### Closed result and current budget
+
+The one-request bilingual control is now closed. Independent read-only replay
+equals activation and archived analysis. **8/8 records** are usable; each
+component has **4/4 authored matches in each language**, with no ambiguous,
+unreviewed or unavailable item. This simple crossed control is not an overall
+score, expert-reasoning validation or evidence of repeat stability.
+[Readable result](../reports/record_completeness_bilingual_v1/LIVE_RESULT.md) ·
+[Exact closeout](../data/audit/record_completeness_live_closeout_v1.json).
+
+Reported usage is 928 input + 714 output + 0 thought tokens. The bound prices
+give **$0.0033735**, or **$0.014386** with conservative fee room. The full new
+$0.18 outer hold remains: refreshed-budget exposure is **$0.54**, leaving
+**$49.46**. Actual charges remain unknown; the two older holds, original $5
+reservation and older $81.253258 exposure are unchanged. The saved halt label
+refers to inherited charge uncertainty; this request is accepted and closed.
+No old request is reopened. The 309 protected files and all original ledger
+rows/events match. The closeout and subsequent reporting work make no paid calls.
+
+中文：本次中英文对照已经完成并复核，八条回答全部可用；两个观察项在每种
+语言中各四项，都与作者预设一致。这不是临床评分校准，也不转成100分。按
+用量加费用余量估算为0.014386美元，但整笔0.18美元仍保留；新额度累计占用
+0.54美元，剩49.46美元，实际扣费仍未知。旧未决记录和历史成绩都不改。
+
+### Export scores with explicit display and missingness fields
+
+```sh
+python3.11 -m scripts.beta report --output-dir NEW_FOLDER
+```
+
+New exports include **`SCORE_DISPLAY.json`** beside the unchanged `report.json`
+and bilingual text reports. It is a compact presentation contract for future
+integration, available without a partner API or provider key. It contains five
+models and all 60 saved category/language/judge slices, exact saved mean strings,
+usable/planned/missing/interval-only counts, missing-stage reasons and pointers
+back to the full report. Cohort-specific overall eligibility stays separate:
+the broad study's undefined overall remains null, and the earlier incomplete
+cohort's withheld overall remains null. A genuine zero remains `"0.00"`.
+No rounding, new aggregation, pooling, ranking or replacement of missing scores
+is introduced. The 90% local-submission rule is not applied to historical scores.
+Existing exports and their manifests stay unchanged; only newly created folders
+receive the extra file, which is covered by their completion manifest.
+
+The full report's old 96-request proposal paragraph is preserved history. That
+unit is closed and must not be relaunched. Use STATUS.md and the closed-result
+section above for current execution state. `SCORE_DISPLAY.json` contains no
+spending authority or inferred clinical validation.
+
+中文：用同一条导出命令，新目录会多出一个`SCORE_DISPLAY.json`。以后做界面时，
+可以直接读取每款模型、每种语言、每位评审对应的分类分与覆盖数量，不必从
+长报告里猜哪个数字能显示。缺分原因保留到具体阶段；缺失总分仍为空，真正
+的零分仍是零。原报告、旧导出目录和历史评分都不变，也不把不同评审批次拼成
+新总分。完整报告中的旧96次请求计划只是历史记录，不是现在可以恢复的任务。
+
 ## Accepted six-step workflow and suggestions
 
 The accepted plan governs this work; `suggestions.md` is the original proposal,
