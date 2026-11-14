@@ -10,12 +10,19 @@ original slots **1–13**, permanently excluding accepted slot 0. The old scope,
 interrupted unit, missing capture/seal/permit and all holds remain unchanged.
 [Separate scope](data/proposals/saved_assessment_continuation_scope_v1.json).
 Published prices were rechecked at 16:04:52 UTC November 14 and still support
-the conservative $2.402239 quote total. Six focused design/policy tests pass.
-The next check exercises the original lock, writer, atomic admission and unsent
-claim on a disposable copy with sockets/credentials denied. This is not yet
+the conservative $2.402239 quote total. All 27 focused design, accounting,
+selection, ownership, progress and readout checks pass on the corrected sources.
+The first native copy exercised original admission/start/claim, preserved every
+parent row and verified the $5.86/$44.14 temporary budget, then failed its test
+assertion: three write locks plus the final read lock are four, not three. The
+[failure and exact sources](data/fixtures/saved_assessment_continuation_attempt01/PRESERVATION.json)
+are preserved. The unsealed test was corrected; native attempt 02 is running
+offline and must pass before activation. The readout counts only the 13 new positions and
+explicitly separates the already accepted old position. This is not yet
 activation-ready: no real admission, provider call or new reservation.
 Current **$3.20 retained / $46.80 available**, actual charges unknown. A distinct
 maximum $2.66 hold, only after verification, would leave **$44.14 available**.
+[Focused verification](data/audit/saved_assessment_continuation_focused_v3.json).
 
 **Earlier bounded unsent-route assessment — scope decision since resolved:** the
 read-only selector verifies original positions **1–13: six Google and seven

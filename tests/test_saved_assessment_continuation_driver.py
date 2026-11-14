@@ -1,5 +1,7 @@
 """Local one-shot/ownership checks; provider calls are forbidden."""
 from pathlib import Path
+from contextlib import contextmanager
+from types import SimpleNamespace
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -51,6 +53,25 @@ class ContinuationDriverTests(unittest.TestCase):
         driver.save(driver.START, {'old': 'preserve'})
         with self.assertRaises(FileExistsError): driver.save(driver.START, {'new': 'replace'})
         self.assertEqual(driver.b.p.read(self.root/driver.START), {'old': 'preserve'})
+
+    def test_fresh_parent_check_holds_one_lock_without_a_nested_snapshot(self):
+        active = []; visits = []
+        @contextmanager
+        def locked():
+            self.assertFalse(active); active.append(True); visits.append('lock')
+            try: yield
+            finally: active.pop()
+        def digest(_):
+            self.assertEqual(active, [True]); visits.append('parent_hash')
+            return driver.b.PARENT_SHA
+        def stopped():
+            self.assertEqual(active, [True]); visits.append('stopped_worker')
+        store = SimpleNamespace(locked=locked, snapshot=lambda: self.fail('Nested snapshot lock'))
+        with patch.object(driver, 'old_worker_stopped', side_effect=stopped), \
+             patch.object(driver.b.p, 'digest', side_effect=digest):
+            driver.fresh_parent_under_lock(store)
+        self.assertEqual(visits, ['lock', 'stopped_worker', 'parent_hash'])
+        self.assertFalse(active)
 
 
 if __name__ == '__main__': unittest.main()

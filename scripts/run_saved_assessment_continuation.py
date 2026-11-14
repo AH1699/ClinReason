@@ -17,7 +17,7 @@ from unittest.mock import patch
 from benchmark.partner_beta import saved_assessment_continuation as b
 
 ROOT = b.p.ROOT
-PROOF = 'data/audit/saved_assessment_continuation_native_attempt01.json'
+PROOF = 'data/audit/saved_assessment_continuation_native_attempt02.json'
 START = 'data/audit/saved_assessment_continuation_started_v1.json'
 RESULT = 'data/audit/saved_assessment_continuation_result_v1.json'
 CLOSEOUT = 'data/audit/saved_assessment_continuation_closeout_v1.json'
@@ -87,6 +87,16 @@ def exclusive_owner():
     finally: os.close(fd)
 
 
+def fresh_parent_under_lock(store):
+    # Do not call snapshot() here: it takes the same nonblocking file lock.
+    # Exact file equality binds all parent rows; original atomic admission
+    # independently replays and rechecks them in its own transaction afterward.
+    with store.locked():
+        old_worker_stopped()
+        b.p.require(b.p.digest(ROOT/b.c.OWNED) == b.PARENT_SHA,
+                    'Parent changed before native admission')
+
+
 def replay():
     plan = b.p.read(b.op.BASE/b.UID/'registration.json')['plan']
     before = b.p.digest(ROOT/b.c.OWNED)
@@ -117,12 +127,7 @@ def run():
             with b.installed(plan, live=True) as scope:
                 # Fresh original interprocess lock, followed by the native
                 # transaction's own complete source/history/budget rechecks.
-                with scope['store'].locked():
-                    old_worker_stopped()
-                    b.p.require(b.p.digest(ROOT/b.c.OWNED) == b.PARENT_SHA, 'Parent changed before native admission')
-                    snap = scope['store'].snapshot()
-                    b.preserve_parent(snap)
-                    b.decision(scope['record'], snap, plan, scope['record'].clock(), reserve=b.ENVELOPE)
+                fresh_parent_under_lock(scope['store'])
                 with b.production_entry(scope), patch.object(b.latch, 'native', b), b.latch.bind_writer(scope):
                     result = b.op.run(scope['record'].project_id, b.UID)
             save(RESULT, result)

@@ -90,6 +90,7 @@ def verify():
         unit = writer.admit(b.UID, plan)
         print('Temporary native unit admitted with a distinct full $2.66 hold.', flush=True)
         writer.start(unit)
+        print('Temporary native unit started; testing the first original unsent identity.', flush=True)
         row = b.rows()[0]
         request = writer.claim(unit, 0, b.context(plan, row), plan['accounts'][row['kind']])
         print('Temporary original-slot-1 claim made; no send transition or key lookup.', flush=True)
@@ -103,7 +104,8 @@ def verify():
         budget = b.classify(snap, b.UID)
         assert budget['new_estimated_reserved_usd'] == '5.860000'
         assert budget['new_remaining_usd'] == '44.140000'
-        assert len(phases) == 3
+        # Three original write operations plus the final original read snapshot.
+        assert len(phases) == 4, ('write_and_read_exclusive_sections', len(phases))
         # Verify original claim exclusion on the actual copied snapshot, without
         # writing another attempted transaction or claiming a future position.
         try: b.no_resend(record, snap, plan, row, b.context(plan, row))
@@ -115,6 +117,7 @@ def verify():
             'real_provider_calls': 0, 'real_ledger_mutations': 0, 'transport_or_closure_proven': False,
             'original_native_writer_used': True, 'original_lock_transactions_and_permits_used': True,
             'original_writer_latch_used': True, 'all_parent_rows_preserved': True,
+            'observed_exclusive_sections': len(phases),
             'exact_thirteen_exclusions_checked': True, 'completed_slot_zero_excluded': True,
             'first_unsent_original_request_id_preserved': own[0]['id'],
             'duplicate_identity_refused': True, 'temporary_unit_hold_usd': '2.660000',

@@ -5455,4 +5455,28 @@ new hold is at most $2.66, yielding at most $5.86 retained/$44.14 available.
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_saved_assessment_continuation
 ```
+
+Native attempt 01 completed admission/start/claim and the inherited-row/budget
+checks, then failed a test-only lock-count assertion. Its final read takes a
+fourth original lock after the three writes. The [failed record and source
+copies](../data/fixtures/saved_assessment_continuation_attempt01/PRESERVATION.json)
+remain intact; no real ledger write or API request occurred. The repeatable,
+unsealed assertion was corrected to four and attempt 02 is the required new
+proof. No consumed historical acceptance script is rerun. Current focused
+verification passes 27 checks. Reporting now explicitly enumerates the 13 new
+positions by judge and language; the already accepted original position 0 is
+separate and never counted as a missing new request. Existing scoring values,
+prompts and decision criteria remain unchanged.
+
+The internal one-shot driver requires the current native proof, all 571
+original immutable pins, the exact current ledger and stopped old worker,
+fresh process ownership and the native atomic checks. Existing start, result,
+closeout or error files refuse a second invocation. Import and readiness checks
+cannot send; no paid driver has yet been invoked. The parent remains interrupted
+even if a later new unit independently closes.
+The fresh-parent preflight holds one original file lock and checks the exact
+ledger hash; it does not call `snapshot()` inside that lock, since `snapshot()`
+acquires the same lock itself. The subsequent original admission still performs
+its independent complete replay and atomic checks. A focused driver test covers
+this ordering; no frozen runtime or admission predicate was changed.
 This assessment did not refresh public prices or query provider accounts.

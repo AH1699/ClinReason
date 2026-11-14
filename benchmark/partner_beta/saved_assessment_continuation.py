@@ -65,7 +65,10 @@ def authority():
 def _facts_json():
     authority()
     pins = p.read(p.ROOT/'data/audit/saved_outcome_ack_real_v1_started.json')['immutable_sha256']
-    pins = {**pins, PARENT: PARENT_SHA, unsent.EVENTS: p.digest(p.ROOT/unsent.EVENTS)}
+    # Preserve expected old digests; never substitute a newly observed value.
+    p.require(pins[unsent.EVENTS] == '04e6c580efb7123c265bcb474f68c63aaee182cd4dc5cbba6e9bf43b74e11be6',
+              'Original exchange journal pin changed')
+    pins = {**pins, PARENT: PARENT_SHA}
     p.require(len(pins) >= 571 and c.OWNED not in pins, 'Immutable interrupted-parent pins required')
     for name, digest in pins.items():
         p.require(p.digest(p.ROOT/name) == digest, 'Protected interrupted history changed: '+name)
@@ -319,9 +322,34 @@ production_entry = contextmanager(_reuse(previous.production_entry.__wrapped__))
 
 
 def observation_summary(claims):
-    p.require(len(claims) <= 13 and all(r['unit'] == UID for r in claims), 'Only new unit outcomes')
+    p.require(len(claims) <= 13 and all(r['unit'] == UID and type(r['slot']) is int and
+              0 <= r['slot'] < 13 for r in claims) and len({r['slot'] for r in claims}) == len(claims),
+              'Only distinct new unit outcomes')
     mapped = [{**deepcopy(r), 'slot': rows()[r['slot']]['original_slot']} for r in claims]
+    # Preserve the original pure evaluation checks, then expose only the actual
+    # thirteen requested positions. The recovered old observation stays separate.
     summary = previous.observation_summary(mapped)
+    bank = {r['slot']: r for r in claims}
+    positions = []
+    by_group = {}
+    for slot, row in enumerate(rows()):
+        source = design()['rows'][row['original_slot']]
+        claim = bank.get(slot)
+        state = claim['state'] if claim else 'not_dispatched'
+        language, reviewer = source['item']['definition']['language'], source['reviewer_id']
+        positions.append({'original_slot': row['original_slot'], 'answer_position': row['cell_id'],
+            'language': language, 'reviewer': reviewer, 'state': state,
+            'component_result': deepcopy(claim['value']['component_result']) if state == 'accepted' else None})
+        key = (reviewer, language)
+        group = by_group.setdefault(key, {'reviewer': reviewer, 'language': language, 'planned': 0,
+            'accepted': 0, 'rejected': 0, 'unknown': 0, 'not_dispatched': 0})
+        group['planned'] += 1
+        group[state] += 1
+    summary['observations'] = {'population': 'new_unit_original_slots_1_through_13',
+        'positions': positions, 'by_reviewer_language': list(by_group.values()),
+        'previously_accepted_original_slot_zero': {'state': 'excluded_from_new_unit',
+            'source': 'reports/saved_assessment_discrimination_v1/RECOVERED_READOUT.json',
+            'included_in_new_unit_counts': False, 'historical_archive_created': False}}
     summary.update(planned_requests=13, not_dispatched=13-len(claims),
                    original_slot_zero_excluded=True, interrupted_parent_archived=False)
     return summary

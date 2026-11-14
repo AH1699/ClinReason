@@ -52,6 +52,19 @@ class ContinuationDesignTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'fresh public prices'):
             b.build(b.op.policy.timestamp('2026-11-15T09:00:00Z'))
 
+    def test_readout_counts_only_thirteen_new_positions_and_separates_old_zero(self):
+        result = b.observation_summary([])
+        self.assertEqual((result['planned_requests'], result['not_dispatched']), (13, 13))
+        positions = result['observations']['positions']
+        self.assertEqual([x['original_slot'] for x in positions], list(range(1, 14)))
+        groups = result['observations']['by_reviewer_language']
+        self.assertEqual(sum(x['planned'] for x in groups), 13)
+        self.assertEqual(sum(x['not_dispatched'] for x in groups), 13)
+        self.assertTrue(all(x['component_result'] is None for x in positions))
+        self.assertIsNone(result['overall_score'])
+        self.assertIsNone(result['category_scores'])
+        self.assertFalse(result['observations']['previously_accepted_original_slot_zero']['included_in_new_unit_counts'])
+
 
 class ProspectiveCostScopeTests(unittest.TestCase):
     """Tiny fixtures test the narrow concurrency exception, not native readiness."""
