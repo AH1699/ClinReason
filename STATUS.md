@@ -4,22 +4,31 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 14, 2026 (Hawaiʻi time).
 
-**Native integration in progress:** the exact seven-answer/14-judgment plan is
-now bound to all 12 closed units while preserving the original nine-unit
-allowance baseline. Five read-only contract checks pass. The finite acceptance
-run is at `work/saved-assessment-readiness/verify_v1.log`. The complete-parent
-[read-only preflight passed](data/audit/saved_assessment_native_preflight_v1.json)
-at 00:31:43 HST November 14: all 14 no-resend checks, 559 source pins and
-62,051,922 catalogue bytes within the unchanged 64 MiB limit. Quotes total
-$2.574124 within the proposed $2.66. The next running stage uses a disposable
-native ledger with two successful inert
-responses and an injected fee warning on the third. It checks continuation,
-both provider roles, stopping, duplicate refusal and archive readback with a
-real clock. This is software verification, not provider or clinical evidence.
-Readiness is **not yet established**. The exact $2.66 envelope remains
-unreserved; actual exposure is **$0.54 retained / $49.46 available**, with
-actual charges unknown. No routine owner approval or billing export is needed
-once the fixed design and native safeguards pass.
+**Native integration correction in progress:** the first native acceptance
+closed with **one unknown inert request**, zero accepted reviews and 13 unsent
+positions. Canonical JSON storage reordered feature-object keys; the frozen
+decoder then rebuilt ordered schema arrays differently and reported request
+drift. The captured payload still matches the proposal. The [failed attempt](data/audit/saved_assessment_native_attempt_v1.json)
+and exact closed fixture/source copy remain preserved; no outcome was regraded.
+
+The prospective adapter now authenticates canonical context equality against
+the frozen source and restores only its in-memory order before strict decoding.
+**14 focused checks pass**, including all 14 payload/context round trips and
+rejection of actual value, type, payload and array changes. [Correction record](data/audit/saved_assessment_context_fix_v1.json).
+The new finite native acceptance is running at
+`work/saved-assessment-readiness/verify_v2.log`: one successful inert Google
+exchange, then a MiniMax fee-warning exchange, with continuation, stop,
+duplicate refusal and the original archive reader under a no-write guard.
+The [corrected full preflight passed](data/audit/saved_assessment_native_preflight_v2.json)
+for this source version; the disposable native stage is now running.
+The seven-answer/14-judgment paid design, prices, $2.66 hold and eight-hour
+bound are unchanged. Native readiness is **not yet established**.
+
+The earlier version's [read-only preflight](data/audit/saved_assessment_native_preflight_v1.json)
+passed, but did not certify the corrected source version. The proposed $2.66
+is still **unreserved**. Actual exposure stays **$0.54 retained / $49.46
+available**, with unknown actual charges, no real calls and an unchanged actual
+ledger. No routine owner consent or billing export is needed after safeguards pass.
 
 **Current increment — harder real-answer panel prepared offline:** seven accepted
 S86 MEDSAFE-019 initial answers (five Chinese, two English), existing requirement

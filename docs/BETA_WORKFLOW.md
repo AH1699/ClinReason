@@ -5190,3 +5190,51 @@ and gated on this proof. No automatic retry, resume, refill or successor exists.
 标记，确认后续十一项不会发送，旧记录和预留全部保留。模拟评审不填写临床
 结论，不计入成绩。当前验收尚未完成，真实占用仍为0.54美元、可用49.46美元；
 通过后可按现有授权执行，不另设逐次审批或账单导出门槛。
+
+### Native serialization correction and finite renewed acceptance
+
+The v1 native acceptance **failed** after the first inert response. Its actual
+wire bytes match the fixed proposal, but canonical JSON storage sorted the
+definition's feature-object keys. The unchanged decoder rebuilds ordered schema
+`required` arrays from that order, so its expected request drifted. The failure
+is preserved at `data/audit/saved_assessment_native_attempt_v1.json`; the closed
+temporary ledger, original seal and original native source are retained under
+`data/fixtures/saved_assessment_native_failure_v1`. The verdict stays unknown.
+This was zero actual provider calls or charges, not a provider failure.
+
+The new `saved_assessment_context.restore` requires exact canonical JSON equality
+against the independently authenticated frozen context. It returns a separate
+copy with the source's original insertion order. The prospective native evaluator
+uses that copy before invoking the unchanged strict decoder. It never rewrites a
+stored context, payload, rubric, schema, response or historical verdict. It also
+rejects type changes such as `true` becoming `1`, even though Python equality
+would otherwise accept those values. Fourteen focused checks pass, covering all
+14 source contexts, both providers and corruption cases.
+
+The technical scope is now `data/proposals/saved_assessment_native_scope_v2.json`;
+the scientific proposal remains byte-identical. Actual maximum calls, settings,
+eight-hour bound, price evidence, $2.66 hold and original allowance baseline are
+unchanged. To keep renewed verification finite, native v2 uses a successful
+Google fixture followed by a MiniMax fixture with an explicit fee warning. This
+checks continuation past the first accepted request, both supplier routes and
+usage readers, fee stopping, 12 remaining null positions and closure. The
+operator's original independent archive reader runs with writes and execution
+disabled; a redundant second identical read is omitted. Duplicate-claim refusal
+is tested once, plus consumed-entry refusal. Pure tests retain broader stop-path
+coverage. These are explicit software coverage limits, not live model evidence.
+
+The one-shot runner is `work/saved-assessment-readiness/verify_v2.py`. It writes
+new v2 started/result/proof records and preserves its closed fixture before final
+assertions. Never rerun the consumed v1 runner or overwrite its failed record.
+The [corrected read-only preflight passed](../data/audit/saved_assessment_native_preflight_v2.json)
+and native acceptance is running; no actual
+reservation or call follows until the new exact proof passes. The maintained
+170-check portable result is unchanged; this fix does not alter that runtime.
+
+中文：第一次原生验收确实失败了，失败记录和临时账本都已保留。问题出在程序
+存取JSON时改变了字段顺序，而旧解码器用这个顺序重建数组，误判为请求发生
+漂移；实际发送的模拟请求与原方案一致。修正只在验证内容完全相同后，取回
+冻结来源中的内存顺序，既不改提示词和评分定义，也不把失败结果补判为成功。
+十四项专门检查已通过。新一轮离线验收使用一次Google成功模拟和一次带费用
+警示的MiniMax模拟，确认能继续、能停止，并完成只读归档检查。真实十四次
+评审的范围和预算不变，当前真实占用仍为0.54美元，可用49.46美元。

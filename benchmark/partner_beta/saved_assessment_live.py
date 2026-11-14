@@ -22,6 +22,7 @@ from . import estimated_cost_admission as carry
 from . import estimated_cost_native as native_policy
 from . import estimated_cost_progress as progress
 from . import saved_assessment_accounting as accounting
+from . import saved_assessment_context as context_binding
 from . import saved_assessment_readout as readout
 from scripts import prepare_saved_assessment_panel as proposal
 
@@ -29,20 +30,20 @@ prototype = previous.prototype
 c, s, p, op, epoch, h = previous.c, previous.s, previous.p, previous.op, previous.epoch, previous.h
 archive, closed, latch, offline = previous.archive, previous.closed, previous.latch, previous.offline
 JournalReadConnection, JournalPrefix = previous.JournalReadConnection, previous.JournalPrefix
-VERSION = 'saved-assessment-live-1'
+VERSION = 'saved-assessment-live-2'
 UID = proposal.UID
 SELF = 'benchmark/partner_beta/saved_assessment_live.py'
 SOURCE = 'data/proposals/saved_assessment_panel_v1.json'
 SOURCE_SHA = '9b4e98c1cef9ba461992920a2a750437c00ce3aaa3ec22f4b7242136fc79f5ff'
-SCOPE = 'data/proposals/saved_assessment_native_scope_v1.json'
-SCOPE_SHA = 'ffeb67a5ef676084536f98b9f05ab8029c7fdea9530a2f258ace357eb8c6a02a'
+SCOPE = 'data/proposals/saved_assessment_native_scope_v2.json'
+SCOPE_SHA = '1b1ae0571c397fc981fa38cab5be6aa656903ac0dce7e7dacea6d4fadc6b2226'
 PARENT_DIR = proposal.ARCHIVE
 PARENT_SHA = proposal.LEDGER_SHA
 CLOSED = 'data/provenance/shared_operator_v1/record-completeness-bilingual-v1/closed.json'
 CLOSED_SHA = '7107a7bc2f602034431811436542bdfd71e24cd231b3a710c3fc5fbc90e5964b'
 CLOSEOUT = 'data/audit/record_completeness_live_closeout_v1.json'
 CLOSEOUT_SHA = '07b1d1151d598c52fc7f3f53b079e3f18f7e9033723ef2c0ab8ebc3d332c8745'
-PROOF = 'data/audit/saved_assessment_native_readiness_v1.json'
+PROOF = 'data/audit/saved_assessment_native_readiness_v2.json'
 ENVELOPE, SECONDS = 2660000, 28800
 _REAL_CLOCK = c._utc
 _scope = None
@@ -108,7 +109,7 @@ def sources():
     pins.update({k: v for k, v in d['sources_sha256'].items() if k != c.OWNED})
     for path, digest in pins.items():
         p.require(p.digest(p.ROOT/path) == digest, 'Panel source changed: '+path)
-    for path in (SELF, progress.SELF, carry.SELF, native_policy.SELF,
+    for path in (SELF, context_binding.SELF, progress.SELF, carry.SELF, native_policy.SELF,
                  'benchmark/partner_beta/saved_assessment_accounting.py',
                  'benchmark/partner_beta/minimax_text_usage_projection.py',
                  'benchmark/partner_beta/google_text_usage_projection.py'):
@@ -136,7 +137,15 @@ def context(plan, row, accepted=None):
         'headers_without_auth': {k: v for k, v in request['headers_without_auth'].items() if k != 'Content-Type'}}
 
 
-evaluate = accounting.evaluate
+def evaluate(manifest, row, saved_context, response):
+    # SQLite preserves JSON values but sorts object keys. Authenticate against
+    # the unchanged source before restoring its insertion order for the frozen
+    # decoder's schema-array recomposition. No response or wire repair occurs.
+    expected = context({'manifest': manifest}, row)
+    restored = context_binding.restore(saved_context, expected)
+    return accounting.evaluate(manifest, row, restored, response)
+
+
 codec = SimpleNamespace(rows=rows, context=context, evaluate=evaluate)
 
 

@@ -1,0 +1,34 @@
+{
+  "version": "saved-assessment-context-fix-1",
+  "native_v1_failed": true,
+  "failure_record": {
+    "path": "data/audit/saved_assessment_native_attempt_v1.json",
+    "sha256": "5c6ee3334eb77528738c1d800e8c883b9821c122ef4af761e01bda60195f3488"
+  },
+  "failed_fixture_preserved_at": "data/fixtures/saved_assessment_native_failure_v1",
+  "failed_fixture_state": "one unknown inert request; no accepted review; remaining 13 unsubmitted",
+  "v1_verdict_unchanged": true,
+  "actual_provider_calls": 0,
+  "actual_new_reservations_usd": "0.000000",
+  "actual_parent_sha256": "2cd50551c2bf5334138fdb6d1d53e75bd7e9a709e9dbeb93552957ac13037109",
+  "actual_retained_usd": "0.540000",
+  "actual_available_usd": "49.460000",
+  "actual_charges_unknown": true,
+  "mechanism": "Canonical native JSON storage reordered feature-object keys. The frozen decoder used insertion order to rebuild ordered required arrays, changing its expected request. The captured sent payload still equals the frozen proposal.",
+  "failing_wire_payload_sha256": "26a9c4632abe4066cef409101ab85b04df51a9f73273383fb75238deea3a85fe",
+  "correction": "Authenticate exact canonical JSON equality against the frozen source context, restore only its in-memory insertion order, then invoke the unchanged strict evaluator. No persisted context, payload, rubric or response repair.",
+  "unchanged_scientific_proposal_sha256": "9b4e98c1cef9ba461992920a2a750437c00ce3aaa3ec22f4b7242136fc79f5ff",
+  "source_sha256": {
+    "benchmark/partner_beta/saved_assessment_live.py": "2b2942e22665851b7ac79536d958e0b771ca636340cb4e7b08994ffa79acb2f7",
+    "benchmark/partner_beta/saved_assessment_context.py": "c78aad4ef41cc7c179e53a5a2a036574556d2a4446b2ed0aaeefba614707e3ad",
+    "benchmark/partner_beta/saved_assessment_accounting.py": "14a9e3cdadf69aa3582f30cac0b35dead7972bffa0b93a1740290bece51a32b1",
+    "benchmark/partner_beta/prospective_review.py": "f9842ae4b2da3f733ae54a5721dd50ca5b07cbd2e68eb69d9859929422e1a98b",
+    "tests/test_saved_assessment_context.py": "ed50bd6d9a65f4ddf7ed01a977050bf154a1fa70bf920081051950791018d68d",
+    "data/proposals/saved_assessment_native_scope_v2.json": "1b1ae0571c397fc981fa38cab5be6aa656903ac0dce7e7dacea6d4fadc6b2226"
+  },
+  "focused_tests": 14,
+  "focused_elapsed_seconds": 51.57,
+  "all_fourteen_serializations_covered": true,
+  "native_v2_passed": false,
+  "next": "Complete the new two-exchange native acceptance; paid entry remains proof-gated."
+}
