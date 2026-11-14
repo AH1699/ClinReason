@@ -1,0 +1,93 @@
+{
+  "version": "event340-boundary-diagnostic-1",
+  "state": "not_reproduced_single_boundary_observation",
+  "native_readiness_established": false,
+  "root_cause_established": false,
+  "archive_input": {
+    "path": "work/event340-boundary-v1/archive_blob.bin",
+    "bytes": 31376426,
+    "sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264"
+  },
+  "reader_input": {
+    "path": "work/event340-boundary-v1/reader_input.bin",
+    "bytes": 31376426,
+    "sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264"
+  },
+  "original_parser_and_canonical_check": {
+    "seq": 340,
+    "canonical_sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+    "declared_hash": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+    "previous": "55945745d7aeaaa23c2a58367c4e3d0ec6ba18a7bad0568661f13005d65e6865"
+  },
+  "prefix_check": {
+    "passed": true,
+    "checked_rows": 1
+  },
+  "boundary": {
+    "prefix_input": {
+      "path": "work/event340-boundary-v1/exact_prefix_input.bin",
+      "bytes": 31376426,
+      "sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264"
+    },
+    "same_transaction_blob": {
+      "path": "work/event340-boundary-v1/same_transaction_blob.bin",
+      "bytes": 31376426,
+      "sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264"
+    },
+    "expected_tuple": [
+      340,
+      "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+      "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+      31376426
+    ],
+    "digest_computed_by_original_check": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+    "observed_seq": 340,
+    "observed_declared_hash": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+    "body_type": "JournalBytes",
+    "raw_type": "bytes",
+    "same_transaction": true,
+    "input_equals_same_transaction_blob": true,
+    "input_equals_preserved_archive_blob": true
+  },
+  "safe_reader_context": {
+    "python": "3.11.13 (main, Aug 17 2025, 19:07:50) [Clang 14.0.0 (clang-1400.0.29.102)]",
+    "sqlite": "3.50.4",
+    "query": "SELECT seq,CAST(body AS BLOB) AS body,hash FROM events WHERE seq=340",
+    "transaction_phase": "read_only_single_event_after_original_parse_and_canonical_hash",
+    "sqlite_uri_mode": "ro",
+    "query_only": true,
+    "trusted_schema": false,
+    "authorizer": "SELECT/READ/TRANSACTION only",
+    "row_factory": "sqlite3.Row",
+    "original_parser_prefix_and_bytes_codec_unchanged": true,
+    "full_native_installation_or_post_mutation_context_reproduced": false,
+    "tracing_observer_may_change_timing": true
+  },
+  "sqlite_writes": 0,
+  "finished_at": "2026-11-14T17:07:30.498768+00:00",
+  "elapsed_seconds": 2.438,
+  "actual_ledger_sha256": "a8300b0ba1285dbfccc9a22987d42b532cf3388e0a772483dbbde77727c5ddd3",
+  "parent_sha256": "a8300b0ba1285dbfccc9a22987d42b532cf3388e0a772483dbbde77727c5ddd3",
+  "protected_sources_unchanged": true,
+  "source_sha256": {
+    "scripts/diagnose_event340_boundary.py": "3fcc6d3da45be09985c7f3742bae0e0b7ab4806d9db3e4d94a6c9821c26350fc",
+    "benchmark/partner_beta/exact_journal_bytes.py": "d81cfe7ef48f79aa272be1fb916f9cfcfbb044974a8a9fc5395a56206754c58b",
+    "benchmark/partner_beta/journal_prefix_identity.py": "7fbe18ac4980b7373768eb1dc9785cfbfaa6b73f2e2fa97b0b3978a74222d438",
+    "benchmark/partner_beta/owned_coordinator_v1.py": "1a9d6e753c930cb51cd7e1a0ad16c0fd4635abf7570703f7ed9931a1419a840c",
+    "benchmark/partner_beta/adapter.py": "a1715f73415b04e63a2e7e19b85c5eafdd78019864de3895b42420b75177d116"
+  },
+  "real_provider_calls": 0,
+  "admissions": 0,
+  "holds_released": false,
+  "retained_usd": "3.200000",
+  "available_usd": "46.800000",
+  "actual_charges": "unknown",
+  "historical_scores_changed": false,
+  "limits": [
+    "One row under a read-only transaction; not the failed post-mutation native read.",
+    "No full catalogue, transition replay or memory-lifetime reproduction.",
+    "Attempt02 failing raw input was not retained; its hash cannot reconstruct it.",
+    "A good read is not a repair, readiness proof or demonstrated cause.",
+    "No production corruption or prior acknowledgement cause is inferred."
+  ]
+}

@@ -5517,3 +5517,69 @@ if a later bounded diagnostic creates one. Do not replace the failing input with
 a later good read, normalize it, relax the guard, or treat non-reproduction as a
 fix. This closeout executes no new native write cycle or provider request; the
 failed attempt is not an activation permit.
+
+### Finite event-340 diagnostic and checkpoint feasibility
+
+CC authorized one bounded offline diagnostic and a simpler-route assessment,
+with no admission, paid request or full native lifecycle. The exit condition was
+one exact boundary observation, a demonstrated cause only if captured, otherwise
+an explicit non-reproduction limit. That assessment is now complete.
+
+The [observation receipt](../data/audit/event340_boundary_v1.json) records one
+unchanged `JournalPrefix.check` call after the original bytes codec, strict parser
+and canonical hash, with SQL restricted to event 340. A trace observer captured
+the exact local `raw` and hash used by the original check and a separate BLOB
+read in the same read-only transaction. The reader input, check input,
+same-transaction BLOB and preserved archive each contain 31,376,426 bytes and
+SHA-256 `dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264`.
+The four captures are retained separately under `work/event340-boundary-v1/`;
+no body was printed or staged. SQLite writes and provider calls were zero;
+the sole invocation passed in 2.438 seconds and was not repeated.
+
+**No cause was demonstrated.** This single-row read did not reproduce the
+post-mutation native transaction, full catalogue or retained-object lifetime
+of attempt 02; tracing can also affect timing. The failed attempt's input and
+temporary copy no longer exist. Its different hash cannot reveal the differing
+bytes or establish where they changed. The fresh good bytes neither clear that
+failure nor prove an OS, SQLite, Python or earlier acknowledgement defect.
+
+The [feasibility inventory](../data/audit/event340_checkpoint_feasibility_v1.json)
+finds a 256,892,928-byte parent file, 189,718,300 bytes of event bodies and
+62,055,290 bytes of unit rows. Hashing the 462 event bodies once, without parsing
+or replaying them, took 0.202116 seconds locally. This timing excludes native
+history validation, source checks, locks, transactions and mutable-event checks;
+it is not a runtime speed claim. The saved selector independently matches all
+13 original unsent identities and permanently excludes accepted position 0.
+The metadata alone has 19,315 logical, 13,348 semantic and 13,348 payload
+exclusions; a future route must also retain every original native exclusion
+source, rather than limiting its history to the 29 current request rows.
+
+The smallest promising route keeps the **same coordinator and global writer
+lock**, using a validated parent projection to avoid repeating semantic work on
+byte-identical history. It does not create an independent financial ledger.
+
+| Boundary | Required implementation and proof |
+| --- | --- |
+| Trusted parent | Bind the existing `a8300b…ddd3` snapshot, 462-event tail, exact metadata, all inherited table rows, original validation sources, complete exclusions and allowance accounting. Generate the checkpoint only after a successful complete read-only validation. A caller-authored JSON flag, digest list or this feasibility receipt is not a certificate. |
+| Unchanged prefix | Under the original lock and transaction, stream each original event's exact BLOB bytes against its certified sequence, hash and length, then discard the body. Check count and tail. A mismatch stops immediately; no substitution, normalization, fallback or prefix omission. |
+| Current state | Check all inherited rows against the certified parent. This finite route forbids changing them. Parse and validate only events after 462, using the original strict codec, hash chain and transition rules; require resulting rows to match storage. Truncated, reordered, foreign or unlogged changes fail. |
+| Fresh context | Recheck installation/file identity, schema, protected sources, historical evidence, payload/settings, price/time scope and exclusive ownership. Changed validator or source bytes invalidate the checkpoint. A cached plan or file mtime alone is insufficient. |
+| No resend | Carry the complete historical logical/semantic/payload exclusions and every accepted, dispatched, uncertain or otherwise claimed identity; union new events and wire evidence before each claim. Admit only unchanged original slots 1–13 in order. Never reconstruct the consumed permit or reopen the old unit. |
+| Budget | Preserve the old interrupted row, all liabilities and the full $3.20 retained exposure. Atomically reserve at most a separate $2.66; maximum scenario remains $5.86 retained / $44.14 available. Recalculate new outcome/usage/fee exposure and stop on uncertainty or inconsistent totals. No hold release or double counting. |
+| Proof before use | Compare a candidate projection with the original complete read-only result for this exact parent once. Then use focused negative tests for changed prefix/table/source bytes, missing or reordered tail events, duplicate identities, uncertain sends, competing owners and stale/cap-breaking budget changes. Prove the original lock and atomic admission still surround these checks before any paid use. |
+
+This is a **feasible design candidate, not a proven fast path**. The current
+reader reparses and revalidates all historical events and outcomes on each read;
+it has no checkpoint consumer. The existing source-bound native installation
+cannot simply be pointed at a cached summary. A prospective implementation must
+prove that unchanged certified history plus fully verified new state gives the
+same integrity, exclusion and accounting result. No such checkpoint, certificate,
+consumer or ownership/admission proof was created in this assessment.
+
+All 571 protected files and the production ledger remain unchanged. Both the
+diagnostic and feasibility scan cost $0 and created no claims, reservations,
+permits or closure: **$3.20 retained / $46.80 available**, actual charges unknown.
+No new scoring evidence was produced, so existing overall/category comparisons
+and missing-score reports remain unchanged. The next finite engineering step is
+the read-only equivalence proof and focused safeguards above, not another broad
+native lifecycle or paid retry.

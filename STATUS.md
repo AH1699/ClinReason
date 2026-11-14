@@ -37,12 +37,28 @@ Current **$3.20 retained / $46.80 available**, actual charges unknown. A distinc
 maximum $2.66 hold, only after verification, would leave **$44.14 available**.
 [Focused verification](data/audit/saved_assessment_continuation_focused_v3.json).
 
-**Next bounded step:** design a targeted offline capture of the exact input at
-the event-340 failure boundary and the same-transaction BLOB bytes, preserving
-both independently. Do not normalize, substitute or bypass the guard; do not
-launch another broad native cycle or paid activation on the failed proof. The
-original completed monitor remains removed. CC has the failure and verified
-budget; no additional owner spending approval is needed to investigate offline.
+**Finite diagnostic completed — failure not reproduced:** the
+[single event-340 observation](data/audit/event340_boundary_v1.json) used the
+unchanged bytes codec, parser and prefix check in one read-only transaction.
+The exact check input, same-transaction BLOB and preserved archive all matched;
+the local raw captures are retained separately. It took 2.438 seconds and was
+not repeated. This did not recreate the failed post-mutation native context,
+so it establishes no cause, repair or readiness. Attempt 02's missing failing
+input remains the precise evidence limit.
+
+**Simpler prospective route assessed:** a validated fixed-parent checkpoint
+plus fresh verification of the unchanged prefix, current rows and new events
+could avoid repeatedly parsing historical state. A single read-only inventory
+hashed all 462 event bodies (189,718,300 bytes) in 0.202116 seconds and reconfirmed
+all 13 unsent identities. This is a feasibility measurement, not a checkpoint
+certificate or end-to-end performance result. No checkpoint or fast path was
+installed. [Evidence](data/audit/event340_checkpoint_feasibility_v1.json) ·
+[concrete design and proof limits](docs/BETA_WORKFLOW.md#finite-event-340-diagnostic-and-checkpoint-feasibility).
+The next useful engineering step is one read-only equivalence proof and focused
+tampering/duplicate/budget/ownership tests for that route, without another full
+native lifecycle. This bounded assessment ends here: no new call, admission,
+hold release, historical score change or monitor; **$3.20 retained / $46.80
+available**, actual charges unknown. CC receives the outcome.
 
 **Earlier bounded unsent-route assessment — scope decision since resolved:** the
 read-only selector verifies original positions **1–13: six Google and seven
