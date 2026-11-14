@@ -5646,3 +5646,50 @@ admission, reservation, closure or hold release occurred; **$3.20 held / $46.80
 available**, with the prospective new maximum still $2.66 and actual charges
 unknown. The event-340 cause remains unknown; the successful comparison does not
 claim to fix it. The standalone proof runner is consumed and must not be rerun.
+
+### Current prospective spending policy: simple retained estimates
+
+The owner subsequently directed CC to simplify cost estimation, citing an
+additional account-level control. That instruction supersedes the preference
+for extending historical accounting adapters. The external control is
+owner-reported; it was neither inspected nor treated as a verified hard cap.
+
+The in-flight [adapter comparison](../data/audit/checkpoint_accounting_equivalence_v1.json)
+was allowed to finish before changing its sources. It used exact original SQLite
+bodies, agreed with the original cost/allowance calculations, and rejected changed
+holds, source mismatch and unknown/inconsistent usage or fees. Its complete native
+accounting map and source evidence are retained at local checkpoint `9f9b67c`.
+No production hook was installed; the adapter is not the chosen spending path.
+
+`saved_assessment_continuation.classify` and its accounting projection now use a
+small estimate calculation in the existing module. Start with the authenticated
+$3.20 retained bank; add the increase in `max(unit reserve, summed child exposure)`
+relative to that unchanged parent. Compare the resulting total with $50 and
+cross-check the combined amount against the native ledger, including the older
+$81.253258 liabilities. This counts a child estimate inside its covering hold
+once. It does not release the hold when a request finishes or equate an estimate
+with an invoice. Exact unknown-charge amounts remain unknown.
+
+The only prospective unit still has 13 unchanged original identities, excludes
+old slot 0 permanently and must reserve exactly $2.66. Historical rows/holds,
+risk maps, native integrity and source checks remain protected. New uncertain or
+rejected delivery, inconsistent usage or fees, pending acknowledgements, foreign
+work, changed/duplicate identities, excess child exposure and cap/envelope
+violations stop. Existing native timing, ownership, atomic reservation and
+no-resend controls are unchanged. There is no per-call approval or billing-export
+prerequisite under the standing authority.
+
+Twenty focused policy/progress/driver checks and four frozen-payload/design checks
+pass. [Saved-data verification](../data/audit/simple_continuation_estimate_v1.json)
+uses the actual fixed ledger tables and the previously validated native accounting
+map, without another full native lifecycle. Current exposure is $3.20 and available
+budget is $46.80. A **hypothetical** new $2.66 hold with a $0.195847 child estimate
+gives $5.86 retained/$44.14 available; it created no reservation or request.
+
+The simplified functions do not call `estimated_cost_admission.classify` or
+`allowance.assess/project` to recompute spending from historical event bodies.
+Journal/source validation remains a separate mandatory gate. The paid driver
+still refuses the failed native proof, and the event-340 cause is unknown. The
+remaining work is native integrity/exclusive-transaction integration for this
+finite route; current pure checks are not live-readiness evidence. This step
+made no paid call, real admission, hold release or historical score change.

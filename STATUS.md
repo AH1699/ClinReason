@@ -4,33 +4,37 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 14, 2026 (Hawaiʻi time).
 
-**Latest finite checkpoint proof — structural equivalence passed; native
-accounting integration unresolved:** the offline parent-projection prototype
-verifies the exact inherited prefix and rows, then the complete new event chain
-and table equality. **14 focused tests passed**, including changed sources/context,
-history/rows, missing events, invalid transitions and foreign units. The sole
-original read-only native validation passed, and the compact projection matched
-the actual **462-event parent** under the same native global lock.
-[Proof receipt](data/audit/parent_projection_checkpoint_v1.json).
+**Current work — spending policy simplified under the owner's latest direction:**
+the existing prospective continuation now carries the authenticated **$3.20**
+starting bank and adds only increases in **max(unit hold, summed child exposure)**.
+It keeps the refreshed **$50** limit and exact **$2.66** new-unit cap. The budget
+decision no longer invokes the historical cost/allowance replay functions or
+requires invoice settlement for retained unknown charges. The reported external
+account control was not inspected or used as proof of a hard billing cap.
 
-The prototype is deliberately not a native snapshot or execution authority.
-An explicit compatibility check found that the unchanged conservative-cost
-validator rejects a compact index at its required historical `body` replay
-(423 events). The allowance validator has the same full-body dependency.
-Structural projection alone does not prove plan/envelope, complete no-resend,
-usage/fee accounting or atomic-admission equivalence. No compact consumer was
-installed, no source gate weakened, and no fake historical body supplied.
+**24 current checks pass:** 20 policy/progress/driver checks and four original
+payload/design checks. The [saved-real-data calculation](data/audit/simple_continuation_estimate_v1.json)
+matches **$3.20 held / $46.80 available**. A labeled hypothetical $2.66 new hold,
+including a recorded $0.195847 child estimate, leaves **$44.14 available** without
+counting the child twice. All historical holds and risks remain; fresh uncertain
+delivery, inconsistent usage/fees, changed identities, foreign work, pending
+acknowledgements and cap/envelope violations still stop. Original integrity,
+source, exclusive ownership, no-resend and deadline checks remain mandatory.
 
-This task ends at that captured invariant. The next implementation must make
-the prospective cost/allowance consumers validate the certified historical
-projection plus fresh mutable financial/request state, then prove equivalence
-and retain the original atomic owner/claim path. The failed native attempt is
-still preserved; the original event-340 cause remains unknown. The single
-read-only comparison took 167.808 seconds total; its 0.372-second compact data
-check is **not** an end-to-end runtime or complete safety result. All 571 protected
-files and the actual ledger are unchanged: **zero new calls/admissions/reservations,
-$3.20 held / $46.80 available**, actual charges unknown. CC receives this finite
-result; no auto-activation or further full-history rehearsal runs.
+The already-running offline [accounting-adapter comparison](data/audit/checkpoint_accounting_equivalence_v1.json)
+finished with exact original/adapted agreement and five negative cases before any
+source changes. Its complete native accounting oracle is preserved at checkpoint
+`9f9b67c`; the adapter is **not the chosen spending route or a production hook**.
+The earlier [structural checkpoint proof](data/audit/parent_projection_checkpoint_v1.json)
+also remains intact. No historical score or failed proof was rewritten.
+
+**Remaining technical boundary:** the simplified policy has not yet passed the
+native integrity/exclusive-transaction readiness needed by the paid driver. The
+event-340 cause remains unknown; these offline successes do not fix it. The next
+bounded work is that runtime/integrity integration, not more invoice or historic
+budget reconciliation. This step stops here: all **571 protected files** and the
+real ledger are unchanged, **zero new calls/admissions/reservations**, actual
+charges unknown. No paid entry, production hook or successor was activated.
 
 **Preserved blocker — native offline integrity check failed; activation stopped:** CC
 resolved the project-authored successor restriction prospectively for exactly
