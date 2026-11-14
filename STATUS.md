@@ -49,13 +49,25 @@ is preserved. The new adapter now binds the current validator (including the
 inner send function), and a regression executes the real readiness method to
 verify that callback. The [new offline preflight v3](data/audit/record_completeness_preflight_attempt_v3.json)
 **passed at 8:26 p.m. HST November 13**; all 290 current source pins and the
-unchanged actual ledger were rechecked. The original execution handle is active,
-and native attempt v2 started at **8:26:52 p.m. HST**. It continues from
-`work/record-completeness-readiness/verify_native_v2.py`, with log
-`work/record-completeness-readiness/native-v2.log`; the earlier acceptance script
-is not rerun. Real credentials/network are denied. No actual reservation or paid
-call has occurred; native transaction readiness remains unverified. No new owner
-decision is needed. CC is coordinating continuation after this terminal result.
+unchanged actual ledger were rechecked. **Native attempt v2 passed at 9:58:31
+p.m. HST November 13**, with one inert provider fixture, no real calls and all
+305 protected paths unchanged. Original controller/HTTP-attempt behavior,
+duplicate refusal, parent preservation and independent archive readback passed.
+The [sealed core proof](data/audit/record_completeness_native_readiness_v1.json)
+and both earlier failures remain preserved; no consumed acceptance script is rerun.
+
+**Timing correction ready:** the full native rehearsal took 5,499.528 seconds
+using a fixed fixture clock, so it did not establish one-hour production timing.
+A separate prospective overlay gives this same never-admitted one-request unit
+two hours of real-clock local execution. The $0.18 hold, payload, 240-second model
+timeout, scoring rules and public-price expiry remain unchanged.
+**Eight clock-boundary tests and the fresh read-only preflight passed at
+10:25:40 p.m. HST November 13**, preserving all 309 protected paths and the real
+ledger. [Composed readiness](data/audit/record_completeness_timing_readiness_v1.json).
+This combines the sealed core lifecycle proof with the tested timing-only delta;
+it is not a throughput guarantee. Standing authority covers the next one-call
+activation. At this readiness checkpoint there is no actual new reservation or
+paid call, and no new owner decision is needed.
 
 **Current budget:** fresh estimated/reserved exposure is **$0.36**, leaving
 **$49.64** of the $50 allowance. Both $0.18 holds remain; older **$81.253258** stays
@@ -71,7 +83,8 @@ separate component/language counts, no category/overall score adoption. The fixe
 design is in `data/proposals/record_completeness_bilingual_v1.json` and the
 [readable bilingual example](reports/record_completeness_bilingual_v1/EXAMPLE.md)
 includes complete, mixed and missing authored fixtures. Source,
-no-resend and native budget/lifecycle checks must pass before any send. The existing
+no-resend and native budget/lifecycle checks passed offline and remain mandatory
+at real admission and dispatch. The existing
 offline category/missing-score views remain usable; clinical calibration and
 repeatability are not established by these small development controls.
 

@@ -78,7 +78,9 @@ instructions, but not the author's answer key or annotated spans.
 
 This is one synthetic development scenario and one planned batch, not eight
 independent cases. Its fixed design permits at most one Google Gemini 3.8 Flash
-request with 8,192 output tokens, low thinking and a one-hour window; no retry,
+request with 8,192 output tokens and low thinking. Its original one-hour proposal
+is preserved; the separately tested timing overlay below allows two hours for
+this same never-admitted unit's local execution. No retry,
 repair, resume, fallback, replacement or refill. A malformed record rejects the
 entire batch locally. The saved complete/mixed/missing examples are authored
 software fixtures, not provider results. No overall/category score, score target,
@@ -108,6 +110,22 @@ native transaction lane is separate; passing
 these small fixtures does not admit a call. Current readiness, actual spending
 and any later terminal result are recorded in [STATUS.md](../STATUS.md).
 
+The full second native fixture passed in **5,499.528 seconds**, with the original
+controller/HTTP-attempt path, duplicate refusal, immutable parent and independent
+archive readback. Its clock was fixed: it proves lifecycle behavior, not that
+production fits one hour. The [separate timing policy](../data/proposals/record_completeness_timing_v1.json)
+therefore permits two real-clock hours for this one request, with the same $0.18
+outer hold, $0.171885 scenario, 240-second request timeout, payload and price expiry.
+It changes only prospective time/source bindings; all sealed core files remain.
+Eight focused tests cover exact changes, clock identity, the two-hour boundary,
+the full 240-second pre-dispatch margin and unchanged public-price expiry. The
+[composed readiness](../data/audit/record_completeness_timing_readiness_v1.json)
+also contains a fresh successful original read-only preflight and 309 preserved
+paths. The native fixture is not rerun, and production throughput is not promised.
+The single live entry is `benchmark.partner_beta.record_completeness_timing`;
+its `activate` operation consumes the original unit identity once. Its `replay`
+operation is read-only after closure. Neither operation authorizes a successor.
+
 中文：这次授权已经解决了“能否按保守估算继续”的政策问题，不再逐次申请
 同意，也不要求先拿到账单。现有0.36美元继续保留，实际扣费仍标未知；新工作
 只能使用同一笔50美元额度中尚未占用的49.64美元。用量字段必须能与总数对应，
@@ -117,6 +135,12 @@ and any later terminal result are recorded in [STATUS.md](../STATUS.md).
 新的中英文例子只检查“是否越过材料能支持的结论”和“下一步是否补上信息
 缺口”这两件事。每种语言各有四条计划位置，意见不同、含糊、未审核和未收到
 分别保留。软件夹具通过不等于模型已经通过，更不等于临床评分校准完成。
+
+完整的本地演练已经通过，但耗时约92分钟，而且当时固定了测试时钟，不能据此
+保证真实执行能在一小时内完成。因此，同一个尚未启动的单次请求改用两小时
+本地执行窗口；模型请求仍限240秒，保留款仍是0.18美元，题目和评分不变。
+八项时间边界测试和新的只读预检均通过，309个受保护文件未变。正式发送仍须
+经过原有原子预算、去重和真实时钟检查；不重跑已封存演练，也不重发任何旧请求。
 
 ## Accepted six-step workflow and suggestions
 

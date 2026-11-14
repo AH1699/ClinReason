@@ -1,0 +1,52 @@
+{
+  "version": "record-completeness-execution-timing-1",
+  "recorded_at": "2026-11-14T08:17:18.698737+00:00",
+  "authority": "Existing direct-owner conservative-estimate approval; prospective duration implementation only, no new grant of spending authority.",
+  "owner_authority": {
+    "path": "data/proposals/conservative_estimate_authority_v1.json",
+    "sha256": "134ec7efb43e63615b614beac564133654c76982f088e548805c96451a30357f"
+  },
+  "original_native_proof": {
+    "path": "data/audit/record_completeness_native_readiness_v1.json",
+    "sha256": "1c32cc160211b76e43f622f641e5b3c07956e5c5f26d7f03072e42536f33ae3d"
+  },
+  "original_core_native_lifecycle_passed": true,
+  "original_fixture_clock": "fixed at initial timestamp; does not establish real-time throughput",
+  "observed_rehearsal_seconds": 5499.528,
+  "old_proposed_seconds": 3600,
+  "new_proposed_seconds": 7200,
+  "why": "The saved offline sent marker occurred about 64 minutes after native fixture start. Preserve that proof, and use a finite two-hour real-clock admission window with unchanged per-request timeout rather than infer that the one-hour schedule is viable.",
+  "only_never_admitted_unit": "record-completeness-bilingual-v1",
+  "maximum_provider_requests": 1,
+  "records": 8,
+  "provider": "google",
+  "model": "gemini-3.8-flash",
+  "outer_reservation_usd": "0.180000",
+  "quote_usd": "0.171885",
+  "fresh_cap_usd": "50.000000",
+  "starting_exposure_usd": "0.360000",
+  "after_reservation_exposure_usd": "0.540000",
+  "after_reservation_remaining_usd": "49.460000",
+  "per_request_timeout_seconds": 240,
+  "max_output_tokens": 8192,
+  "real_clock_required": true,
+  "price_evidence": {
+    "path": "data/proposals/record_completeness_public_readiness_v1.json",
+    "sha256": "8293ec801eadf3b889ca1e4d41020451534452b40e128b53dd6d35913dd119d7"
+  },
+  "original_public_price_expiry_retained": "2026-11-14T17:51:56.044544+00:00",
+  "unchanged": [
+    "payload and response schema",
+    "reference labels and authored keys",
+    "model and settings",
+    "request order and count",
+    "parent ledger and source-bound paths",
+    "two original held risks and older liabilities",
+    "atomic budget and send guards",
+    "no retries/fallback/resume/refill/replacement",
+    "historical scores and exposed-confirmation restrictions"
+  ],
+  "no_actual_admission_or_provider_call_by_this_record": true,
+  "no_consumed_verification_rerun": true,
+  "evidence_limit": "The original full native fixture validates core lifecycle, not production throughput. Separate real-clock boundary tests and a fresh read-only preflight are required for the prospective timing overlay; no throughput guarantee is inferred."
+}
