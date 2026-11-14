@@ -19,13 +19,21 @@ rejected/missing observations, explicit fee warnings and unknown usage remain
 distinct; the wrapper changes no scoring value. No paid installation or successor
 was created. [Verification](data/audit/google_usage_accounting_offline_v1.json).
 
-**Actual remaining blocker:** the closed test's newer financial uncertainty is
-still outside the earlier one-request carry exception. Neither that flag nor
-either $0.18 hold was waived or reclassified. The original financial gate still
-refuses the saved risk; an offline metadata explanation does not admit another
-run. A future distinct design would also need its own native source/history and
-atomic lifecycle verification. No billing export is required for offline beta
-work, which remains independent of the partner API.
+**New direct owner approval, November 13 HST:** conservative estimated-cost
+admission is approved within the same refreshed $50 allowance, keeping the full
+$0.36 reserved and actual charges unknown. Distinct bounded calls may use the
+remaining $49.64 without per-call consent when documented metadata/totals are
+consistent. Inconsistency, unexpected fees, unbounded/cap-risk exposure, uncertain
+delivery and duplicates still stop. Closed requests cannot be resent.
+[Exact authority](data/proposals/conservative_estimate_authority_v1.json).
+The former policy-decision blocker is resolved. **50 focused policy, component,
+native-routing and usage-reader checks pass**, along with all **166 portable beta
+checks**. The first full preflight stopped before admission because the new
+duplicate check also flagged three frozen, previously planned repeats. That
+unsealed check now preserves exact old rows while rejecting any new identity or
+payload collision; its regression passes. The failed preflight is preserved,
+and the corrected full preflight is underway. No reservation or paid call has
+occurred; native transaction readiness is not yet established.
 
 **Current budget:** fresh estimated/reserved exposure is **$0.36**, leaving
 **$49.64** of the $50 allowance. Both $0.18 holds remain; older **$81.253258** stays
@@ -34,12 +42,16 @@ separate. This accepted call's reported-token estimate is **$0.001827**, or
 release. CC has the result and remaining boundary. Standing owner/CC authority
 remains recognized; this is not a new routine per-call consent requirement.
 
-**Next:** use the existing component, category-coverage and missing-score comparison
-views, keeping the narrow observation result separate from score adoption. The
-finite accounting adapter is now tested; no repeated infrastructure loop or paid
-successor follows automatically. CC has the exact unresolved financial-policy and
-native-readiness boundaries. The closed test remains consumed. Clinical validation,
-repeatability and substantive calibration remain unproven by its narrow result.
+**Next bounded test:** eight newly authored English/Chinese answers cross an
+unwarranted negative inference from an incomplete medication record with follow-up
+that does or does not resolve the missing information. One planned Google batch,
+separate component/language counts, no category/overall score adoption. The fixed
+design is in `data/proposals/record_completeness_bilingual_v1.json` and the
+[readable bilingual example](reports/record_completeness_bilingual_v1/EXAMPLE.md)
+includes complete, mixed and missing authored fixtures. Source,
+no-resend and native budget/lifecycle checks must pass before any send. The existing
+offline category/missing-score views remain usable; clinical calibration and
+repeatability are not established by these small development controls.
 
 **Preservation:** independent replay agrees with activation; 273 source pins and
 281 immutable protected paths match. All prior 10 units, 26 requests, 134 operations

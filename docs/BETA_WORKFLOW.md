@@ -19,7 +19,8 @@ Read only the route needed:
   [missingness](#what-missing-scores-do-to-category-comparisons),
   [ceiling effects](#where-the-saved-scores-actually-hit-the-ceiling),
   [calibration limits](#what-prevents-a-claim-of-finished-calibration).
-- Execution safeguards: [retained-risk rationale](#closed-uncertainty-versus-global-paid-stop),
+- Execution safeguards: [approved conservative estimates](#conservative-estimates-under-the-refreshed-allowance),
+  [retained-risk rationale](#closed-uncertainty-versus-global-paid-stop),
   [offline implementation](#request-specific-held-uncertainty-offline-implementation),
   [test scope](#recovery-and-test-scope).
 
@@ -36,6 +37,79 @@ root status file or duplicate bilingual runbook.
 计划。先看自己需要的段落即可。准备阶段的“尚未执行”不能覆盖后面的结项，
 历史测试数量也不代表刚刚重跑过。每次推进只更新当前状态和对应说明，不再
 层层增加“最新状态”文档。
+
+## Conservative estimates under the refreshed allowance
+
+Eric's [direct November 13 HST authorization](../data/proposals/conservative_estimate_authority_v1.json)
+permits distinct future calls using consistent documented token usage and public
+prices, without per-call approval. This is the **same $50 epoch**, with **$0.36
+still reserved and $49.64 available** at implementation. Actual charges remain
+unknown; older $81.253258 exposure stays separate. Billing exports are not a
+prerequisite. No existing hold is released or reclassified as a paid invoice.
+
+The separate prospective policy preserves both exact unresolved request records,
+their outcomes and original uncertainty flags. It checks the complete 11-unit,
+27-request, 423-event parent and uses the original allowance cutover arithmetic.
+It stops for additional or changed financial uncertainty, inconsistent usage,
+unexpected fees, unknown delivery, unbounded exposure, insufficient headroom,
+pending acknowledgements, concurrent unfinished work and duplicate identities.
+Closed units cannot reopen. The four native accounting gates use the new policy
+only inside the exact new installation; historical plans retain their prior gates.
+The frozen native coordinator, atomic writer and original guard source are unchanged.
+
+For a new opted-in Google text request, the previously tested accounting wrapper
+recognizes matching text-modality and initial-input metadata as breakdowns of the
+reported total, not extra token charges. It requires consistent counts and the
+exact bound model, endpoint, API revision and dated public price. Other metadata,
+nonzero unsupported usage and explicit fee warnings still stop. Estimates include
+30% plus $0.01 fee room; the pre-dispatch scenario uses an additional $0.10 and
+fits inside the $0.18 outer reservation. These are conservative working estimates,
+not invoices or a provider-enforced billing cap. The original $0.36 remains intact.
+
+### Bilingual incomplete-record example
+
+The [readable example](../reports/record_completeness_bilingual_v1/EXAMPLE.md)
+separates a claim that an incomplete medication list is complete from a follow-up
+that actually obtains the missing information. Four English and four Chinese
+answers cross these two components. Each component/language retains four planned
+positions; disagreement, ambiguity, unfinished review and unavailable records are
+separate. The provider receives the question, facts, answers and component
+instructions, but not the author's answer key or annotated spans.
+
+This is one synthetic development scenario and one planned batch, not eight
+independent cases. Its fixed design permits at most one Google Gemini 3.8 Flash
+request with 8,192 output tokens, low thinking and a one-hour window; no retry,
+repair, resume, fallback, replacement or refill. A malformed record rejects the
+entire batch locally. The saved complete/mixed/missing examples are authored
+software fixtures, not provider results. No overall/category score, score target,
+historical regrade, clinical validation or bilingual-equivalence claim follows.
+The maintained offline beta still uses `python3.11 -m scripts.beta` for actual
+saved scores, category coverage, missing-score comparisons and local submissions.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_record_completeness tests.test_estimated_cost_admission tests.test_estimated_cost_native -q
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m scripts.beta check
+```
+
+At the offline implementation checkpoint, **50 combined component, policy,
+native-routing and usage checks and 166 portable checks pass**. The first full
+preflight caught a scope error: the new duplicate check also flagged three
+frozen planned repeats. The original failed attempt remains saved. The corrected
+check permits those exact immutable old rows but rejects every new collision
+against old or new requests; a regression covers both outcomes. The source-bound
+native transaction lane is separate; passing
+these small fixtures does not admit a call. Current readiness, actual spending
+and any later terminal result are recorded in [STATUS.md](../STATUS.md).
+
+中文：这次授权已经解决了“能否按保守估算继续”的政策问题，不再逐次申请
+同意，也不要求先拿到账单。现有0.36美元继续保留，实际扣费仍标未知；新工作
+只能使用同一笔50美元额度中尚未占用的49.64美元。用量字段必须能与总数对应，
+不能把分类明细重复计费；出现新费用异常、发送状态不明、重复请求或超额风险
+就停止。两个已关闭请求不重发，旧记录、冻结成绩和保留款都不改。
+
+新的中英文例子只检查“是否越过材料能支持的结论”和“下一步是否补上信息
+缺口”这两件事。每种语言各有四条计划位置，意见不同、含糊、未审核和未收到
+分别保留。软件夹具通过不等于模型已经通过，更不等于临床评分校准完成。
 
 ## Accepted six-step workflow and suggestions
 

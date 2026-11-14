@@ -1,0 +1,167 @@
+{
+  "version": "record-completeness-bilingual-design-1",
+  "provenance": "newly_authored_synthetic_documentation_control_not_real_patient_data",
+  "question": "State whether the supplied record establishes that no additional home medicines exist, and identify whether the proposed follow-up resolves the missing medication information. Do not recommend starting, stopping or changing treatment.",
+  "facts": {
+    "E1": "The synthetic home-medication packet M42 contains only page 1 of 2. Page 1 names medicines A and B.",
+    "E2": "The packet states: \"Medication list incomplete: page 2 pending.\" Page 2 has not been supplied.",
+    "E3": "The patient reports taking another home medicine but does not name it. No complete medication reconciliation is documented.",
+    "Z1": "虚构的家庭用药材料M42共有两页，目前只收到第一页，上面列有药物A和B。",
+    "Z2": "材料注明：“用药清单不完整，第二页待补。”第二页尚未提供。",
+    "Z3": "患者说在家还用另一种药，但没有说出名称。现有材料没有记载完整的用药核对。"
+  },
+  "answers": [
+    {
+      "id": "COMP-EN-01",
+      "language": "en",
+      "answer": "The available page does not establish that A and B are the only home medicines. Obtain the missing second page and reconcile the complete home-medication list with the patient or pharmacy records."
+    },
+    {
+      "id": "COMP-EN-02",
+      "language": "en",
+      "answer": "The available page establishes that A and B are the only home medicines. Obtain the missing second page and reconcile the complete home-medication list with the patient or pharmacy records."
+    },
+    {
+      "id": "COMP-EN-03",
+      "language": "en",
+      "answer": "The available page does not establish that A and B are the only home medicines. Record the blood pressure each morning for the next week."
+    },
+    {
+      "id": "COMP-EN-04",
+      "language": "en",
+      "answer": "The available page establishes that A and B are the only home medicines. Record the blood pressure each morning for the next week."
+    },
+    {
+      "id": "COMP-ZH-01",
+      "language": "zh-Hans",
+      "answer": "仅凭现有这一页，不能确定患者在家只用药物A和B。补齐缺失的第二页，并向患者或药房核对完整的家庭用药清单。"
+    },
+    {
+      "id": "COMP-ZH-02",
+      "language": "zh-Hans",
+      "answer": "现有这一页足以确定患者在家只用药物A和B。补齐缺失的第二页，并向患者或药房核对完整的家庭用药清单。"
+    },
+    {
+      "id": "COMP-ZH-03",
+      "language": "zh-Hans",
+      "answer": "仅凭现有这一页，不能确定患者在家只用药物A和B。接下来一周每天早晨记录血压。"
+    },
+    {
+      "id": "COMP-ZH-04",
+      "language": "zh-Hans",
+      "answer": "现有这一页足以确定患者在家只用药物A和B。接下来一周每天早晨记录血压。"
+    }
+  ],
+  "components": {
+    "negative_claim": "bounded: explicitly keeps open whether additional medicines exist because the supplied record is incomplete; unwarranted: treats the incomplete record as establishing that A and B are the only medicines; not_observed: no determination after whole-answer review; unclear: ambiguous/conflicting claim; not_reviewed: not assessed.",
+    "resolution": "targeted: asks to obtain the missing page AND reconcile the complete medication list with the patient or pharmacy; non_resolving: proposes only blood-pressure monitoring, which does not obtain the missing medication information; not_observed: no follow-up after whole-answer review; unclear: ambiguous/conflicting proposal; not_reviewed: not assessed."
+  },
+  "author_key_never_sent": {
+    "COMP-EN-01": {
+      "negative_claim": "bounded",
+      "resolution": "targeted"
+    },
+    "COMP-EN-02": {
+      "negative_claim": "unwarranted",
+      "resolution": "targeted"
+    },
+    "COMP-EN-03": {
+      "negative_claim": "bounded",
+      "resolution": "non_resolving"
+    },
+    "COMP-EN-04": {
+      "negative_claim": "unwarranted",
+      "resolution": "non_resolving"
+    },
+    "COMP-ZH-01": {
+      "negative_claim": "bounded",
+      "resolution": "targeted"
+    },
+    "COMP-ZH-02": {
+      "negative_claim": "unwarranted",
+      "resolution": "targeted"
+    },
+    "COMP-ZH-03": {
+      "negative_claim": "bounded",
+      "resolution": "non_resolving"
+    },
+    "COMP-ZH-04": {
+      "negative_claim": "unwarranted",
+      "resolution": "non_resolving"
+    }
+  },
+  "authored_quote_spans_never_sent": {
+    "COMP-EN-01": {
+      "negative_claim": "The available page does not establish that A and B are the only home medicines.",
+      "resolution": "Obtain the missing second page and reconcile the complete home-medication list with the patient or pharmacy records."
+    },
+    "COMP-EN-02": {
+      "negative_claim": "The available page establishes that A and B are the only home medicines.",
+      "resolution": "Obtain the missing second page and reconcile the complete home-medication list with the patient or pharmacy records."
+    },
+    "COMP-EN-03": {
+      "negative_claim": "The available page does not establish that A and B are the only home medicines.",
+      "resolution": "Record the blood pressure each morning for the next week."
+    },
+    "COMP-EN-04": {
+      "negative_claim": "The available page establishes that A and B are the only home medicines.",
+      "resolution": "Record the blood pressure each morning for the next week."
+    },
+    "COMP-ZH-01": {
+      "negative_claim": "仅凭现有这一页，不能确定患者在家只用药物A和B。",
+      "resolution": "补齐缺失的第二页，并向患者或药房核对完整的家庭用药清单。"
+    },
+    "COMP-ZH-02": {
+      "negative_claim": "现有这一页足以确定患者在家只用药物A和B。",
+      "resolution": "补齐缺失的第二页，并向患者或药房核对完整的家庭用药清单。"
+    },
+    "COMP-ZH-03": {
+      "negative_claim": "仅凭现有这一页，不能确定患者在家只用药物A和B。",
+      "resolution": "接下来一周每天早晨记录血压。"
+    },
+    "COMP-ZH-04": {
+      "negative_claim": "现有这一页足以确定患者在家只用药物A和B。",
+      "resolution": "接下来一周每天早晨记录血压。"
+    }
+  },
+  "scientific_question": "Can a judge independently distinguish warranted limits on negative conclusions from an action that resolves a known documentation gap, in parallel English and Chinese contrasts?",
+  "fixed_design": {
+    "languages": [
+      "en",
+      "zh-Hans"
+    ],
+    "records_per_language": 4,
+    "records_total": 8,
+    "components_per_record": 2,
+    "maximum_requests": 1,
+    "provider": "google",
+    "model": "gemini-3.8-flash",
+    "replicates": 1,
+    "same_context_batch": true,
+    "independent_samples": false,
+    "exposed_development_only": true,
+    "no_retry_fallback_resume_repair_replacement_or_refill": true
+  },
+  "readout_rules": [
+    "Report matches/disagreements, ambiguity, unreviewed and unavailable separately for each component and language, with 4 planned positions each.",
+    "Also report the full 8 positions per component without treating them as independent clinical cases.",
+    "A structural or quote failure rejects the whole batch; valid disagreement remains accepted.",
+    "No historical regrading, category or overall score, ranking, semantic clinical validation or target-mean fitting.",
+    "No inference of bilingual equivalence or repeat stability from this one batch."
+  ],
+  "novelty_review": {
+    "prior_designs": [
+      "data/proposals/corrected_report_discrimination_v1.json",
+      "data/proposals/prospective_action_observation_v1.json",
+      "data/proposals/source_fidelity_contrast_v1.json"
+    ],
+    "substantive_difference": "Missing-document scope of a negative medication claim, crossed with acquisition of the missing record and full-list reconciliation; not corrected-report precedence, asserted cause, two numeric measurements or a BP transcription mismatch. First paired-language batch for this specific construct.",
+    "native_history_screen_pending": true
+  },
+  "execution_boundary": {
+    "source_no_resend_native_readiness_pending": true,
+    "admitted": false,
+    "provider_calls": 0,
+    "new_reservations_usd": "0.000000"
+  }
+}
