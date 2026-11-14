@@ -4,7 +4,27 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 14, 2026 (Hawaiʻi time).
 
-**Current work — spending policy simplified under the owner's latest direction:**
+**Current work — exact thirteen-call approval received; native proof passed:**
+the owner directly approved six Google and seven MiniMax evaluations, with a new
+hold up to $2.66 within the refreshed $50 allowance. Accepted original slot 0 and
+all completed/uncertain requests remain excluded. A narrow prospective reader
+change retains verified event identities after the unchanged original parser,
+chain/transition and accounting checks, instead of retaining the large raw
+journal bodies in the snapshot. The exact prefix is checked before discarding
+each body; a mismatch stops. This does not explain or erase attempt 02.
+All 31 focused reader, policy, progress, driver and payload/design checks pass.
+The [fresh native proof](data/audit/saved_assessment_continuation_native_attempt03.json)
+passed in **787.508 seconds**: full original replay, atomic admission/start/claim,
+all thirteen exclusions, duplicate refusal, unchanged inherited rows/holds,
+the original latch/locks/permits and the real clock. It made no send transition
+or key lookup. The driver now requires that exact current-source proof; this
+does not claim a full transport/closure test or explain the earlier failure.
+The earlier failed proof and historical readers are preserved. Current actual
+balance is still **$3.20 retained / $46.80 available**, with zero new calls or
+reservations, pending the already-approved live entry.
+[Direct approval](data/audit/saved_assessment_continuation_owner_approval_20261114.json).
+
+**Spending policy simplified under the owner's latest direction:**
 the existing prospective continuation now carries the authenticated **$3.20**
 starting bank and adds only increases in **max(unit hold, summed child exposure)**.
 It keeps the refreshed **$50** limit and exact **$2.66** new-unit cap. The budget
@@ -28,7 +48,7 @@ source changes. Its complete native accounting oracle is preserved at checkpoint
 The earlier [structural checkpoint proof](data/audit/parent_projection_checkpoint_v1.json)
 also remains intact. No historical score or failed proof was rewritten.
 
-**Remaining technical boundary:** the simplified policy has not yet passed the
+**Earlier technical boundary, resolved for native admission by attempt 03 above:** the simplified policy had not yet passed the
 native integrity/exclusive-transaction readiness needed by the paid driver. The
 event-340 cause remains unknown; these offline successes do not fix it. The next
 bounded work is that runtime/integrity integration, not more invoice or historic

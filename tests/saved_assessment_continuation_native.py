@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 import tempfile
 import time
+import shutil
 from types import MappingProxyType
 from unittest.mock import patch
 
@@ -30,7 +31,10 @@ def verify():
             for name in ('socket.socket', 'socket.create_connection', 'http.client.HTTPSConnection.request',
                          'benchmark.local_settings.read_setting',
                          'benchmark.partner_beta.semantic_suppliers_v1._read_claimed')]
-        root = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='clinreason-unsent-admission-'))).resolve()
+        # Retain a failed transaction copy for inspection. Earlier attempt 02
+        # lost this input when TemporaryDirectory unwound; never repeat that.
+        root = Path(tempfile.mkdtemp(prefix='clinreason-unsent-admission-')).resolve()
+        print('Offline diagnostic copy: '+str(root), flush=True)
         files = {**meta['baseline_snapshot']['actual_ledger_file_sha256'],
                  **meta['baseline_snapshot']['evidence_sha256'], **meta['history']['sources_sha256'],
                  b.c.OWNED: before}
@@ -127,6 +131,7 @@ def verify():
             'elapsed_seconds': round(time.monotonic()-started, 3)}
     assert b.p.digest(actual) == before
     assert not b.op._RUNNING and not b.op._MUTEX.locked()
+    shutil.rmtree(root)  # Only the successfully verified copy created above.
     return result
 
 

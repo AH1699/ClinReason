@@ -5693,3 +5693,49 @@ still refuses the failed native proof, and the event-340 cause is unknown. The
 remaining work is native integrity/exclusive-transaction integration for this
 finite route; current pure checks are not live-readiness evidence. This step
 made no paid call, real admission, hold release or historical score change.
+
+### Thirteen-call approval and prospective journal retention
+
+The owner directly approved the exact six Google/seven MiniMax unsent positions
+and a new hold up to $2.66 inside the refreshed $50 allowance. The accepted old
+position remains excluded and every old hold stays in place. This authorizes the
+bounded run once verified; another routine paid-consent question is unnecessary.
+[Direct approval record](../data/audit/saved_assessment_continuation_owner_approval_20261114.json).
+
+The new `streamed_journal_snapshot` adapter changes one source-pinned statement
+in the prospective reader: after the original parser, canonical hash and event
+transition checks, it retains the verified sequence/hash/raw-hash/byte-length
+instead of the entire raw journal body. Each inherited identity is checked
+against the original immutable prefix before the body is discarded. The
+source transformation is reversed and compared against the original AST; all
+other native statements, full journal replay, table equality, source/baseline
+checks, outcome decoding and accounting remain. The original file is unchanged.
+Only the exact new installation and its certified archive views use this path;
+unissued, reordered, changed or expired identity records fail. This is separate
+from the earlier compact-checkpoint experiment, which is not installed.
+
+Seven focused checks verify unchanged original reader/accounting results on a
+small SQLite fixture, raw-prefix corruption, original hash/transition failures,
+table/baseline failures, scope/identity lifetime and new suffixes. Twenty existing
+policy/progress/driver tests and four frozen-payload/design checks also pass.
+These portable-sized tests do not establish native admission. The separate
+one-shot `scripts.verify_streamed_continuation` uses a complete temporary copy,
+the real clock, original locks/transactions/permits and no provider access. It
+preserves a failed temporary copy for diagnosis, unlike attempt 02. The paid
+driver must bind a successful proof on the exact current sources before running.
+The original event-340 cause remains unknown; no earlier failure is rewritten.
+
+The new [native attempt 03](../data/audit/saved_assessment_continuation_native_attempt03.json)
+**passed in 787.508 seconds**. It used the original writer, locks, atomic
+transactions, permits, latch and real clock; checked all 13 exclusions; admitted
+and started the temporary unit; reserved original slot 1 without sending; and
+refused its duplicate. All inherited rows and holds matched, with the temporary
+$5.86 retained/$44.14 available balance. Actual ledger and all 571 protected
+sources are unchanged. This is an admission/identity proof, not a full transport
+or closure rehearsal. The driver requires this successful source-bound record
+and the streamed-retention flag; consumed markers, changed sources, competing
+ownership, moved ledger and evidence/time expiry still refuse before activation.
+No automatic retry or successor was added. All 31 focused checks passed; the six
+driver checks also passed after changing its proof pointer. Public prices were
+[rechecked](../data/audit/saved_assessment_continuation_price_recheck_20261114.json)
+without changing the frozen rates or expiry.

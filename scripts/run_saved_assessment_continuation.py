@@ -17,7 +17,7 @@ from unittest.mock import patch
 from benchmark.partner_beta import saved_assessment_continuation as b
 
 ROOT = b.p.ROOT
-PROOF = 'data/audit/saved_assessment_continuation_native_attempt02.json'
+PROOF = 'data/audit/saved_assessment_continuation_native_attempt03.json'
 START = 'data/audit/saved_assessment_continuation_started_v1.json'
 RESULT = 'data/audit/saved_assessment_continuation_result_v1.json'
 CLOSEOUT = 'data/audit/saved_assessment_continuation_closeout_v1.json'
@@ -57,6 +57,7 @@ def readiness():
         proof.get('source_sha256', {}).get(name) == digest == b.p.digest(ROOT/name)
         for name, digest in immutable.items()), 'Original immutable evidence or proof binding changed')
     b.p.require(proof['passed'] and proof['real_provider_calls'] == proof['real_ledger_mutations'] == 0 and
+                proof.get('streamed_retention_original_replay_unchanged') is True and
                 proof['original_native_writer_used'] and proof['original_lock_transactions_and_permits_used'] and
                 proof['original_writer_latch_used'] and proof['all_parent_rows_preserved'] and
                 proof['exact_thirteen_exclusions_checked'] and proof['completed_slot_zero_excluded'] and

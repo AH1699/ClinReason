@@ -20,6 +20,7 @@ from unittest.mock import patch
 from . import saved_assessment_live as previous
 from . import saved_assessment_unsent as unsent
 from . import estimated_cost_admission as original_cost
+from . import streamed_journal_snapshot as streamed
 
 prototype = previous.prototype
 c, s, p, op, epoch, h = previous.c, previous.s, previous.p, previous.op, previous.epoch, previous.h
@@ -112,7 +113,8 @@ def sources():
     pins = {**facts()['pins'], SOURCE: SOURCE_SHA, SCOPE: SCOPE_SHA}
     for name in (SELF, unsent.__file__, original_cost.SELF, native_policy.SELF,
                  'tests/test_saved_assessment_continuation.py',
-                 'tests/saved_assessment_continuation_native.py'):
+                 'tests/saved_assessment_continuation_native.py', streamed.SELF,
+                 'tests/test_streamed_journal_snapshot.py'):
         from pathlib import Path
         path = str(Path(name).relative_to(p.ROOT)) if Path(name).is_absolute() else name
         pins[path] = p.digest(p.ROOT/path)
@@ -122,8 +124,14 @@ def sources():
 
 
 @lru_cache(maxsize=1)
-def journal_prefix():
+def _raw_journal_prefix():
     return JournalPrefix.read(p.ROOT/PARENT, PARENT_SHA, 462, facts()['parent']['journal_tail'])
+
+
+def journal_prefix():
+    if _scope is not None and 'streamed_retention' in _scope:
+        return _scope['streamed_retention']
+    return _raw_journal_prefix()
 
 
 def preserve_parent(snapshot):
@@ -346,7 +354,8 @@ def progress_scope():
 @contextmanager
 def hooks(record, plan, base, *, copy_test=False):
     with _original_hooks(record, plan, base, copy_test=copy_test) as scope:
-        with native_policy.installed(sys.modules[__name__]), progress_scope():
+        with streamed.installed(sys.modules[__name__], scope, _raw_journal_prefix()), \
+                native_policy.installed(sys.modules[__name__]), progress_scope():
             yield scope
 
 
