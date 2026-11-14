@@ -4,7 +4,7 @@ Start here; [workflow and rationale](docs/BETA_WORKFLOW.md) · [working rules](A
 Root README, BETA_START_HERE and numbered statuses are preserved history, not
 competing current plans. Updated November 14, 2026 (Hawaiʻi time).
 
-**Current work — separate finite continuation in offline verification:** CC
+**Current blocker — native offline integrity check failed; activation stopped:** CC
 resolved the project-authored successor restriction prospectively for exactly
 original slots **1–13**, permanently excluding accepted slot 0. The old scope,
 interrupted unit, missing capture/seal/permit and all holds remain unchanged.
@@ -16,13 +16,33 @@ The first native copy exercised original admission/start/claim, preserved every
 parent row and verified the $5.86/$44.14 temporary budget, then failed its test
 assertion: three write locks plus the final read lock are four, not three. The
 [failure and exact sources](data/fixtures/saved_assessment_continuation_attempt01/PRESERVATION.json)
-are preserved. The unsealed test was corrected; native attempt 02 is running
-offline and must pass before activation. The readout counts only the 13 new positions and
-explicitly separates the already accepted old position. This is not yet
-activation-ready: no real admission, provider call or new reservation.
+are preserved. After correcting that unsealed assertion, native attempt 02
+stopped at **16:53:27 UTC / 6:53:27 a.m. HST** inside the original journal-prefix
+guard during `writer.start()` on a temporary copy. Event 340 had the expected
+length and declared hash but a different observed raw-byte hash. This is a
+meaningful integrity failure, separate from the earlier lock-count assertion.
+[Exact failure and sources](data/fixtures/saved_assessment_continuation_attempt02/PRESERVATION.json)
+are preserved; the failing raw input and temporary database were not retained,
+so the cause is unconfirmed. No guard was weakened and no paid driver ran.
+
+Fresh [read-only verification](data/audit/saved_assessment_continuation_native_attempt02_readonly_v1.json)
+confirms the real ledger and preserved parent are still byte-identical at
+462 events, their event-340 bytes match the declared hash, and all **571 protected
+files** and the current 27-test source hashes remain unchanged. Those good reads
+do not erase the failed temporary transaction. No real admission, provider call
+or new reservation occurred. The old panel remains **1 accepted / 0 rejected /
+0 unknown outcomes / 13 never dispatched out of 14**, without a verified closure.
+The proposed continuation still excludes the accepted old position permanently.
 Current **$3.20 retained / $46.80 available**, actual charges unknown. A distinct
 maximum $2.66 hold, only after verification, would leave **$44.14 available**.
 [Focused verification](data/audit/saved_assessment_continuation_focused_v3.json).
+
+**Next bounded step:** design a targeted offline capture of the exact input at
+the event-340 failure boundary and the same-transaction BLOB bytes, preserving
+both independently. Do not normalize, substitute or bypass the guard; do not
+launch another broad native cycle or paid activation on the failed proof. The
+original completed monitor remains removed. CC has the failure and verified
+budget; no additional owner spending approval is needed to investigate offline.
 
 **Earlier bounded unsent-route assessment — scope decision since resolved:** the
 read-only selector verifies original positions **1–13: six Google and seven
@@ -35,13 +55,11 @@ pending acknowledgement and source/hold changes. [Exact remaining rows and gates
 Standing owner budget authority is present. Separately, the frozen native scope
 explicitly says `no_retry_fallback_resume_replacement_refill_successor: true`,
 and the old entry requires the closed 444-event parent and unused origin.
-No supported prospective admission accepts the current interrupted 462-event
-parent. The exact scope decision is whether these thirteen unsent positions may
-use a separately bounded prospective unit despite that no-successor scope;
-headroom alone is not that decision. This is not per-call budget reapproval.
-Fresh exclusive ownership, source-bound native installation and atomic admission
-still need implementation/proof if that scope is resolved; this selector supplies
-none of them. No frozen denial was weakened and no historical permit recreated.
+At that assessment, no supported prospective admission accepted the current
+interrupted 462-event parent. CC subsequently resolved the finite scope decision;
+the new implementation and failed native proof are described above. The selector
+alone supplies no execution authority or ownership. No frozen denial was changed
+and no historical permit was recreated.
 
 Frozen quote total for the thirteen is **$2.402239**. A hypothetical separate
 $2.66 hold would retain the old hold and yield $5.86 retained / $44.14 available,
@@ -61,10 +79,10 @@ finer observation are explicitly separate; missing and withheld values stay null
 table entry. No source export was regenerated, scorer/code changed, or recovery
 harness started. All 571 protected paths and the ledger remain unchanged.
 
-The 13 unsent positions still lack a supported recovery-only handoff/admission
-operation that preserves the interrupted history and liabilities while excluding
-the completed request. This analysis supplies no such capability or new execution
-authority. The bounded step is complete: **zero calls, $0 new cost, $3.20 retained /
+At completion of that analysis, the 13 unsent positions lacked a supported
+recovery-only handoff/admission operation. The later prospective implementation
+above remains blocked by its native proof. The analysis itself supplied no
+execution capability or authority: **zero calls, $0 new cost, $3.20 retained /
 $46.80 available**, actual charges unknown; no closure or hold release.
 
 **Offline recovery-evidence design and category drilldown completed:** a small

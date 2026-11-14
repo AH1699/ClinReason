@@ -1,0 +1,81 @@
+{
+  "version": "saved-assessment-continuation-attempt02-readonly-verification-1",
+  "verified_at": "2026-11-14T17:00:55.425374+00:00",
+  "failure_preservation": "data/fixtures/saved_assessment_continuation_attempt02/PRESERVATION.json",
+  "failure_preservation_sha256": "e97e1af5682d2032027a864499d0ea14f7c3b3337c3bbf49375837c1f37a98b9",
+  "native_attempt02_passed": false,
+  "activation_ready": false,
+  "protected_sources": {
+    "count": 571,
+    "mismatches": [],
+    "pin_record": "data/audit/saved_outcome_ack_real_v1_started.json",
+    "pin_record_sha256": "1f713d94fd76e53b8271d978f06625fea8b47092b25a0ee04a68202ca7ffcaea"
+  },
+  "ledgers": [
+    {
+      "path": "work/partner-beta-project-ledger-v3/aggregate.sqlite",
+      "sha256": "a8300b0ba1285dbfccc9a22987d42b532cf3388e0a772483dbbde77727c5ddd3",
+      "unchanged_during_read": true,
+      "counts": {
+        "units": 13,
+        "requests": 29,
+        "operations": 154,
+        "events": 462
+      },
+      "event340": {
+        "seq": 340,
+        "byte_count": 31376426,
+        "raw_sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+        "declared_event_hash": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264"
+      }
+    },
+    {
+      "path": "data/fixtures/saved_outcome_ack_real_v1/after_acknowledgement.sqlite",
+      "sha256": "a8300b0ba1285dbfccc9a22987d42b532cf3388e0a772483dbbde77727c5ddd3",
+      "unchanged_during_read": true,
+      "counts": {
+        "units": 13,
+        "requests": 29,
+        "operations": 154,
+        "events": 462
+      },
+      "event340": {
+        "seq": 340,
+        "byte_count": 31376426,
+        "raw_sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+        "declared_event_hash": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264"
+      }
+    }
+  ],
+  "current_focused_checks": {
+    "count": 27,
+    "source_hashes_match": true,
+    "receipt": "data/audit/saved_assessment_continuation_focused_v3.json",
+    "sha256": "8c4f2a5daa339b7b9293f5f32a6146b9bd11afc131bd4e069a89c4a81fbe3ee3"
+  },
+  "new_activation_markers_absent": [
+    "data/audit/saved_assessment_continuation_started_v1.json",
+    "data/audit/saved_assessment_continuation_result_v1.json",
+    "data/audit/saved_assessment_continuation_closeout_v1.json",
+    "data/audit/saved_assessment_continuation_error_v1.json"
+  ],
+  "real_provider_calls": 0,
+  "real_ledger_mutations": 0,
+  "new_estimated_cost_usd": "0.000000",
+  "new_reserved_usd": "0.000000",
+  "retained_usd": "3.200000",
+  "available_usd": "46.800000",
+  "actual_charges": "unknown",
+  "historical_scores_changed": false,
+  "old_panel": {
+    "planned": 14,
+    "accepted": 1,
+    "rejected": 0,
+    "unknown_request_outcomes": 0,
+    "never_dispatched": 13,
+    "original_slot_0_excluded_forever": true,
+    "transactional_closure": false
+  },
+  "next_step": "Design a bounded offline capture at the original event-340 check: preserve the exact failing raw input and same-transaction BLOB bytes separately; never substitute, normalize, bypass the guard or treat a later successful read as repair. No paid activation or additional broad native cycle.",
+  "old_terminal_monitor_file_absent": true
+}

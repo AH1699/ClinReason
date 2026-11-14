@@ -5479,4 +5479,41 @@ ledger hash; it does not call `snapshot()` inside that lock, since `snapshot()`
 acquires the same lock itself. The subsequent original admission still performs
 its independent complete replay and atomic checks. A focused driver test covers
 this ordering; no frozen runtime or admission predicate was changed.
-This assessment did not refresh public prices or query provider accounts.
+The driver-lock review did not refresh public prices or query provider accounts.
+
+Native attempt 02 then failed at **2026-11-14T16:53:27Z** inside the original
+`JournalPrefix.check` during `writer.start()`'s post-mutation read, before commit.
+It passed the full native read, thirteen exclusion checks and temporary atomic
+admission; it did not finish start/claim or establish readiness. Event 340's
+expected and declared hash was
+`dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264`,
+but the observed raw hash was
+`c9067a3584e5adddffa631ebbaed900e6e81a9ce43c1d40b59e56713d4078716`;
+both lengths were 31,376,426 bytes. This original integrity rejection is distinct
+from attempt 01's test-only lock-count failure. The driver requires a successful
+current proof and therefore remains blocked.
+
+[Attempt 02 preservation](../data/fixtures/saved_assessment_continuation_attempt02/PRESERVATION.json)
+retains the failure receipt, exact source copies and log hashes. The temporary
+directory was removed on exception and the failing raw input was not captured.
+The cause, and any connection to the earlier lost acknowledgement, remain
+unconfirmed. Earlier event-340 diagnostics are historical evidence, not a
+demonstration that this failure has the same cause; do not rerun their consumed
+acceptance scripts or infer the same byte pattern.
+
+Fresh [read-only checks](../data/audit/saved_assessment_continuation_native_attempt02_readonly_v1.json)
+confirm both the real ledger and preserved parent retain SHA-256
+`a8300b0ba1285dbfccc9a22987d42b532cf3388e0a772483dbbde77727c5ddd3`,
+with 462 events, 13 units, 29 requests and 154 operations. Their event-340 BLOB
+bytes match the declared hash. All 571 protected paths and current focused-test
+sources match. No real admission, paid request, new reservation, score change or
+hold release occurred: **$3.20 retained / $46.80 available**, actual charges
+unknown. The completed original monitor remains removed.
+
+The next diagnostic must be narrow and offline: capture the exact failing raw
+input at the original check and a separate same-transaction BLOB read, with
+source hashes and explicit transaction phase. Preserve a failed temporary copy
+if a later bounded diagnostic creates one. Do not replace the failing input with
+a later good read, normalize it, relax the guard, or treat non-reproduction as a
+fix. This closeout executes no new native write cycle or provider request; the
+failed attempt is not an activation permit.

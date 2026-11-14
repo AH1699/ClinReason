@@ -1,0 +1,382 @@
+"""One new, source-bound unit for original unsent positions 1–13 only.
+
+The interrupted unit stays interrupted. This route retains its full hold and
+missing original capture/seal/permit; no historical closure is manufactured.
+Transport, atomic reservation, request IDs and outcome decoding remain native.
+Import and build never install a sender or create a reservation.
+"""
+from contextlib import contextmanager, ExitStack
+from copy import deepcopy
+from dataclasses import replace
+from datetime import timedelta
+from decimal import Decimal
+from functools import lru_cache
+import json
+import sqlite3
+import sys
+from types import FunctionType, MappingProxyType, SimpleNamespace
+from unittest.mock import patch
+
+from . import saved_assessment_live as previous
+from . import saved_assessment_unsent as unsent
+from . import estimated_cost_admission as original_cost
+
+prototype = previous.prototype
+c, s, p, op, epoch, h = previous.c, previous.s, previous.p, previous.op, previous.epoch, previous.h
+archive, closed, latch, offline = previous.archive, previous.closed, previous.latch, previous.offline
+JournalReadConnection, JournalPrefix = previous.JournalReadConnection, previous.JournalPrefix
+accounting, context_binding, readout = previous.accounting, previous.context_binding, previous.readout
+native_policy, proposal = previous.native_policy, previous.proposal
+VERSION = 'saved-assessment-unsent-continuation-1'
+UID = 'saved-assessment-unsent-continuation-v1'
+SELF = 'benchmark/partner_beta/saved_assessment_continuation.py'
+SOURCE, SOURCE_SHA = previous.SOURCE, previous.SOURCE_SHA
+SCOPE = 'data/proposals/saved_assessment_continuation_scope_v1.json'
+SCOPE_SHA = 'f32cc979ab2f55010e5bb1dc9a025682535fe2460b5685743090ee7310777d7d'
+PARENT = 'data/fixtures/saved_outcome_ack_real_v1/after_acknowledgement.sqlite'
+PARENT_SHA = unsent.LEDGER_SHA
+ENVELOPE, SECONDS = 2660000, 28800
+_REAL_CLOCK = c._utc
+_scope = None
+_prior = {}
+denied = previous.denied
+
+
+def design():
+    return original_cost.checked(SOURCE, SOURCE_SHA)
+
+
+def authority():
+    a = original_cost.checked(SCOPE, SCOPE_SHA)
+    original_cost.approval()
+    p.require(a['unit_id'] == UID and a['maximum_calls'] == 13 and
+              a['maximum_seconds'] == SECONDS and a['per_request_seconds'] == 240 and
+              a['original_slots'] == list(range(1, 14)) and a['excluded_original_slot'] == 0 and
+              a['parent_ledger_sha256'] == PARENT_SHA and a['outer_hold_usd'] == '2.660000' and
+              a['prior_scope_sha256'] == previous.SCOPE_SHA and
+              a['fresh_initial_exposure_usd'] == '3.200000' and
+              a['fresh_total_after_admission_usd'] == '5.860000' and
+              a['no_retry_fallback_resume_replacement_refill_successor'],
+              'Exact separately authorized thirteen-position scope required')
+    return a
+
+
+@lru_cache(maxsize=1)
+def _facts_json():
+    authority()
+    pins = p.read(p.ROOT/'data/audit/saved_outcome_ack_real_v1_started.json')['immutable_sha256']
+    # Preserve expected old digests; never substitute a newly observed value.
+    p.require(pins[unsent.EVENTS] == '04e6c580efb7123c265bcb474f68c63aaee182cd4dc5cbba6e9bf43b74e11be6',
+              'Original exchange journal pin changed')
+    pins = {**pins, PARENT: PARENT_SHA}
+    p.require(len(pins) >= 571 and c.OWNED not in pins, 'Immutable interrupted-parent pins required')
+    for name, digest in pins.items():
+        p.require(p.digest(p.ROOT/name) == digest, 'Protected interrupted history changed: '+name)
+    with sqlite3.connect((p.ROOT/PARENT).as_uri()+'?mode=ro&immutable=1', uri=True) as db:
+        db.execute('PRAGMA query_only=ON')
+        metadata = json.loads(db.execute("SELECT value FROM meta WHERE key='project'").fetchone()[0])
+        tables = {n: {k: json.loads(v) for k, v in db.execute('SELECT id,data FROM '+n)}
+                  for n in ('units', 'requests', 'operations')}
+        events = list(db.execute('SELECT seq,hash FROM events ORDER BY seq'))
+    old = tables['units'][unsent.UID]
+    exchanges = [json.loads(line) for line in (p.ROOT/unsent.EVENTS).read_text().splitlines()]
+    selection = unsent.select(design(), old, list(tables['requests'].values()),
+                             list(tables['operations'].values()), metadata['history'], exchanges)
+    p.require(len(tables['units']) == 13 and len(tables['requests']) == 29 and
+              len(events) == 462 and events[-1][1] == authority()['interrupted_parent']['event_tail_sha256'],
+              'Exact acknowledged interrupted parent required')
+    # The old finite plan is not blanket-blocked: only these separately approved,
+    # never-dispatched identities survive. All previous history and claims block.
+    blocked = {k: set(v) for k, v in previous.facts()['blocked'].items()}
+    for request in tables['requests'].values():
+        for key, field in zip(('blocked_logical', 'blocked_semantic', 'blocked_payload'),
+                              ('logical', 'semantic', 'payload_sha256')):
+            blocked[key].add(request[field])
+    for item in selection:
+        p.require(all(item[field] not in blocked[key] for key, field in
+                      (('blocked_logical', 'logical'), ('blocked_semantic', 'semantic'),
+                       ('blocked_payload', 'payload_sha256'))), 'Prior native history excludes a selected request')
+    return p.encoded({'registration': {'plan': old['plan']}, 'metadata': metadata,
+        'pins': pins, 'selection': selection, 'held_binding': h.binding(),
+        'parent': {'tables': tables, 'event_count': 462, 'journal_tail': events[-1][1],
+                   'combined_usd': '84.453258'},
+        'blocked': {k: sorted(v) for k, v in blocked.items()}})
+
+
+def facts():
+    return json.loads(_facts_json())
+
+
+def sources():
+    authority()
+    pins = {**facts()['pins'], SOURCE: SOURCE_SHA, SCOPE: SCOPE_SHA}
+    for name in (SELF, unsent.__file__, original_cost.SELF, native_policy.SELF,
+                 'tests/test_saved_assessment_continuation.py',
+                 'tests/saved_assessment_continuation_native.py'):
+        from pathlib import Path
+        path = str(Path(name).relative_to(p.ROOT)) if Path(name).is_absolute() else name
+        pins[path] = p.digest(p.ROOT/path)
+    for name, digest in pins.items():
+        p.require(p.digest(p.ROOT/name) == digest, 'Continuation source changed: '+name)
+    return pins
+
+
+@lru_cache(maxsize=1)
+def journal_prefix():
+    return JournalPrefix.read(p.ROOT/PARENT, PARENT_SHA, 462, facts()['parent']['journal_tail'])
+
+
+def preserve_parent(snapshot):
+    journal_prefix().check(snapshot['events'])
+    for name, rows in facts()['parent']['tables'].items():
+        p.require(all(snapshot['tables'][name].get(k) == v for k, v in rows.items()),
+                  'Interrupted parent, accepted response, acknowledgement or hold changed')
+
+
+def classify(snapshot, run_id):
+    p.require(run_id == UID, 'Only the exact prospective continuation')
+    preserve_parent(snapshot)
+    result = original_cost.classify(snapshot, run_id)
+    # Explicit prospective scope resolution, never a pretend closure. Remove
+    # only the single known interrupted-parent concurrency reason after exact
+    # parent equality; every other blocker and financial flag remains intact.
+    unclosed = {k for k, u in snapshot['tables']['units'].items() if k != UID and
+                (u['state'] not in ('closed', 'closed_uncertain') or not u['closure'])}
+    policy = result['estimated_cost_policy']
+    policy['original_blocking_reasons'] = list(policy['blocking_reasons'])
+    if unclosed == {unsent.UID}:
+        policy['blocking_reasons'] = [r for r in policy['blocking_reasons']
+                                      if r != 'other_active_or_unclosed_unit']
+    policy['blocking_financial_uncertainty'] = bool(policy['blocking_reasons'])
+    policy['prospective_interrupted_parent_scope_sha256'] = SCOPE_SHA
+    policy['interrupted_parent_closed_or_permit_recreated'] = False
+    return result
+
+
+def cost_check(snapshot, run_id, at, *, reserve=0):
+    result = classify(snapshot, run_id)
+    p.require(type(reserve) is int and reserve in (0, ENVELOPE) and
+              at >= original_cost.t.timestamp(result['effective_at']) and
+              not result['estimated_cost_policy']['blocking_financial_uncertainty'] and
+              reserve <= original_cost.t.ticks(result['new_remaining_usd']),
+              'Continuation budget/uncertainty stop: '+','.join(result['estimated_cost_policy']['blocking_reasons']))
+    return result
+
+
+def cost_carry(snapshot, plan, *, sending=None):
+    p.require(selected(plan) and plan.get(original_cost.FIELD) == original_cost.binding(),
+              'Exact native estimate authority required')
+    result = cost_check(snapshot, UID, op.policy.timestamp(plan['manifest']['created_at']))
+    own = [r for r in snapshot['tables']['requests'].values() if r['unit'] == UID]
+    p.require(all(r['state'] == 'accepted' or
+                  (r['id'] == sending and r['state'] in ('reserved', 'dispatched')) for r in own),
+              'No continuation after rejection, uncertainty or unresolved delivery')
+    return result
+
+
+carry = SimpleNamespace(**{**vars(original_cost), 'classify': classify, 'check': cost_check, 'carry': cost_carry})
+
+
+def rows():
+    return [deepcopy(r) for r in previous.rows() if r['original_slot'] in range(1, 14)]
+
+
+def context(plan, row, accepted=None):
+    p.require(row in rows(), 'Accepted original slot zero permanently excluded')
+    return previous.context(plan, row, accepted)
+
+
+def suppliers():
+    result = deepcopy(previous.suppliers())
+    for role, value in result.items():
+        value.update(version=VERSION, run_id=UID, supplier_handle=UID+'-guarded-'+role)
+        value['source_sha256'].update({SELF: p.digest(p.ROOT/SELF), SCOPE: SCOPE_SHA})
+    return result
+
+
+def parent_reference():
+    return {'path': PARENT, 'sha256': PARENT_SHA, 'parent_sha256': p.sha(facts()['parent']),
+            'provenance_kind': 'interrupted_acknowledged_snapshot', 'closed_origin': None,
+            'missing_original_capture_and_seal': True, 'original_unit': unsent.UID,
+            'prospective_scope': {'path': SCOPE, 'sha256': SCOPE_SHA}}
+
+
+def progress_binding():
+    return {'version': VERSION, 'unit_id': UID, 'scope_sha256': SCOPE_SHA,
+            'source_sha256': {SELF: p.digest(p.ROOT/SELF)}}
+
+
+progress = SimpleNamespace(FIELD=previous.progress.FIELD, binding=progress_binding)
+
+
+def _reuse(function):
+    result = FunctionType(function.__code__, globals(), function.__name__, function.__defaults__, function.__closure__)
+    result.__kwdefaults__ = deepcopy(function.__kwdefaults__)
+    return result
+
+
+_build = _reuse(previous.build)
+
+
+def build(at):
+    plan = _build(at)
+    plan['manifest']['operator_config'].update(unit_max_calls=13, intent_max_calls=13)
+    plan['new_grant']['prospective_scope_sha256'] = SCOPE_SHA
+    plan['binding']['manifest_sha256'] = p.sha(plan['manifest'])
+    return plan
+
+
+for _name in ('selected', 'ensure', 'record_boundary', 'validate', 'resolved_parent', 'identity',
+              'no_resend', 'guard', 'capture', 'exchanges', 'production_record', 'carry_guard',
+              'decision', 'bound', 'project', 'evaluate', 'report'):
+    globals()[_name] = _reuse(getattr(previous, _name))
+
+codec = SimpleNamespace(rows=rows, context=context, evaluate=evaluate)
+allowance = SimpleNamespace(project=project)
+_original_hooks = contextmanager(_reuse(prototype.hooks.__wrapped__))
+
+
+@contextmanager
+def progress_scope():
+    original = op.Registry.snapshot
+    def snapshot(registry):
+        if not selected(registry.plan):
+            return original(registry)
+        p.require(registry.uid == UID and registry.plan == _scope['plan'] and
+                  registry.store.record is _scope['record'] and op._RUNNING.get(UID) is registry.runtime,
+                  'Unbound prospective progress')
+        record_boundary(registry.store.record)
+        snap = registry.store.snapshot()
+        preserve_parent(snap)
+        projected = op.projection_snapshot(registry.registration, snap, registry._requests(snap), registry.closed)
+        unit = snap['tables']['units'].get(UID)
+        if registry.closed is not None or unit is None or unit['state'] != 'running':
+            return projected
+        policy = classify(snap, UID)['estimated_cost_policy']
+        projected['historical_projection_halted'] = projected['halted']
+        projected['halted'] = policy['blocking_financial_uncertainty'] or any(
+            r['state'] != 'accepted' for r in snap['tables']['requests'].values() if r['unit'] == UID)
+        projected[progress.FIELD] = policy
+        return projected
+    with patch.object(op.Registry, 'snapshot', snapshot):
+        yield
+
+
+@contextmanager
+def hooks(record, plan, base, *, copy_test=False):
+    with _original_hooks(record, plan, base, copy_test=copy_test) as scope:
+        with native_policy.installed(sys.modules[__name__]), progress_scope():
+            yield scope
+
+
+class Supplier:
+    def __init__(self, role):
+        p.require(role in proposal.REVIEWERS, 'Only fixed original reviewers')
+        self.role = role
+        self.source = suppliers()[role]
+    def __repr__(self):
+        return '<UnsentContinuationSupplier; secret not cached>'
+    guard = _reuse(previous.Supplier.guard)
+    __call__ = _reuse(previous.Supplier.__call__)
+
+
+@contextmanager
+def parent_catalogue():
+    # Reconstruct old plans as history, without acquiring the old permit,
+    # registering its producer, closing it, or executing any of its requests.
+    with previous.installed(facts()['registration']['plan'], replay=True) as old:
+        yield old['record']
+
+
+@contextmanager
+def installed(plan, *, live=False, replay=False):
+    ensure(plan)
+    if not replay:
+        p.require(p.digest(p.ROOT/c.OWNED) == PARENT_SHA and not (op.BASE/UID).exists() and
+                  not (op.ORIGINS/UID).exists(), 'Changed parent or consumed new origin; no resume')
+    with parent_catalogue() as base:
+        plans = c._load(base.plans_json)
+        p.require(UID not in plans, 'Already installed')
+        plans[UID] = plan
+        encoded = p.encoded(plans)
+        p.require(len(encoded.encode()) <= 64*1024*1024, 'Catalogue exceeds original reader limit')
+        handles = dict(base.handles)
+        for role, account in plan['accounts'].items():
+            handles[account['supplier_handle']] = Supplier(role) if live else denied
+        record = replace(base, plans_json=encoded, source_json=p.encoded(sources()), handles=MappingProxyType(handles))
+        with patch.object(c, '_APPLICATION_INSTALLATIONS', MappingProxyType({record.project_id: record})):
+            with hooks(record, plan, base) as scope:
+                scope['live'] = live
+                scope['store'] = None if replay else op.JoinedStore(record, c._APPLICATION_INSTALLATIONS)
+                if not replay:
+                    snap = scope['store'].snapshot()
+                    p.require(snap['tables'] == facts()['parent']['tables'] and len(snap['events']) == 462,
+                              'Exact fresh interrupted parent required')
+                    validate(record, UID, plan, record.clock())
+                    decision(record, snap, plan, record.clock(), reserve=ENVELOPE)
+                yield scope
+
+
+_entry = contextmanager(_reuse(previous._entry.__wrapped__))
+production_entry = contextmanager(_reuse(previous.production_entry.__wrapped__))
+
+
+def observation_summary(claims):
+    p.require(len(claims) <= 13 and all(r['unit'] == UID and type(r['slot']) is int and
+              0 <= r['slot'] < 13 for r in claims) and len({r['slot'] for r in claims}) == len(claims),
+              'Only distinct new unit outcomes')
+    mapped = [{**deepcopy(r), 'slot': rows()[r['slot']]['original_slot']} for r in claims]
+    # Preserve the original pure evaluation checks, then expose only the actual
+    # thirteen requested positions. The recovered old observation stays separate.
+    summary = previous.observation_summary(mapped)
+    bank = {r['slot']: r for r in claims}
+    positions = []
+    by_group = {}
+    for slot, row in enumerate(rows()):
+        source = design()['rows'][row['original_slot']]
+        claim = bank.get(slot)
+        state = claim['state'] if claim else 'not_dispatched'
+        language, reviewer = source['item']['definition']['language'], source['reviewer_id']
+        positions.append({'original_slot': row['original_slot'], 'answer_position': row['cell_id'],
+            'language': language, 'reviewer': reviewer, 'state': state,
+            'component_result': deepcopy(claim['value']['component_result']) if state == 'accepted' else None})
+        key = (reviewer, language)
+        group = by_group.setdefault(key, {'reviewer': reviewer, 'language': language, 'planned': 0,
+            'accepted': 0, 'rejected': 0, 'unknown': 0, 'not_dispatched': 0})
+        group['planned'] += 1
+        group[state] += 1
+    summary['observations'] = {'population': 'new_unit_original_slots_1_through_13',
+        'positions': positions, 'by_reviewer_language': list(by_group.values()),
+        'previously_accepted_original_slot_zero': {'state': 'excluded_from_new_unit',
+            'source': 'reports/saved_assessment_discrimination_v1/RECOVERED_READOUT.json',
+            'included_in_new_unit_counts': False, 'historical_archive_created': False}}
+    summary.update(planned_requests=13, not_dispatched=13-len(claims),
+                   original_slot_zero_excluded=True, interrupted_parent_archived=False)
+    return summary
+
+
+def check():
+    """Read-only exact installation and native guards; no producer installation."""
+    before = p.digest(p.ROOT/c.OWNED)
+    with ExitStack() as stack:
+        for name in ('socket.socket', 'socket.create_connection', 'benchmark.local_settings.read_setting',
+                     'benchmark.partner_beta.semantic_suppliers_v1._read_claimed'):
+            stack.enter_context(patch(name, side_effect=denied))
+        stack.enter_context(patch.object(c.OwnedCoordinator, '_write', side_effect=denied))
+        p.require(not op._RUNNING and not op._MUTEX.locked(), 'Another native writer active')
+        plan = build(c._utc())
+        with installed(plan) as scope:
+            snap = scope['store'].snapshot()
+            quotes = []
+            for row in rows():
+                ctx = context(plan, row)
+                no_resend(scope['record'], snap, plan, row, ctx)
+                quotes.append(Decimal(s.quote(plan['manifest'], row, ctx)['maximum_usd']))
+            budget = decision(scope['record'], snap, plan, scope['record'].clock(), reserve=ENVELOPE)
+            p.require(sum(quotes) <= Decimal('2.66') and not op._PRODUCTION_OPERATORS,
+                      'Finite quote or read-only boundary differs')
+    p.require(p.digest(p.ROOT/c.OWNED) == before == PARENT_SHA, 'Preflight changed ledger')
+    return {'version': VERSION, 'state': 'checked_not_admitted', 'source_sha256': sources(),
+            'parent_sha256': before, 'plan_sha256': p.sha(plan), 'planned_calls': 13,
+            'quote_total_usd': str(sum(quotes)), 'budget': budget, 'real_provider_calls': 0,
+            'new_reservations_usd': '0.000000', 'native_transaction_proof_passed': False}

@@ -1,0 +1,48 @@
+{
+  "version": "saved-assessment-continuation-attempt02-preservation-1",
+  "preserved_at": "2026-11-14T17:00:55.425374+00:00",
+  "failure_receipt": "data/audit/saved_assessment_continuation_native_attempt02.json",
+  "source_sha256": {
+    "benchmark/partner_beta/saved_assessment_continuation.py": "33a17f53db456262fc5880d2be1d1e488e8950e25bd9a4d77f0209cd5aede36b",
+    "data/proposals/saved_assessment_continuation_scope_v1.json": "f32cc979ab2f55010e5bb1dc9a025682535fe2460b5685743090ee7310777d7d",
+    "scripts/run_saved_assessment_continuation.py": "93f9722c96ca21a24d1833d5c968a59fe754da09101ab9bc70e1ad70e99619c2",
+    "tests/saved_assessment_continuation_native.py": "74847372464c74fa839c8d947680d213d5c17d6c1cbe9fef83bdbc4a06eb60ad",
+    "tests/test_saved_assessment_continuation.py": "f7ffff79afcde986199987e9df4a5195a69bce458cdfb335e9855ef4c78bba65",
+    "tests/test_saved_assessment_continuation_driver.py": "73070cf073727bb25e111c55ff8d15e0b9354ccea5d7bc8bae5bd795cf5e7b5b",
+    "tests/test_saved_assessment_continuation_progress.py": "39a16212a3326291d2e2770b3233b940caa06355b6dcc555661f09a6495054b6",
+    "tests/test_saved_assessment_accounting.py": "7d7cb1b3df5f0e21c735b71ccc561aa2c2f830cea82ca31b3070790fbffd69d2",
+    "tests/test_saved_assessment_unsent.py": "80816f5f4f814100ed07e606e9d001e98a362d7aeb57a4bc9865c93b5bc1e5e3",
+    "benchmark/partner_beta/exact_journal_bytes.py": "d81cfe7ef48f79aa272be1fb916f9cfcfbb044974a8a9fc5395a56206754c58b",
+    "benchmark/partner_beta/journal_prefix_identity.py": "7fbe18ac4980b7373768eb1dc9785cfbfaa6b73f2e2fa97b0b3978a74222d438",
+    "benchmark/partner_beta/action_observation_binding.py": "0ee3873d5284283e54df402c8fa7807b1f18248c5a3bf1554a8641ebf3ca7980",
+    "benchmark/partner_beta/project_store_v5.py": "46dfb0bd311d1ac400709b6668fe9acca630a818719c08f77fbf8290d5277d5d",
+    "benchmark/partner_beta/owned_coordinator_v1.py": "1a9d6e753c930cb51cd7e1a0ad16c0fd4635abf7570703f7ed9931a1419a840c",
+    "data/audit/saved_assessment_continuation_focused_v3.json": "8c4f2a5daa339b7b9293f5f32a6146b9bd11afc131bd4e069a89c4a81fbe3ee3",
+    "data/audit/saved_assessment_continuation_native_attempt02.json": "d08f62b16f77933558307430f1595686246e0916b097113359c509a31eeafc27",
+    "work/saved-assessment-continuation/native_attempt02.log": "cddc0efc9355ecfbdc309e760a05341535c606ffeccdc1ae142205b23fb3804b"
+  },
+  "completed_before_failure": [
+    "full native read of temporary parent",
+    "all thirteen original source/history/exclusion checks",
+    "original atomic admission in temporary copy"
+  ],
+  "failure_boundary": "writer.start: original post-mutation _read before commit; JournalPrefix.check event 340",
+  "observed_mismatch": {
+    "event_seq": 340,
+    "expected_and_declared_sha256": "dc9042e90204190c20f121ad10a6598a262793dec5ace157af6436a01ed88264",
+    "observed_raw_sha256": "c9067a3584e5adddffa631ebbaed900e6e81a9ce43c1d40b59e56713d4078716",
+    "expected_and_observed_bytes": 31376426
+  },
+  "failure_raw_bytes_retained": false,
+  "temporary_database_retained": false,
+  "limitations": [
+    "TemporaryDirectory removed the failed copy on exception.",
+    "The failing raw input was not captured; the failure cannot be reconstructed from its hash.",
+    "Root cause and any link to the earlier lost acknowledgement are unconfirmed.",
+    "Fresh good bytes do not invalidate the observed guard failure."
+  ],
+  "real_provider_calls": 0,
+  "real_ledger_mutations": 0,
+  "real_new_reservations_usd": "0.000000",
+  "original_guard_unchanged": true
+}
