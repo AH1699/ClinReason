@@ -4309,16 +4309,34 @@ failure is preserved. The prospective integration now projects exactly four
 source-pinned financial decisions—readiness, send permission, slot selection and
 credential access—through the named predicate. An AST equality check confirms
 every other statement remains unchanged; no original file or snapshot is edited.
-Seven focused projection/routing tests pass. Revised native checks are in progress,
-including actual projected credential gating with one inert fixture handle.
-No provider acceptance, paid request or real reservation has occurred.
+Seven focused projection/routing tests pass. The revised read-only preflight
+passed at 00:12 UTC November 14 with 273 source pins and the unchanged real ledger.
+The copy test crossed all four atomic phases and exercised projected credential
+gating with one inert fixture handle. The full copy test passed in 3,416 seconds:
+one accepted inert request, four valid records, independent archive equality and
+duplicate-entry refusal. The legacy `halted_uncertainty_or_rejection` reason stays
+visible because the old uncertainty map remains; it did not make the sole planned
+fixture request unavailable. All 282 protected paths and the actual ten-unit,
+26-request, 402-event ledger were verified unchanged. The
+[readiness record](../data/audit/corrected_report_native_readiness_v1.json) binds
+the 273 source pins and actual test receipts. At readiness there is still no
+provider acceptance, paid request or real reservation. This native path is slow
+on the 8 GiB machine: a
+one-second sample showed deep audit-JSON decoding and about 4.1 GiB footprint.
+That is an execution limitation, not scoring or clinical evidence; no guard,
+one-hour limit or paid bound was relaxed to accommodate it.
 
 中文：用户随后明确同意了这一个具名请求的保留风险方案。现在的实现仍保留
 原来的未知费用标记与全部0.18美元，不释放、不结算，也不重发旧请求。另设的
 判断只允许开展不同的更正报告实验；新增风险仍须停止。首轮临时交易测试发现，
 底层入场处仍使用一律拒绝未知费用的旧判断，失败记录已保留。新的接入只替换四处
 具名费用判断，其余原语句和账本原始标记不变；七项接入检查通过，完整副本测试
-与修订后的只读核查还在进行，尚无真实入场、预留或调用。
+已经通过，耗时约57分钟。修订后的真实账本只读预检、临时交易的四个关键阶段、
+固定响应接收、独立归档回读及重复调用拒绝均已验证。旧未知费用仍在，所以旧的
+停止原因文字也保留；本次唯一计划的夹具请求已接受，四个记录有效。282个保护
+路径未变。就绪证据不等于已经真实入场、预留或调用。当前8 GiB机器的内存压缩
+压力使历史核查很慢，这属于执行性能问题，
+没有因此放宽费用或时间限制，也不产生新的临床或评分结论。
 
 The [read-only assessment](../data/audit/closed_schema_rejection_risk_assessment_v1.json)
 found a feasible prospective control before an exception was adopted.

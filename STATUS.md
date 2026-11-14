@@ -13,7 +13,14 @@ admission, reservation or send has occurred**. Its first disposable rehearsal
 found that the coordinator still used its original blanket uncertainty predicate.
 The new integration now applies the approved named policy at four native decision
 sites, preserving every other statement and the original uncertainty map. Seven
-focused boundary checks pass; revised read-only and full-copy checks are running.
+focused boundary checks pass. The revised read-only preflight passed with 273
+source pins and the unchanged real ledger. The full temporary lifecycle passed,
+including all four atomic phases, one accepted inert response, independent archive
+replay and duplicate-entry refusal. All 282 protected paths remain unchanged.
+[Readiness evidence](data/audit/corrected_report_native_readiness_v1.json).
+This is fixture evidence, not provider acceptance or actual admission. The single
+authorized Google test may now enter its existing atomic checks with a $0.18
+outer hold, no retry/replacement and an unchanged one-hour limit.
 
 **Earlier consumed test:** the exact one-request,
 eight-statement Gemini test has explicit approval for a $0.18 reservation and
@@ -58,8 +65,11 @@ are unchanged. The distinct four-record Google protocol passes 15 observation/
 wire checks. The initial read-only preflight passed; the first native-copy failure
 is [preserved](data/audit/corrected_report_native_attempt_v1.json). A subsequent
 copy attempt was intentionally stopped before admission to correct its inert
-supplier fixture. Revised checks remain in progress. **No new real admission,
-reservation or send has occurred.**
+supplier fixture. The [revised read-only check](data/audit/corrected_report_preflight_attempt_v2.json)
+passed; the [third native-copy attempt](data/audit/corrected_report_native_attempt_v3.json)
+passed in 3,416 seconds. Its legacy halt reason is retained because the original
+uncertainty map remains; the sole planned fixture request was accepted. **No new
+real admission, reservation or send had occurred at readiness.**
 
 **Retained-charge assessment completed:** the exact closed ledger and archive
 agree, all 280 protected paths are unchanged, and the full $0.18 hold exceeds the
