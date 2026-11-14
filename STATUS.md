@@ -69,6 +69,18 @@ it is not a throughput guarantee. Standing authority covers the next one-call
 activation. At this readiness checkpoint there is no actual new reservation or
 paid call, and no new owner decision is needed.
 
+**One-shot execution started at 10:27:42 p.m. HST November 13** under the standing
+authority. The sole executor handle is `27564`; the exclusive launch marker is
+`work/record-completeness-live/launch.json`, with log
+`work/record-completeness-readiness/live.log`. At the **10:29:07 p.m. HST** saved
+metadata check, the new unit/request was not yet recorded and no terminal file
+existed. This is an active preparation checkpoint, not evidence of a paid call,
+completion or process liveness. Do not launch or resume it again. The actual
+controller must still reserve $0.18 atomically; if admitted, fresh reserved exposure
+becomes $0.54 with $49.46 remaining. CC has the handle and read-only follow-up scope.
+After terminal executor records, use the timing module's read-only `replay` and
+preserve any failure. No historical scores change, and missing results stay missing.
+
 **Current budget:** fresh estimated/reserved exposure is **$0.36**, leaving
 **$49.64** of the $50 allowance. Both $0.18 holds remain; older **$81.253258** stays
 separate. This accepted call's reported-token estimate is **$0.001827**, or
