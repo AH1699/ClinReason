@@ -5416,4 +5416,43 @@ hold, with no reuse/release of the old one, would make $5.86 retained and $44.14
 available. This is only a budget scenario. Current exposure remains $3.20/$46.80;
 actual charges are unknown. Existing price evidence expires November 15 at
 10:15:20 UTC; a full eight-hour window would need to start by 02:15:20 UTC.
+
+### Separately authorized thirteen-position continuation
+
+CC resolved the project-authored scope restriction prospectively on November 14
+under the owner's standing coordination and estimated-cost authority. The new
+[scope record](../data/proposals/saved_assessment_continuation_scope_v1.json)
+does not edit the old scope or restore its worker/permit. It authorizes one
+finite new unit for original positions 1–13 only, retaining their original
+unit-independent request IDs, payloads, settings and order. Position 0 stays
+excluded. No retry, fallback, refill, replacement or automatic successor.
+
+The prospective implementation explicitly references the acknowledged but
+interrupted 462-event snapshot. It retains the old running/closure-null row,
+the missing original capture and producer seal, and the full old $2.66 hold.
+Its narrow concurrency-policy exception applies only when every inherited
+table row and journal prefix is unchanged and the sole other unclosed unit is
+that exact stopped parent. It records the original concurrency blocker without
+claiming a historical closure. New uncertainty, duplicates, rejected outcomes,
+foreign active units, cap risks and inconsistent usage still stop work.
+
+Prices rechecked at 2026-11-14T16:04:52Z match the prepared rates. Google lists
+$0.75 input/$3.75 output per million; MiniMax M3 standard lists $0.30/$1.20 and
+priority $0.45/$1.80. The estimate keeps priority rates while requests remain
+standard. [Google pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash)
+· [MiniMax pricing](https://platform.minimax.io/docs/pricing/overview).
+The new evidence window expires 2026-11-15T16:04:52Z; the full eight-hour run must
+fit within it. Per-request timeout stays 240 seconds, serial requests at most 13.
+
+The six repeatable design/policy tests passed. A finite temporary-copy proof
+uses the original native lock, writer, atomic transactions, permits and writer
+latch, with all sockets, credential lookups and HTTP requests denied. It ends
+with an unsent claim in a disposable copy; it does not claim transport, original
+closure or clinical validation. No real admission occurs before these safeguards
+are verified. The old $3.20 retained exposure is never reused or released; the
+new hold is at most $2.66, yielding at most $5.86 retained/$44.14 available.
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3.11 -m unittest tests.test_saved_assessment_continuation
+```
 This assessment did not refresh public prices or query provider accounts.
