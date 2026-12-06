@@ -1,3 +1,91 @@
+# Current: Batch 3 revision 3 completed — 6 December 2026
+
+[Completion handoff](work/broader-bank-v2/m8-batch3-continuation-r3/completion-handoff/HANDOFF.md) · [Summary](work/broader-bank-v2/m8-batch3-continuation-r3/completion-handoff/SUMMARY.json) · [Independent verification](work/broader-bank-v2/m8-batch3-continuation-r3/completion-handoff/INDEPENDENT_VERIFICATION.json) · [Saved readout](work/broader-bank-v2/m8-batch3-continuation-r3/execution/batch3-r3/READOUT.json).
+
+The owner-authorized unit-3 resume was validated on a byte copy and placed atomically. The same live process completed main units 4–6, Ling collection and the sealed recovery phase, then closed normally. Both processes exited. No further pause or hard stop occurred.
+
+Combined collection: **501/504 answers, 1,000/1,008 accepted reviews**. Modes: **499 both, 2 Google-only, 3 missing, 0 pending**. All **10 named Ling recoveries succeeded**. Revision 3 had no new UNKNOWN, transient reply or content block. OpenRouter advisory warnings: **none**. Missingness labels, per-judge results and v2.1 sensitivity remain in the saved readout.
+
+Known revision-3 cost **$40.245262**, all Batch 3 parts **$49.892036**. Closed current hold **$314.431728**; aggregate protection **$588.770009 / $1,050**. Independent byte-copy verification reproduced both closeout receipts and confirmed all **4,188 pins**. No release, cap change, regrading, commit or push occurred.
+
+## Next work
+
+Stop for Claude's completion review and Batch 3 analysis. No continuation, resend, release, new go or HT3 work has started. The existing reviews and earlier pause handoff remain history.
+
+---
+
+## Preserved preceding status — historical
+
+# Current: Batch 3 revision 3 paused at unit 3 — 6 December 2026
+
+[Checkpoint handoff](work/broader-bank-v2/m8-batch3-continuation-r3/checkpoint-3-units/HANDOFF.md) · [Summary](work/broader-bank-v2/m8-batch3-continuation-r3/checkpoint-3-units/CHECKPOINT_SUMMARY.json) · [Saved pause/readout](work/broader-bank-v2/m8-batch3-continuation-r3/checkpoint-3-units/PAUSE_WITH_READOUT.json).
+
+The single detached run reached **three_unit_collection_validity_review_required** after main units 1–3. It is paused and open; Python **80718** and caffeinate **80719** remain alive. The copy-only monitor stopped. No decision file was placed, and no unit 4 or Ling work began.
+
+Revision 3: **366 attempts, 107 accepted answers, 250 accepted reviews**; eight first format rejects received their single E8, seven recovered and one remained missing. No new UNKNOWN, transient reply or content block. Combined: **215/504 answers, 429/1,008 reviews**, with 214 both, one Google-only, three missing and 286 pending. OpenRouter warnings: **none**.
+
+Known current cost **$11.976670**; current hold **$514.768618**; aggregate protection **$789.106899 / $1,050**. All 4,188 pins still match. No release, cap change, regrading, commit or push occurred during the run.
+
+## Next work
+
+Stop for Claude's checkpoint review and an explicit owner resume/stop decision. Canonical pause **0d6d553529e890010c72f0828ecc97497845051d71ba000e17ab03b0349dd31e**. Never place a decision automatically, relaunch, or touch pinned files. HT3 remains on hold while the run is live. Exact plan/go bindings and required checkpoint attestations are in the handoff.
+
+---
+
+## Preserved preceding status — historical
+
+# Current: Batch 3 revision 3 running — 6 December 2026
+
+[Start confirmation](work/broader-bank-v2/m8-batch3-continuation-r3/detached/start-attempt-1/START_CONFIRMED.json) · [Owner go](work/broader-bank-v2/m8-batch3-continuation-r3/OWNER_GO.json).
+
+The single detached launch is running under the owner's paid go, SHA-256 **993f67b0d028bd95f32ee67afbd1b967df094503b9870ed3b49f2c51ace10329**, actual app-exposed arrival Unix time **1796533244**. Claude's seal check (1262ecb5…fb9c0) verifies. All 4,188 source pins match.
+
+Wrapper/Python PID **80718**, caffeinate PID **80719**; double fork/setsid, stdin /dev/null and redirected log. AC power, lid open, memory >=30% and both shared writer locks passed. Fresh admission and main unit-2 boundary passed, go consumed and calls started. Admission memory **36%**. OpenRouter **$50.994886**, no warnings at admission or unit 2; advisory only.
+
+## Next work
+
+Monitor only with companions.bank_v2_batch3_r3.monitor_copy, runner first, caffeinate second, every 60 seconds, one scratch copy outside execution. Stop and report at unit 3, any pause/stop, process death or completion; report any main-to-Ling handover. Never place an owner decision or restart. No pinned file edits, HT3, commit or push while live. No regrading or unsealed resend.
+
+---
+
+## Preserved preceding status — historical
+
+# Current: reviewed checkpoint pushed; Batch 3 revision 3 sealed — 5 December 2026
+
+[Push confirmation](work/git-checkpoint-v1/HANDOFF.md) · [Revision-3 seal handoff](work/broader-bank-v2/m8-batch3-continuation-r3/HANDOFF.md) · [Future go materials, no authority](work/broader-bank-v2/m8-batch3-continuation-r3/GO_MATERIALS.md).
+
+Part A: **0d46804fa2b07bb8a71729e71d76662d01ef26ac** is pushed and confirmed on origin/codex/beta-offline-workflow. Same parent; exact four-path removal from 5aeaab7. Original checkpoint retained under a local-only tag. No force, tags, main update or revision-3 work was pushed.
+
+Part B: the two reviewed fixes pass the single **105/105 socket-blocked gate**. Failed receipts are preserved. The **2,136-unit / $616.933088 release** was applied once and independently reconciled on byte copies, retaining $2.523920 of donor cost/UNKNOWN protection. Actual aggregate protection is **$274.338281** under unchanged $1,050. The one free re-quote passed all 1,512 quotes/bounds. OpenRouter observed **$50.994886** versus $43.403426 hold, no warning (advisory).
+
+Seal **bc90120d399edf9588ba91300cc16de608075771e627b5ba29cd4e09ebdbc4f0** binds 4,188 source pins. Offline seal check passed once. Proposed new hold $601.278384; conditional aggregate **$875.616665**, headroom $174.383335. Future owner minima: **Google $479.78 / MiniMax $78.10**. All go authority fields remain null; **no OWNER_GO or execution directory exists**. No model call, launch, regrading or additional resend. Hard track remains on hold.
+
+## Next work
+
+Stop for Claude's push confirmation and revision-3 seal check. A separate paid go is needed after review. Never repeat the consumed release, re-quote or seal. No further push is authorized.
+
+---
+
+## Preserved preceding status — historical
+
+# Current: local Git checkpoint complete; Batch 3 r3 stopped at test gate — 5 December 2026
+
+[Git checkpoint handoff](work/git-checkpoint-v1/HANDOFF.md) · [Revision-3 gate-stop handoff](work/broader-bank-v2/m8-batch3-continuation-r3/HANDOFF.md) · [Gate receipt](work/broader-bank-v2/m8-batch3-continuation-r3/freeze-path-receipts/TEST_GATE.json).
+
+Part A made one local commit, **5aeaab712b6aa73a04ad633c341a0561d16d8a0f**, on codex/beta-offline-workflow: 5,123 files, with 53 content/large/credential paths held back and recorded in .git/info/exclude. Staged credential scan passed. No push.
+
+Part B prepared the revision-3 continuation and local safety-block classifier/three-family guard. The single socket-blocked gate ran **105 tests: 101 passed, three errors and one failure**. Release tests expose mismatched proposal budget field names; a new reporting assertion incorrectly expects closed fallback pairs to stay finalized when never-sent second reviews return to pending. All 179 accepted review levels/hashes are retained. No fix or re-gate followed the failure.
+
+**Stopped before release, re-quote or seal.** Actual protection remains **$891.271369 / $1,050**; the $616.933088 release and $601.278384 new hold are proposals only. No price/account fetch, paid call, go, execution or launch. Prior sealed files and Claude's docs remain unchanged; hard track remains on hold.
+
+## Next work
+
+Claude reviews the local checkpoint before any push, and the r3 package plus failed-gate blockers before any new correction/gate/release/re-quote/seal step. No automatic retry. The two handoffs are independent.
+
+---
+
+## Preserved preceding status — historical
+
 # Current: Batch 3 revision 2 closed at UNKNOWN stop — 5 December 2026
 
 [Stop handoff](work/broader-bank-v2/m8-batch3-continuation-r2/paid-run-stop-1/HANDOFF.md) · [Readout](work/broader-bank-v2/m8-batch3-continuation-r2/execution/batch3-r2/READOUT.json) · [Verification](work/broader-bank-v2/m8-batch3-continuation-r2/execution/batch3-r2/VERIFICATION.json).
