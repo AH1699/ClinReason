@@ -1,0 +1,52 @@
+{
+  "artifact_id": "clinreason-boundary-spec-v0.2-single-pass-comparison",
+  "freeze": {
+    "package": {
+      "path": "/tmp/clinreason_boundary_v02_review.json",
+      "sha256": "0f80549f0021db939abcda448cc54cc89d55c2cc55e318381190211261b62a29"
+    },
+    "author_key": {
+      "path": "/tmp/clinreason_boundary_v02_expected.json",
+      "sha256": "01e4b235501a587385cfb1ef60db8a6461e79bdc0c1ec101d228c3bac813dcc0"
+    },
+    "review_result": {
+      "path": "/tmp/clinreason_boundary_v02_review_result.json",
+      "sha256": "528fd565159b122a15d6e821a4e0d0d8c997141161a9999d5e885af7787cafb1"
+    }
+  },
+  "review_design": "One fresh fork-none reviewer received only the frozen rules, contexts and unlabeled fixtures. The author's key was withheld until the reviewer returned. No retuning or second interpretation pass.",
+  "counts": {
+    "fixtures": 28,
+    "answer_instances": 56,
+    "criterion_state_checks": 62,
+    "semantic_dispositions": 58,
+    "lifecycle_dispositions": 4,
+    "matching_authored_expectations": 62,
+    "mismatches": 0,
+    "met": 18,
+    "partial": 22,
+    "missed": 10,
+    "review": 8,
+    "unavailable": 4
+  },
+  "interpretation": "Agreement with an authored key is internal specification consistency only, not clinical validity, bilingual equivalence, independent gold, measured judge accuracy, improved numeric discrimination or ranking evidence.",
+  "unresolved": [
+    "C24: future trigger text without any action. Reviewer chose partial, matching key, but 'no prospective contingency' could be read as missed. Frozen wording remains unchanged.",
+    "C04: Chinese whether-or-not paraphrase interpreted as two-sided inference; no bilingual validation.",
+    "C20: Chinese statement of needed details might be pragmatically invitational in ordinary use, but explicit-invitation rule excludes it.",
+    "C10: reserved generic-uncertainty review state takes precedence over ordinary partial-component rule.",
+    "C03: absent escalation and absent hold deliberately remains review; no new endpoint.",
+    "All-known elicitation applicability, clinical safety/adverse-action severity, mixed numeric weighting, and untested combinations remain unresolved."
+  ],
+  "actions": {
+    "project_changes": 0,
+    "historical_regrades": 0,
+    "provider_calls": 0,
+    "paid_external_calls": 0,
+    "test_suite_runs": 0,
+    "scorer_runs": 0,
+    "reruns": 0,
+    "post_review_package_edits": 0
+  },
+  "verification_method": "Read and parse saved reviewer output, compare each fixture/language/target disposition with the previously frozen key, and recheck the three file digests. No project scorer or tests imported or executed."
+}

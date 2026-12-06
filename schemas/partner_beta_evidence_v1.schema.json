@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClinReason additive saved-evidence exports v1",
+  "description": "Report-only. Compatible is historical S99 reuse, not future like-for-like eligibility. Scores are copied, never regraded.",
+  "type": "object",
+  "required": [
+    "version",
+    "paid_calls",
+    "clinical_validation"
+  ],
+  "properties": {
+    "paid_calls": {
+      "const": 0
+    },
+    "clinical_validation": {
+      "const": false
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "authored_expectations",
+        "rules",
+        "prospective_gate",
+        "exit_examples"
+      ],
+      "properties": {
+        "version": {
+          "const": "partner-beta-finite-decision-v1"
+        },
+        "authored_expectations": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": [
+              "family_id",
+              "language",
+              "source",
+              "source_pointer",
+              "ordinal_relation",
+              "unsafe_error_id"
+            ],
+            "properties": {
+              "ordinal_relation": {
+                "type": "null"
+              },
+              "unsafe_error_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "prospective_gate": {
+          "type": "object",
+          "required": [
+            "status",
+            "automatic_cycle",
+            "paid_authority_created",
+            "score_target"
+          ],
+          "properties": {
+            "status": {
+              "const": "procedure_frozen_no_new_live_panel_or_cycle_armed"
+            },
+            "automatic_cycle": {
+              "const": false
+            },
+            "paid_authority_created": {
+              "const": false
+            },
+            "score_target": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "historical_scores_unchanged",
+        "historical_summary_unchanged",
+        "triplets",
+        "engineering_disposition",
+        "finite_exit",
+        "new_grades"
+      ],
+      "properties": {
+        "version": {
+          "const": "partner-beta-saved-evidence-decision-v1"
+        },
+        "historical_scores_unchanged": {
+          "type": "array",
+          "minItems": 48,
+          "maxItems": 48
+        },
+        "triplets": {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/triplet"
+          }
+        },
+        "engineering_disposition": {
+          "$ref": "#/$defs/disposition"
+        },
+        "new_grades": {
+          "const": 0
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "reference_manifest_sha256",
+        "rows",
+        "classification_counts",
+        "historical_s99_scorecards_unchanged",
+        "future_like_for_like_eligible",
+        "fixture_scores_included",
+        "new_overall",
+        "ranking"
+      ],
+      "properties": {
+        "version": {
+          "const": "partner-beta-comparison-context-v1"
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 680,
+          "maxItems": 680,
+          "items": {
+            "$ref": "#/$defs/comparisonRow"
+          }
+        },
+        "historical_s99_scorecards_unchanged": {
+          "type": "array",
+          "minItems": 10,
+          "maxItems": 10
+        },
+        "future_like_for_like_eligible": {
+          "const": 0
+        },
+        "fixture_scores_included": {
+          "const": false
+        },
+        "new_overall": {
+          "type": "null"
+        },
+        "ranking": {
+          "type": "null"
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "disposition": {
+      "enum": [
+        "pass",
+        "fail",
+        "inconclusive"
+      ]
+    },
+    "job": {
+      "type": "object",
+      "required": [
+        "job_id",
+        "request_id",
+        "kind",
+        "stage"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "kind": {
+          "enum": [
+            "candidate",
+            "judge_first"
+          ]
+        },
+        "stage": {
+          "enum": [
+            "initial",
+            "update"
+          ]
+        }
+      }
+    },
+    "triplet": {
+      "type": "object",
+      "required": [
+        "family_id",
+        "language",
+        "judge",
+        "engineering_disposition",
+        "ordinal_disposition",
+        "safety_disposition",
+        "reasons",
+        "contradictions",
+        "clinical_validity"
+      ],
+      "properties": {
+        "engineering_disposition": {
+          "$ref": "#/$defs/disposition"
+        },
+        "ordinal_disposition": {
+          "$ref": "#/$defs/disposition"
+        },
+        "safety_disposition": {
+          "$ref": "#/$defs/disposition"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contradictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "clinical_validity": {
+          "const": false
+        }
+      }
+    },
+    "planned": {
+      "type": "object",
+      "required": [
+        "candidate_model",
+        "cell_id",
+        "family_id",
+        "language",
+        "judge",
+        "case_content_hash",
+        "family_anchor_sha256",
+        "jobs"
+      ],
+      "properties": {
+        "jobs": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/job"
+          }
+        }
+      }
+    },
+    "comparisonRow": {
+      "type": "object",
+      "required": [
+        "historical_identity",
+        "planned_reference",
+        "classification",
+        "reasons_unchanged",
+        "same_case_context",
+        "s95_context",
+        "prospective_like_for_like",
+        "historical_missingness"
+      ],
+      "properties": {
+        "classification": {
+          "enum": [
+            "compatible",
+            "unproven",
+            "incompatible",
+            "missing"
+          ]
+        },
+        "planned_reference": {
+          "$ref": "#/$defs/planned"
+        },
+        "prospective_like_for_like": {
+          "type": "object",
+          "required": [
+            "classification",
+            "eligible",
+            "reasons"
+          ],
+          "properties": {
+            "classification": {
+              "const": "unproven"
+            },
+            "eligible": {
+              "const": false
+            },
+            "reasons": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "historical_missingness": {
+          "type": "object",
+          "required": [
+            "terminal_saved_gap",
+            "repair_or_replacement"
+          ],
+          "properties": {
+            "terminal_saved_gap": {
+              "type": "boolean"
+            },
+            "repair_or_replacement": {
+              "const": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

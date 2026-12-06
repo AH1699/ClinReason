@@ -1,0 +1,59 @@
+{
+  "version": "s91-consolidated-readout-verification-v1",
+  "verified_at": "2026-11-01T03:27:58.897157Z",
+  "report_sha256": "b3971b610a9215bdfaa2e0bdbe0717f55e6f1b121ed28eee01c160095ce5f017",
+  "artifacts": {
+    "scripts/broad_readout_s91.py": "6a664a8abf6ea9b6c6ecbed5cbbae1bb997e63339b7093a423d2af36c5cf1ce8",
+    "tests/test_broad_readout_s91.py": "5ceaacde9381b18e65e1674b3e9264111115edef8a042faf567ac5e2b455363e",
+    "data/audit/s91_consolidated_readout.json": "69e2e9470108e69f866045d7b1942422b1d0bed9e6544a7fb4c16fb45e971a37",
+    "docs/S91_CONSOLIDATED_READOUT_EN.md": "4fef79d072f369536dfc1ad5ff108b23fdfd1f888c10da56ea0cd0a7ad44975f",
+    "docs/S91_CONSOLIDATED_READOUT_ZH.md": "bec4997b4906228535f44746f1693b13ec4da5c593966de14707aced709d7eba"
+  },
+  "new_model_calls": 0,
+  "relative_links_checked": true,
+  "window_stop": {
+    "at": "2026-11-01T01:21:05.207671Z",
+    "elapsed_seconds": 2970.3772089999998,
+    "reason": "window_request_cap"
+  },
+  "original_and_s91_trees_unchanged": true,
+  "report_saved_matches_fresh_raw_replay": true,
+  "tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_broad_readout_s91 -v",
+    "count": 13,
+    "passed": 13,
+    "elapsed_seconds": 12.209,
+    "exit_code": 0,
+    "scope": "S91 saved-data reporting only; not full repository suite",
+    "output": "test_active_journal_refused (tests.test_broad_readout_s91.ReadoutTests) ... ok\ntest_changed_tree_refused (tests.test_broad_readout_s91.ReadoutTests) ... ok\ntest_controls_and_no_validation_claim (tests.test_broad_readout_s91.ReadoutTests) ... ok\ntest_cost_conservation_and_unknown_reserves (tests.test_broad_readout_s91.ReadoutTests) ... ok\ntest_counts_conserve (tests.test_broad_readout_s91.ReadoutTests) ... ok\ntest_interval_only_not_zero (tests.test_broad_readout_s91.ReadoutTests) ... ok\ntest_judge_and_matched_denominators (tests.test_broad_readout_s91.ReadoutTests) ... ok\ntest_missing_not_zero (tests.test_broad_readout_s91.ReadoutTests) ... ok\ntest_offline_guard_blocks_credentials_transport (tests.test_broad_readout_s91.ReadoutTests) ... ok\ntest_raw_replay_closed_and_preserved (tests.test_broad_readout_s91.ReadoutTests) ... ok\ntest_rejections_not_repaired (tests.test_broad_readout_s91.ReadoutTests) ... ok\ntest_saved_report_matches_fresh_replay (tests.test_broad_readout_s91.ReadoutTests) ... ok\ntest_unrun_evidence_remains_missing (tests.test_broad_readout_s91.ReadoutTests) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 12.209s\n\nOK\n"
+  },
+  "frozen_file_counts": [
+    421,
+    430,
+    435
+  ],
+  "source_tree": {
+    "files": 4696,
+    "sha256": "58a2d8d8535a55f0068449678816170123f57eb42270c9ba713514a24fdf02a2"
+  },
+  "s91_tree": {
+    "files": 1543,
+    "sha256": "dd1f255ab4e272e4776c7693efe7a91b36b15e28b8e324194f05678648e9841c"
+  },
+  "raw_replay": {
+    "report_verified": true,
+    "incomplete_tail": null,
+    "source_scores_unchanged": true
+  },
+  "readout_network_credentials_transport_writer_blocked": true,
+  "readout_model_calls": 0,
+  "readout_spending_usd": "0",
+  "score_rule_changes": 0,
+  "rejected_reply_repairs": 0,
+  "automatic_successor_authorized": false,
+  "git_diff_check_passed": true,
+  "development_corrections": [
+    "Added missing split metadata to matched-pair grouping before saving the report.",
+    "Preserved native Python JSON decimal representation in saved output so canonical hash matches fresh replay; no numeric scores changed."
+  ]
+}

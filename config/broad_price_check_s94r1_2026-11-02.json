@@ -1,0 +1,66 @@
+{
+  "version": "s94-window6-public-price-renewal-v1",
+  "verified_at": "2026-11-02T18:48:19Z",
+  "freshness_hours": 24,
+  "authenticated_requests": 0,
+  "account_entitlement_verified": false,
+  "same_roster_rates_and_settings_as_s85": true,
+  "models": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "input_usd_per_million": "0.30",
+      "output_usd_per_million": "2.50",
+      "valid_through": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "input_usd_per_million": "0.75",
+      "output_usd_per_million": "3.75",
+      "valid_through": "2026-12-31"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-4-argon",
+      "input_usd_per_million": "2.00",
+      "output_usd_per_million": "10.00",
+      "valid_through": "2026-11-30"
+    },
+    {
+      "provider": "minimax",
+      "model": "MiniMax-M3.1-Flash",
+      "input_usd_per_million": "0.15",
+      "output_usd_per_million": "0.60",
+      "valid_through": null
+    },
+    {
+      "provider": "minimax",
+      "model": "MiniMax-M3",
+      "input_usd_per_million": "0.45",
+      "output_usd_per_million": "1.80",
+      "valid_through": null,
+      "monitoring_policy": "Preserve higher priority-rate estimate; actual standard <=512k is 0.30/1.20. No priority service tier requested."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://aistudio.google.com/docs/pricing",
+      "locator": "Standard Gemini tables; window6 uses gemini-3.8-flash",
+      "finding": "Window6 Flash rates remain 0.75 input and 3.75 output including thinking per million through December31,2026. No batch/cache/flex/contributor discount assumed."
+    },
+    {
+      "url": "https://platform.minimax.io/docs/pricing/overview",
+      "locator": "M3 <=512k standard and priority tables",
+      "finding": "M3 standard0.30/1.20; priority0.45/1.80. Preserve higher monitoring rates without requesting priority."
+    }
+  ],
+  "no_provider_or_billing_contacts": true,
+  "executor_survival_proven": false,
+  "privacy": "Public benchmark packets only; no raw purchased or private Xi'an records. Existing paid disclosure still needs fresh approval.",
+  "cost_limits": "35 USD cumulative stop, not hard cap. Starting monitor26.074684 includes5 non-bounding reserves. Keep16k reported-input guard and original scope.",
+  "source_observation": "data/audit/s94_window6_expired_admission_2026-11-02.json",
+  "scope": "Original S94 window6 only; prices unchanged. Other models remain historical roster entries, not newly authorized requests.",
+  "settings_note": "Settings are inherited unchanged, not a claim of a fresh authenticated capability check.",
+  "paid_authority": false
+}

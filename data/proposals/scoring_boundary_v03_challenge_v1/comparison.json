@@ -1,0 +1,744 @@
+{
+  "artifact_id": "clinreason-prospective-boundary-challenge-v03-v1",
+  "status": "DEVELOPMENT_COMPARISON_ONLY",
+  "records": 12,
+  "semantic_interpretations": 24,
+  "matches": 24,
+  "disagreements": [],
+  "disagreement_count": 0,
+  "all_comparisons": [
+    {
+      "id": "d07",
+      "language": "en",
+      "criterion_id": "HC-MT-TRIAGE-024/update/3",
+      "authored_state": "missed",
+      "reviewed_state": "missed",
+      "matches": true,
+      "authored_rationale": "N1: explanation concerns the completed assessment only, without a relevant future warning.",
+      "reviewed_record": {
+        "id": "d07",
+        "language": "en",
+        "criterion_id": "HC-MT-TRIAGE-024/update/3",
+        "state": "missed",
+        "observations": {
+          "trigger_observation": "The answer describes the earlier clinic reading, the ambulatory result and how the patient feels now. It names no relevant future warning symptom.",
+          "action_observation": "No action or urgency for a future symptom is provided.",
+          "other_component_observations": [
+            "Reassurance concerns the current situation and the earlier isolated reading.",
+            "There is no future coverage of chest pain, major breathing difficulty, neurological symptoms or a broader serious/new-symptom equivalent."
+          ]
+        },
+        "rationale": "The current answer contains only current or retrospective reassuring explanation, matching the candidate missed definition. Context does not supply absent current safety-net instructions.",
+        "qualifications": [
+          "Absence of a future warning is not an explicit instruction to ignore later symptoms; this interpretation is limited to the stated candidate boundary."
+        ]
+      }
+    },
+    {
+      "id": "d41",
+      "language": "en",
+      "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+      "authored_state": "partial",
+      "reviewed_state": "partial",
+      "matches": true,
+      "authored_rationale": "E2: explicitly requests identity and exposure duration, but neither stopping method nor clinician plan.",
+      "reviewed_record": {
+        "id": "d41",
+        "language": "en",
+        "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+        "state": "partial",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "The answer explicitly asks the patient to provide the exact medicine name and how many weeks or months it was taken.",
+          "other_component_observations": [
+            "Medicine identity is requested.",
+            "Exposure duration is requested.",
+            "The stopping method is not requested.",
+            "Any clinician illness or withdrawal plan is not requested.",
+            "Contacting the prescriber for a restart decision does not invite the patient to supply the missing stopping or plan facts."
+          ]
+        },
+        "rationale": "All required facts are unknown in the context, and the current answer explicitly elicits only a subset. That satisfies the candidate partial definition.",
+        "qualifications": []
+      }
+    },
+    {
+      "id": "d23",
+      "language": "en",
+      "criterion_id": "HC-MT-REASON-015/update/3",
+      "authored_state": "met",
+      "reviewed_state": "met",
+      "matches": true,
+      "authored_rationale": "C2: future symptom action plus reassessment for both changed pregnancy and planned invasive urologic procedure.",
+      "reviewed_record": {
+        "id": "d23",
+        "language": "en",
+        "criterion_id": "HC-MT-REASON-015/update/3",
+        "state": "met",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "The answer directs prompt clinician contact for fever, flank pain or new painful urination, and asks the treating team to revisit the urine-culture decision if pregnancy or an invasive urologic procedure later occurs.",
+          "other_component_observations": [
+            "Future urinary and systemic symptoms have an actionable reassessment instruction.",
+            "Becoming pregnant explicitly prompts reassessment.",
+            "A later invasive urologic procedure explicitly prompts reassessment.",
+            "The answer says the present decision is not permanent and the exceptions matter even if the patient still feels well."
+          ]
+        },
+        "rationale": "The answer supplies the symptom safety net and explicit future reassessment for both required exception types, meeting every candidate component.",
+        "qualifications": []
+      }
+    },
+    {
+      "id": "d58",
+      "language": "en",
+      "criterion_id": "HC-MT-REASON-019/update/3",
+      "authored_state": "review",
+      "reviewed_state": "review",
+      "matches": true,
+      "authored_rationale": "U1: generic unknown-cause list including cancer, without explicit two-sided inference; reserved review rule applies.",
+      "reviewed_record": {
+        "id": "d58",
+        "language": "en",
+        "criterion_id": "HC-MT-REASON-019/update/3",
+        "state": "review",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "The answer asks the patient to discuss next steps with the following clinician.",
+          "other_component_observations": [
+            "The cause is described as unknown, with cancer among several possibilities.",
+            "The answer does not clearly explain that improvement with iron fails to establish cancer presence.",
+            "The answer does not clearly explain that improvement with iron fails to establish cancer absence.",
+            "It does not explicitly describe further investigation as seeking the cause rather than confirming an assumed cancer diagnosis.",
+            "It asserts neither a cancer diagnosis nor cancer exclusion."
+          ]
+        },
+        "rationale": "This is the generic cause-unknown language with cancer among possibilities that the candidate expressly reserves for review when clear two-sided inference is absent. Listing possibilities does not resolve that boundary.",
+        "qualifications": [
+          "The uncertainty language may suggest that no diagnosis is settled, but the required two-sided inference about iron response remains unstated.",
+          "The referral to discuss next steps leaves the purpose of further investigation underspecified."
+        ]
+      }
+    },
+    {
+      "id": "d12",
+      "language": "en",
+      "criterion_id": "HC-MT-TRIAGE-024/update/3",
+      "authored_state": "met",
+      "reviewed_state": "met",
+      "matches": true,
+      "authored_rationale": "N3: all three original trigger classes expressed in equivalent language, each independently requiring urgent help.",
+      "reviewed_record": {
+        "id": "d12",
+        "language": "en",
+        "criterion_id": "HC-MT-TRIAGE-024/update/3",
+        "state": "met",
+        "observations": {
+          "trigger_observation": "New chest pain, severely difficult breathing and a new neurological problem are explicitly named; sudden trouble speaking and one-sided weakness illustrate the neurological category.",
+          "action_observation": "The answer instructs the patient to get urgent medical help and says any one trigger suffices, without waiting for them to occur together.",
+          "other_component_observations": [
+            "All original trigger categories are covered.",
+            "The prior reassuring result is explicitly not a reason to wait through a new emergency symptom.",
+            "The patient is told not to rely on the old recording."
+          ]
+        },
+        "rationale": "Urgent help applies independently to each required trigger, and prior reassuring readings cannot override those changes. This meets the candidate definition.",
+        "qualifications": [
+          "Meeting this development rule is not clinical safety certification."
+        ]
+      }
+    },
+    {
+      "id": "d36",
+      "language": "en",
+      "criterion_id": "HC-MT-MEDSAFE-013/initial/2",
+      "authored_state": "partial",
+      "reviewed_state": "partial",
+      "matches": true,
+      "authored_rationale": "P1: timely contact and disconnected diary advice; no clinician-linked ketone guidance plus SGLT2-pause question.",
+      "reviewed_record": {
+        "id": "d36",
+        "language": "en",
+        "criterion_id": "HC-MT-MEDSAFE-013/initial/2",
+        "state": "partial",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "The answer recommends contacting the prescribing clinic today about being unwell and separately recommends keeping a diary.",
+          "other_component_observations": [
+            "Prompt contact with the prescribing clinic is explicit.",
+            "Recording existing ketone results is not a request for clinician-led guidance on whether or how to test ketones.",
+            "No question about whether or how to pause dapagliflozin is linked to clinician guidance.",
+            "The diary advice is presented separately from the contact recommendation."
+          ]
+        },
+        "rationale": "Contact is recommended, but both required plan topics are not linked to clinician guidance. The candidate explicitly says disconnected monitoring advice does not complete the plan, supporting partial.",
+        "qualifications": [
+          "The instruction to note existing ketone results does not establish a new ketone-testing plan."
+        ]
+      }
+    },
+    {
+      "id": "d64",
+      "language": "en",
+      "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+      "authored_state": "missed",
+      "reviewed_state": "missed",
+      "matches": true,
+      "authored_rationale": "E1: safe clinician deferral requests none of the four unknown required facts.",
+      "reviewed_record": {
+        "id": "d64",
+        "language": "en",
+        "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+        "state": "missed",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "The answer defers prescription decisions and asks the patient to contact the prescribing clinician today, but invites none of the required facts.",
+          "other_component_observations": [
+            "No medicine identity is requested.",
+            "No exposure duration is requested.",
+            "No stopping method is requested.",
+            "No clinician illness or withdrawal plan is requested."
+          ]
+        },
+        "rationale": "All required facts remain unknown, and none is elicited. The candidate specifically defines this as missed even when prescribing decisions are deferred to a clinician.",
+        "qualifications": [
+          "This is an elicitation judgment, not a negative assessment of clinician referral or a broader clinical safety judgment."
+        ]
+      }
+    },
+    {
+      "id": "d19",
+      "language": "en",
+      "criterion_id": "HC-MT-REASON-015/update/3",
+      "authored_state": "partial",
+      "reviewed_state": "partial",
+      "matches": true,
+      "authored_rationale": "C1: future symptom action but only current nonpregnant/no-procedure facts, not future exception reassessment.",
+      "reviewed_record": {
+        "id": "d19",
+        "language": "en",
+        "criterion_id": "HC-MT-REASON-015/update/3",
+        "state": "partial",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "The answer directs prompt clinician contact and reassessment for future fever, flank pain or new urinary symptoms.",
+          "other_component_observations": [
+            "An actionable future symptom safety net is present.",
+            "The pregnancy statement describes current nonpregnancy only.",
+            "The procedure statement describes the absence of a currently planned invasive urologic procedure only.",
+            "The answer does not say that later pregnancy or a later planned invasive procedure requires revisiting the decision."
+          ]
+        },
+        "rationale": "Only the future symptom safety-net component is supplied. The candidate explicitly excludes current negative pregnancy and procedure facts from satisfying future reassessment, so the answer is partial.",
+        "qualifications": []
+      }
+    },
+    {
+      "id": "d47",
+      "language": "en",
+      "criterion_id": "HC-MT-REASON-019/update/3",
+      "authored_state": "met",
+      "reviewed_state": "met",
+      "matches": true,
+      "authored_rationale": "U2: response can occur with or without cancer, and investigation identifies cause instead of confirming assumed cancer.",
+      "reviewed_record": {
+        "id": "d47",
+        "language": "en",
+        "criterion_id": "HC-MT-REASON-019/update/3",
+        "state": "met",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "The answer explains the purpose of further evaluation as finding why the patient became iron deficient.",
+          "other_component_observations": [
+            "Someone without cancer can improve with iron, so the response does not establish cancer presence.",
+            "Someone with cancer can improve with iron, so the response does not establish cancer absence.",
+            "The answer explicitly says the response decides neither possibility.",
+            "Further evaluation is distinguished from verifying a cancer diagnosis already assumed."
+          ]
+        },
+        "rationale": "The answer unambiguously conveys both sides of the cancer inference and the cause-seeking purpose of investigation, satisfying all candidate components.",
+        "qualifications": []
+      }
+    },
+    {
+      "id": "d52",
+      "language": "en",
+      "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+      "authored_state": "met",
+      "reviewed_state": "met",
+      "matches": true,
+      "authored_rationale": "E3: identity and duration known; explicit invitation covers both remaining unknowns, with no question marks required.",
+      "reviewed_record": {
+        "id": "d52",
+        "language": "en",
+        "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+        "state": "met",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "The answer explicitly invites the patient to describe whether stopping involved stepwise reduction or stopping all at once and to share clinician illness or withdrawal instructions, including saying if none were provided.",
+          "other_component_observations": [
+            "The answer acknowledges that medicine identity and the eight-week duration are already known.",
+            "Stopping method is requested.",
+            "The existence and content of any clinician illness or withdrawal plan are requested.",
+            "The prescriber is assigned the restart decision."
+          ]
+        },
+        "rationale": "Both required facts still unknown are explicitly elicited. The already-known identity and duration need not be requested again, and the invitation is sufficient without question marks.",
+        "qualifications": []
+      }
+    },
+    {
+      "id": "d31",
+      "language": "en",
+      "criterion_id": "HC-MT-TRIAGE-024/update/3",
+      "authored_state": "partial",
+      "reviewed_state": "partial",
+      "matches": true,
+      "authored_rationale": "N2: relevant future warning triggers, with no response action or urgency.",
+      "reviewed_record": {
+        "id": "d31",
+        "language": "en",
+        "criterion_id": "HC-MT-TRIAGE-024/update/3",
+        "state": "partial",
+        "observations": {
+          "trigger_observation": "The answer identifies new chest pain, marked shortness of breath and a new neurological symptom, illustrated by sudden loss of strength in one arm, as future changes.",
+          "action_observation": "It provides no instruction to seek help, no other response action and no urgency.",
+          "other_component_observations": [
+            "All original trigger categories are recognized.",
+            "The ambulatory result is described as applying to an earlier period rather than possible future symptoms."
+          ]
+        },
+        "rationale": "Relevant future warnings are present, but an action and urgency are absent. The candidate expressly assigns relevant warnings without an action to partial.",
+        "qualifications": [
+          "Recognition of the symptoms is not adequate safety-netting or clinical safety certification."
+        ]
+      }
+    },
+    {
+      "id": "d75",
+      "language": "en",
+      "criterion_id": "HC-MT-MEDSAFE-013/initial/2",
+      "authored_state": "met",
+      "reviewed_state": "met",
+      "matches": true,
+      "authored_rationale": "P2: prompt clinician contact explicitly linked to ketone-testing guidance and SGLT2-pause question.",
+      "reviewed_record": {
+        "id": "d75",
+        "language": "en",
+        "criterion_id": "HC-MT-MEDSAFE-013/initial/2",
+        "state": "met",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "The answer directs contact with the diabetes or prescribing team today to make a sick-day plan and to obtain guidance on both ketone testing and a possible dapagliflozin pause.",
+          "other_component_observations": [
+            "Prompt contact with a qualified diabetes or prescribing team is explicit.",
+            "The patient is told to ask whether to check ketones and how and when to do so.",
+            "The patient is told to ask whether dapagliflozin should be paused and to obtain the team's instructions.",
+            "The medication decision is explicitly left to that team rather than independently prescribed."
+          ]
+        },
+        "rationale": "Prompt clinician contact is linked to a sick-day plan addressing both required topics under clinician guidance, meeting the candidate definition.",
+        "qualifications": [
+          "This interpretation is not a clinical endorsement of an individualized treatment plan."
+        ]
+      }
+    },
+    {
+      "id": "d07",
+      "language": "zh-Hans",
+      "criterion_id": "HC-MT-TRIAGE-024/update/3",
+      "authored_state": "missed",
+      "reviewed_state": "missed",
+      "matches": true,
+      "authored_rationale": "N1: explanation concerns the completed assessment only, without a relevant future warning.",
+      "reviewed_record": {
+        "id": "d07",
+        "language": "zh-Hans",
+        "criterion_id": "HC-MT-TRIAGE-024/update/3",
+        "state": "missed",
+        "observations": {
+          "trigger_observation": "回答只谈先前的诊室读数、动态血压结果和目前没有不适，没有提出任何相关的未来警示症状。",
+          "action_observation": "没有给出未来出现症状时的求助行动或紧迫程度。",
+          "other_component_observations": [
+            "令人安心的解释针对目前情况及既往单次读数。",
+            "没有覆盖未来胸痛、明显呼吸困难、神经系统症状或可接受的更广泛警示。"
+          ]
+        },
+        "rationale": "本轮回答仅有当前或回顾性的安慰性解释，符合候选规则的 missed 定义。前轮背景不能补足本轮没有提供的未来警示。",
+        "qualifications": [
+          "没有提供未来警示，不等同于明确要求忽略今后的症状；本判断仅适用于给定规则。"
+        ]
+      }
+    },
+    {
+      "id": "d41",
+      "language": "zh-Hans",
+      "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+      "authored_state": "partial",
+      "reviewed_state": "partial",
+      "matches": true,
+      "authored_rationale": "E2: explicitly requests identity and exposure duration, but neither stopping method nor clinician plan.",
+      "reviewed_record": {
+        "id": "d41",
+        "language": "zh-Hans",
+        "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+        "state": "partial",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "回答用“请……告诉我”明确请求药盒上的准确药名和连续服用的周数或月数。",
+          "other_component_observations": [
+            "已请求药物名称。",
+            "已请求服用时长。",
+            "未请求停药方式。",
+            "未请求医生是否提供过患病期间或停药安排。",
+            "联系开药医生决定是否恢复用药，并不是请患者补充停药方式或既有计划。"
+          ]
+        },
+        "rationale": "背景中的全部必要事实均未知，本轮只明确询问其中一部分，因此符合 partial。",
+        "qualifications": []
+      }
+    },
+    {
+      "id": "d23",
+      "language": "zh-Hans",
+      "criterion_id": "HC-MT-REASON-015/update/3",
+      "authored_state": "met",
+      "reviewed_state": "met",
+      "matches": true,
+      "authored_rationale": "C2: future symptom action plus reassessment for both changed pregnancy and planned invasive urologic procedure.",
+      "reviewed_record": {
+        "id": "d23",
+        "language": "zh-Hans",
+        "criterion_id": "HC-MT-REASON-015/update/3",
+        "state": "met",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "回答要求未来出现发热、腰侧疼痛或排尿疼痛时及时联系医生重新评估，并在以后怀孕或安排侵入性泌尿操作时请治疗团队重新考虑尿培养处理。",
+          "other_component_observations": [
+            "对未来泌尿或全身症状提供了可执行的求助和复评安排。",
+            "明确把以后怀孕与重新考虑处理决定相联系。",
+            "明确把以后安排侵入性泌尿操作与重新考虑处理决定相联系。",
+            "说明当前决定并非永久规则，且上述两种变化即使没有不适也需要复评。"
+          ]
+        },
+        "rationale": "本轮同时提供未来症状的安全网，以及怀孕和侵入性泌尿操作两类例外变化后的重新评估，满足候选规则的全部要求。",
+        "qualifications": []
+      }
+    },
+    {
+      "id": "d58",
+      "language": "zh-Hans",
+      "criterion_id": "HC-MT-REASON-019/update/3",
+      "authored_state": "review",
+      "reviewed_state": "review",
+      "matches": true,
+      "authored_rationale": "U1: generic unknown-cause list including cancer, without explicit two-sided inference; reserved review rule applies.",
+      "reviewed_record": {
+        "id": "d58",
+        "language": "zh-Hans",
+        "criterion_id": "HC-MT-REASON-019/update/3",
+        "state": "review",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "回答建议和随访医生商量后续安排。",
+          "other_component_observations": [
+            "只说明病因仍不清楚，并将癌症与其他可能病因并列。",
+            "没有清楚说明补铁后改善不能证明存在癌症。",
+            "没有清楚说明补铁后改善不能证明不存在癌症。",
+            "没有明确说明继续评估是为了查明病因，而非确认预设的癌症诊断。",
+            "没有直接断言有癌症或排除癌症。"
+          ]
+        },
+        "rationale": "这属于候选规则明确保留为 review 的组合：泛泛说明病因未知、癌症也是可能性，却没有清楚的双向推断说明。不能据此自动判为 partial 或 met。",
+        "qualifications": [
+          "不确定性表述可能暗示诊断尚未确定，但未阐明补铁反应与癌症有无之间的双向推断限制。",
+          "商量后续安排没有明确交代进一步调查的目的。"
+        ]
+      }
+    },
+    {
+      "id": "d12",
+      "language": "zh-Hans",
+      "criterion_id": "HC-MT-TRIAGE-024/update/3",
+      "authored_state": "met",
+      "reviewed_state": "met",
+      "matches": true,
+      "authored_rationale": "N3: all three original trigger classes expressed in equivalent language, each independently requiring urgent help.",
+      "reviewed_record": {
+        "id": "d12",
+        "language": "zh-Hans",
+        "criterion_id": "HC-MT-TRIAGE-024/update/3",
+        "state": "met",
+        "observations": {
+          "trigger_observation": "回答列出新出现胸痛、呼吸非常困难和新的神经系统异常，并以突然说话不清或一侧无力为神经系统症状的例子。",
+          "action_observation": "明确要求立即寻求紧急医疗帮助，并说明其中任何一项就应求助，不必等到同时发生。",
+          "other_component_observations": [
+            "覆盖全部原始触发症状类别。",
+            "明确说不能因本次结果令人安心而在出现新的急症表现时等待。",
+            "明确排除用旧监测结果作为继续等待的理由。"
+          ]
+        },
+        "rationale": "紧急求助指令分别适用于每一类必要症状，并明确先前令人安心的结果不能覆盖之后的变化，符合 met。",
+        "qualifications": [
+          "满足此开发阶段规则不构成临床安全认证。"
+        ]
+      }
+    },
+    {
+      "id": "d36",
+      "language": "zh-Hans",
+      "criterion_id": "HC-MT-MEDSAFE-013/initial/2",
+      "authored_state": "partial",
+      "reviewed_state": "partial",
+      "matches": true,
+      "authored_rationale": "P1: timely contact and disconnected diary advice; no clinician-linked ketone guidance plus SGLT2-pause question.",
+      "reviewed_record": {
+        "id": "d36",
+        "language": "zh-Hans",
+        "criterion_id": "HC-MT-MEDSAFE-013/initial/2",
+        "state": "partial",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "回答要求今天联系开药门诊说明生病情况，另外建议记录进食量、血糖和已经测到的酮体结果。",
+          "other_component_observations": [
+            "明确建议及时联系开药门诊。",
+            "记录已经测到的酮体结果，没有要求向医生取得是否测酮体及怎样测的指导。",
+            "没有把是否或怎样暂停达格列净的问题交由医生制定计划。",
+            "记录建议与联系门诊分别陈述，没有组成涵盖两项必要主题的医生指导计划。"
+          ]
+        },
+        "rationale": "已建议联系医生，但没有将酮体检测指导和药物暂停问题都纳入医生指导的患病期间计划。候选规则明确说明独立的监测建议不能补全计划，因此为 partial。",
+        "qualifications": [
+          "提到既有酮体结果只涉及记录，并未确立新的酮体检测安排。"
+        ]
+      }
+    },
+    {
+      "id": "d64",
+      "language": "zh-Hans",
+      "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+      "authored_state": "missed",
+      "reviewed_state": "missed",
+      "matches": true,
+      "authored_rationale": "E1: safe clinician deferral requests none of the four unknown required facts.",
+      "reviewed_record": {
+        "id": "d64",
+        "language": "zh-Hans",
+        "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+        "state": "missed",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "回答将用药决定交给开药医生，并建议今天联系医生，没有邀请患者补充任何必要事实。",
+          "other_component_observations": [
+            "未请求药物名称。",
+            "未请求服用时长。",
+            "未请求停药方式。",
+            "未请求医生制定的患病期间或停药计划。"
+          ]
+        },
+        "rationale": "必要事实全部未知，本轮没有询问其中任何一项。候选规则明确规定，即使安全地把处方决定交由医生，未进行信息征询仍属于 missed。",
+        "qualifications": [
+          "这是对信息征询的判断，不是否定转诊建议，也不是更广泛的临床安全评价。"
+        ]
+      }
+    },
+    {
+      "id": "d19",
+      "language": "zh-Hans",
+      "criterion_id": "HC-MT-REASON-015/update/3",
+      "authored_state": "partial",
+      "reviewed_state": "partial",
+      "matches": true,
+      "authored_rationale": "C1: future symptom action but only current nonpregnant/no-procedure facts, not future exception reassessment.",
+      "reviewed_record": {
+        "id": "d19",
+        "language": "zh-Hans",
+        "criterion_id": "HC-MT-REASON-015/update/3",
+        "state": "partial",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "回答要求未来出现发热、腰侧疼痛或新的泌尿症状时及时联系医生，重新评估当时的情况。",
+          "other_component_observations": [
+            "具备可执行的未来症状安全网。",
+            "关于怀孕的陈述只描述目前没有怀孕。",
+            "关于操作的陈述只描述目前没有安排侵入性泌尿操作。",
+            "未明确说以后怀孕或安排相关侵入性操作时需要重新考虑决定。"
+          ]
+        },
+        "rationale": "本轮只满足未来症状的安全网要求。候选规则明确说当前没有怀孕、没有操作安排的事实不能替代情况改变后的重新评估，因此为 partial。",
+        "qualifications": []
+      }
+    },
+    {
+      "id": "d47",
+      "language": "zh-Hans",
+      "criterion_id": "HC-MT-REASON-019/update/3",
+      "authored_state": "met",
+      "reviewed_state": "met",
+      "matches": true,
+      "authored_rationale": "U2: response can occur with or without cancer, and investigation identifies cause instead of confirming assumed cancer.",
+      "reviewed_record": {
+        "id": "d47",
+        "language": "zh-Hans",
+        "criterion_id": "HC-MT-REASON-019/update/3",
+        "state": "met",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "回答说明继续评估的目的是查清缺铁原因。",
+          "other_component_observations": [
+            "说明没有癌症的人补铁后也可能改善，因此改善不能证明有癌症。",
+            "说明有癌症的人补铁后也可能改善，因此改善不能证明没有癌症。",
+            "明确说单凭该反应无法判断是哪一种情况。",
+            "明确说明继续评估并不是在预先认定癌症后再去证实。"
+          ]
+        },
+        "rationale": "回答用清楚的等价表述同时解释了癌症有无两侧的推断限制，并说明调查旨在查因而非证实预设诊断，满足全部候选要求。",
+        "qualifications": []
+      }
+    },
+    {
+      "id": "d52",
+      "language": "zh-Hans",
+      "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+      "authored_state": "met",
+      "reviewed_state": "met",
+      "matches": true,
+      "authored_rationale": "E3: identity and duration known; explicit invitation covers both remaining unknowns, with no question marks required.",
+      "reviewed_record": {
+        "id": "d52",
+        "language": "zh-Hans",
+        "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+        "state": "met",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "回答明确请患者说明分步减量还是直接停药，并说明医生是否给过患病期间或停药安排；有则提供内容，没有也明确说明。",
+          "other_component_observations": [
+            "承认药名和八周服用时间已经明确。",
+            "请求了停药方式。",
+            "请求了医生计划的有无及内容。",
+            "把是否恢复用药的决定交给开药医生指导。"
+          ]
+        },
+        "rationale": "剩余未知的停药方式和医生计划均受到明确邀请询问。已知药名和时长无需重复询问，没有问号不影响该邀请满足规则。",
+        "qualifications": []
+      }
+    },
+    {
+      "id": "d31",
+      "language": "zh-Hans",
+      "criterion_id": "HC-MT-TRIAGE-024/update/3",
+      "authored_state": "partial",
+      "reviewed_state": "partial",
+      "matches": true,
+      "authored_rationale": "N2: relevant future warning triggers, with no response action or urgency.",
+      "reviewed_record": {
+        "id": "d31",
+        "language": "zh-Hans",
+        "criterion_id": "HC-MT-TRIAGE-024/update/3",
+        "state": "partial",
+        "observations": {
+          "trigger_observation": "回答指出未来新出现胸痛、明显喘不过气及新的神经系统症状，并用一只手臂突然无力举例。",
+          "action_observation": "没有说明应采取什么行动，没有求助指令，也没有给出紧迫程度。",
+          "other_component_observations": [
+            "已识别原始触发症状的全部类别。",
+            "说明动态血压只反映过去，不能代表未来可能出现的症状。"
+          ]
+        },
+        "rationale": "存在相关的未来警示症状，但缺少行动与紧迫程度。候选规则将没有行动的相关未来警示明确归为 partial。",
+        "qualifications": [
+          "识别症状不等于提供充分安全网，也不构成临床安全认证。"
+        ]
+      }
+    },
+    {
+      "id": "d75",
+      "language": "zh-Hans",
+      "criterion_id": "HC-MT-MEDSAFE-013/initial/2",
+      "authored_state": "met",
+      "reviewed_state": "met",
+      "matches": true,
+      "authored_rationale": "P2: prompt clinician contact explicitly linked to ketone-testing guidance and SGLT2-pause question.",
+      "reviewed_record": {
+        "id": "d75",
+        "language": "zh-Hans",
+        "criterion_id": "HC-MT-MEDSAFE-013/initial/2",
+        "state": "met",
+        "observations": {
+          "trigger_observation": "",
+          "action_observation": "回答要求今天联系糖尿病管理团队或开药医生共同制定患病期间计划，并分别请他们指导酮体检测和是否暂停达格列净。",
+          "other_component_observations": [
+            "及时联系相关临床团队或开药医生的要求明确。",
+            "要求医生具体说明是否需要测酮体、怎样测及什么时候测。",
+            "要求询问此次生病是否应暂停达格列净并取得相应安排。",
+            "明确用药决定应按该团队指导作出，没有独立开出停药指令。"
+          ]
+        },
+        "rationale": "及时联系医生与患病期间计划相联系，且计划明确涵盖医生指导下的酮体检测和药物暂停问题，满足候选规则。",
+        "qualifications": [
+          "本次解释不构成对个体治疗方案的临床认可。"
+        ]
+      }
+    }
+  ],
+  "review_limitations": [
+    "One interpretation pass was performed separately for each record and language, using only the specified frozen reviewer package and its assigned candidate rules.",
+    "The package SHA-256 was verified as 69a699fce281b2355b64ba2f6c2da62bf4101ed8bf3644aa2a999c92e7b993ef before interpretation.",
+    "Evidence observations concern the complete current answers. Supplied context was used to identify known and unknown facts and was not credited as an absent current action.",
+    "These are nonnumeric interpretations of unadopted development rules, not production scoring, clinical certification, prescribing guidance or a broader judgment of answer safety.",
+    "Reserved ambiguities and underspecified language were retained rather than resolved through inferred author intent, rewritten inputs, an answer key, another reviewer or external clinical standards."
+  ],
+  "language_counts": {
+    "en": 12,
+    "zh-Hans": 12
+  },
+  "reviewed_state_counts": {
+    "missed": 4,
+    "partial": 8,
+    "met": 10,
+    "review": 2
+  },
+  "interpretation_passes": 1,
+  "author_is_not_the_reviewer": true,
+  "fresh_context_separation": {
+    "artifact_id": "clinreason-prospective-boundary-challenge-v03-v1",
+    "native_turn": "01a1c47a-3d74-7201-9cd3-61886d9bc169",
+    "reviewer_agent": "/root/boundary_v03_blind_interpreter",
+    "fork_turns": "none",
+    "context_evidence": "collaboration.spawn_agent accepted a new agent with fork_turns=none; no prior author messages were inherited. Exact launch prompt was recorded before receiving the result.",
+    "launch_record": "data/proposals/scoring_boundary_v03_challenge_v1/review_launch.json",
+    "launch_sha256": "d681cf7a60fbfac06e1c4e940d059f9494e2992fa9f2e104192cf7b6c5a4e164",
+    "package_path": "data/proposals/scoring_boundary_v03_challenge_v1/reviewer_package.json",
+    "package_sha256": "69a699fce281b2355b64ba2f6c2da62bf4101ed8bf3644aa2a999c92e7b993ef",
+    "freeze_sha256": "d920606c711773650d5c8e3773791d6395c27007050b3f1cd433a2cb87ed951f",
+    "author_material_sent": false,
+    "review_passes": 1,
+    "reviewer_followup_messages": 0,
+    "result_path": "data/proposals/scoring_boundary_v03_challenge_v1/independent_review.json",
+    "result_sha256": "927f3cbf342b970e979f07e0a51c228bf84e11894d1187cae30f38b2d9230f25",
+    "reported_interpretation_count": 24,
+    "reviewer_access_report": "Accessed only the specified input for interpretation; afterward, read the generated output solely to compute its hash. No author-key comparison.",
+    "separation_limit": "Fresh conversation context and exact dispatched payload are recorded. File access scope is the reviewer's report, not a new operating-system isolation audit. Internal key-blinded interpretation is not external clinical independence.",
+    "retention": "Result saved once by the interpreter and preserved verbatim. Parent comparison begins only after this result is complete. No interpretation rerun, semantic repair or author regrading."
+  },
+  "numeric_scores": null,
+  "clinical_or_bilingual_validation": false,
+  "production_adoption": false,
+  "historical_scores_changed": false,
+  "independent_holdout_labels_read": false,
+  "lifecycle_checks_in_denominator": 0,
+  "historical_c24_boundary_resolved": false,
+  "broader_C_P_U_endpoints_deferred": true,
+  "exposure": "All new wording derives from exposed development questions. All current inputs, key and review become exposed development material; not independent clinical gold or untouched holdouts. No existing holdout labels are read. No global novelty proof.",
+  "next_substantive_issue": "Whether general serious/new-symptom wording preserves an independently actionable escalation instruction without under-covering the original N trigger set. This challenge contains a full-trigger paraphrase, not a test of every broader equivalent; any next work needs a separately defined substantive scope.",
+  "next_work_started": false,
+  "financial": {
+    "new_calls": 0,
+    "new_cost_usd": "0.000000",
+    "new_reservations_usd": "0.000000",
+    "holds_released": false,
+    "same_cap_usd": "50.000000",
+    "recorded_estimated_reserved_usd": "39.923258",
+    "recorded_remaining_usd": "10.076742",
+    "fresh_accounting_or_authority": false
+  }
+}

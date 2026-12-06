@@ -1,0 +1,33 @@
+"""Additive Unit 2 readout; the original sealed report remains unchanged."""
+from . import plan
+from companions.broader_wave_reporting_v1 import report as shared
+
+def build(c):
+    original = plan.read(plan.ORIGIN / 'CLOSEOUT.json')
+    allowed = {s['id'] for s in plan.build()['review_slots']}
+    old_ids = {r['slot']['id'] for r in original['records']}
+    new_ids = [r['slot']['id'] for r in c['records']]
+    assert len(new_ids) == len(set(new_ids)) and not old_ids.intersection(new_ids)
+    assert set(new_ids) <= allowed
+    assert c['accepted_answers'] == original['accepted_answers']
+    combined = {**c, 'records': original['records'] + c['records']}
+    result = shared.build(combined, plan.original_plan(), plan.bank())
+    result['additive_provenance'] = {
+        'original_closeout': str((plan.ORIGIN/'CLOSEOUT.json').relative_to(plan.ROOT)),
+        'original_closeout_sha256': plan.preparation.digest(plan.ORIGIN/'CLOSEOUT.json'),
+        'original_numeric_or_null_records': len(original['records']),
+        'new_numeric_or_null_records': len(c['records']),
+        'new_planned_calls': 31, 'combined_planned_reviews': 56,
+        'new_candidate_calls': 0, 'original_report_unchanged': True,
+        'unknown52_and_four_format_rejects_remain_missing': True,
+    }
+    return result
+
+def render(r,c):
+    text = shared.render(r,c)
+    return ('# Unit 2 additive proven-unsent review closeout\n\n'
+            'This combines the original 20 valid reviews with the new 31-slot scope. '
+            'The denominator remains 56 planned reviews of the original 28 answers. '
+            'Original UNKNOWN52 and four malformed reviews remain missing. '
+            'Costs below cover only the new recovery calls; retained holds include all units.\n\n'
+            + text)

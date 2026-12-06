@@ -1,0 +1,145 @@
+"""Finite prospective-delta tests, disposable copies; network/keys blocked."""
+from contextlib import ExitStack
+from copy import deepcopy
+from datetime import datetime,timezone
+from pathlib import Path
+import json,sqlite3,tempfile,time,unittest
+from unittest.mock import patch
+from benchmark.partner_beta import broader_remaining_runtime as r
+from benchmark.partner_beta.broader_remaining_transport import Transport
+from tests.test_broader_response import fixture
+
+
+def documents(now):
+    iso=lambda t:datetime.fromtimestamp(t,timezone.utc).isoformat()
+    prices={'observed_at':iso(now-60),'expires_at':iso(now+85000),
+        'rates':{'google':['0.75','3.75'],'minimax':['0.45','1.80']},
+        'source_urls':['https://aistudio.google.com/docs/pricing#gemini-3.8-flash','https://platform.minimax.io/docs/pricing/overview']}
+    approval={'unit':r.UNIT,'panel_sha256':r.prep.SOURCE_SHA,'proposal_sha256':r.PROPOSAL_SHA,
+        'parent_closed_sha256':r.BASE_LOGICAL_SHA,'maximum_calls':22,'policy':r.POLICY,
+        'envelope_micro':4400000,'cap_micro':50000000,'no_retry_or_resume':True,
+        'allow_public_materials':True,'accepted_uncertain_delivery':True,'simulation_only':True,
+        'approved_at':iso(now-10),'expires_at':iso(now+85000),
+        'owner_message_reference':'SYNTHETIC TEST ONLY; NOT AUTHORIZATION'}
+    return prices,approval
+
+
+class ProcessLoss(BaseException):pass
+
+
+class BroaderRemainingNativeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):cls.before=r.file_sha(r.CANONICAL);cls.legacy=r.file_sha(r.LEGACY)
+    @classmethod
+    def tearDownClass(cls):
+        assert r.file_sha(r.CANONICAL)==cls.before and r.file_sha(r.LEGACY)==cls.legacy
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup)
+        self.stack=ExitStack();self.addCleanup(self.stack.close)
+        self.stack.enter_context(patch('socket.socket',side_effect=AssertionError('No sockets')))
+        self.stack.enter_context(patch('benchmark.local_settings.read_setting',side_effect=AssertionError('No keys')))
+        self.now=time.time();self.prices,self.approval=documents(self.now)
+        self.m=r.make_manifest(self.now,self.prices,self.approval,simulation=True)
+        self.reset('first');self.calls=[]
+    def reset(self,name):
+        self.path=r.disposable_copy(Path(self.tmp.name)/name);self.store=r.Store(self.path,self.m)
+    def fake(self,request):self.calls.append(request['id']);return 200,fixture(request['row']),True
+    def run_unit(self,transport=None,hook=lambda e,v:None):
+        return r.execute(self.store,transport or self.fake,lambda:self.now,hook,admit=True)
+    def unchanged(self):
+        with sqlite3.connect(self.path.as_uri()+'?mode=ro',uri=True) as d:self.assertEqual(r.base_identity(d),r.BASE_LOGICAL_SHA)
+
+    def test_full22_exact_transport_rejection_continues_and_replay(self):
+        records=[];schedule=r.rows()
+        class Connection:
+            def __init__(self,host,timeout):self.host=host;self.timeout=timeout;records.append(self)
+            def request(self,method,path,body,headers):self.body=json.loads(body);self.method=method
+            def getresponse(self):
+                row=next(x['row'] for x in schedule if x['payload']==self.body)
+                def bad(d):d['steps'][-1]['content'][0]['text']='{"invalid_review":true}'
+                raw=fixture(row,bad if len(records)==1 else None)
+                class Response:
+                    status=200
+                    def read(self,n):return raw
+                    def getheader(self,k):return str(len(raw))
+                return Response()
+            def close(self):self.closed=True
+        out=self.run_unit(Transport(Connection,lambda _: 'synthetic-placeholder'))
+        self.assertEqual((out['counts']['accepted'],out['counts']['rejected'],out['counts']['unknown']),(21,1,0))
+        self.assertEqual([x.timeout for x in records],[240]*11+[600]*11)
+        self.assertEqual([x.body for x in records],[x['payload'] for x in schedule])
+        self.assertEqual([x['original_slot'] for x in out['results']],list(range(2,24,2))+list(range(3,24,2)))
+        self.assertEqual((out['total_retained_usd'],out['remaining_usd']),('22.32','27.68'))
+        self.assertIsNone(out['results'][0]['level']);self.assertTrue(out['final_verification']);self.unchanged()
+        before=r.file_sha(self.path);self.assertEqual(r.replay(self.path),out);self.assertEqual(before,r.file_sha(self.path))
+        with self.assertRaises(ValueError):self.store.admit(self.now)
+        with self.assertRaises(ValueError):self.store.start(self.now)
+        with sqlite3.connect(self.path) as d:d.execute("UPDATE cr_broader_remaining_requests SET state='unsent' WHERE slot=1")
+        with self.assertRaises(ValueError):r.replay(self.path)
+
+    def test_only_complete_accounted_review_rejection_may_continue(self):
+        row=r.rows()[0]['row']
+        def bad(d):d['steps'][-1]['content'][0]['text']='{"invalid_review":true}'
+        raw=fixture(row,bad);value=r.response.evaluate(row,200,raw)
+        self.assertEqual(value['state'],'rejected');self.assertTrue(value['stop'])
+        self.assertTrue(r.permits_next(value,row,200,raw,True))
+        self.assertFalse(r.permits_next(value,row,200,raw,False))
+        for status,change in [(403,None),(200,lambda d:d.update(status='incomplete')),
+            (200,lambda d:d.update(model='wrong')),(200,lambda d:d['usage'].update(total_tokens=1)),
+            (200,lambda d:d.update(fees_uncertain=True))]:
+            raw=fixture(row,change);v=r.response.evaluate(row,status,raw)
+            self.assertFalse(r.permits_next(v,row,status,raw,True))
+
+    def test_new_uncertainty_and_bad_usage_stop_without_resend(self):
+        def timeout(req):self.calls.append(req['id']);raise TimeoutError('synthetic')
+        out=self.run_unit(timeout);self.assertEqual((out['counts']['unknown'],out['counts']['unsent']),(1,21))
+        with self.assertRaises(ValueError):r.execute(self.store,self.fake,lambda:self.now)
+        self.assertEqual(len(self.calls),1);self.unchanged();self.reset('bad-usage')
+        out=self.run_unit(lambda req:(200,fixture(req['row'],lambda d:d['usage'].update(total_tokens=1)),True))
+        self.assertEqual((out['counts']['accepted'],out['counts']['unsent']),(1,21))
+        self.assertEqual(out['unclassified_charge_requests'],1)
+
+    def test_admission_rollback_budget_expiry_and_scope(self):
+        with patch.object(self.store,'event',side_effect=RuntimeError('fault')):
+            with self.assertRaises(RuntimeError):self.store.admit(self.now)
+        with sqlite3.connect(self.path) as d:self.assertEqual(len(d.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()),10)
+        for field,value in [('envelope_micro',50000000),('maximum_calls',23),('policy',{})]:
+            a=deepcopy(self.approval);a[field]=value
+            with self.assertRaises(ValueError):r.make_manifest(self.now,self.prices,a,simulation=True)
+        prices=deepcopy(self.prices);prices['expires_at']=datetime.fromtimestamp(self.now+7199,timezone.utc).isoformat()
+        with self.assertRaises(ValueError):r.make_manifest(self.now,prices,self.approval,simulation=True)
+        with self.assertRaises(ValueError):r.Store(r.CANONICAL,self.m,simulation=True)
+        self.unchanged()
+
+    def test_old_rejection_and_unknown_and_changed_predecessor_excluded(self):
+        self.assertEqual({x['original_slot'] for x in self.store.schedule},set(range(2,24)))
+        self.assertNotIn(r.parent.rows()[0]['id'],{x['id'] for x in self.store.schedule})
+        with sqlite3.connect(self.path) as d:
+            d.row_factory=sqlite3.Row;self.store.exclusions(d)
+            d.execute("UPDATE cr_broader_unsent_requests SET state='dispatched' WHERE slot=1")
+            with self.assertRaises(ValueError):self.store.exclusions(d)
+        with self.assertRaises(ValueError):self.store.admit(self.now)
+        self.reset('changed-payload');self.store.schedule[0]['payload']['input']='substituted'
+        with self.assertRaises(ValueError):self.store.admit(self.now)
+
+    def test_process_loss_and_lock_do_not_create_resumption(self):
+        with r.lease(self.path),self.assertRaises(BlockingIOError):self.run_unit()
+        for event in ('after_dispatch','after_capture'):
+            self.reset(event)
+            def crash(e,req):
+                if e==event:raise ProcessLoss()
+            with self.assertRaises(ProcessLoss):self.run_unit(hook=crash)
+            self.assertFalse(r.replay(self.path)['final_verification'])
+            with self.assertRaises(ValueError):self.store.start(self.now)
+            self.unchanged()
+
+    def test_cutoff_and_actual_overrun_preserve_full_estimate(self):
+        ticks=iter([0.,7201.]);wall=iter([self.now,self.now,self.now-3600])
+        out=r.execute(self.store,self.fake,lambda:next(wall),admit=True,monotonic=lambda:next(ticks))
+        self.assertEqual(out['counts']['unsent'],22);self.assertFalse(self.calls)
+        self.reset('overrun')
+        def over(d):
+            d['usage'].update(total_input_tokens=100000000,total_tokens=100000150,input_tokens_by_modality=[{'modality':'text','tokens':100000000}])
+        out=self.run_unit(lambda req:(200,fixture(req['row'],over),True))
+        self.assertTrue(out['allowance_at_risk']);self.assertLess(float(out['remaining_usd']),0)
+        self.assertEqual(out['counts']['unsent'],21)

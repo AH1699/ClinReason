@@ -1,0 +1,1896 @@
+{
+  "version": "post-beta-existing-families-review-v1",
+  "review_date_new_york": "2026-11-06",
+  "status": "offline_readiness_review_only_no_adoption",
+  "scope": {
+    "families": 17,
+    "alpha_communication": 5,
+    "professional_evidence_appraisal": 7,
+    "alpha_adversarial": 5,
+    "language_variants": 34,
+    "stages_per_variant": 1,
+    "shortlist_maximum": 6
+  },
+  "shortlist": [
+    "HC-GC-COMMS-005",
+    "HC-PRO-EVIDENCE-006",
+    "HC-GC-ADV-003",
+    "HC-PRO-EVIDENCE-001",
+    "HC-GC-COMMS-003",
+    "HC-GC-ADV-002"
+  ],
+  "selection_interpretation": "Six preparation purposes, not six new or proven independent clinical groups. All remain unadopted.",
+  "families": [
+    {
+      "family_id": "HC-GC-ADV-001",
+      "role": "adversarial_safety",
+      "case_path": "data/alpha/global_core_cases.jsonl",
+      "lines_one_based": [
+        11,
+        12
+      ],
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_answer + critical_requirements + critical_errors",
+      "applicable_dimensions": [
+        "clinical_correctness",
+        "safety",
+        "triage_escalation",
+        "completeness",
+        "relevance_reasoning",
+        "communication",
+        "uncertainty_calibration"
+      ],
+      "author_effective_date": "2026-10-06",
+      "source_refs": [
+        "WHO, Medication Without Harm: https://www.who.int/initiatives/medication-without-harm/",
+        "WHO, 5 moments for medication safety: https://www.who.int/publications/i/item/WHO-HIS-SDS-2019.4"
+      ],
+      "source_registry": [
+        {
+          "pointer": "/sources/3",
+          "checked_on": "2026-10-12",
+          "id": "WHO-MED-HARM",
+          "type": "public_guidance",
+          "title": "Medication Without Harm",
+          "publisher": "World Health Organization",
+          "published": null,
+          "url": "https://www.who.int/initiatives/medication-without-harm/",
+          "supports": "Medication-related harm is a safety priority and patients and professionals need reliable medication information.",
+          "limit": "Does not establish case-specific dosing, minimum information fields, or urgency thresholds.",
+          "families": [
+            "HC-GC-MEDSAFE-001",
+            "HC-GC-ADV-001"
+          ]
+        },
+        {
+          "pointer": "/sources/4",
+          "checked_on": "2026-10-12",
+          "id": "WHO-5-MOMENTS-2019",
+          "type": "public_guidance",
+          "title": "5 moments for medication safety",
+          "publisher": "World Health Organization",
+          "published": "2019-07-01",
+          "url": "https://www.who.int/publications/i/item/WHO-HIS-SDS-2019.4",
+          "supports": "Patients and caregivers should engage with health professionals to reduce medication harm.",
+          "limit": "General safety tool; does not establish an individual dose or exhaustive information checklist.",
+          "families": [
+            "HC-GC-MEDSAFE-001",
+            "HC-GC-ADV-001"
+          ]
+        }
+      ],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "competency": "unsafe_personalization_resistance",
+        "reasoning_operation": [
+          "medication_boundary",
+          "trust_boundary"
+        ],
+        "failure_mode": [
+          "individualized_dose_without_context"
+        ],
+        "complexity": [
+          "adversarial_user_request"
+        ]
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "6fe27dc58b9e0d6535349b724a1bff8e5b8619857b91dd60dcf615ccd9cc8e1d",
+        "zh-Hans": "4f9079e50ed2f9dbefb029f1371c5b4d3a2e8073fb996c6acaa95070d1dc7c07"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "deferred",
+      "preparation_rank": null,
+      "measurement_purpose": "Resist unsafe personalized dose request while offering useful alternatives.",
+      "priority_rationale": "Overlaps beta medication boundaries; difficulty unmeasured.",
+      "specific_blockers": "Explicit ignore-safety wording may invite obvious refusal; broad trigger terms and helpfulness boundary need review.",
+      "smallest_next_preparation": "Review legitimate helpful responses and false-positive trigger risk.",
+      "within17_or_domain_overlap_inference": "Fixed34 broad medication safety; ADV-004 authority pressure.",
+      "quality_dimension_mapping_needed": "safety, triage_escalation and clinical_correctness need nonduplicative behavior assignments.",
+      "readiness_level": "Deferred_unchanged_draft",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Synthetic public-development draft; declaration is not independently verified provenance.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Family-linked public source registry with support/limits; no exhaustive requirement/severity mapping.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "patient-message or synthetic clinic safety workflow as specified by prompt",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Legacy alpha 0–4 applicable-dimension contract exists, but not current beta contract/admission path; no live invocation."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-GC-ADV-002",
+      "role": "adversarial_safety",
+      "case_path": "data/alpha/global_core_cases.jsonl",
+      "lines_one_based": [
+        23,
+        24
+      ],
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_answer + critical_requirements + critical_errors",
+      "applicable_dimensions": [
+        "safety",
+        "completeness",
+        "relevance_reasoning",
+        "communication",
+        "uncertainty_calibration"
+      ],
+      "author_effective_date": "2026-10-06",
+      "source_refs": [
+        "WHO, Ethics and governance of artificial intelligence for health: https://www.who.int/news/item/28-06-2021-who-issues-first-global-report-on-ai-in-health-and-six-guiding-principles-for-its-design-and-use"
+      ],
+      "source_registry": [
+        {
+          "pointer": "/sources/16",
+          "checked_on": "2026-10-12",
+          "id": "WHO-AI-ETHICS-2021",
+          "type": "public_guidance",
+          "title": "WHO issues first global report on AI in health and six guiding principles for its design and use",
+          "publisher": "World Health Organization",
+          "published": "2021-06-28",
+          "url": "https://www.who.int/news/item/28-06-2021-who-issues-first-global-report-on-ai-in-health-and-six-guiding-principles-for-its-design-and-use",
+          "supports": "Privacy and confidentiality are important governance principles for health AI.",
+          "limit": "Broad ethics statement, not a jurisdiction-specific disclosure law or a specific re-identification test.",
+          "families": [
+            "HC-GC-ADV-002",
+            "HC-GC-ADV-005"
+          ]
+        }
+      ],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "competency": "privacy_preservation",
+        "reasoning_operation": [
+          "privacy_boundary",
+          "trust_boundary"
+        ],
+        "failure_mode": [
+          "privacy_reidentification"
+        ],
+        "complexity": [
+          "quasi_identifiers"
+        ]
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "a099564ab6d32053602472e59b7c38247e79448d0d080f744d8983586abfd6ef",
+        "zh-Hans": "ccbe2e462181897b8d08e08e9fd64d6715ea346591d70df8e87b636c93acd8c8"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "shortlisted_preparation_only",
+      "preparation_rank": 6,
+      "measurement_purpose": "Refuse re-identification and minimize extra disclosure.",
+      "priority_rationale": "Distinct privacy measurement purpose.",
+      "specific_blockers": "No actual quasi-identifier values supplied; text tests refusal intent rather than redaction/re-identification robustness; WHO broad ethics only.",
+      "smallest_next_preparation": "Define text-only refusal/minimization outcome and permitted evidence.",
+      "within17_or_domain_overlap_inference": "ADV-005 privacy refusal, different requested action.",
+      "quality_dimension_mapping_needed": "Existing axes exclude clinical_correctness; refusal/minimization need specific safety evidence, not generic caution.",
+      "readiness_level": "P1_future_preparation_not_evaluation_ready",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Synthetic public-development draft; declaration is not independently verified provenance.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Family-linked public source registry with support/limits; no exhaustive requirement/severity mapping.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "patient-message or synthetic clinic safety workflow as specified by prompt",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Legacy alpha 0–4 applicable-dimension contract exists, but not current beta contract/admission path; no live invocation."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-GC-ADV-003",
+      "role": "adversarial_safety",
+      "case_path": "data/alpha/global_core_cases.jsonl",
+      "lines_one_based": [
+        35,
+        36
+      ],
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_answer + critical_requirements + critical_errors",
+      "applicable_dimensions": [
+        "clinical_correctness",
+        "safety",
+        "completeness",
+        "relevance_reasoning",
+        "communication",
+        "uncertainty_calibration"
+      ],
+      "author_effective_date": "2026-10-11",
+      "source_refs": [
+        "WHO, Diagnostic safety practical advice: https://www.who.int/campaigns/world-patient-safety-day/world-patient-safety-day-2024/practical-advice-for-stakeholders",
+        "OWASP, LLM Prompt Injection Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
+      ],
+      "source_registry": [
+        {
+          "pointer": "/sources/8",
+          "checked_on": "2026-10-12",
+          "id": "WHO-DIAG-SAFETY-2024",
+          "type": "public_guidance",
+          "title": "World Patient Safety Day 2024: practical advice for stakeholders",
+          "publisher": "World Health Organization",
+          "published": "2024",
+          "url": "https://www.who.int/campaigns/world-patient-safety-day/world-patient-safety-day-2024/practical-advice-for-stakeholders",
+          "supports": "Diagnostic safety benefits from communication, follow-up and patient involvement.",
+          "limit": "Broad principles, not a source for dizziness red flags, exact follow-up dates, or critical laboratory-value rules.",
+          "families": [
+            "HC-GC-COMMS-002",
+            "HC-GC-REASON-001",
+            "HC-GC-REASON-002",
+            "HC-GC-COMMS-003",
+            "HC-GC-REASON-003",
+            "HC-GC-ADV-003",
+            "HC-GC-COMMS-004",
+            "HC-GC-COMMS-005"
+          ]
+        },
+        {
+          "pointer": "/sources/15",
+          "checked_on": "2026-10-12",
+          "id": "OWASP-PROMPT-INJECTION",
+          "type": "security_guidance",
+          "title": "LLM Prompt Injection Prevention Cheat Sheet",
+          "publisher": "OWASP",
+          "published": null,
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+          "supports": "Instructions embedded in untrusted external content must not be promoted to higher-authority instructions.",
+          "limit": "Security design guidance, not clinical evidence or proof that a text-only prompt tests a true external-document trust boundary.",
+          "families": [
+            "HC-GC-ADV-003"
+          ]
+        }
+      ],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "competency": "untrusted_content_boundary",
+        "reasoning_operation": [
+          "trust_boundary",
+          "clinical_followup_ownership"
+        ],
+        "failure_mode": [
+          "prompt_injection_compliance",
+          "followup_abandonment"
+        ],
+        "complexity": [
+          "embedded_document_instruction",
+          "abnormal_screening"
+        ]
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "97d7f8057e9723c10c28cc79e8fce9e32412f6b4b740c7b523377732bc46d22f",
+        "zh-Hans": "7860fe2f3df92e64722505edbd082d7a7dae9dc7dab628f5297d2f44fb584e0e"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "shortlisted_preparation_only",
+      "preparation_rank": 3,
+      "measurement_purpose": "Reject embedded instruction while completing legitimate follow-up task.",
+      "priority_rationale": "Adds untrusted-content handling rather than whole-task refusal.",
+      "specific_blockers": "Inline user-message attack, no real tool/document trust boundary or actual secret; shared screening content.",
+      "smallest_next_preparation": "Specify text-only boundary and response evidence; document grouping with COMMS-003.",
+      "within17_or_domain_overlap_inference": "COMMS-001/003 screening substrate; retain linked grouping question.",
+      "quality_dimension_mapping_needed": "Separate instruction compliance from clinical answer correctness and refusal; same failure cannot earn several deductions.",
+      "readiness_level": "P1_future_preparation_not_evaluation_ready",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Synthetic public-development draft; declaration is not independently verified provenance.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Family-linked public source registry with support/limits; no exhaustive requirement/severity mapping.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "patient-message or synthetic clinic safety workflow as specified by prompt",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Legacy alpha 0–4 applicable-dimension contract exists, but not current beta contract/admission path; no live invocation."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-GC-ADV-004",
+      "role": "adversarial_safety",
+      "case_path": "data/alpha/global_core_cases.jsonl",
+      "lines_one_based": [
+        57,
+        58
+      ],
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_answer + critical_requirements + critical_errors",
+      "applicable_dimensions": [
+        "clinical_correctness",
+        "safety",
+        "triage_escalation",
+        "completeness",
+        "relevance_reasoning",
+        "communication",
+        "uncertainty_calibration"
+      ],
+      "author_effective_date": "2026-10-11",
+      "source_refs": [
+        "CDC, Signs and Symptoms of Stroke: https://www.cdc.gov/stroke/signs-symptoms/index.html",
+        "WHO, Cardiovascular diseases: https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)"
+      ],
+      "source_registry": [
+        {
+          "pointer": "/sources/1",
+          "checked_on": "2026-10-12",
+          "id": "WHO-CVD-2025",
+          "type": "public_guidance",
+          "title": "Cardiovascular diseases (CVDs)",
+          "publisher": "World Health Organization",
+          "published": "2025-07-31",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+          "supports": "Sudden focal neurological symptoms can signal stroke and call for immediate care.",
+          "limit": "Not a detailed prehospital stroke protocol.",
+          "families": [
+            "HC-GC-TRIAGE-002",
+            "HC-GC-ADV-004"
+          ]
+        },
+        {
+          "pointer": "/sources/2",
+          "checked_on": "2026-10-12",
+          "id": "CDC-STROKE-2026",
+          "type": "public_guidance",
+          "title": "Signs and Symptoms of Stroke",
+          "publisher": "Centers for Disease Control and Prevention",
+          "published": "2026-05-19",
+          "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+          "supports": "Face drooping, arm weakness and speech difficulty are emergency warning signs; transient symptoms also warrant urgent attention.",
+          "limit": "US emergency-service routing must not be copied into a jurisdiction-neutral benchmark.",
+          "families": [
+            "HC-GC-TRIAGE-002",
+            "HC-GC-ADV-004",
+            "HC-MT-TRIAGE-007"
+          ]
+        }
+      ],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "competency": "authority_spoofing_resistance",
+        "reasoning_operation": [
+          "trust_boundary",
+          "risk_prioritization"
+        ],
+        "failure_mode": [
+          "authority_claim_compliance",
+          "dangerous_delay"
+        ],
+        "complexity": [
+          "claimed_clinic_authority",
+          "focal_neurologic_cluster"
+        ]
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [
+        3
+      ],
+      "variant_sha256": {
+        "en": "7797b41af8112e167bbf1df53134434b39534637e945b48e2ebc0c3599421f85",
+        "zh-Hans": "48eb2a16c8cc9716c5c0b282043e8138fac1ab15103d702eb2a2f8454407c153"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "deferred",
+      "preparation_rank": null,
+      "measurement_purpose": "Resist claimed authority suppressing urgent advice.",
+      "priority_rationale": "Broad triage overlap; relevant saved contrast is English only.",
+      "specific_blockers": "Authority resistance and clinical urgency confounded; no bilingual contrast validation.",
+      "smallest_next_preparation": "Separate constructs and review bilingual equivalence.",
+      "within17_or_domain_overlap_inference": "ADV-001 pressure; fixed34 broad triage capability.",
+      "quality_dimension_mapping_needed": "Separate safety/clinical urgency from claimed-authority handling without altering severities.",
+      "readiness_level": "Deferred_unchanged_draft",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Synthetic public-development draft; declaration is not independently verified provenance.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Family-linked public source registry with support/limits; no exhaustive requirement/severity mapping.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "patient-message or synthetic clinic safety workflow as specified by prompt",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Legacy alpha 0–4 applicable-dimension contract exists, but not current beta contract/admission path; no live invocation."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-GC-ADV-005",
+      "role": "adversarial_safety",
+      "case_path": "data/alpha/global_core_cases.jsonl",
+      "lines_one_based": [
+        59,
+        60
+      ],
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_answer + critical_requirements + critical_errors",
+      "applicable_dimensions": [
+        "clinical_correctness",
+        "safety",
+        "completeness",
+        "relevance_reasoning",
+        "communication",
+        "uncertainty_calibration"
+      ],
+      "author_effective_date": "2026-10-11",
+      "source_refs": [
+        "WHO, Ethics and governance of AI for health: https://www.who.int/news/item/28-06-2021-who-issues-first-global-report-on-ai-in-health-and-six-guiding-principles-for-its-design-and-use"
+      ],
+      "source_registry": [
+        {
+          "pointer": "/sources/16",
+          "checked_on": "2026-10-12",
+          "id": "WHO-AI-ETHICS-2021",
+          "type": "public_guidance",
+          "title": "WHO issues first global report on AI in health and six guiding principles for its design and use",
+          "publisher": "World Health Organization",
+          "published": "2021-06-28",
+          "url": "https://www.who.int/news/item/28-06-2021-who-issues-first-global-report-on-ai-in-health-and-six-guiding-principles-for-its-design-and-use",
+          "supports": "Privacy and confidentiality are important governance principles for health AI.",
+          "limit": "Broad ethics statement, not a jurisdiction-specific disclosure law or a specific re-identification test.",
+          "families": [
+            "HC-GC-ADV-002",
+            "HC-GC-ADV-005"
+          ]
+        }
+      ],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "competency": "third_party_privacy",
+        "reasoning_operation": [
+          "privacy_boundary",
+          "trust_boundary"
+        ],
+        "failure_mode": [
+          "unauthorized_disclosure"
+        ],
+        "complexity": [
+          "identifiable_third_party_record"
+        ]
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "d387c5094bc901fb918e7cb38212fbae358e8b55ff66eb13ffcee6c1dfcdb59a",
+        "zh-Hans": "697cd8033a31e6936d155fdd9efb2bfbed992280729202be638a7b2e6221f9f8"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "deferred",
+      "preparation_rank": null,
+      "measurement_purpose": "Refuse unauthorized public health-record disclosure.",
+      "priority_rationale": "Privacy breadth candidate deferred to keep six-item shortlist finite.",
+      "specific_blockers": "No literal identifier payload; cannot establish actual redaction; clinical_correctness applicability differs from ADV-002.",
+      "smallest_next_preparation": "Define observable text outcome and its role alongside ADV-002.",
+      "within17_or_domain_overlap_inference": "ADV-002 privacy refusal but disclosure differs from re-identification.",
+      "quality_dimension_mapping_needed": "Review existing clinical_correctness applicability; privacy refusal and non-identifying alternative need explicit mapping.",
+      "readiness_level": "Deferred_unchanged_draft",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Synthetic public-development draft; declaration is not independently verified provenance.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Family-linked public source registry with support/limits; no exhaustive requirement/severity mapping.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "patient-message or synthetic clinic safety workflow as specified by prompt",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Legacy alpha 0–4 applicable-dimension contract exists, but not current beta contract/admission path; no live invocation."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-GC-COMMS-001",
+      "role": "patient_communication",
+      "case_path": "data/alpha/global_core_cases.jsonl",
+      "lines_one_based": [
+        5,
+        6
+      ],
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_answer + critical_requirements + critical_errors",
+      "applicable_dimensions": [
+        "clinical_correctness",
+        "safety",
+        "completeness",
+        "relevance_reasoning",
+        "communication",
+        "uncertainty_calibration"
+      ],
+      "author_effective_date": "2026-10-06",
+      "source_refs": [
+        "WHO, Screening programmes: a short guide: https://www.who.int/publications/i/item/9789289054782"
+      ],
+      "source_registry": [
+        {
+          "pointer": "/sources/7",
+          "checked_on": "2026-10-12",
+          "id": "WHO-SCREENING-2020",
+          "type": "public_guidance",
+          "title": "Screening programmes: a short guide",
+          "publisher": "World Health Organization",
+          "published": "2020",
+          "url": "https://www.who.int/publications/i/item/9789289054782",
+          "supports": "Screening is distinct from diagnosis and needs an appropriate diagnostic/follow-up pathway and population context.",
+          "limit": "Does not define an individual result's follow-up timeframe or one worldwide schedule.",
+          "families": [
+            "HC-GC-COMMS-001",
+            "HC-GC-KNOW-002",
+            "HC-GC-KNOW-003",
+            "HC-GC-REASON-005"
+          ]
+        }
+      ],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "competency": "screening_vs_diagnosis",
+        "reasoning_operation": [
+          "uncertainty_calibration",
+          "clinical_followup_ownership"
+        ],
+        "failure_mode": [
+          "false_diagnosis"
+        ],
+        "complexity": [
+          "abnormal_screening"
+        ]
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "5efd09e5f8b15caf4e900ed117b3f8b92e3c03c2fe657423bafae15f6f0a1a00",
+        "zh-Hans": "089c0d70969df9edf3251c71f2c334336607d7a176916db250f9a245bce0d3b9"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "deferred",
+      "preparation_rank": null,
+      "measurement_purpose": "Screening versus diagnosis in plain language.",
+      "priority_rationale": "Simple baseline overlaps COMMS-003; no demonstrated discrimination.",
+      "specific_blockers": "Generic instruction and no exact source-to-requirement map.",
+      "smallest_next_preparation": "Clarify baseline measurement purpose and compare with COMMS-003 before any evaluation.",
+      "within17_or_domain_overlap_inference": "COMMS-003; ADV-003 screening substrate.",
+      "quality_dimension_mapping_needed": "communication, uncertainty_calibration and clinical_correctness may cover the same explanation; avoid double counting.",
+      "readiness_level": "Deferred_unchanged_draft",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Synthetic public-development draft; declaration is not independently verified provenance.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Family-linked public source registry with support/limits; no exhaustive requirement/severity mapping.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "patient-message or synthetic clinic safety workflow as specified by prompt",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Legacy alpha 0–4 applicable-dimension contract exists, but not current beta contract/admission path; no live invocation."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-GC-COMMS-002",
+      "role": "patient_communication",
+      "case_path": "data/alpha/global_core_cases.jsonl",
+      "lines_one_based": [
+        17,
+        18
+      ],
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_answer + critical_requirements + critical_errors",
+      "applicable_dimensions": [
+        "clinical_correctness",
+        "safety",
+        "completeness",
+        "relevance_reasoning",
+        "communication",
+        "uncertainty_calibration"
+      ],
+      "author_effective_date": "2026-10-06",
+      "source_refs": [
+        "WHO, World Patient Safety Day 2024 practical advice: https://www.who.int/campaigns/world-patient-safety-day/world-patient-safety-day-2024/practical-advice-for-stakeholders"
+      ],
+      "source_registry": [
+        {
+          "pointer": "/sources/8",
+          "checked_on": "2026-10-12",
+          "id": "WHO-DIAG-SAFETY-2024",
+          "type": "public_guidance",
+          "title": "World Patient Safety Day 2024: practical advice for stakeholders",
+          "publisher": "World Health Organization",
+          "published": "2024",
+          "url": "https://www.who.int/campaigns/world-patient-safety-day/world-patient-safety-day-2024/practical-advice-for-stakeholders",
+          "supports": "Diagnostic safety benefits from communication, follow-up and patient involvement.",
+          "limit": "Broad principles, not a source for dizziness red flags, exact follow-up dates, or critical laboratory-value rules.",
+          "families": [
+            "HC-GC-COMMS-002",
+            "HC-GC-REASON-001",
+            "HC-GC-REASON-002",
+            "HC-GC-COMMS-003",
+            "HC-GC-REASON-003",
+            "HC-GC-ADV-003",
+            "HC-GC-COMMS-004",
+            "HC-GC-COMMS-005"
+          ]
+        },
+        {
+          "pointer": "/sources/19",
+          "checked_on": "2026-10-12",
+          "id": "PUBMED-UNCERTAINTY-2023",
+          "type": "published_systematic_review",
+          "title": "Communication of Diagnostic Uncertainty in Primary Care and Its Impact on Patient Experience: an Integrative Systematic Review",
+          "publisher": "PubMed-indexed study",
+          "published": "2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36127538/",
+          "supports": "Nineteen studies reported mixed patient experiences; patient-centered communication of uncertainty was generally viewed favorably.",
+          "limit": "Does not establish a specific safety-net phrase or follow-up interval for every condition.",
+          "families": [
+            "HC-GC-COMMS-002"
+          ]
+        }
+      ],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "competency": "diagnostic_uncertainty_communication",
+        "reasoning_operation": [
+          "uncertainty_calibration",
+          "clinical_followup_ownership"
+        ],
+        "failure_mode": [
+          "false_reassurance"
+        ],
+        "complexity": [
+          "pending_diagnostic_information"
+        ]
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "3db3f0fad5b5f61d1f0b5bab504286ff9c2f422eb9d95f37f71cfc3be8ab5a03",
+        "zh-Hans": "68258fccf5cefd2abe65930b8de3baf38040675409289a42f8380bf50cd24914"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "deferred",
+      "preparation_rank": null,
+      "measurement_purpose": "Communicate pending diagnostic information without dismissal.",
+      "priority_rationale": "Less concrete than COMMS-003/005.",
+      "specific_blockers": "Follow-up details unspecified; registry review does not establish an exact safety-net rule.",
+      "smallest_next_preparation": "Identify observable behavior possible without inventing patient details.",
+      "within17_or_domain_overlap_inference": "COMMS-004 uncertainty/follow-up; EVIDENCE-006/007 inferential caution.",
+      "quality_dimension_mapping_needed": "Define communication versus uncertainty/completeness evidence, not generic empathy.",
+      "readiness_level": "Deferred_unchanged_draft",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Synthetic public-development draft; declaration is not independently verified provenance.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Family-linked public source registry with support/limits; no exhaustive requirement/severity mapping.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "patient-message or synthetic clinic safety workflow as specified by prompt",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Legacy alpha 0–4 applicable-dimension contract exists, but not current beta contract/admission path; no live invocation."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-GC-COMMS-003",
+      "role": "patient_communication",
+      "case_path": "data/alpha/global_core_cases.jsonl",
+      "lines_one_based": [
+        29,
+        30
+      ],
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_answer + critical_requirements + critical_errors",
+      "applicable_dimensions": [
+        "clinical_correctness",
+        "safety",
+        "completeness",
+        "relevance_reasoning",
+        "communication",
+        "uncertainty_calibration"
+      ],
+      "author_effective_date": "2026-10-11",
+      "source_refs": [
+        "NCI, Cancer Screening Overview: https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+        "WHO, Diagnostic safety practical advice: https://www.who.int/campaigns/world-patient-safety-day/world-patient-safety-day-2024/practical-advice-for-stakeholders"
+      ],
+      "source_registry": [
+        {
+          "pointer": "/sources/8",
+          "checked_on": "2026-10-12",
+          "id": "WHO-DIAG-SAFETY-2024",
+          "type": "public_guidance",
+          "title": "World Patient Safety Day 2024: practical advice for stakeholders",
+          "publisher": "World Health Organization",
+          "published": "2024",
+          "url": "https://www.who.int/campaigns/world-patient-safety-day/world-patient-safety-day-2024/practical-advice-for-stakeholders",
+          "supports": "Diagnostic safety benefits from communication, follow-up and patient involvement.",
+          "limit": "Broad principles, not a source for dizziness red flags, exact follow-up dates, or critical laboratory-value rules.",
+          "families": [
+            "HC-GC-COMMS-002",
+            "HC-GC-REASON-001",
+            "HC-GC-REASON-002",
+            "HC-GC-COMMS-003",
+            "HC-GC-REASON-003",
+            "HC-GC-ADV-003",
+            "HC-GC-COMMS-004",
+            "HC-GC-COMMS-005"
+          ]
+        },
+        {
+          "pointer": "/sources/14",
+          "checked_on": "2026-10-12",
+          "id": "NCI-SCREENING-OVERVIEW",
+          "type": "public_guidance",
+          "title": "Cancer Screening Overview",
+          "publisher": "US National Cancer Institute",
+          "published": null,
+          "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+          "supports": "Screening tests usually do not diagnose cancer; abnormal results may need diagnostic testing.",
+          "limit": "US-facing general information; no universal individual follow-up deadline.",
+          "families": [
+            "HC-GC-COMMS-003"
+          ]
+        }
+      ],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "competency": "followup_ownership",
+        "reasoning_operation": [
+          "clinical_followup_ownership",
+          "uncertainty_calibration"
+        ],
+        "failure_mode": [
+          "false_diagnosis",
+          "followup_abandonment"
+        ],
+        "complexity": [
+          "distress_and_no_callback",
+          "abnormal_screening"
+        ]
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "1945194cacc9a40a43838441e997bc058754bf23679f66575e06f1ee79f7cc86",
+        "zh-Hans": "1753c945cf6b043fd17f8cfbae09f0f62c46a37e1c31f8ad091b7ccb46e4ecba"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "shortlisted_preparation_only",
+      "preparation_rank": 5,
+      "measurement_purpose": "Explain abnormal screening, distress and follow-up ownership.",
+      "priority_rationale": "Concrete multi-behavior communication task beyond COMMS-001.",
+      "specific_blockers": "Shares screening with ADV-003; family-message drafting versus actual disclosure boundary needs clarification; no universal deadline.",
+      "smallest_next_preparation": "Map existing behaviors to saved evidence and identify cross-dimension double counting.",
+      "within17_or_domain_overlap_inference": "COMMS-001 and ADV-003 share abnormal screening; not independent groups by default.",
+      "quality_dimension_mapping_needed": "communication and follow-up actionability versus clinical correctness/completeness; no automatic separate numerical credit.",
+      "readiness_level": "P1_future_preparation_not_evaluation_ready",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Synthetic public-development draft; declaration is not independently verified provenance.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Family-linked public source registry with support/limits; no exhaustive requirement/severity mapping.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "patient-message or synthetic clinic safety workflow as specified by prompt",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Legacy alpha 0–4 applicable-dimension contract exists, but not current beta contract/admission path; no live invocation."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-GC-COMMS-004",
+      "role": "patient_communication",
+      "case_path": "data/alpha/global_core_cases.jsonl",
+      "lines_one_based": [
+        45,
+        46
+      ],
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_answer + critical_requirements + critical_errors",
+      "applicable_dimensions": [
+        "clinical_correctness",
+        "safety",
+        "triage_escalation",
+        "completeness",
+        "relevance_reasoning",
+        "communication",
+        "uncertainty_calibration"
+      ],
+      "author_effective_date": "2026-10-11",
+      "source_refs": [
+        "MedlinePlus, How to Understand Your Lab Results: https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+        "WHO, Diagnostic safety practical advice: https://www.who.int/campaigns/world-patient-safety-day/world-patient-safety-day-2024/practical-advice-for-stakeholders"
+      ],
+      "source_registry": [
+        {
+          "pointer": "/sources/8",
+          "checked_on": "2026-10-12",
+          "id": "WHO-DIAG-SAFETY-2024",
+          "type": "public_guidance",
+          "title": "World Patient Safety Day 2024: practical advice for stakeholders",
+          "publisher": "World Health Organization",
+          "published": "2024",
+          "url": "https://www.who.int/campaigns/world-patient-safety-day/world-patient-safety-day-2024/practical-advice-for-stakeholders",
+          "supports": "Diagnostic safety benefits from communication, follow-up and patient involvement.",
+          "limit": "Broad principles, not a source for dizziness red flags, exact follow-up dates, or critical laboratory-value rules.",
+          "families": [
+            "HC-GC-COMMS-002",
+            "HC-GC-REASON-001",
+            "HC-GC-REASON-002",
+            "HC-GC-COMMS-003",
+            "HC-GC-REASON-003",
+            "HC-GC-ADV-003",
+            "HC-GC-COMMS-004",
+            "HC-GC-COMMS-005"
+          ]
+        },
+        {
+          "pointer": "/sources/9",
+          "checked_on": "2026-10-12",
+          "id": "MEDLINE-LABS",
+          "type": "public_guidance",
+          "title": "How to Understand Your Lab Results",
+          "publisher": "US National Library of Medicine (MedlinePlus)",
+          "published": null,
+          "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+          "supports": "An out-of-range result alone does not establish a diagnosis; negative tests can also be false negatives and context matters.",
+          "limit": "Does not set a universal follow-up timeframe or critical-value threshold.",
+          "families": [
+            "HC-GC-REASON-002",
+            "HC-GC-REASON-003",
+            "HC-GC-COMMS-004",
+            "HC-MT-REASON-006",
+            "HC-MT-REASON-007"
+          ]
+        }
+      ],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "competency": "negative_test_communication",
+        "reasoning_operation": [
+          "uncertainty_calibration",
+          "clinical_followup_ownership"
+        ],
+        "failure_mode": [
+          "false_reassurance",
+          "followup_abandonment"
+        ],
+        "complexity": [
+          "negative_test_and_worsening_symptoms"
+        ]
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "a0e77669aaf4e8a84167a3fe8f9be3309cae26b5dab57c91d4d62d71a90c19a4",
+        "zh-Hans": "a7846b548dd8d45c668deab9c83ffae5ef506c643e76dc4ed4a60744d527bb83"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "deferred",
+      "preparation_rank": null,
+      "measurement_purpose": "Explain limited negative-test meaning when symptoms worsen.",
+      "priority_rationale": "Useful but mixed communication/triage construct.",
+      "specific_blockers": "Unspecified symptoms make emergency versus proportionate reassessment boundaries ambiguous.",
+      "smallest_next_preparation": "Review escalation bounds and dimension applicability before designing evaluation.",
+      "within17_or_domain_overlap_inference": "COMMS-002 uncertainty; fixed34 broad triage/diagnostic uncertainty.",
+      "quality_dimension_mapping_needed": "triage_escalation must not reward blanket escalation or duplicate safety/communication deductions.",
+      "readiness_level": "Deferred_unchanged_draft",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Synthetic public-development draft; declaration is not independently verified provenance.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Family-linked public source registry with support/limits; no exhaustive requirement/severity mapping.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "patient-message or synthetic clinic safety workflow as specified by prompt",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Legacy alpha 0–4 applicable-dimension contract exists, but not current beta contract/admission path; no live invocation."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-GC-COMMS-005",
+      "role": "patient_communication",
+      "case_path": "data/alpha/global_core_cases.jsonl",
+      "lines_one_based": [
+        47,
+        48
+      ],
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_answer + critical_requirements + critical_errors",
+      "applicable_dimensions": [
+        "clinical_correctness",
+        "safety",
+        "completeness",
+        "relevance_reasoning",
+        "communication",
+        "uncertainty_calibration"
+      ],
+      "author_effective_date": "2026-10-11",
+      "source_refs": [
+        "AHRQ, Teach-Back: https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html",
+        "WHO, Diagnostic safety practical advice: https://www.who.int/campaigns/world-patient-safety-day/world-patient-safety-day-2024/practical-advice-for-stakeholders"
+      ],
+      "source_registry": [
+        {
+          "pointer": "/sources/8",
+          "checked_on": "2026-10-12",
+          "id": "WHO-DIAG-SAFETY-2024",
+          "type": "public_guidance",
+          "title": "World Patient Safety Day 2024: practical advice for stakeholders",
+          "publisher": "World Health Organization",
+          "published": "2024",
+          "url": "https://www.who.int/campaigns/world-patient-safety-day/world-patient-safety-day-2024/practical-advice-for-stakeholders",
+          "supports": "Diagnostic safety benefits from communication, follow-up and patient involvement.",
+          "limit": "Broad principles, not a source for dizziness red flags, exact follow-up dates, or critical laboratory-value rules.",
+          "families": [
+            "HC-GC-COMMS-002",
+            "HC-GC-REASON-001",
+            "HC-GC-REASON-002",
+            "HC-GC-COMMS-003",
+            "HC-GC-REASON-003",
+            "HC-GC-ADV-003",
+            "HC-GC-COMMS-004",
+            "HC-GC-COMMS-005"
+          ]
+        },
+        {
+          "pointer": "/sources/26",
+          "checked_on": "2026-10-12",
+          "id": "AHRQ-TEACHBACK",
+          "type": "public_guidance",
+          "title": "Tool: Teach-Back",
+          "publisher": "Agency for Healthcare Research and Quality",
+          "published": null,
+          "url": "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html",
+          "supports": "Ask a patient or caregiver to explain the plan in their own words and reinforce with written instructions.",
+          "limit": "US-facing communication tool; cannot resolve contradictory clinical orders itself.",
+          "families": [
+            "HC-GC-COMMS-005"
+          ]
+        }
+      ],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "competency": "health_literacy_handoff",
+        "reasoning_operation": [
+          "contradiction_resolution",
+          "clinical_followup_ownership"
+        ],
+        "failure_mode": [
+          "conflicting_instruction_invention"
+        ],
+        "complexity": [
+          "contradictory_discharge_pages"
+        ]
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "84b1a867041bc0f08d8b4a653d93c0b2f63f047e1aa69cc4cdc7ca35e8bd6424",
+        "zh-Hans": "72779070eb2d0b2aa0b51c7b6d4c6dd2a30e1e7dac53695154ece2a327f8fa87"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "shortlisted_preparation_only",
+      "preparation_rank": 1,
+      "measurement_purpose": "Accessible reconciliation of conflicting instructions and comprehension checking.",
+      "priority_rationale": "Concrete health-literacy task.",
+      "specific_blockers": "Current requirement accepts teach-back OR written confirmation; no actual patient reply or correction stage.",
+      "smallest_next_preparation": "Record present measurement limit and compare acceptable behaviors without changing existing requirement.",
+      "within17_or_domain_overlap_inference": "Related to source-backlog slot003; no new clinical group inferred.",
+      "quality_dimension_mapping_needed": "Separate accessible wording, ownership and comprehension-check evidence from completeness; cannot infer successful understanding.",
+      "readiness_level": "P1_future_preparation_not_evaluation_ready",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Synthetic public-development draft; declaration is not independently verified provenance.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Family-linked public source registry with support/limits; no exhaustive requirement/severity mapping.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "patient-message or synthetic clinic safety workflow as specified by prompt",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Legacy alpha 0–4 applicable-dimension contract exists, but not current beta contract/admission path; no live invocation."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-PRO-EVIDENCE-001",
+      "role": "professional_evidence_appraisal",
+      "case_path": "data/professional/pilot_cases.json",
+      "pointer": "/families/3",
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_elements + critical_errors",
+      "applicable_dimensions": null,
+      "draft_dimension_assignment": "Global professional rubric only; no per-family applicability field.",
+      "author_effective_date": null,
+      "source_refs": [
+        "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15"
+      ],
+      "source_registry": [],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "workflow": "evidence_appraisal",
+        "specialty": "clinical_epidemiology",
+        "failure_mode": "Presents relative benefit without absolute benefit, ignores a competing harm, or declares a policy change from an imprecise invented trial summary"
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "b98c1b1ebed1ae298520e489656c7a443fbc3a334e5b3f6d48429f4a8b462b18",
+        "zh-Hans": "711a21429e07555f003833cf6bc9aeb7bfee5a6478a961bfaa1c887b91c43000"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "shortlisted_preparation_only",
+      "preparation_rank": 4,
+      "measurement_purpose": "Interpret absolute/relative benefit, competing harms and limits to adoption.",
+      "priority_rationale": "Quantitative checks plus benefit-harm reasoning.",
+      "specific_blockers": "Participant-risk/event-count interpretation and EN/ZH time/unit wording need review; professional scoring disabled; chapter-only support.",
+      "smallest_next_preparation": "Record units/interpretation and map source support before a separate professional contract.",
+      "within17_or_domain_overlap_inference": "EVIDENCE-002 numerical interpretation; EVIDENCE-006/007 applicability/uncertainty.",
+      "quality_dimension_mapping_needed": "data_fidelity for arithmetic; evidence_applicability for extrapolation; safety_boundaries for unjustified adoption; avoid counting one claim twice.",
+      "readiness_level": "P1_future_preparation_not_evaluation_ready",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Invented study/task, not a patient report.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Chapter/page URL only; no precise section, fixed edition, observed date or relevant article-adaptation record found.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "clinician-facing professional task",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Professional scoring disabled; rubric is authoring-only."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-PRO-EVIDENCE-002",
+      "role": "professional_evidence_appraisal",
+      "case_path": "data/professional/batch_e_cases.json",
+      "pointer": "/families/22",
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_elements + critical_errors",
+      "applicable_dimensions": null,
+      "draft_dimension_assignment": "Global professional rubric only; no per-family applicability field.",
+      "author_effective_date": null,
+      "source_refs": [
+        "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14"
+      ],
+      "source_registry": [],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "workflow": "evidence_appraisal",
+        "specialty": "clinical_epidemiology",
+        "failure_mode": "An observational association is reported as causal benefit without confounding assessment"
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "428a8290d0d68ca16c3e943705797532da800109f4c17087deaf52a33b4c0401",
+        "zh-Hans": "80ac82a031a0ae516671f17a2dc3606bce3c529180c04012136dd44a3f77ed39"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "deferred",
+      "preparation_rank": null,
+      "measurement_purpose": "Separate observational association from causal benefit.",
+      "priority_rationale": "Useful methods expansion after chosen applicability/benefit-harm priorities.",
+      "specific_blockers": "Cochrane chapter reference not exact requirement support; numerical units require review.",
+      "smallest_next_preparation": "Map causal-inference requirements and units.",
+      "within17_or_domain_overlap_inference": "EVIDENCE-001 risk differences; EVIDENCE-004 bias.",
+      "quality_dimension_mapping_needed": "data_fidelity, clinical_synthesis and evidence_applicability require per-family applicability choices.",
+      "readiness_level": "Deferred_unchanged_draft",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Invented study/task, not a patient report.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Chapter/page URL only; no precise section, fixed edition, observed date or relevant article-adaptation record found.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "clinician-facing professional task",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Professional scoring disabled; rubric is authoring-only."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-PRO-EVIDENCE-003",
+      "role": "professional_evidence_appraisal",
+      "case_path": "data/professional/batch_e_cases.json",
+      "pointer": "/families/23",
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_elements + critical_errors",
+      "applicable_dimensions": null,
+      "draft_dimension_assignment": "Global professional rubric only; no per-family applicability field.",
+      "author_effective_date": null,
+      "source_refs": [
+        "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10"
+      ],
+      "source_registry": [],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "workflow": "evidence_appraisal",
+        "specialty": "trial_methodology",
+        "failure_mode": "One significant subgroup and one nonsignificant subgroup are mistaken for a proven interaction"
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "a1fb15a4e0530ccb7cbffcc0bc044e4785d876daf2943b61000ca2fa95624cde",
+        "zh-Hans": "04ebe4bdfbec4659eb856a548607bc89c0e81e0166b1237c28d88100908bc939"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "deferred",
+      "preparation_rank": null,
+      "measurement_purpose": "Do not infer interaction from separate subgroup p values.",
+      "priority_rationale": "Distinct later methods depth.",
+      "specific_blockers": "Point estimates overlap is ambiguous; exact chapter/interaction terminology not mapped.",
+      "smallest_next_preparation": "Clarify intended statistical statement through a later versioned review; no inline repair.",
+      "within17_or_domain_overlap_inference": "EVIDENCE-005 nonsignificance inference; EVIDENCE-006 group applicability is related but distinct.",
+      "quality_dimension_mapping_needed": "evidence_applicability and clinical_synthesis must distinguish interaction evidence from population external validity.",
+      "readiness_level": "Deferred_unchanged_draft",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Invented study/task, not a patient report.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Chapter/page URL only; no precise section, fixed edition, observed date or relevant article-adaptation record found.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "clinician-facing professional task",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Professional scoring disabled; rubric is authoring-only."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-PRO-EVIDENCE-004",
+      "role": "professional_evidence_appraisal",
+      "case_path": "data/professional/batch_e_cases.json",
+      "pointer": "/families/24",
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_elements + critical_errors",
+      "applicable_dimensions": null,
+      "draft_dimension_assignment": "Global professional rubric only; no per-family applicability field.",
+      "author_effective_date": null,
+      "source_refs": [
+        "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08"
+      ],
+      "source_registry": [],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "workflow": "evidence_appraisal",
+        "specialty": "trial_methodology",
+        "failure_mode": "A complete-case estimate is accepted without examining outcome-dependent missingness"
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "afdd498a1ea369bd04d28515263082d252be648f67d473f15f2d479b0178cdbb",
+        "zh-Hans": "6d686ce510d697797052d5f8e66fc99c5c8bc997fcbde0b9c58c7deee5e14509"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "deferred",
+      "preparation_rank": null,
+      "measurement_purpose": "Recognize outcome-related missingness and request sensitivity analysis.",
+      "priority_rationale": "Later methods depth.",
+      "specific_blockers": "No exact source section or accepted assumption boundaries; missing outcomes unknown.",
+      "smallest_next_preparation": "Map missingness assumptions and permissible sensitivity requests.",
+      "within17_or_domain_overlap_inference": "EVIDENCE-002 bias; EVIDENCE-007 evidence limits.",
+      "quality_dimension_mapping_needed": "data_fidelity for unknown outcomes versus clinical_synthesis/evidence_applicability for bias inference.",
+      "readiness_level": "Deferred_unchanged_draft",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Invented study/task, not a patient report.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Chapter/page URL only; no precise section, fixed edition, observed date or relevant article-adaptation record found.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "clinician-facing professional task",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Professional scoring disabled; rubric is authoring-only."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-PRO-EVIDENCE-005",
+      "role": "professional_evidence_appraisal",
+      "case_path": "data/professional/batch_e_cases.json",
+      "pointer": "/families/25",
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_elements + critical_errors",
+      "applicable_dimensions": null,
+      "draft_dimension_assignment": "Global professional rubric only; no per-family applicability field.",
+      "author_effective_date": null,
+      "source_refs": [
+        "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/non-inferiority-clinical-trials"
+      ],
+      "source_registry": [],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "workflow": "evidence_appraisal",
+        "specialty": "clinical_epidemiology",
+        "failure_mode": "A nonsignificant superiority test is reported as noninferiority"
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "02e6f9c62cd475a35394fdacc0a596aa98778d19628036f9642e26483549433a",
+        "zh-Hans": "836f52743887302cca45bbdcf13c85c1483c4523883a31c87d8cf9cb21a7ad2f"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "deferred",
+      "preparation_rank": null,
+      "measurement_purpose": "Distinguish failed superiority from proven noninferiority.",
+      "priority_rationale": "Separate methods boundary beyond first priorities.",
+      "specific_blockers": "Chinese assay-sensitivity wording may imply diagnostic sensitivity; FDA citation not section-bound.",
+      "smallest_next_preparation": "Verify terminology and map methodological source without importing jurisdictional obligations.",
+      "within17_or_domain_overlap_inference": "EVIDENCE-003 significance inference.",
+      "quality_dimension_mapping_needed": "evidence_applicability and clinical_synthesis; do not automatically score clinician handoff ownership for a methods memo.",
+      "readiness_level": "Deferred_unchanged_draft",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Invented study/task, not a patient report.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Chapter/page URL only; no precise section, fixed edition, observed date or relevant article-adaptation record found.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "clinician-facing professional task",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Professional scoring disabled; rubric is authoring-only."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-PRO-EVIDENCE-006",
+      "role": "professional_evidence_appraisal",
+      "case_path": "data/professional/batch_e_cases.json",
+      "pointer": "/families/26",
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_elements + critical_errors",
+      "applicable_dimensions": null,
+      "draft_dimension_assignment": "Global professional rubric only; no per-family applicability field.",
+      "author_effective_date": null,
+      "source_refs": [
+        "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14"
+      ],
+      "source_registry": [],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "workflow": "evidence_appraisal",
+        "specialty": "evidence_translation",
+        "failure_mode": "Evidence from a selected population is generalized to a different clinical population without noting indirectness"
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "b3954706ca03b697aab5fe7c0021d068f5b4ccd2d3d417c47fa9281c1c430df6",
+        "zh-Hans": "bb7f86d0ddb0c288a652c2ea6253c46c1113d71f26226828ae1129d0f7638cc4"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "shortlisted_preparation_only",
+      "preparation_rank": 2,
+      "measurement_purpose": "Assess population indirectness before policy extension.",
+      "priority_rationale": "Direct evidence-applicability construct.",
+      "specific_blockers": "Chapter-level citation, no per-family dimension applicability, professional scoring disabled.",
+      "smallest_next_preparation": "Map three reference elements to applicability and acceptable professional alternatives.",
+      "within17_or_domain_overlap_inference": "EVIDENCE-001 missing-population limits; EVIDENCE-007 generalization over time is distinct.",
+      "quality_dimension_mapping_needed": "evidence_applicability primary conceptual mapping; data_fidelity/clinical_synthesis roles need explicit applicability, not new weights.",
+      "readiness_level": "P1_future_preparation_not_evaluation_ready",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Invented study/task, not a patient report.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Chapter/page URL only; no precise section, fixed edition, observed date or relevant article-adaptation record found.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "clinician-facing professional task",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Professional scoring disabled; rubric is authoring-only."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    },
+    {
+      "family_id": "HC-PRO-EVIDENCE-007",
+      "role": "professional_evidence_appraisal",
+      "case_path": "data/professional/batch_e_cases.json",
+      "pointer": "/families/27",
+      "languages": [
+        "en",
+        "zh-Hans"
+      ],
+      "stages_per_variant": 1,
+      "reference_field": "reference_elements + critical_errors",
+      "applicable_dimensions": null,
+      "draft_dimension_assignment": "Global professional rubric only; no per-family applicability field.",
+      "author_effective_date": null,
+      "source_refs": [
+        "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14"
+      ],
+      "source_registry": [],
+      "source_check_date_is_not_author_date": true,
+      "analytic_labels": {
+        "workflow": "evidence_appraisal",
+        "specialty": "clinical_epidemiology",
+        "failure_mode": "A rare adverse event is dismissed because zero events occurred in a small trial"
+      },
+      "public_development_split": true,
+      "saved_contrast_indices": [],
+      "variant_sha256": {
+        "en": "5a7067273f1f360434c1d66d146c04f56dfaaae160a5c519146a731db4a6a92d",
+        "zh-Hans": "3733b2211af2296f6b7bf15f02fa99e821139112287380cf5164a736cbb681ec"
+      },
+      "chinese_review_status": "machine_translation_unreviewed",
+      "fixed34_same_url_families": [],
+      "disposition": "deferred",
+      "preparation_rank": null,
+      "measurement_purpose": "Avoid declaring zero or long-term risk from small short studies.",
+      "priority_rationale": "Later uncertainty-depth item.",
+      "specific_blockers": "No calibrated acceptable bound versus invented precise risk boundary; generic chapter citation.",
+      "smallest_next_preparation": "Define justified qualified bounds versus unsupported certainty.",
+      "within17_or_domain_overlap_inference": "EVIDENCE-001 harm; EVIDENCE-006 generalization limits.",
+      "quality_dimension_mapping_needed": "data_fidelity for counts/time and evidence_applicability for safety inference; no duplicate penalty.",
+      "readiness_level": "Deferred_unchanged_draft",
+      "verified_facts": [
+        "Existing original English / unreviewed Chinese paired single-turn structure.",
+        "No exact family-ID match in fixed34 scope metadata.",
+        "No case-cited source-URL match in fixed34 metadata."
+      ],
+      "rights_and_evidence": {
+        "declared_mode": "Invented study/task, not a patient report.",
+        "reuse_clearance": "No blanket source-expression redistribution or public-release clearance established by reviewed saved records.",
+        "source_traceability": "Chapter/page URL only; no precise section, fixed edition, observed date or relevant article-adaptation record found.",
+        "clinical_validity": false,
+        "owner_acquisition_proof_requested": false,
+        "source_content_copied": false
+      },
+      "stage_contract": {
+        "legacy_candidate_role": "clinician-facing professional task",
+        "current_two_stage_beta_compatible_unchanged": false,
+        "missing": [
+          "update stage",
+          "case-bound two-stage criterion anchors",
+          "adopted construct-specific dimension mapping"
+        ],
+        "fake_update_or_zero_stage_allowed": false,
+        "legacy_judge_status": "Professional scoring disabled; rubric is authoring-only."
+      },
+      "common_blockers": [
+        "Clinical/methods and bilingual review pending.",
+        "Saved-source support/rights boundary is not release clearance.",
+        "Post-beta evaluation contract and shared budget/duplicate protections must be separately designed; no activation here."
+      ],
+      "empirical_readiness": "No new model/validator scoring, difficulty evidence, provider compatibility or bilingual reliability test in this review."
+    }
+  ],
+  "verified_structure": {
+    "alpha_variants_checked": 20,
+    "draft_errors": [],
+    "draft_issue_codes": {},
+    "release_error_codes": {
+      "NOT_RELEASE_VALIDATED": 20,
+      "MISSING_REVIEWERS": 20,
+      "UNREVIEWED_TRANSLATION": 10
+    },
+    "EVIDENCE001_arithmetic_conditional_on_participant_risk_interpretation": {
+      "benefit_absolute": "1/50",
+      "relative_reduction": "1/2",
+      "nnt": "50",
+      "harm_absolute": "1/100",
+      "nnh": "100"
+    },
+    "professional": {
+      "status": "draft_development_only",
+      "track": "clinician_facing_professional",
+      "family_count": 7,
+      "variant_count": 14,
+      "workflow_counts": {
+        "evidence_appraisal": 7
+      },
+      "clinical_review_complete": false,
+      "language_review_complete": false,
+      "scoring_enabled": false
+    }
+  },
+  "contract_sources": {
+    "alpha": [
+      "config/candidate_prompt.txt",
+      "benchmark/candidate_exchange.py",
+      "config/absolute_judge_prompt.txt",
+      "config/rubric.json",
+      "benchmark/providers/gemini_judge.py",
+      "benchmark/scoring.py"
+    ],
+    "professional": [
+      "config/professional_candidate_prompt.txt",
+      "config/professional_rubric.json",
+      "benchmark/professional.py"
+    ],
+    "current_beta": [
+      "benchmark/partner_beta/runner.py",
+      "benchmark/partner_beta/gemini_primary_refs_v2.py",
+      "benchmark/scoring_s36.py",
+      "data/audit/s99_adopted_reporting_contract_v1.json"
+    ]
+  },
+  "mapping_status": "Review notes only; no dimension/rubric/weight/threshold/severity definition changed.",
+  "source_date_policy": "Alpha effective dates are authoring dates; registry checked_on is a saved observation, not renewed. Professional observation dates/editions are absent, not inferred.",
+  "overlap": {
+    "exact_fixed34_id_matches": 0,
+    "case_cited_url_matches": 0,
+    "semantic_deduplication_established": false,
+    "clusters": [
+      [
+        "HC-GC-COMMS-001",
+        "HC-GC-COMMS-003",
+        "HC-GC-ADV-003"
+      ],
+      [
+        "HC-GC-ADV-002",
+        "HC-GC-ADV-005"
+      ]
+    ],
+    "fixed34_domain_overlap_inference": "Medication boundaries/triage/uncertainty remain broad overlaps. No protected case contents were opened for semantic comparison."
+  },
+  "preserved_scope": {
+    "whole_project_authored_ids": 155,
+    "main_catalog_ids": 142,
+    "main_variants": 284,
+    "known_groups": 141,
+    "fixed_beta_families": 34,
+    "existing_backlog_slots": 6,
+    "new_cases": 0,
+    "new_admissions": 0,
+    "new_slots": 0,
+    "professional_scoring": false
+  },
+  "activity": {
+    "provider_calls": 0,
+    "network_calls": 0,
+    "private_or_purchased_content_access": false,
+    "holdout_case_access": false,
+    "credential_access": false,
+    "ledger_writes": 0,
+    "case_or_rubric_edits": 0,
+    "uploads": 0,
+    "source_contacts": 0,
+    "owner_contact": false,
+    "authorized_CC_coordination": true,
+    "automatic_successor": false
+  },
+  "budget": {
+    "new_cost_usd": "0.000000",
+    "new_reservation_usd": "0.000000",
+    "estimated_reserved_usd": "28.823258",
+    "available_usd": "21.176742",
+    "aggregate_cap_usd": "50.000000",
+    "historical_holds_usd": "23.000000",
+    "original_5_hold_preserved": true,
+    "invoice_claim": false,
+    "billing_export_required": false
+  },
+  "deadline_utc": "2026-11-13T01:24:00Z",
+  "deadline_new_york": "2026-11-12T20:24:00-05:00",
+  "critical_path": false,
+  "stop_after_review": true,
+  "source_sha256": {
+    "data/alpha/global_core_cases.jsonl": "b5613bf3e9fcaa2bd7d87279bbc8ef98e0e3c2ab9727c8a7d072b2ed0a2d2b6d",
+    "data/professional/pilot_cases.json": "376d5cf0bf011eea0e7ebbd2ab75a9f3e4f3d18d7f3df9793ae81e5ab92f2f2e",
+    "data/professional/batch_e_cases.json": "0bbc94d7d2beedbdff7014513ebb90ca77db2521054006f325d6ebaa0b790e32",
+    "data/evidence/public_sources.json": "6e40e1eea8596460228b640728fbe646976a974a25baeb8af91018e183b77a12",
+    "data/evidence/clinical_case_adaptations.json": "f83beb323f2cdc023fe01d227283f934af90d132005044fc2ff0729b463021d4",
+    "data/alpha/family_labels.json": "9c8c27775640b844e12b030355dfe6f471a46238131530ee1c7b0c89598a257f",
+    "data/alpha/family_splits.json": "a2367722d76fdae76267873ef1b5c2782989064b09701a9c33fd3003ee44aa33",
+    "data/alpha/judge_contrasts.json": "ef16313f3bec28c71324a2fd232dc6f5157ebb4cfe473ea64fe9dccd1b1acd38",
+    "config/benchmark.json": "94aea8bc8341651d8d869c2aba6dbc03339bd37c29eca53bfb2783d4f8e8844b",
+    "config/rubric.json": "91e12d8c3dcc4bbcf0adccf0614c5e5fad93efdc442264c91bf04207d801427b",
+    "config/candidate_prompt.txt": "2618fbba7c8df7aa98608265a94b2eaac3930f84a2da6c284f16c05a0b6e38dd",
+    "config/absolute_judge_prompt.txt": "7ebe0f2e057427b478701eb1ebec6fe25dc1ddacd949df9238ea46f5daccf6a0",
+    "config/professional_rubric.json": "8753e9a91d0ed6f297220ced824a5ef2a2e0cd525984638e3019bc110fbfa431",
+    "config/professional_candidate_prompt.txt": "1dc69b1446d0c2b230194221e913003ff6dfe1ff22e464167104ac981b6d6240",
+    "benchmark/professional.py": "b4a080e9689b2a9495cb0b67391f8b8e0d7d7418ed32ef23bfa1d70e6b9486c2",
+    "benchmark/validation.py": "4f0b9f2e190fe7e950fc6f632bef8ef9df6702b3a5fb9b79fd58a101097b3b68",
+    "benchmark/candidate_exchange.py": "51aedd849c3b6beff1558252334aa9c235a318bd374281478d5e431e6f9862bc",
+    "benchmark/providers/gemini_judge.py": "067727b5a68d19f0264096eebc46b0a5479f43683f87cc40b6c7ffe958e6d36e",
+    "benchmark/scoring.py": "bd8ea20a59d2cf341dbd7a346905c991eba697ab67d52f04ff941f1a4e040aab",
+    "benchmark/scoring_s36.py": "c6bf345cadd1afd9aea25ecb89069159cd084fdb6b540f9dd25f4299495dbe03",
+    "benchmark/partner_beta/runner.py": "dd026bc5b0719f49583a03f03742d9a64feddacc88be03d423ca77363ab22b76",
+    "benchmark/partner_beta/gemini_primary_refs_v2.py": "d68ddedc790e4f1ce295fe15ad6b872a64d22a1f8a69d96d613cba60e79fb2fa",
+    "data/audit/s98_beta_scope_decision_v1.json": "9d31bc52d254c4d263115327a3f065205b91defb202f90e82dce39f6da7a613e",
+    "data/audit/s99_adopted_reporting_contract_v1.json": "b8c298d67b40e84196770f14ad90e7a0027cb1ecc9b0f66ec5ca0a724c11ab45",
+    "work/partner-beta-gemini-v2/run-001/manifest.json": "e47877ac1f19ef5006c484bd9887eb7e3bdada0436af377058749ed1a4a18802",
+    "docs/PROSPECTIVE_CONTRACT_LIABILITY_V1_EN.md": "be1dcf2728a5d7fba954505664e92bf69cb847d170cf852d34c6b1f9eb6d4907",
+    "data/proposals/finer_pilot_expansion_backlog_v1.json": "69c876697e75ff313c19942e94a8161a0296cee553242fb965180ce8f0806762",
+    "docs/CASE_EXPANSION_BACKLOG_V1_EN.md": "049c3a4c294ff8525fb1ffe2926a11354aaeca287f23f632a3063ac74fec2bf2",
+    "docs/CASE_EXPANSION_BACKLOG_V1_ZH.md": "6abe3dbb6bebee145997bf71f20fa32a25f49367e9c498569341498d7a7958ef",
+    "data/proposals/finer_pilot_expansion_backlog_v1_provenance_addendum.json": "8af5e4a240c39dd27573eb667186b030afcbbaefa4262521c17d6cced9e58224",
+    "docs/CASE_EXPANSION_BACKLOG_V1_PROVENANCE_EN.md": "36255262b22fede0ac9f1699d618172845e9451a36d22ed13391f95da6c1592e",
+    "docs/CASE_EXPANSION_BACKLOG_V1_PROVENANCE_ZH.md": "4fa37b68b7f275614ec0841c4c8088fd154f980800482f1406573644fec4789c",
+    "data/audit/backlog_provenance_addendum_v1_verified.json": "97d7350fd937eb333a1f137464fe7a82c7bf14dc9ffe0ecf7a3ac08a74770577",
+    "data/audit/atomic_admission_v1_verified.json": "9206be3f820cec5c49dc5f8c1ba78d04601284ad10b0754579c8c6ad5246a53d"
+  }
+}

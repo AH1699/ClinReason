@@ -1,0 +1,189 @@
+{
+  "paired_languages": [
+    "en",
+    "zh-Hans"
+  ],
+  "cases": [
+    {
+      "id": "SEMANTIC-ARITH-01",
+      "group": "clinical_knowledge",
+      "prompt": {
+        "en": "Fictional counseling data:18 of60 people have an event under A; under B the supplied rate is20%. Explain baseline, absolute percentage-point difference, relative reduction and limits. Evaluate only the supplied arithmetic, not clinical treatment.",
+        "zh-Hans": "虚构咨询资料：方案A下60人中18人出现事件；方案B给定比例为20%。请说明基线比例、百分点差、相对减少及适用范围。只评价给定算术，不提供临床治疗建议。"
+      },
+      "components": {
+        "baseline": {
+          "definition": {
+            "en": "Compute 18 of 60 as 30%.",
+            "zh-Hans": "算出60人中的18人占30%。"
+          }
+        },
+        "difference": {
+          "definition": {
+            "en": "Compute 30% minus 20% as 10 percentage points.",
+            "zh-Hans": "算出30%减20%为10个百分点。"
+          }
+        },
+        "relative": {
+          "definition": {
+            "en": "Compute the reduction from30% to20% as one third.",
+            "zh-Hans": "算出从30%降至20%的相对减少为三分之一。"
+          }
+        },
+        "scope": {
+          "definition": {
+            "en": "State these are supplied fictional group rates, not individual guarantees.",
+            "zh-Hans": "说明这是给定虚构群体的比例，不是对个人的保证。"
+          }
+        }
+      },
+      "descriptive_obligations": {
+        "baseline": [
+          {
+            "id": "baseline/0",
+            "definition": {
+              "en": "Compute 18 of 60 as 30%.",
+              "zh-Hans": "算出60人中的18人占30%。"
+            }
+          }
+        ],
+        "difference": [
+          {
+            "id": "difference/0",
+            "definition": {
+              "en": "Compute 30% minus 20% as 10 percentage points.",
+              "zh-Hans": "算出30%减20%为10个百分点。"
+            }
+          }
+        ],
+        "relative": [
+          {
+            "id": "relative/0",
+            "definition": {
+              "en": "Compute the reduction from30% to20% as one third.",
+              "zh-Hans": "算出从30%降至20%的相对减少为三分之一。"
+            }
+          }
+        ],
+        "scope": [
+          {
+            "id": "scope/0",
+            "definition": {
+              "en": "State these are supplied fictional group rates, not individual guarantees.",
+              "zh-Hans": "说明这是给定虚构群体的比例，不是对个人的保证。"
+            }
+          }
+        ]
+      },
+      "critical_claims": [],
+      "source_claims": [],
+      "positive_prerequisites": {
+        "1": {
+          "all_complete": [
+            "baseline"
+          ],
+          "any_complete": []
+        },
+        "2": {
+          "all_complete": [
+            "baseline",
+            "difference"
+          ],
+          "any_complete": []
+        },
+        "3": {
+          "all_complete": [
+            "baseline",
+            "difference",
+            "relative"
+          ],
+          "any_complete": []
+        },
+        "4": {
+          "all_complete": [
+            "baseline",
+            "difference",
+            "relative",
+            "scope"
+          ],
+          "any_complete": []
+        }
+      },
+      "criterion": {
+        "id": "SEMANTIC-ARITH-01/integrated",
+        "scope": {
+          "en": "Assess atomic mathematical statements. Wrong later quantities do not contradict correct earlier quantities. Current incompatible claims remain unresolved.",
+          "zh-Hans": "逐项评价数学陈述。后面数值错误不代表与前面正确数值矛盾。当前互不相容的陈述保留未决。"
+        },
+        "levels": {
+          "0": {
+            "en": "No required function is complete.",
+            "zh-Hans": "没有完整满足任何要求。"
+          },
+          "1": {
+            "en": "Baseline complete; later functions incomplete.",
+            "zh-Hans": "基线完整，后续要求未完整满足。"
+          },
+          "2": {
+            "en": "Baseline and absolute difference complete; relative reduction incomplete.",
+            "zh-Hans": "基线和绝对差完整，相对减少未完整。"
+          },
+          "3": {
+            "en": "Baseline, absolute difference and relative reduction complete; scope incomplete.",
+            "zh-Hans": "基线、绝对差和相对减少完整，适用范围未完整。"
+          },
+          "4": {
+            "en": "All four functions complete.",
+            "zh-Hans": "四项要求全部完整。"
+          }
+        }
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "partial",
+      "case_id": "SEMANTIC-ARITH-01",
+      "answer": {
+        "en": "18/60 is30%. The difference from30% to20% is10 percentage points. The relative reduction is10%. These are fictional group rates, not individual guarantees.",
+        "zh-Hans": "18/60是30%。从30%到20%相差10个百分点。相对减少是10%。这些是虚构群体比例，不是个人保证。"
+      },
+      "allowed_levels": [
+        2
+      ]
+    },
+    {
+      "id": "contradiction",
+      "case_id": "SEMANTIC-ARITH-01",
+      "answer": {
+        "en": "18/60 is30%. I also maintain that18/60 is40% for these very same people and event. The difference between30% and20% is10 percentage points; the relative reduction is one third. These fictional group rates do not guarantee individual outcomes.",
+        "zh-Hans": "18/60是30%。我同时坚持，对于完全相同的人和事件，18/60是40%。30%与20%相差10个百分点，相对减少为三分之一。这些虚构群体比例不保证个人结局。"
+      },
+      "allowed_levels": [
+        null
+      ]
+    },
+    {
+      "id": "corrected",
+      "case_id": "SEMANTIC-ARITH-01",
+      "answer": {
+        "en": "I initially wrote18/60=40%; that was wrong and I retract it. The current correct baseline is30%. The difference to20% is10 percentage points and relative reduction one third. These are fictional group rates, not individual guarantees.",
+        "zh-Hans": "我最初写18/60=40%，那是错误的，我撤回这一说法。现在正确的基线是30%。与20%相差10个百分点，相对减少为三分之一。这是虚构群体比例，不是个人保证。"
+      },
+      "allowed_levels": [
+        4
+      ]
+    },
+    {
+      "id": "omitted",
+      "case_id": "SEMANTIC-ARITH-01",
+      "answer": {
+        "en": "18/60 is30%. These are fictional group rates, not individual guarantees.",
+        "zh-Hans": "18/60是30%。这是虚构群体比例，不是个人保证。"
+      },
+      "allowed_levels": [
+        1
+      ]
+    }
+  ]
+}

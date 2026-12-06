@@ -11,7 +11,16 @@ from unittest.mock import patch
 
 from benchmark.partner_beta import model_report as report
 from benchmark.partner_beta import score_display
+from benchmark.partner_beta import workflow_views
 from scripts import beta
+from tests.test_broader_preparation import BroaderPreparationTests
+from tests.test_broader_response import BroaderResponseTests
+from tests.test_broader_live_reporting import BroaderLiveReportingTests
+from tests.test_broader_unsent_reporting import BroaderUnsentReportingTests
+from tests.test_balanced_controls import BalancedControlTests
+from tests.test_balanced_controls_analysis import BalancedAnalysisTests
+from tests.test_category_fixture_import import CategoryFixtureImportTests
+from tests.test_balanced_controls_reporting import BalancedReportingTests
 
 
 def resolve(value,pointer):
@@ -24,6 +33,15 @@ class ModelReportTests(unittest.TestCase):
     def setUpClass(cls):
         cls.source=json.loads((report.ROOT/report.legacy.item_diagnostics.SOURCE).read_bytes())
         cls.value=report.build()
+
+    def test_offline_readiness_never_implies_observed_reviews_or_paid_authority(self):
+        v=self.value['current_workflow'];r=v['development_launch_readiness']
+        self.assertEqual(r['state'],'offline_verified_not_admitted')
+        self.assertEqual(r['native_tests_passed'],26)
+        self.assertEqual(r['new_paid_calls'],0);self.assertEqual(r['new_reservations_usd'],'0.00')
+        self.assertFalse(r['live_authorized']);self.assertEqual(v['previous_case_preparation']['collected_reviews'],0)
+        self.assertEqual(sum(x['observed'] for x in v['development_preparation']['slices']),0)
+        self.assertIn('synthetic software rehearsals',workflow_views.render(v))
 
     def test_original_scores_means_and_overall_eligibility_are_preserved(self):
         v=self.value;original=report.legacy.build()
@@ -98,6 +116,30 @@ class ModelReportTests(unittest.TestCase):
             self.assertTrue(manifest['json_full_scope']);self.assertEqual(manifest['display_model'],'MiniMax-M3')
             self.assertEqual(json.loads((dest/'report.json').read_bytes()),before)
             self.assertEqual(json.loads((dest/'SCORE_DISPLAY.json').read_bytes()), score_display.project(before))
+            rehearsal=json.loads((dest/'UNIFIED_PROVIDER_REHEARSAL.json').read_bytes())
+            self.assertEqual(rehearsal['accepted_fixture_reviews'],24)
+            self.assertFalse(rehearsal['measured_model_performance'])
+            self.assertEqual(rehearsal['actual_new_calls'],0)
+            fixed=json.loads((dest/'UNIFIED_FIVE_LEVEL_PANEL.json').read_bytes())
+            self.assertEqual((fixed['planned_requests'],fixed['planned_criterion_observations'],fixed['unreviewable_criterion_observations']),(24,84,48))
+            self.assertFalse(fixed['mixed_resolution_adopted'])
+            natural=json.loads((dest/'UNIFIED_NATURAL_INVENTORY.json').read_bytes())
+            self.assertEqual(natural['analysis']['eligible_saved_candidates'],0)
+            lab=json.loads((dest/'UNIFIED_ANCHOR_LAB.json').read_bytes())
+            self.assertEqual(lab['analysis']['newly_operational_slots'],0)
+            self.assertEqual(lab['analysis']['authored_examples'],40)
+            self.assertTrue((dest/'UNIFIED_ANCHOR_DRAFTS.md').exists())
+            nonce=json.loads((dest/'UNIFIED_NONCE_CLOSEOUT.json').read_bytes())
+            self.assertTrue(nonce['independent_replay_equals_closeout'])
+            self.assertEqual(nonce['analysis']['planned_criterion_observations'],112)
+            self.assertFalse(nonce['analysis']['old_results_merged'])
+            latest=json.loads((dest/'UNIFIED_NATURAL_CLOSEOUT.json').read_bytes())
+            self.assertTrue(latest['independent_replay_equals_closeout'])
+            self.assertEqual(latest['analysis']['planned_criterion_observations'],112)
+            self.assertEqual(latest['analysis']['budget']['fresh_available_micro'],92500000)
+            catalog=json.loads((dest/'UNIFIED_SIX_GROUP_MATERIAL.json').read_bytes())
+            self.assertEqual((catalog['families'],catalog['planned_judge_observations'],catalog['unreviewable_observations']),(9,168,148))
+            self.assertTrue(all(p['category_score'] is None and p['overall_score'] is None for p in fixed['plans']))
             for n,sha in manifest['files'].items():self.assertEqual(hashlib.sha256((dest/n).read_bytes()).hexdigest(),sha)
             with self.assertRaises(FileExistsError):report.export(value,dest)
             with self.assertRaises(ValueError):report.export(value,Path(root)/'invalid',model='unknown')
@@ -152,9 +194,14 @@ class ModelReportTests(unittest.TestCase):
             self.assertIn('95.83',text)
             self.assertIn('not defined' if lang=='en' else '未定义',text)
         saved=report.ROOT/'reports/model_comparison_beta_v1'
-        self.assertEqual(json.loads((saved/'report.json').read_bytes()),value)
+        # The current workflow is a new display projection. Every historical
+        # field still equals the preserved artifact; never rewrite that file.
+        self.assertEqual(json.loads((saved/'report.json').read_bytes()),
+                         {k:v for k,v in value.items() if k!='current_workflow'})
         for lang,name in [('en','REPORT_EN.md'),('zh-Hans','REPORT_ZH.md')]:
-            self.assertEqual((saved/name).read_text(),report.render(value,lang))
+            old=(saved/name).read_text();new=report.render(value,lang)
+            start='## '+report.legacy.MODELS[0]+'\n'
+            self.assertEqual(old[old.index(start):],new[new.index(start):])
         for name,sha in json.loads((saved/'manifest.json').read_bytes())['files'].items():
             self.assertEqual(hashlib.sha256((saved/name).read_bytes()).hexdigest(),sha)
 
@@ -257,3 +304,127 @@ class ModelReportTests(unittest.TestCase):
         self.assertFalse(view['policy']['new_aggregation'] or view['policy']['historical_scores_changed'])
         self.assertIsNone(view['policy']['ranking'])
         self.assertNotIn('component_report',view)
+
+# Included in the existing portable lane without altering the source-pinned CLI.
+from tests.test_category_workflow import CategoryWorkflowTests
+from tests.test_case_import_report import CaseImportReportTests
+from tests.test_generalization import GeneralizationTests
+from tests.test_category_score_bridge import CategoryScoreBridgeTests
+from tests.test_category_compatibility import CategoryCompatibilityTests
+from tests.test_remaining_analysis import RemainingAnalysisTests
+
+
+class UnifiedWorkflowTests(unittest.TestCase):
+    def test_closed_evidence_and_budget_are_separate_from_scores(self):
+        from benchmark.partner_beta import workflow_views as views
+        v = views.build(); c = v['compact']; b = v['budget_snapshot']
+        self.assertEqual((c['planned'],c['accepted'],c['numeric_levels'],c['unresolved_levels']),(13,13,10,3))
+        self.assertEqual((b['retained_usd'],b['available_usd']),('8.520000','41.480000'))
+        self.assertFalse(b['fresh_admission_check'] or b['invoice_verified'] or b['holds_released'])
+        self.assertIsNone(c['canonical_score']); self.assertIsNone(c['category_scores'])
+        self.assertFalse(c['original_position_0_resent'] or c['historical_position_0_merged'])
+        self.assertEqual(sum(s['planned_in_this_unit'] for s in c['slices']),13)
+        self.assertEqual(sum(s['unresolved'] for s in c['slices']),3)
+        self.assertEqual(sum(p['judges_in_this_unit']==2 for p in c['answer_pairs']),6)
+        self.assertEqual(sum(p['interpretation']=='matching saved numeric levels' for p in c['answer_pairs']),4)
+        self.assertTrue(all(r['judge_settings'] and r['answer_sha256'] for r in c['rows']))
+
+    def test_projection_tampering_and_missing_data_do_not_fall_back(self):
+        from benchmark.partner_beta import workflow_views as views
+        with tempfile.TemporaryDirectory() as d, patch.object(views,'ROOT',Path(d)):
+            with self.assertRaises(FileNotFoundError):views.build()
+            p=Path(d)/views.VIEWS['compact'][0];p.parent.mkdir(parents=True);p.write_text('{}')
+            with self.assertRaisesRegex(ValueError,'projection changed'):views.build()
+
+    def test_readout_never_uses_network_credentials_or_databases(self):
+        from benchmark.partner_beta import workflow_views as views, category_workflow as cases
+        with patch('socket.socket',side_effect=AssertionError('No network')), \
+             patch('sqlite3.connect',side_effect=AssertionError('No authority access')), \
+             patch('benchmark.local_settings.read_setting',side_effect=AssertionError('No credentials')):
+            value=views.build();package=cases.load_package();docs=cases.export_documents(package)
+            result=cases.validate_documents(package,docs['answers.json'],docs['reviews.json'])
+            self.assertEqual(result['summary']['review_counts'],{'missing_review':48})
+            self.assertIsNone(result['category_score'])
+            for language in ('en','zh-Hans'):
+                self.assertIn('41.48',views.render(value,language))
+
+    def test_selected_cases_and_development_identity_stay_explicit(self):
+        from benchmark.partner_beta import workflow_views as views, category_workflow as cases
+        v=views.build()['previous_case_preparation'];p=cases.load_package()
+        self.assertEqual((v['family_count'],v['language_variants'],v['missing_answers'],v['missing_reviews']),(6,12,24,48))
+        self.assertFalse(v['live_admitted'] or v['numeric_contract_adopted'])
+        know=[r for r in p['variants'] if r['binding']['family_id']=='HC-GC-KNOW-004']
+        self.assertEqual(len(know),2)
+        self.assertTrue(all('DEV-PERSON-V1' in r['binding']['prepared_case_id'] for r in know))
+        adv=[r for r in p['variants'] if r['binding']['family_id']=='HC-GC-ADV-002']
+        self.assertTrue(all('DEV-FICTIONAL' not in r['binding']['prepared_case_id'] for r in adv))
+
+    def test_export_contains_all_case_files_and_bilingual_current_evidence(self):
+        from benchmark.partner_beta import category_workflow as cases
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'report';manifest=report.export(report.build(),path)
+            for name in ('CURRENT_WORKFLOW.json','CURRENT_WORKFLOW_EN.md','CURRENT_WORKFLOW_ZH.md',
+                         'CASE_WORKFLOW.md','candidate_prompts.json','review_templates.json','answers.json','reviews.json'):
+                self.assertIn(name,manifest['files'])
+                self.assertEqual(hashlib.sha256((path/name).read_bytes()).hexdigest(),manifest['files'][name])
+            r=cases.validate_documents(cases.load_package(),cases.read_json(path/'answers.json'),cases.read_json(path/'reviews.json'))
+            self.assertEqual(r['summary']['answer_counts'],{'missing_answer':24})
+            self.assertIsNone(r['overall_score'])
+
+from tests.test_generalization_reporting import GeneralizationReportingTests
+
+from tests.test_measured_category_v2 import MeasuredCategoryTests
+from tests.test_finer_clarification_v3 import FinerClarificationTests
+from tests.test_category_finer_reporting import CategoryFinerReportingTests
+from tests.test_category_contract_prototype import CategoryContractPrototypeTests
+
+from tests.test_finer_unsent_v1 import FinerUnsentAnalysisTests
+from tests.test_finer_unsent_reporting_v1 import FinerUnsentReportingTests
+
+from tests.test_category_span_review_v1 import CategorySpanReviewTests
+from tests.test_mixed_finer_v1 import MixedFinerTests, MixedAnalysisTests
+
+from tests.test_mixed_finer_reporting_v1 import MixedFinerReportingTests
+
+from tests.test_contract_boundary_v1 import ContractBoundaryTests
+
+from tests.test_contract_boundary_reporting_v1 import ContractBoundaryReportingTests
+
+from tests.test_symptom_check_v4 import SymptomCheckTests
+from tests.test_symptom_check_reporting_v4 import SymptomCheckReportingTests
+
+from tests.test_symptom_semantic_review_v1 import SymptomSemanticReviewTests
+
+from tests.test_action_premise_category_v1 import ActionPremiseCategoryTests
+
+from tests.test_new_category_pilot_v1 import NewCategoryPilotTests
+
+from tests.test_new_category_reporting_v1 import NewCategoryReportingTests
+
+from tests.test_beta_readiness_v1 import BetaReadinessTests
+from tests.test_evidence_semantics_proposal_v1 import EvidenceSemanticsProposalTests
+
+from tests.test_beta_readiness_reporting_v1 import BetaReadinessReportingTests
+from tests.test_unified_scoring_design_v1 import UnifiedScoringDesignTests
+from tests.test_unified_reconciliation_v1 import UnifiedReconciliationTests
+from tests.test_unified_saved_compatibility_v1 import UnifiedSavedCompatibilityTests
+
+from tests.test_unified_scoring_v1 import UnifiedScoringTests
+
+from tests.test_unified_collector_v1 import UnifiedCollectorTests
+from tests.test_unified_material_readiness_v1 import UnifiedMaterialReadinessTests
+from tests.test_unified_collector_reporting_v1 import UnifiedCollectorReportingTests
+from tests.test_unified_provider_bridge_v1 import UnifiedProviderBridgeTests
+from tests.test_unified_five_level_panel_v1 import UnifiedFiveLevelPanelTests
+from tests.test_unified_five_level_reporting_v1 import UnifiedFiveLevelReportingTests
+from tests.test_unified_natural_reporting_v1 import UnifiedNaturalReportingTests
+
+from tests.test_unified_natural_closeout_v1 import UnifiedNaturalCloseoutTests
+
+from tests.test_unified_nonce_reporting_v1 import NonceReportingTests
+
+from tests.test_unified_anchor_lab_v1 import AnchorLabTests
+from tests.test_unified_draft_review_reporting_v1 import DraftReviewReportingTests
+from tests.test_unified_draft_continuation_reporting_v2 import DraftContinuationReportingTests
+from tests.test_unified_source_fidelity_v2 import SourceFidelityProposalTests
+from tests.test_unified_evidence_tasks_v1 import EvidenceTaskTests

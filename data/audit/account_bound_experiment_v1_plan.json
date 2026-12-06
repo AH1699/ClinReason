@@ -1,0 +1,39 @@
+{
+  "version": "account-bound-experiment-v1-plan",
+  "native_turn": "01a1c62b-9e8a-7f91-b2c1-671fb5ab9244",
+  "scope": "One concrete shared operator / owned coordinator / HTTPAttempt integration, isolated acceptance only",
+  "real_activation": false,
+  "provider_calls": 0,
+  "real_financial_actions": 0,
+  "prior_archive_root": "data/audit/account_bound_experiment_v1_prior",
+  "prior_source_sha256": {
+    "scripts/beta_status_v1.py": "177cf15c21541029e493e19f8d6d58ef10b18a5eb5c142a9942af35199207a38",
+    "benchmark/partner_beta/owned_coordinator_v1.py": "916fb2f98eed5609851a0a9e12119a84673492c8d4c32e013343752583281979",
+    "benchmark/partner_beta/shared_operator_v1.py": "628ff0b6f522dab1d764df2cc08a91724b7811522480e55a5f4c3d58890954f3",
+    "benchmark/partner_beta/shared_archive_v1.py": "c7d3412634d8410d01a74f971f86b7a9986ca32e880c53a1ffe541a44010d562",
+    "benchmark/partner_beta/gated_http_v1.py": "68c26fdad4db9e3d701cd3ab3514e02334aaa35842e3c0f4bf6523079ce52788"
+  },
+  "finite_policy": "Exact installed grant with finite slots. No historical logical/payload/semantic exception. Identical payloads allowed only between distinct preapproved slots of the SAME grant. Unknown requests block progress; no retry or permit recreation.",
+  "acceptance": {
+    "invocations": 1,
+    "failfast": true,
+    "maximum_seconds": 300,
+    "order": ["static syntax/import/interfaces", "focused tests"],
+    "methods": [
+      "test_01_same_path_account_bound_exchange_and_reopen",
+      "test_02_exact_scope_and_supplier_binding",
+      "test_03_finite_slots_and_historical_exclusions",
+      "test_04_concurrent_duplicate_claim",
+      "test_05_unknown_and_lost_ack_retained",
+      "test_06_budget_deadline_and_source_drift",
+      "test_07_empty_production_and_incomplete_history",
+      "test_08_prior_sources_and_defaults_preserved"
+    ],
+    "old_test_suites": false,
+    "full_panel_lifecycle": false,
+    "live_supplier": false,
+    "network": false
+  },
+  "remaining_actual_facts": ["account/project", "resolved model/version/alias", "endpoint", "opaque supplier installation", "complete authenticated history", "account-applicable current pricing and enforced token bounds", "exact experimental grant"],
+  "failure_policy": "Stop and seal first meaningful unexpected failure; no automatic repair or acceptance rerun."
+}

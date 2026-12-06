@@ -1,0 +1,36 @@
+{
+  "version": "financial-uncertainty-stop-v1-targeted-plan",
+  "native_turn": "01a1c63e-049f-7ec2-9467-0a82602ccb6a",
+  "scope": "Persisted semantic outcome remains unchanged; derive financial hold from immutable raw outcome on every authoritative read and enforce before claim, supplier and send consumption.",
+  "prior_archive_root": "data/audit/financial_uncertainty_stop_v1_prior",
+  "prior_source_sha256": {
+    "benchmark/partner_beta/owned_coordinator_v1.py": "91908578b2b98437d7b34b256633b3fc2160426d7cf56879628e868265f95064",
+    "benchmark/partner_beta/shared_operator_v1.py": "151c3c6b3a2cd96199962acea7ad9f6477899d2f2c020c47982feb403c7da830",
+    "benchmark/partner_beta/experimental_slots_v1.py": "ac7a8402be5f2d63b0a08ee14d324d2de8633f39688769b28e141804694bc9f2",
+    "scripts/beta_status_v1.py": "e3866b7909e252b2ca29fb8c25cb66fc2b07055589ee61ca3e1a5a7ee6e65ba4"
+  },
+  "sealed_evidence": {
+    "data/audit/account_bound_experiment_v1_closeout.json": "4ceff58f61791d7fb3295217d22e9ee48a20cdce8d5b48e057a1cf305d7332eb",
+    "data/audit/account_bound_experiment_v1_verification.json": "bd003359fea92132cbdfb2dc6d27307370e8db4847c9563e007d76f6407b0ef3"
+  },
+  "acceptance": {
+    "invocations": 1,
+    "maximum_seconds": 180,
+    "failfast": true,
+    "methods": [
+      "test_01_valid_judgment_uncertain_fees_stops_and_reopens",
+      "test_02_valid_judgment_usage_overflow_retains_full_liability",
+      "test_03_stale_progress_atomic_claim_supplier_and_send_boundaries",
+      "test_04_known_fee_control_and_preservation"
+    ],
+    "maximum_inert_http_calls": 6,
+    "maximum_inert_supplier_calls": 6,
+    "sealed_acceptance_rerun": false,
+    "full_panel_or_broad_audit": false
+  },
+  "production_activation": false,
+  "provider_calls": 0,
+  "real_financial_actions": 0,
+  "fresh_financial_authority": false,
+  "failure_policy": "Seal and stop first unexpected failure; no repair loop, rerun or successor."
+}

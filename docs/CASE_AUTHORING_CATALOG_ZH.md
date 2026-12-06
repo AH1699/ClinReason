@@ -1,17 +1,16 @@
 # 在哪里找病例和答案，以及下一批怎么扩充
 
-目前公开草稿共有 **135 个不同病例族**：125 个已登记到开发集，另外 10 个属于尚未登记的 O、P、Q、R 批次。每族各有中英文版本，不能按两道独立病例计算。目录只提供统一入口，不会自动把独立草稿加入测试，也不改动旧实验。校准候选、确认集和西安私人病历不计入这 135 个。
+S88后公开作者目录为 **142个病例ID／284个语言版本**，合并已知重叠后 **141个机制组**。注册开发集仍125／250，独立草稿共17个ID。S85两个保留组不变，其余139组。[T批次](S88_BATCH_T_AUTHORING_ZH.md)新增三个原创双语作者草稿，不进入冻结集或S87拟议确认集。这不是全库语义去重或临床批准，未处理西安私人记录，也未扩大默认注册名单。
 
 ## 查找病例和答案
 
 在项目目录运行：
 
 ```sh
-python3 -m scripts.authoring_catalog --summary
-python3 -m scripts.authoring_catalog
+PYTHONDONTWRITEBYTECODE=1 python3 -m scripts.authoring_batch_s88 catalog
 ```
 
-第一条显示数量；第二条逐项列出病例编号、所属方向、是否已登记、文件位置、中英文版本、内容哈希、来源和答案字段位置。新增的[目录配置](../config/authoring_catalog_v1.json)负责列出独立草稿批次；哪些数据属于已登记开发集，仍以原有的[基准配置](../config/benchmark.json)为准。
+输出逐项列出ID、已知机制组、注册状态、语言、病例哈希及答案文件位置。冻结的S85目录仍139／278，更早作者目录仍135／270；不改旧文件。[注册配置](../config/benchmark.json)仍控制125个已注册家庭。
 
 | 病例方向 | 现有数量 | 去哪里看答案标准 |
 |---|---:|---|
@@ -19,12 +18,14 @@ python3 -m scripts.authoring_catalog
 | 患者多轮对话 | 51 个已登记病例族 | 每一轮的必答要求和严重错误；真正评分时，还必须明确选择并冻结与病例版本匹配的评分边界 |
 | 专业临床任务 | 42 个已登记病例族 | 各语言版本的 `reference_elements` 和 `critical_errors`；暂未开放专业任务评分 |
 | O、P、Q、R 独立草稿 | 10 个未登记病例族 | 病例、评分边界、参考回答、对照回答和来源映射分别保存，见下方链接 |
+| S 独立草稿 | 4 个编号，净增 3 个族组 | [病例](../data/authoring/batch_s_cases.json)、[锚点](../config/multiturn_criterion_anchors_batch_s_v1.json)、[参考回答](../data/authoring/batch_s_contrasts_v1.json)、[来源](../data/authoring/batch_s_provenance.json)；其中两组保留作确认 |
+| T独立草稿 | 3个ID／3个拟新增组 | [病例](../data/authoring/batch_t_cases.json)、[锚点](../config/multiturn_criterion_anchors_batch_t_v1.json)、[参考](../data/authoring/batch_t_contrasts_v1.json)、[来源](../data/authoring/batch_t_provenance.json)；不进入冻结／确认集 |
 
 [O 批次](BATCH_O_STANDALONE_ZH.md)讨论液体负荷与肾功能之间的取舍，以及营养补充后的电解质变化。[P 批次](S54_LIVE_ADMISSION_AND_BATCH_P_ZH.md)讨论血小板计数不可靠、诊室与家中血压不一致。这些答案目前都是作者草稿，不代表已有临床专家认可；它们也没有自动进入当前评分实验。
 
 ## 下一批具体做什么
 
-长期目标仍是 **至少 500 个不同病例族**。按现有公开草稿计算，还需要增加 365 个。翻译、改写措辞、同一病例的强弱回答对照，都不算新增病例。数量达标和可以对外发布，是两件不同的事。
+长期目标仍是 **500个不同机制组**，按当前已知重叠核对还差 **359组**。翻译和对照回答不增加家庭。T批次已完成，不自动开启下一批。[S87 v2](S87_CALIBRATION_FINISH_LINE_ZH.md)明确下一项仍是拟议S86诊断；60家庭只是未批准的后续规模例子，不授权准备案例、复用这些草稿作确认或花费。
 
 [S64／R 批次](S64_DEVELOPMENT_CALIBRATION_ZH.md)新增低钠检测偏差伴真实血脂风险，以及疑似 ACE 抑制剂肠道水肿后的再用药边界。[题目](../data/authoring/batch_r_cases.json)、[锚点](../config/multiturn_criterion_anchors_batch_r_v1.json)、[对照回答](../data/authoring/batch_r_contrasts_v1.json)和[来源记录](../data/authoring/batch_r_provenance.json)放在旧实验扫描范围之外。H153／H154 未结案；运行 `python3 -m scripts.audit_batch_r` 只能检查结构，不产生模型分数或难度结论。
 

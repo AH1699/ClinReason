@@ -1,0 +1,27 @@
+{
+  "version": "s90-public-evidence-v1",
+  "verified_at": "2026-10-31T20:29:12Z",
+  "freshness_hours": 24,
+  "authenticated_requests": 0,
+  "account_entitlement_verified": false,
+  "same_roster_rates_and_settings_as_s85": true,
+  "sources": [
+    {"url": "https://ai.google.dev/gemini-api/docs/pricing", "locator": "Standard tables: Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, Gemini 4 Argon", "finding": "USD per million input/output including thinking: 0.30/2.50; 0.75/3.75 through 2026-12-31; 2.00/10.00 through 2026-11-30. No batch, flex, contributor or cache discount assumed."},
+    {"url": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon", "locator": "gemini-4-argon properties", "finding": "Exact stable ID; medium thinking supported; synchronous output capacity 65536 exceeds preserved 32768. Account access not established."},
+    {"url": "https://ai.google.dev/gemini-api/docs/interactions-overview", "locator": "Data storage and retention; interaction-scoped parameters", "finding": "Stateless full history and store=false supported; store=false is incompatible with provider background execution. Existing requests stay synchronous and unchanged."},
+    {"url": "https://platform.minimax.io/docs/pricing/overview", "locator": "LLM standard and priority tables", "finding": "M3.1-Flash 0.15/0.60. M3 <=512k standard 0.30/1.20; priority 0.45/1.80. Preserve conservative M3 monitoring at 0.45/1.80 without requesting paid priority."},
+    {"url": "https://platform.minimax.io/docs/api-reference/text-openai-api", "locator": "Thinking Control and Thinking Depth Control", "finding": "M3 and M3.1-Flash support adaptive thinking; M3.1-Flash supports max reasoning effort. Exact frozen payloads unchanged."}
+  ],
+  "launcher_evidence": {
+    "sources": [
+      {"url": "https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide", "finding": "Describes long-lived PTY sessions and write_stdin. Does not establish this desktop executor's lifetime or survival after app/executor termination."},
+      {"url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex", "finding": "Reports a long autonomous experiment; not a persistence guarantee for this command or host."}
+    ],
+    "local_evidence": "Supported task history reports S86 command exit 137. A 470th pre-connection record lacks capture/settlement. No evidence identifies kill cause.",
+    "app_or_executor_survival_proven": false,
+    "long_live_execution_reliability_proven": false,
+    "proposed_choice": "Prefer a separately approved first 120-job window; consider later windows only after fresh replay and approval. No automatic chaining. Full 762 remains an explicit alternative, not silently selected.",
+    "no_daemon_service_or_system_setting_change": true
+  },
+  "cost_limits": "35 USD cumulative stop, not hard cap; 20.040325 starting monitoring includes 5 USD non-bounding unknown reserves; no additional inference authorized. Reported input over 16000 or unrecognized accounting stops. The 20000-input stress scenario is planning sensitivity only."
+}

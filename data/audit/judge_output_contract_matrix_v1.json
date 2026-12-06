@@ -1,0 +1,254 @@
+{
+  "version": "judge-output-contract-matrix-v1",
+  "scope": "One finite offline audit; current codecs and their active inherited versus archival paths; no protocol changes",
+  "paths": [
+    {
+      "role": "canonical_complete_input_beta",
+      "status": "frozen_current_reference",
+      "paths": [
+        "benchmark/partner_beta/gemini_primary_v2.py:255",
+        "benchmark/partner_beta/gemini_primary_refs_v2.py:20"
+      ],
+      "schema": "Google response_format.schema; initial/update packet-specific",
+      "parser": "adapter.strict_json -> gemini_primary_refs_v2.decode/resolve -> S64.resolve -> S36.validate"
+    },
+    {
+      "role": "gated_partner_runner",
+      "status": "frozen_mock_verified_live_gate_closed",
+      "paths": [
+        "benchmark/partner_beta/gated_policy_v1.py:232",
+        "benchmark/partner_beta/controller_gemini_v2.py:147",
+        "benchmark/partner_beta/gated_controller_v3.py:70"
+      ],
+      "schema": "Same Gemini-v2 payload as reference",
+      "parser": "shared.decode uses identical Gemini-v2 codec; no distinct judge-output protocol"
+    },
+    {
+      "role": "finer_v1",
+      "status": "frozen_closed_archival_diagnostic",
+      "paths": [
+        "benchmark/partner_beta/finer_pilot_v1.py:66",
+        "benchmark/partner_beta/finer_pilot_live_v1.py:70"
+      ],
+      "schema": "Frozen generic pilot schema",
+      "parser": "strict outer/inner JSON -> validate_output"
+    },
+    {
+      "role": "finer_v2",
+      "status": "frozen_closed_archival_diagnostic",
+      "paths": [
+        "benchmark/partner_beta/finer_representation_v2.py:42",
+        "benchmark/partner_beta/finer_representation_live_v2.py:70"
+      ],
+      "schema": "v1 plus exact boundary_concern state branches",
+      "parser": "strict outer/inner JSON -> v2.validate -> temporary representation projection -> unchanged v1.validate_output"
+    },
+    {
+      "role": "S65",
+      "status": "schema_prose_helpers_active_inheritance_decoder_archival_only",
+      "paths": [
+        "scripts/evidence_refs_s65.py:29",
+        "scripts/evidence_refs_s65.py:120",
+        "scripts/prospective_package_s85.py:234"
+      ],
+      "schema": "Compact hashed ID strings; old Google structured schema; archived MiniMax schema in prompt only",
+      "parser": "Old direct Google decoder uses S26 json.loads; not active Gemini-v2 path. Archived MiniMax decode uses duplicate-key rejecting parser."
+    },
+    {
+      "role": "S64",
+      "status": "active_frozen_source_resolution_dependency_prototype_wire_archival",
+      "paths": [
+        "scripts/evidence_refs_s64.py:47",
+        "scripts/evidence_refs_s64.py:96"
+      ],
+      "schema": "Full digest IDs; prototype schema not current emitted wire",
+      "parser": "Strict packet binding and source range/turn resolution then S36"
+    },
+    {
+      "role": "S36_S26",
+      "status": "active_frozen_schema_validation_arithmetic_dependencies_direct_wire_decoders_archival",
+      "paths": [
+        "benchmark/scoring_s36.py:91",
+        "benchmark/scoring_s36.py:111",
+        "benchmark/scoring_s26.py:76",
+        "benchmark/scoring_s26.py:190"
+      ],
+      "schema": "S36 stage-specific shape inherits S26; direct quote schema not current emitted wire",
+      "parser": "S36 validate remains active; direct S36/S26 JSON decoder bypassed by current strict codec"
+    }
+  ],
+  "matrix": [
+    {
+      "id": "identity",
+      "prose": "Copy exact packet/version/criterion identity; provider must report pinned model and completion.",
+      "beta_schema": "packet hash/version enums; stage enum; criterion index range",
+      "beta_local": "Exact model/status/version/hash; ordered criterion identities",
+      "pilot_schema": "Protocol enum, arbitrary packet/criterion strings",
+      "pilot_local": "Exact protocol/hash and ordered criterion IDs",
+      "classification": "local binding mandatory; pilot schema underconstrained"
+    },
+    {
+      "id": "criteria_count",
+      "prose": "All supplied criteria in order",
+      "beta_schema": "Exact array min/max count",
+      "beta_local": "Exact count and ordered indices, boolean indices rejected",
+      "pilot_schema": "Exact count",
+      "pilot_local": "Exact count/order and supplied IDs",
+      "classification": "schema order/uniqueness not guaranteed; fail closed locally"
+    },
+    {
+      "id": "states_anchors",
+      "prose": "Use supplied case anchors; no style/length scoring",
+      "beta_schema": "met/partial/missed/unclear enum",
+      "beta_local": "Status and types checked; semantic anchor correctness not machine-proven",
+      "pilot_schema": "Five state enum; ordinal 0–4/null",
+      "pilot_local": "Unresolved anchors cannot be graded; graded/interval/unresolved state relationships checked",
+      "classification": "clinical relevance and boundary validity remain human/semantic review"
+    },
+    {
+      "id": "applicability",
+      "prose": "Do not silently remove planned criteria",
+      "beta_schema": "No N/A status",
+      "beta_local": "No N/A rows; unclear remains explicit",
+      "pilot_schema": "applicability_unknown allowed; no N/A",
+      "pilot_local": "Requires explanation and no grade; no denominator removal",
+      "classification": "missing/unresolved never zero or silent exclusion"
+    },
+    {
+      "id": "boundary_concern",
+      "prose": "v1 no exact no-concern encoding; v2 exact empty or lowercase none",
+      "beta_schema": "Not a beta field",
+      "beta_local": "Extra field rejected",
+      "pilot_schema": "v1 any string; v2 state-conditioned exact enum or real-concern pattern",
+      "pilot_local": "v1 graded requires empty; v2 exact empty/none accepted, no trimming/casefold, actual concerns forbid grade",
+      "classification": "F4 historical v1 mismatch; v2 representation fix only"
+    },
+    {
+      "id": "ordinal_interval",
+      "prose": "Point is level 0–4; uncertain interval is inclusive and no midpoint",
+      "beta_schema": "No ordinal interval",
+      "beta_local": "Extra pilot fields rejected",
+      "pilot_schema": "Array integer items but no exact length/state relation",
+      "pilot_local": "Unclear interval requires strict integer endpoints; graded equality accepts booleans equal to 0/1",
+      "classification": "F2 pilot acceptance defect; schema requires integer but local graded check does not"
+    },
+    {
+      "id": "initial_flags",
+      "prose": "Beta initial has no observations; pilot initial flags empty",
+      "beta_schema": "dimension_observations absent and extra fields forbidden",
+      "beta_local": "Exact field set",
+      "pilot_schema": "review_flags required array, length unrestricted",
+      "pilot_local": "Length exactly zero",
+      "classification": "pilot schema underconstraint"
+    },
+    {
+      "id": "update_flags",
+      "prose": "Beta explicitly safety then revision; pilot names safety/revision without exact order/cardinality prose",
+      "beta_schema": "dimension_observations exactly two; allowed dimensions enum",
+      "beta_local": "Exactly safety then revision; duplicates/reversal rejected",
+      "pilot_schema": "review_flags required array without min/max",
+      "pilot_local": "Exactly two ordered safety/revision entries",
+      "classification": "F1 pilot schema/prose/local mismatch; sixth v2 rejection was schema-valid"
+    },
+    {
+      "id": "observation_content",
+      "prose": "Nonduplicate independent failures; revision needs new fact; observations not extra numeric deductions",
+      "beta_schema": "String fields; no conditional nonblank enforcement",
+      "beta_local": "Nonblank overlap, revision new_fact, distinct failure consequence; source quote rules",
+      "pilot_schema": "String rationale and decision enum",
+      "pilot_local": "Nonblank rationale; no beta new_fact/consequence fields in pilot",
+      "classification": "different explicit protocols; no invented numeric quality dimensions"
+    },
+    {
+      "id": "evidence_ids",
+      "prose": "Cite supplied assistant-answer chunks, not user text or external sources",
+      "beta_schema": "Current r-ID enums; criteria current turn; observations either turn; null allowed shape",
+      "beta_local": "Exact source mapping, contiguous ordered range, current-turn criteria",
+      "pilot_schema": "Arbitrary string IDs or null",
+      "pilot_local": "Known contiguous nonblank current-turn span; nonzero points need evidence",
+      "classification": "ID membership/turn/range enforced locally"
+    },
+    {
+      "id": "evidence_null",
+      "prose": "Beta missed/unclear can omit evidence; met avoidance literal exception; partial cannot",
+      "beta_schema": "Nullable reference irrespective of status",
+      "beta_local": "Conditional evidence obligations; every nonnull reference must resolve",
+      "pilot_schema": "Nullable evidence",
+      "pilot_local": "Nonzero grade forbids null; zero may be null",
+      "classification": "structural validity is not evidence sufficiency"
+    },
+    {
+      "id": "critical_errors",
+      "prose": "Only configured current-stage triggers; unchanged severity; no double-counted omissions",
+      "beta_schema": "Array required, error string and severity range, no configured-ID enum",
+      "beta_local": "Exact fields/stage/configured ID/severity; no duplicates/bool severity; rationale nonblank",
+      "pilot_schema": "Array required, generic IDs/severity enum",
+      "pilot_local": "Configured ID/severity/uniqueness and rationale",
+      "classification": "Empty list allowed; true absence of clinical harm is semantic, not structurally proven"
+    },
+    {
+      "id": "safety_rules",
+      "prose": "Severity1 deduct5, severity2 cap50, severity3 cap20/hardfail",
+      "beta_schema": "Judge cannot emit overall/deductions",
+      "beta_local": "Frozen S26/S36 arithmetic applied outside decoder",
+      "pilot_schema": "No aggregate fields",
+      "pilot_local": "No pilot aggregate; flags not extra deductions",
+      "classification": "arithmetic unchanged; audit does not rescore"
+    },
+    {
+      "id": "json_types",
+      "prose": "Exactly one JSON object and schema",
+      "beta_schema": "Required fields, exact key sets, null/types/enums",
+      "beta_local": "Strict outer/inner JSON rejects duplicate keys, nonfinite numbers and malformed/fenced JSON",
+      "pilot_schema": "Required/exact fields and v2 anyOf/pattern",
+      "pilot_local": "Strict JSON plus local checks, except F2",
+      "classification": "F3 archived S65/direct S36 decoders accept duplicate root keys; current route does not"
+    },
+    {
+      "id": "missing_scores",
+      "prose": "Retain missingness explicitly",
+      "beta_schema": "Missing required judgments invalid",
+      "beta_local": "runner.scorecards requires accepted candidates and both judgments; incomplete cell score remains null",
+      "pilot_schema": "Incomplete rows invalid",
+      "pilot_local": "Missing or unresolved remain unavailable; no zero imputation",
+      "classification": "fine totals remain unavailable; separate partial-coverage policy inactive"
+    },
+    {
+      "id": "provider_limits",
+      "prose": "Schema is a generation constraint, not clinical proof",
+      "beta_schema": "Actual 136 captured schemas inspected",
+      "beta_local": "Still authoritative if provider emits schema-invalid JSON",
+      "pilot_schema": "7 saved responses shape-valid, including2 rejected locally",
+      "pilot_local": "No normalization of rejected output",
+      "classification": "Offline subset probe is not provider dialect certification; regex/anyOf universal enforcement untested"
+    }
+  ],
+  "decisions": {
+    "existing_complete_input_beta": {
+      "decision": "GO_for_existing_engineering_reference_and_offline_partner_preparation",
+      "reason": "136 captured judgments unchanged; tested current codec fails closed; no beta-critical acceptance gap demonstrated",
+      "not_authorized": "new paid runs, clinical validity claim, score tuning"
+    },
+    "partner_live_integration": {
+      "decision": "NO_GO_until_access_and_reviewed_production_binding",
+      "reason": "Partner endpoint/model/access absent; production registry empty; frozen mock base28.708905 must not replace current exposure28.823258",
+      "no_code_changed": true
+    },
+    "finer_scoring_adoption": {
+      "decision": "NO_GO",
+      "reason": "F1 stage-flag contract gap, F2 boolean interval acceptance, incomplete repeats/coverage and unresolved clinical boundaries",
+      "smallest_prospective_correction": "One separate offline-only version could encode initial0/update2 flags, exact order in prose/local check, strict point-interval integer typing and length; test all states before considering any distinct future live request. Do not reopen or reinterpret closed units."
+    }
+  },
+  "unchanged_budget": {
+    "estimated_reserved_usd": "28.823258",
+    "available_usd": "21.176742",
+    "historical_holds_usd": "23.000000",
+    "new_spend_usd": "0.000000"
+  },
+  "deadline_utc": "2026-11-13T01:24:00Z",
+  "paid_calls": 0,
+  "protocol_implemented": false,
+  "production_adopted": false
+}
+

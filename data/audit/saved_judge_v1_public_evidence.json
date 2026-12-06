@@ -1,0 +1,40 @@
+{
+  "model": "gemini-3.8-flash",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "service_tier": "standard",
+  "tools": false,
+  "output_includes_thinking": true,
+  "input_usd_per_million": "0.75",
+  "output_usd_per_million": "3.75",
+  "observed_at": "2026-11-07T21:22:06.817674+00:00",
+  "valid_until": "2026-11-08T21:22:06.817674+00:00",
+  "fixture_only": false,
+  "sources": [
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "http_status": 200,
+      "content_type": "text/markdown; charset=utf-8",
+      "observed_at": "2026-11-07T21:22:06.817674+00:00",
+      "supports": "Standard Gemini 3.8 Flash input USD0.75 and output including thinking USD3.75 per million through December 31, 2026. No tool, batch or caching discounts are assumed."
+    },
+    {
+      "url": "https://ai.google.dev/api/interactions-api",
+      "final_url": "https://aistudio.google.com/api-reference/interactions-api",
+      "http_status": 200,
+      "observed_at": "2026-11-07T21:22:53.147417+00:00",
+      "body_sha256": "24e1902e2cfcac6b8be214b00507eb57e403857be79929db1b92125bdb42b1f7",
+      "supports": "Exact model remains enumerated; the API documents medium thinking, max_output_tokens, separate input/output/thought usage and total usage."
+    }
+  ],
+  "retrieval_notes": "Search first located official documentation. Browser extraction of canonical pages failed on text/markdown; direct public HTTPS returned pricing and API documentation. Three links initially resolved against the old host returned HTTP errors and are not treated as supporting evidence. No provider inference or account preflight was sent.",
+  "pricing_not_invoice": true,
+  "account_funding_checked_by_api": false,
+  "exact_new_payload_provider_acceptance_claimed": false,
+  "request_reserve_formula": "(input_scenario*input_rate + output_scenario*output_rate)/1000000 * 1.30 + 0.05; ceil to micro-USD",
+  "input_scenario": "4 * complete serialized UTF-8 payload bytes + 8192",
+  "output_scenario_including_thinking": 65536,
+  "different_from_earlier_scoping_131072_plus_0_10": true,
+  "actual_usage_formula": "(reported input*input_rate + (reported output+thought)*output_rate)/1000000 * 1.30 + 0.05; require coherent integer sum",
+  "stop_on_unknown_or_unexpected_usage": true,
+  "no_retry_fallback_or_successor": true
+}

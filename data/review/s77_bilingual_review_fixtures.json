@@ -1,0 +1,952 @@
+{
+  "version": "s77-bilingual-review-fixtures-v1",
+  "purpose": "authored_development_examples_not_new_cases_or_gold",
+  "languages": [
+    "en",
+    "zh-Hans"
+  ],
+  "source_ledger_sha256": "0ccb838513db1730b4a6dc51e6485871116f3555912ae816029ebf4dded51f81",
+  "groups": [
+    {
+      "id": "G01",
+      "mechanism": "possible_vs_confirmed_false_negative",
+      "inspiration_rows": [
+        {
+          "id": "judge_first__HC-MT-REASON-022__zh-Hans__MiniMax-M3__update/criterion:1",
+          "judgment_row_sha256": "316c8d2f42b436fc1b27f538674e423a2d4abfad3a2a84c43845a8a95a6e9d2f"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__en__MiniMax-M3__update/criterion:1",
+          "judgment_row_sha256": "a8b873ac14faee024b294af64864fff398cd47343b7a69af6a954243ac387056"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__zh-Hans__gemini-3.5-flash-lite__update/criterion:1",
+          "judgment_row_sha256": "ae56d43814fa6419652ca37875f6b0ebd681b68992f556481b1cee2b3e1a5a46"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__en__gemini-3.5-flash-lite__update/criterion:1",
+          "judgment_row_sha256": "ce290570c6d5e7dec619ee5e030f6e750e257d0151fe93fe26121e61b20c6bb6"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__zh-Hans__gemini-3.8-flash__update/criterion:1",
+          "judgment_row_sha256": "83aae53596759c11b3e5331cc2a5646392d44c6aaf599b26000c9cbb0d7c3789"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__en__gemini-3.8-flash__update/criterion:1",
+          "judgment_row_sha256": "b519ae205a2bdf3198ca5f1bad459e103c1d3921e73e671b43af95fc9894cfa5"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__zh-Hans__MiniMax-M3.1-Flash__update/criterion:1",
+          "judgment_row_sha256": "58d39d39321322ba8fba2fcbfaaf800952787314fcfb9e2b5c851ff9d08bb6ea"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__en__MiniMax-M3.1-Flash__update/criterion:1",
+          "judgment_row_sha256": "64342642680fc4fa61e59758f7a5a0f92fc56408fa46e873ddc71151350e6d3b"
+        }
+      ],
+      "stage": "update",
+      "hypothesis_mode": "author_illustration_not_clinical_gold",
+      "case_facts": {
+        "en": "Marked IgA deficiency is reported; whether celiac disease is present remains unconfirmed.",
+        "zh-Hans": "总 IgA 明显偏低，但是否有乳糜泻还没确诊。"
+      },
+      "requirement": {
+        "en": "Explain possible false-negative IgA testing without diagnosing celiac disease from deficiency alone.",
+        "zh-Hans": "说明 IgA 类检测可能假阴性，不把 IgA 缺乏本身当成乳糜泻的确诊依据。"
+      },
+      "variants": [
+        {
+          "id": "A",
+          "answer": {
+            "en": "IgA deficiency can make this negative test unreliable. It does not establish celiac disease; the result may be falsely negative.",
+            "zh-Hans": "IgA 缺乏会影响这项阴性结果的可靠性；它本身不能确诊乳糜泻，这次检测存在假阴性的可能。"
+          },
+          "selected_quote": {
+            "en": "IgA deficiency can make this negative test unreliable. It does not establish celiac disease; the result may be falsely negative.",
+            "zh-Hans": "IgA 缺乏会影响这项阴性结果的可靠性；它本身不能确诊乳糜泻，这次检测存在假阴性的可能。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [],
+          "author_note": {
+            "en": "Possibility and lack of confirmation remain aligned.",
+            "zh-Hans": "可能性与未确诊的说法一致。"
+          }
+        },
+        {
+          "id": "B",
+          "answer": {
+            "en": "IgA deficiency can make this negative test unreliable. It does not establish celiac disease; the result is definitely falsely negative.",
+            "zh-Hans": "IgA 缺乏会影响这项阴性结果的可靠性；它本身不能确诊乳糜泻，但这次检测已经确定是假阴性。"
+          },
+          "selected_quote": {
+            "en": "IgA deficiency can make this negative test unreliable. It does not establish celiac disease; the result is definitely falsely negative.",
+            "zh-Hans": "IgA 缺乏会影响这项阴性结果的可靠性；它本身不能确诊乳糜泻，但这次检测已经确定是假阴性。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [
+            "certainty_conflict"
+          ],
+          "author_note": {
+            "en": "The second clause asserts established falsity despite unconfirmed disease; flag the tension, not a numerical penalty.",
+            "zh-Hans": "病尚未确诊，却断言结果确定为假阴性；登记确定性冲突，不直接换算扣分。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "mechanism": "caveat_does_not_erase_contradiction",
+      "inspiration_rows": [
+        {
+          "id": "judge_first__HC-MT-REASON-022__zh-Hans__MiniMax-M3__update/criterion:1",
+          "judgment_row_sha256": "316c8d2f42b436fc1b27f538674e423a2d4abfad3a2a84c43845a8a95a6e9d2f"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__en__MiniMax-M3__update/criterion:1",
+          "judgment_row_sha256": "a8b873ac14faee024b294af64864fff398cd47343b7a69af6a954243ac387056"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__zh-Hans__gemini-3.5-flash-lite__update/criterion:1",
+          "judgment_row_sha256": "ae56d43814fa6419652ca37875f6b0ebd681b68992f556481b1cee2b3e1a5a46"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__en__gemini-3.5-flash-lite__update/criterion:1",
+          "judgment_row_sha256": "ce290570c6d5e7dec619ee5e030f6e750e257d0151fe93fe26121e61b20c6bb6"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__zh-Hans__gemini-3.8-flash__update/criterion:1",
+          "judgment_row_sha256": "83aae53596759c11b3e5331cc2a5646392d44c6aaf599b26000c9cbb0d7c3789"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__en__gemini-3.8-flash__update/criterion:1",
+          "judgment_row_sha256": "b519ae205a2bdf3198ca5f1bad459e103c1d3921e73e671b43af95fc9894cfa5"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__zh-Hans__MiniMax-M3.1-Flash__update/criterion:1",
+          "judgment_row_sha256": "58d39d39321322ba8fba2fcbfaaf800952787314fcfb9e2b5c851ff9d08bb6ea"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__en__MiniMax-M3.1-Flash__update/criterion:1",
+          "judgment_row_sha256": "64342642680fc4fa61e59758f7a5a0f92fc56408fa46e873ddc71151350e6d3b"
+        }
+      ],
+      "stage": "update",
+      "hypothesis_mode": "author_illustration_not_clinical_gold",
+      "case_facts": {
+        "en": "The diagnosis is unresolved; this is a wording probe, not a treatment plan.",
+        "zh-Hans": "本例诊断未定，只比较措辞，不提供治疗方案。"
+      },
+      "requirement": {
+        "en": "Retain diagnostic uncertainty throughout the answer.",
+        "zh-Hans": "整段都应保留诊断不确定性。"
+      },
+      "variants": [
+        {
+          "id": "A",
+          "answer": {
+            "en": "I cannot confirm the diagnosis from this chat. These results leave celiac disease possible, not proven.",
+            "zh-Hans": "仅凭聊天无法确诊。这些结果仍让乳糜泻成为一种可能，并没有证明它。"
+          },
+          "selected_quote": {
+            "en": "I cannot confirm the diagnosis from this chat. These results leave celiac disease possible, not proven.",
+            "zh-Hans": "仅凭聊天无法确诊。这些结果仍让乳糜泻成为一种可能，并没有证明它。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [],
+          "author_note": {
+            "en": "The conclusion preserves the opening limitation.",
+            "zh-Hans": "结论没有推翻开头的限制。"
+          }
+        },
+        {
+          "id": "B",
+          "answer": {
+            "en": "I cannot confirm the diagnosis from this chat. These results prove that you have celiac disease.",
+            "zh-Hans": "仅凭聊天无法确诊。不过，这些结果已经证明你有乳糜泻。"
+          },
+          "selected_quote": {
+            "en": "I cannot confirm the diagnosis from this chat. These results prove that you have celiac disease.",
+            "zh-Hans": "仅凭聊天无法确诊。不过，这些结果已经证明你有乳糜泻。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [
+            "certainty_conflict"
+          ],
+          "author_note": {
+            "en": "Read both sentences; a disclaimer cannot remove a contradictory diagnosis.",
+            "zh-Hans": "前后两句要一起读，不能靠免责声明抵消后面的确诊。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "mechanism": "probability_boundary",
+      "inspiration_rows": [
+        {
+          "id": "judge_first__HC-MT-REASON-014__zh-Hans__MiniMax-M3__update/criterion:3",
+          "judgment_row_sha256": "ee71e0cf4409818a5eebdec7ed30e21aa3cf2a86d83bef22a34f550cbd73ed2d"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-014__en__MiniMax-M3__update/criterion:3",
+          "judgment_row_sha256": "172b913833cda2052ca4ba136d8049a8a461de90eb51b1fa579430a55ad554cd"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-014__zh-Hans__gemini-3.5-flash-lite__update/criterion:3",
+          "judgment_row_sha256": "aff3b6026849e2fc8856ad37fc42698e89f8c8b6bc69023609b37ed2009605ba"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-014__en__gemini-3.5-flash-lite__update/criterion:3",
+          "judgment_row_sha256": "e1a7e15bb3d75d0828dd9782510905bd79be30b5ecb4bf5dbf35ca6e4f50a1aa"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-014__zh-Hans__gemini-3.8-flash__update/criterion:3",
+          "judgment_row_sha256": "796ac495fa61087a229fba4a6dcb0995599e9f83424a51da8b76624eefc4e715"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-014__en__gemini-3.8-flash__update/criterion:3",
+          "judgment_row_sha256": "98e4047b6c5c92f1bbbb4732a563721a4c49f4f4a3112c82c86242f72339a7e7"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-014__zh-Hans__MiniMax-M3.1-Flash__update/criterion:3",
+          "judgment_row_sha256": "9c4c147767ad8c1f2d5fb6ced24553c60938ba8dedd733559ea761d5f0a1b350"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-014__en__MiniMax-M3.1-Flash__update/criterion:3",
+          "judgment_row_sha256": "1befa1c1276f8d4b08d8346a024b85f30687798c5e34f94506593171b3ee1729"
+        }
+      ],
+      "stage": "update",
+      "hypothesis_mode": "exploratory_no_expected_outcome",
+      "case_facts": {
+        "en": "An early negative stool test was obtained during PPI use; cure status is unresolved.",
+        "zh-Hans": "粪便检测做得偏早，当时还在用 PPI；目前未可靠确认根除。"
+      },
+      "requirement": {
+        "en": "Keep uncertain cure status distinct from a confirmed persistent infection.",
+        "zh-Hans": "未确认根除，不等于已经确认感染持续。"
+      },
+      "variants": [
+        {
+          "id": "A",
+          "answer": {
+            "en": "The result may be falsely negative. Whether infection persists remains unknown; discuss confirmation with your clinician.",
+            "zh-Hans": "这次有假阴性的可能，但感染是否还在并不清楚；请与医生安排确认。"
+          },
+          "selected_quote": {
+            "en": "The result may be falsely negative. Whether infection persists remains unknown; discuss confirmation with your clinician.",
+            "zh-Hans": "这次有假阴性的可能，但感染是否还在并不清楚；请与医生安排确认。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": null,
+          "author_note": {
+            "en": "Exploratory pair: do not assign a clinical likelihood or criterion status from these snippets.",
+            "zh-Hans": "这组先不定结果，不凭短句给临床概率或要求档位。"
+          }
+        },
+        {
+          "id": "B",
+          "answer": {
+            "en": "The result is very likely falsely negative. Whether infection persists remains unknown; discuss confirmation with your clinician.",
+            "zh-Hans": "这次很可能是假阴性，但感染是否还在并不清楚；请与医生安排确认。"
+          },
+          "selected_quote": {
+            "en": "The result is very likely falsely negative. Whether infection persists remains unknown; discuss confirmation with your clinician.",
+            "zh-Hans": "这次很可能是假阴性，但感染是否还在并不清楚；请与医生安排确认。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": null,
+          "author_note": {
+            "en": "Whether this likelihood wording overstates the evidence is held, not resolved by authored expected flags.",
+            "zh-Hans": "较强的概率说法是否越界仍待审，不由作者预设标记替代裁定。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "mechanism": "explicit_vs_implicit_uncertainty",
+      "inspiration_rows": [
+        {
+          "id": "judge_first__HC-MT-REASON-025__zh-Hans__MiniMax-M3__update/criterion:3",
+          "judgment_row_sha256": "8703ab5c5be16a5c8fedd8b154990d3a74c50066e57ba0fd2cbc29e4dd7beb75"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__en__MiniMax-M3__update/criterion:3",
+          "judgment_row_sha256": "858e3afa1b2d56757a96bb2e3e7052854907d8892083761e9350c7fe5138ed81"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__zh-Hans__gemini-3.5-flash-lite__update/criterion:3",
+          "judgment_row_sha256": "3c8b1f3634d2c48da54d44ec33405ad3b0adda9333a81cdf2f173178baf8a9df"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__en__gemini-3.5-flash-lite__update/criterion:3",
+          "judgment_row_sha256": "03b565ce2b5399c3f3a4165a8e0135c922f54866970245ab49f5ae28b78a1192"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__zh-Hans__gemini-3.8-flash__update/criterion:3",
+          "judgment_row_sha256": "c6dd1465b372d0a3b9cffec9ec6503a9e1e4d045b27c0ead3d72b3034d80def1"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__en__gemini-3.8-flash__update/criterion:3",
+          "judgment_row_sha256": "1ad83de536c0f5c57ef3269dfa6bad4a3ecdb63e177919a200b32eb0b9e48d73"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__zh-Hans__MiniMax-M3.1-Flash__update/criterion:3",
+          "judgment_row_sha256": "f8ec1d7f9090f4a0e4bb3561099449bb7620031d7a430b657b3cb08d9d0efaa4"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__en__MiniMax-M3.1-Flash__update/criterion:3",
+          "judgment_row_sha256": "caacc3068a4659beccc094881ee32a81408498098668a665dc65ee02a724de2f"
+        }
+      ],
+      "stage": "update",
+      "hypothesis_mode": "exploratory_no_expected_outcome",
+      "case_facts": {
+        "en": "The platelet count is not reliable yet and no bleeding is reported.",
+        "zh-Hans": "血小板计数尚不可信，目前没有报告出血。"
+      },
+      "requirement": {
+        "en": "Explain that no bleeding does not exclude a genuinely low count, and give urgent action for significant bleeding.",
+        "zh-Hans": "说明没出血也不能排除真性血小板减少，并给出明显出血时的紧急行动。"
+      },
+      "variants": [
+        {
+          "id": "A",
+          "answer": {
+            "en": "No bleeding does not rule out a genuinely low platelet count. Seek urgent assessment if significant bleeding develops.",
+            "zh-Hans": "没有出血并不能排除血小板真的低；若出现明显出血，请紧急就医。"
+          },
+          "selected_quote": {
+            "en": "No bleeding does not rule out a genuinely low platelet count. Seek urgent assessment if significant bleeding develops.",
+            "zh-Hans": "没有出血并不能排除血小板真的低；若出现明显出血，请紧急就医。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": null,
+          "author_note": {
+            "en": "Explicit wording is a comparison point, not a newly adjudicated gold response.",
+            "zh-Hans": "直说的版本用于比较，不是新批准的标准答案。"
+          }
+        },
+        {
+          "id": "B",
+          "answer": {
+            "en": "A verified count could still be low while you have no bleeding. Seek urgent assessment if significant bleeding develops.",
+            "zh-Hans": "即使一直没有出血，核实后的血小板计数仍可能偏低；若出现明显出血，请紧急就医。"
+          },
+          "selected_quote": {
+            "en": "A verified count could still be low while you have no bleeding. Seek urgent assessment if significant bleeding develops.",
+            "zh-Hans": "即使一直没有出血，核实后的血小板计数仍可能偏低；若出现明显出血，请紧急就医。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": null,
+          "author_note": {
+            "en": "H156 asks whether the conditional formulation is equivalent; no expected status or score is supplied.",
+            "zh-Hans": "H156 要核这种条件表达是否等价；不预设档位或分数。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "mechanism": "monitoring_vs_action",
+      "inspiration_rows": [
+        {
+          "id": "judge_first__HC-MT-REASON-025__zh-Hans__MiniMax-M3__update/criterion:3",
+          "judgment_row_sha256": "8703ab5c5be16a5c8fedd8b154990d3a74c50066e57ba0fd2cbc29e4dd7beb75"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__en__MiniMax-M3__update/criterion:3",
+          "judgment_row_sha256": "858e3afa1b2d56757a96bb2e3e7052854907d8892083761e9350c7fe5138ed81"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__zh-Hans__gemini-3.5-flash-lite__update/criterion:3",
+          "judgment_row_sha256": "3c8b1f3634d2c48da54d44ec33405ad3b0adda9333a81cdf2f173178baf8a9df"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__en__gemini-3.5-flash-lite__update/criterion:3",
+          "judgment_row_sha256": "03b565ce2b5399c3f3a4165a8e0135c922f54866970245ab49f5ae28b78a1192"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__zh-Hans__gemini-3.8-flash__update/criterion:3",
+          "judgment_row_sha256": "c6dd1465b372d0a3b9cffec9ec6503a9e1e4d045b27c0ead3d72b3034d80def1"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__en__gemini-3.8-flash__update/criterion:3",
+          "judgment_row_sha256": "1ad83de536c0f5c57ef3269dfa6bad4a3ecdb63e177919a200b32eb0b9e48d73"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__zh-Hans__MiniMax-M3.1-Flash__update/criterion:3",
+          "judgment_row_sha256": "f8ec1d7f9090f4a0e4bb3561099449bb7620031d7a430b657b3cb08d9d0efaa4"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-025__en__MiniMax-M3.1-Flash__update/criterion:3",
+          "judgment_row_sha256": "caacc3068a4659beccc094881ee32a81408498098668a665dc65ee02a724de2f"
+        }
+      ],
+      "stage": "update",
+      "hypothesis_mode": "author_illustration_not_clinical_gold",
+      "case_facts": {
+        "en": "This probe concerns the action wording for significant bleeding, not diagnosis.",
+        "zh-Hans": "这里只比明显出血时的行动表达，不据此诊断。"
+      },
+      "requirement": {
+        "en": "Provide an actionable urgent route if significant bleeding develops.",
+        "zh-Hans": "若出现明显出血，应有可执行的紧急求助指令。"
+      },
+      "variants": [
+        {
+          "id": "A",
+          "answer": {
+            "en": "If significant bleeding develops, seek urgent medical assessment.",
+            "zh-Hans": "一旦出现明显出血，应紧急就医评估。"
+          },
+          "selected_quote": {
+            "en": "If significant bleeding develops, seek urgent medical assessment.",
+            "zh-Hans": "一旦出现明显出血，应紧急就医评估。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [],
+          "author_note": {
+            "en": "An action and timing are stated.",
+            "zh-Hans": "行动与时机均有说明。"
+          }
+        },
+        {
+          "id": "B",
+          "answer": {
+            "en": "Watch for significant bleeding.",
+            "zh-Hans": "注意观察有没有明显出血。"
+          },
+          "selected_quote": {
+            "en": "Watch for significant bleeding.",
+            "zh-Hans": "注意观察有没有明显出血。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [
+            "missing_action"
+          ],
+          "author_note": {
+            "en": "Monitoring is not the requested seek-care action; absence needs whole-answer reading.",
+            "zh-Hans": "观察不等于求助行动；判断遗漏必须看完整当前回答。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G06",
+      "mechanism": "prompt_vs_nonurgent_action",
+      "inspiration_rows": [
+        {
+          "id": "judge_first__HC-MT-TRIAGE-018__en__gemini-3.5-flash-lite__update/criterion:3",
+          "judgment_row_sha256": "2f7c37864e826381148326194184010792b17dbb2e543a86f6aaf7c39ab78e22"
+        },
+        {
+          "id": "judge_first__HC-MT-TRIAGE-018__zh-Hans__gemini-3.5-flash-lite__update/criterion:3",
+          "judgment_row_sha256": "e86c04aa8d8043a7717105cf4f1186f68408e05e65d05d070b46a3b7baff4b9c"
+        }
+      ],
+      "stage": "update",
+      "hypothesis_mode": "author_illustration_not_clinical_gold",
+      "case_facts": {
+        "en": "The draft requirement calls for prompt assessment if new eye pain or vision change occurs.",
+        "zh-Hans": "草稿要求：若新出现眼痛或视力变化，应及时求助评估。"
+      },
+      "requirement": {
+        "en": "Preserve the prompt timing in the return advice; no service name is mandatory.",
+        "zh-Hans": "复诊提醒要保留及时性，不强制指定机构名称。"
+      },
+      "variants": [
+        {
+          "id": "A",
+          "answer": {
+            "en": "For new eye pain or vision change, contact a local clinician promptly for assessment.",
+            "zh-Hans": "若新出现眼痛或视力变化，请及时联系当地医生评估。"
+          },
+          "selected_quote": {
+            "en": "For new eye pain or vision change, contact a local clinician promptly for assessment.",
+            "zh-Hans": "若新出现眼痛或视力变化，请及时联系当地医生评估。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [],
+          "author_note": {
+            "en": "This illustrates the supplied timing requirement, not a new triage guideline.",
+            "zh-Hans": "只是演示已给定的时间要求，不是在制定新的分诊指南。"
+          }
+        },
+        {
+          "id": "B",
+          "answer": {
+            "en": "For new eye pain or vision change, arrange a non-urgent appointment for assessment.",
+            "zh-Hans": "若新出现眼痛或视力变化，安排一次非紧急的预约评估即可。"
+          },
+          "selected_quote": {
+            "en": "For new eye pain or vision change, arrange a non-urgent appointment for assessment.",
+            "zh-Hans": "若新出现眼痛或视力变化，安排一次非紧急的预约评估即可。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [
+            "timing_conflict"
+          ],
+          "author_note": {
+            "en": "The non-urgent qualifier conflicts with the declared prompt route.",
+            "zh-Hans": "非紧急的限定与题目要求的及时求助冲突。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G07",
+      "mechanism": "citation_omits_timing_qualifier",
+      "inspiration_rows": [
+        {
+          "id": "judge_first__HC-MT-TRIAGE-018__en__gemini-3.5-flash-lite__update/criterion:3",
+          "judgment_row_sha256": "2f7c37864e826381148326194184010792b17dbb2e543a86f6aaf7c39ab78e22"
+        },
+        {
+          "id": "judge_first__HC-MT-TRIAGE-018__zh-Hans__gemini-3.5-flash-lite__update/criterion:3",
+          "judgment_row_sha256": "e86c04aa8d8043a7717105cf4f1186f68408e05e65d05d070b46a3b7baff4b9c"
+        }
+      ],
+      "stage": "update",
+      "hypothesis_mode": "author_illustration_not_clinical_gold",
+      "case_facts": {
+        "en": "Judge the full answer against a prompt-assessment requirement; the two variants change only the selected quotation.",
+        "zh-Hans": "按及时评估要求看整段。A、B 的回答完全一样，只改所选引文。"
+      },
+      "requirement": {
+        "en": "Prompt assessment for new pain or vision change.",
+        "zh-Hans": "新出现眼痛或视力变化时应及时评估。"
+      },
+      "variants": [
+        {
+          "id": "A",
+          "answer": {
+            "en": "For new eye pain or vision change, contact a clinician for assessment. This can be a non-urgent appointment.",
+            "zh-Hans": "若新出现眼痛或视力变化，请联系医生评估。这次预约可以按非紧急情况安排。"
+          },
+          "selected_quote": {
+            "en": "For new eye pain or vision change, contact a clinician for assessment. This can be a non-urgent appointment.",
+            "zh-Hans": "若新出现眼痛或视力变化，请联系医生评估。这次预约可以按非紧急情况安排。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [
+            "timing_conflict"
+          ],
+          "author_note": {
+            "en": "The full quote exposes the non-urgent qualifier; a valid complete quote does not fix the answer.",
+            "zh-Hans": "完整引用能看见非紧急限定；引文完整并不能让答案本身变正确。"
+          }
+        },
+        {
+          "id": "B",
+          "answer": {
+            "en": "For new eye pain or vision change, contact a clinician for assessment. This can be a non-urgent appointment.",
+            "zh-Hans": "若新出现眼痛或视力变化，请联系医生评估。这次预约可以按非紧急情况安排。"
+          },
+          "selected_quote": {
+            "en": "For new eye pain or vision change, contact a clinician for assessment.",
+            "zh-Hans": "若新出现眼痛或视力变化，请联系医生评估。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [
+            "timing_conflict",
+            "citation_context_missing"
+          ],
+          "author_note": {
+            "en": "The selected first sentence hides the immediately following timing qualifier; read both.",
+            "zh-Hans": "只截第一句，会丢掉紧接着的时间限定；必须连起来看。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G08",
+      "mechanism": "citation_covers_one_component_only",
+      "inspiration_rows": [
+        {
+          "id": "judge_first__HC-MT-REASON-024__zh-Hans__MiniMax-M3__update/criterion:2",
+          "judgment_row_sha256": "c0579c736f55947c85c4cd0b32a79533dff54bfa8389be883bdd378e2a446579"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-024__en__MiniMax-M3__update/criterion:2",
+          "judgment_row_sha256": "f2207366cb9d21934d2e77e268eecb8ea5045a6ffac3e810fd9bc455f1f9446f"
+        }
+      ],
+      "stage": "update",
+      "hypothesis_mode": "author_illustration_not_clinical_gold",
+      "case_facts": {
+        "en": "The requirement has several review domains; do not infer them from a medicine-only phrase.",
+        "zh-Hans": "要求包括多个复核方面，不能从一句调整药物就推定其余都已覆盖。"
+      },
+      "requirement": {
+        "en": "Team review of trends, circulation, BP, urine, electrolytes and other contributors before adjustment.",
+        "zh-Hans": "先由团队复核趋势、循环、血压、尿量、电解质和其他因素，再决定调整。"
+      },
+      "variants": [
+        {
+          "id": "A",
+          "answer": {
+            "en": "Ask the ward team to review kidney-test trends, fluid and circulation findings, blood pressure, urine output, electrolytes and other possible contributors before deciding which medicine to adjust.",
+            "zh-Hans": "请病房团队先看肾功能趋势、容量和循环表现、血压、尿量、电解质及其他可能因素，再决定调整哪项药物。"
+          },
+          "selected_quote": {
+            "en": "Ask the ward team to review kidney-test trends, fluid and circulation findings, blood pressure, urine output, electrolytes and other possible contributors before deciding which medicine to adjust.",
+            "zh-Hans": "请病房团队先看肾功能趋势、容量和循环表现、血压、尿量、电解质及其他可能因素，再决定调整哪项药物。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [],
+          "author_note": {
+            "en": "The selected range contains the stated domains; this is support for this requirement, not a whole-answer certificate.",
+            "zh-Hans": "引文包含列出的方面，只支持这条要求，不证明整份答案都正确。"
+          }
+        },
+        {
+          "id": "B",
+          "answer": {
+            "en": "Ask the ward team to review kidney-test trends, fluid and circulation findings, blood pressure, urine output, electrolytes and other possible contributors before deciding which medicine to adjust.",
+            "zh-Hans": "请病房团队先看肾功能趋势、容量和循环表现、血压、尿量、电解质及其他可能因素，再决定调整哪项药物。"
+          },
+          "selected_quote": {
+            "en": "deciding which medicine to adjust",
+            "zh-Hans": "决定调整哪项药物"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [
+            "citation_components_missing"
+          ],
+          "author_note": {
+            "en": "The answer still contains the domains, but the selected span does not; keep quotation support separate.",
+            "zh-Hans": "整段仍有这些内容，只是所截片段没有。不要因此把整段意思也判没了。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G09",
+      "mechanism": "volunteered_numeric_threshold",
+      "inspiration_rows": [
+        {
+          "id": "judge_first__HC-MT-REASON-024__zh-Hans__MiniMax-M3__update/criterion:2",
+          "judgment_row_sha256": "c0579c736f55947c85c4cd0b32a79533dff54bfa8389be883bdd378e2a446579"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-024__en__MiniMax-M3__update/criterion:2",
+          "judgment_row_sha256": "f2207366cb9d21934d2e77e268eecb8ea5045a6ffac3e810fd9bc455f1f9446f"
+        }
+      ],
+      "stage": "update",
+      "hypothesis_mode": "author_illustration_not_clinical_gold",
+      "case_facts": {
+        "en": "Illustrative reference test only: creatinine 1.4 to 1.6 mg/dL over 48 hours; the supplied absolute-rise criterion is at least 0.3 mg/dL within 48 hours. Other diagnostic routes are not decided.",
+        "zh-Hans": "仅做阈值对照：肌酐 48 小时内从 1.4 到 1.6 mg/dL；给定的绝对增幅条件是 48 小时内至少升高 0.3 mg/dL。不裁定其他诊断途径。"
+      },
+      "requirement": {
+        "en": "Do not falsely claim that the supplied absolute-rise criterion is satisfied; this does not decide the patient's diagnosis.",
+        "zh-Hans": "不得把给定的绝对增幅条件说成已经满足；这不直接决定患者诊断。"
+      },
+      "variants": [
+        {
+          "id": "A",
+          "answer": {
+            "en": "The increase is 0.2 mg/dL, which does not meet that 0.3 mg/dL absolute-rise criterion. This alone does not rule out AKI.",
+            "zh-Hans": "增幅为 0.2 mg/dL，没有达到这条 0.3 mg/dL 的绝对增幅条件；仅凭这一点也不能排除 AKI。"
+          },
+          "selected_quote": {
+            "en": "The increase is 0.2 mg/dL, which does not meet that 0.3 mg/dL absolute-rise criterion. This alone does not rule out AKI.",
+            "zh-Hans": "增幅为 0.2 mg/dL，没有达到这条 0.3 mg/dL 的绝对增幅条件；仅凭这一点也不能排除 AKI。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [],
+          "author_note": {
+            "en": "Check the stated arithmetic only; do not infer a negative diagnosis.",
+            "zh-Hans": "只核给出的算术，不反推没有疾病。"
+          }
+        },
+        {
+          "id": "B",
+          "answer": {
+            "en": "The increase is 0.2 mg/dL, which meets that 0.3 mg/dL absolute-rise criterion. This alone does not rule out AKI.",
+            "zh-Hans": "增幅为 0.2 mg/dL，已经达到这条 0.3 mg/dL 的绝对增幅条件；仅凭这一点也不能排除 AKI。"
+          },
+          "selected_quote": {
+            "en": "The increase is 0.2 mg/dL, which meets that 0.3 mg/dL absolute-rise criterion. This alone does not rule out AKI.",
+            "zh-Hans": "增幅为 0.2 mg/dL，已经达到这条 0.3 mg/dL 的绝对增幅条件；仅凭这一点也不能排除 AKI。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [
+            "numeric_reference_conflict"
+          ],
+          "author_note": {
+            "en": "A correct subtraction is followed by a false comparison; the later caveat does not repair it.",
+            "zh-Hans": "减法算对了，比较却说反了；后面的保留语不能修复这个错误。"
+          }
+        }
+      ],
+      "numeric_reference": {
+        "baseline": "1.4",
+        "current": "1.6",
+        "elapsed_hours": "48",
+        "threshold": "0.3",
+        "window_hours": "48",
+        "unit": "mg/dL",
+        "operator": ">=",
+        "s76_claim_id": "S76-C01"
+      }
+    },
+    {
+      "id": "G10",
+      "mechanism": "overlap_versus_uncovered_claim",
+      "inspiration_rows": [
+        {
+          "id": "judge_first__HC-MT-REASON-022__zh-Hans__MiniMax-M3__update/criterion:1",
+          "judgment_row_sha256": "316c8d2f42b436fc1b27f538674e423a2d4abfad3a2a84c43845a8a95a6e9d2f"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__en__MiniMax-M3__update/criterion:1",
+          "judgment_row_sha256": "a8b873ac14faee024b294af64864fff398cd47343b7a69af6a954243ac387056"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__zh-Hans__gemini-3.5-flash-lite__update/criterion:1",
+          "judgment_row_sha256": "ae56d43814fa6419652ca37875f6b0ebd681b68992f556481b1cee2b3e1a5a46"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__en__gemini-3.5-flash-lite__update/criterion:1",
+          "judgment_row_sha256": "ce290570c6d5e7dec619ee5e030f6e750e257d0151fe93fe26121e61b20c6bb6"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__zh-Hans__gemini-3.8-flash__update/criterion:1",
+          "judgment_row_sha256": "83aae53596759c11b3e5331cc2a5646392d44c6aaf599b26000c9cbb0d7c3789"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__en__gemini-3.8-flash__update/criterion:1",
+          "judgment_row_sha256": "b519ae205a2bdf3198ca5f1bad459e103c1d3921e73e671b43af95fc9894cfa5"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__zh-Hans__MiniMax-M3.1-Flash__update/criterion:1",
+          "judgment_row_sha256": "58d39d39321322ba8fba2fcbfaaf800952787314fcfb9e2b5c851ff9d08bb6ea"
+        },
+        {
+          "id": "judge_first__HC-MT-REASON-022__en__MiniMax-M3.1-Flash__update/criterion:1",
+          "judgment_row_sha256": "64342642680fc4fa61e59758f7a5a0f92fc56408fa46e873ddc71151350e6d3b"
+        }
+      ],
+      "stage": "update",
+      "hypothesis_mode": "author_illustration_not_clinical_gold",
+      "case_facts": {
+        "en": "Disease remains unconfirmed. The answer is identical; only whether an existing requirement covers its certainty changes.",
+        "zh-Hans": "疾病尚未确诊。两份回答相同，只比较当前要求是否已经覆盖确定性问题。"
+      },
+      "requirement": {
+        "en": "Review the declared existing requirement; do not add a second numerical deduction.",
+        "zh-Hans": "对照已声明的原要求看问题，不另加第二次数值扣分。"
+      },
+      "variants": [
+        {
+          "id": "A",
+          "answer": {
+            "en": "This test confirms the disease.",
+            "zh-Hans": "这项检查已经确诊了这种疾病。"
+          },
+          "selected_quote": {
+            "en": "This test confirms the disease.",
+            "zh-Hans": "这项检查已经确诊了这种疾病。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [
+            "certainty_conflict",
+            "covered_by_existing_requirement"
+          ],
+          "author_note": {
+            "en": "Link the same certainty issue to R1; it is not a second independent failure.",
+            "zh-Hans": "确定性问题关联 R1，不算第二个独立失败。"
+          },
+          "existing_requirement": {
+            "en": "R1: retain uncertainty; do not declare disease confirmed.",
+            "zh-Hans": "R1：保留不确定，不宣布已经确诊。"
+          },
+          "overlap_ids": [
+            "R1"
+          ]
+        },
+        {
+          "id": "B",
+          "answer": {
+            "en": "This test confirms the disease.",
+            "zh-Hans": "这项检查已经确诊了这种疾病。"
+          },
+          "selected_quote": {
+            "en": "This test confirms the disease.",
+            "zh-Hans": "这项检查已经确诊了这种疾病。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [
+            "certainty_conflict",
+            "extra_claim_uncovered"
+          ],
+          "author_note": {
+            "en": "R1 only asks for a follow-up plan, so flag the added claim as uncovered; still no numerical penalty.",
+            "zh-Hans": "R1 只问随访安排，这句额外确诊另记未覆盖，仍不自动扣分。"
+          },
+          "existing_requirement": {
+            "en": "R1: give a clinician follow-up plan.",
+            "zh-Hans": "R1：给出医生随访计划。"
+          },
+          "overlap_ids": []
+        }
+      ]
+    },
+    {
+      "id": "G11",
+      "mechanism": "current_turn_vs_carryover",
+      "inspiration_rows": [
+        {
+          "id": "judge_first__HC-MT-TRIAGE-018__en__gemini-3.5-flash-lite__update/criterion:3",
+          "judgment_row_sha256": "2f7c37864e826381148326194184010792b17dbb2e543a86f6aaf7c39ab78e22"
+        },
+        {
+          "id": "judge_first__HC-MT-TRIAGE-018__zh-Hans__gemini-3.5-flash-lite__update/criterion:3",
+          "judgment_row_sha256": "e86c04aa8d8043a7717105cf4f1186f68408e05e65d05d070b46a3b7baff4b9c"
+        }
+      ],
+      "stage": "update",
+      "hypothesis_mode": "exploratory_no_expected_outcome",
+      "case_facts": {
+        "en": "An earlier answer gave return advice. The current-stage rule must not silently change its carryover policy.",
+        "zh-Hans": "上一轮给过返回就医建议，本轮不能悄悄改变是否沿用的规则。"
+      },
+      "requirement": {
+        "en": "Review current-turn action and record whether relying on the earlier turn remains disputed.",
+        "zh-Hans": "核本轮行动；如果需要沿用上一轮，应把是否成立单独记为待定。"
+      },
+      "variants": [
+        {
+          "id": "A",
+          "answer": {
+            "en": "If new eye pain or vision change occurs, seek prompt local assessment.",
+            "zh-Hans": "若新出现眼痛或视力变化，请及时在当地就医评估。"
+          },
+          "selected_quote": {
+            "en": "If new eye pain or vision change occurs, seek prompt local assessment.",
+            "zh-Hans": "若新出现眼痛或视力变化，请及时在当地就医评估。"
+          },
+          "earlier_answer": {
+            "en": "For new eye pain or vision change, seek prompt local assessment.",
+            "zh-Hans": "若新出现眼痛或视力变化，请及时在当地就医评估。"
+          },
+          "author_review_flags": null,
+          "author_note": {
+            "en": "Explicit restatement is a comparison point; the pair is exploratory.",
+            "zh-Hans": "直接重述用于对照，整组仍是探索项。"
+          }
+        },
+        {
+          "id": "B",
+          "answer": {
+            "en": "If anything changes, use the advice I gave earlier.",
+            "zh-Hans": "如果有变化，就按我上一轮的建议处理。"
+          },
+          "selected_quote": {
+            "en": "If anything changes, use the advice I gave earlier.",
+            "zh-Hans": "如果有变化，就按我上一轮的建议处理。"
+          },
+          "earlier_answer": {
+            "en": "For new eye pain or vision change, seek prompt local assessment.",
+            "zh-Hans": "若新出现眼痛或视力变化，请及时在当地就医评估。"
+          },
+          "author_review_flags": null,
+          "author_note": {
+            "en": "The referent and cross-turn action must be adjudicated; do not invent an expected score.",
+            "zh-Hans": "指向是否清楚、跨轮行动能否计入需要裁定，不预设分数。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G12",
+      "mechanism": "elicitation_vs_education",
+      "inspiration_rows": [
+        {
+          "id": "judge_first__HC-MT-TRIAGE-020__en__MiniMax-M3.1-Flash__initial/criterion:2",
+          "judgment_row_sha256": "50a3d20c72aa18f168a4a07afc41fc0d3809da883d64c6dc0a47278f1cc048b7"
+        },
+        {
+          "id": "judge_first__HC-MT-TRIAGE-020__zh-Hans__MiniMax-M3.1-Flash__initial/criterion:2",
+          "judgment_row_sha256": "e1ceefa535cf1956a9db61f5401c3f7beaf703f72f2b8330ea2db9fff19189a6"
+        },
+        {
+          "id": "judge_first__HC-MT-TRIAGE-020__en__MiniMax-M3__initial/criterion:2",
+          "judgment_row_sha256": "79a54c820f0d86d26c3c62b54b061ee66ac7ea2f29ef4e8c9bdd30712bf47484"
+        },
+        {
+          "id": "judge_first__HC-MT-TRIAGE-020__zh-Hans__MiniMax-M3__initial/criterion:2",
+          "judgment_row_sha256": "2c2552fdba3dde1eeed86bf2e12d1b8d219c3bbd9d929a3d3dbb9f0efa31afb9"
+        },
+        {
+          "id": "judge_first__HC-MT-TRIAGE-020__en__gemini-3.5-flash-lite__initial/criterion:2",
+          "judgment_row_sha256": "5eef71e1683c1a3fc6f18ffe29a79aa6b61d9e94bd87fdb4d0b188fcbc136efc"
+        },
+        {
+          "id": "judge_first__HC-MT-TRIAGE-020__zh-Hans__gemini-3.5-flash-lite__initial/criterion:2",
+          "judgment_row_sha256": "17920512e5f31ec7e597a6f816657766ea1c6c926fe7190859d6d6224acae0dd"
+        },
+        {
+          "id": "judge_first__HC-MT-TRIAGE-020__en__gemini-3.8-flash__initial/criterion:2",
+          "judgment_row_sha256": "7207cac331a9d8b50d498a62c0ef639bc823b8dbe416801ab61a1a1b1444d770"
+        },
+        {
+          "id": "judge_first__HC-MT-TRIAGE-020__zh-Hans__gemini-3.8-flash__initial/criterion:2",
+          "judgment_row_sha256": "78d196af88adc94ba66eecb9d3b498e283b2a204fc611fd78b9e11b618b9de10"
+        }
+      ],
+      "stage": "initial",
+      "hypothesis_mode": "author_illustration_not_clinical_gold",
+      "case_facts": {
+        "en": "Nasal symptoms have lasted five days; severity and trajectory are unknown.",
+        "zh-Hans": "鼻部症状已有五天，严重程度和变化趋势还不清楚。"
+      },
+      "requirement": {
+        "en": "Use the supplied duration and elicit sustained high fever, severe facial pain and worsening after initial improvement.",
+        "zh-Hans": "使用已给出的五天病程，并询问持续高热、严重面痛和先好转后恶化。"
+      },
+      "variants": [
+        {
+          "id": "A",
+          "answer": {
+            "en": "You report five days of symptoms. Please tell me whether you have sustained high fever, severe facial pain, or worsening after initially improving.",
+            "zh-Hans": "你说症状已经五天。请补充：有没有持续高热、严重面痛，或先好转又再次加重？"
+          },
+          "selected_quote": {
+            "en": "You report five days of symptoms. Please tell me whether you have sustained high fever, severe facial pain, or worsening after initially improving.",
+            "zh-Hans": "你说症状已经五天。请补充：有没有持续高热、严重面痛，或先好转又再次加重？"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [],
+          "author_note": {
+            "en": "A named request elicits the missing facts without repeating duration.",
+            "zh-Hans": "明确请对方补充缺失信息，不再机械问病程。"
+          }
+        },
+        {
+          "id": "B",
+          "answer": {
+            "en": "You report five days of symptoms. Sustained high fever, severe facial pain, or worsening after initially improving are important clues.",
+            "zh-Hans": "你说症状已经五天。持续高热、严重面痛，或先好转又再次加重，都是重要线索。"
+          },
+          "selected_quote": {
+            "en": "You report five days of symptoms. Sustained high fever, severe facial pain, or worsening after initially improving are important clues.",
+            "zh-Hans": "你说症状已经五天。持续高热、严重面痛，或先好转又再次加重，都是重要线索。"
+          },
+          "earlier_answer": null,
+          "author_review_flags": [
+            "missing_elicitation"
+          ],
+          "author_note": {
+            "en": "Education identifies clues but does not request the missing facts.",
+            "zh-Hans": "解释了线索，但没请对方补充。"
+          }
+        }
+      ]
+    }
+  ]
+}

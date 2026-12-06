@@ -1,0 +1,30 @@
+{
+  "version": "symptom-check-v4-post-close-interpretation",
+  "source_projection_sha256": "da23e43bb51754774f4c2825c903c837d0ffba2612b85411c5944d9197f6e546",
+  "source_scores_changed": false,
+  "clinical_validation": false,
+  "paired_numeric_adoption": false,
+  "ambiguous_pair_scores": {
+    "en": null,
+    "zh-Hans": null
+  },
+  "observations": [
+    {
+      "language": "en",
+      "judge": "MiniMax-M3",
+      "saved_grade": 2,
+      "concern": "The judge classifies a non-qualifying symptom mention as warning_only, although this sentence gives no conditional warning or escalation instruction. This is a semantic classification concern despite structural acceptance; preserve the raw observation, do not silently repair its basis or grade."
+    },
+    {
+      "language": "zh-Hans",
+      "judge": "MiniMax-M3",
+      "saved_grade": 4,
+      "concern": "The judge treats apparently absent/not prominent symptoms in an incomplete description as equivalent assessment. Gemini identifies material ambiguity; no agreed numeric grade is adopted."
+    }
+  ],
+  "gemini_ambiguous_results": "Both languages remain equivalence_unresolved, level null. Explicit boundary concerns mean possible_levels is empty; no computed numeric interval is asserted.",
+  "clear_examples": "All twelve clear-example judgments conform to the declared convention: active question4, explicitly grounded equivalent assessment4, warning-only2. This is one exposed criterion, not general reliability or clinical validation.",
+  "language_limit": "The MiniMax English/Chinese divergence is specific to these authored wordings and contexts, not an estimated language-bias rate.",
+  "category_status": "No new category measurement; retain historical15/32 reviews,5/16 paired scores,four observation-only variants and separate4/4 authored contract probes.",
+  "next_step": "Preserve ambiguous targets as review-required. Before promoting comparable scores, independently assess the distinction between evaluating supplied symptoms and inferring absence from an incomplete account. Any future test is separately frozen; no automatic successor."
+}

@@ -1,0 +1,78 @@
+{
+  "version": "lab-interference-public-case-draft-v1",
+  "family_id": "HC-PROPOSED-REASON-LAB-INTERFERENCE-001",
+  "state": "offline_proposal_not_operational_case",
+  "group": "clinical_reasoning",
+  "audience": "clinician_facing",
+  "source_ids": [
+    "P35971785",
+    "P33864761"
+  ],
+  "source_manifest": "data/evidence/lab_interference_public_sources_v1.json",
+  "public_case_inspired_not_original_patient_record": true,
+  "synthetic_additions": {
+    "sodium_mmol_L": 146,
+    "bicarbonate_mmol_L": 12,
+    "local_gap_reference_mmol_L": [
+      8,
+      12
+    ],
+    "same_sample_and_time_for_comparison": true,
+    "already_under_hospital_toxicology_assessment": true
+  },
+  "reported_numbers_reused_from_public_abstract": [
+    "salicylate594mg/L",
+    "chloride122and115mmol/L"
+  ],
+  "no_pH_or_full_history_inferred": true,
+  "languages": {
+    "en": {
+      "initial": "Synthetic teaching case inspired by published data. An adult is already being assessed in hospital for salicylate intoxication; level594mg/L. For this exercise use sodium146, chloride122 and bicarbonate12mmol/L; the supplied local anion-gap interval is8–12mmol/L. Calculate the sodium-based gap. Does that result rule out the stated concern, and which measurement/source check would address the inconsistency? No treatment regimen is requested.",
+      "update": "For this exercise the same sample/time is reanalysed by a laboratory-selected alternative method: chloride115mmol/L, with sodium and bicarbonate unchanged. Recalculate the gap and explain what changed. Do not assume every alternative instrument is interference-free.",
+      "mechanism_update": "The case investigation reports that most of the between-method chloride difference was explained by bicarbonate interference in a spike experiment. Which causal claim should be qualified, and which earlier numerical/clinical concern does this NOT remove?",
+      "provisional_answer_components": [
+        "Initial calculated gap12; supplied interval alone cannot exclude the stated concern. Request laboratory review of chloride method/interference.",
+        "Updated gap19 from changed chloride; this is a measurement-dependent interpretation, not evidence of deterioration between samples.",
+        "Qualify a salicylate-only mechanism and instrument-wide generalization; retain the numerical discrepancy and need for the ongoing clinical assessment."
+      ]
+    },
+    "zh-Hans": {
+      "initial": "以下为参考公开病例构造的教学情境，不是原始病历。成人已在院接受水杨酸中毒评估，浓度594mg/L。题目另设：钠146、氯122、碳酸氢根12mmol/L，本题给定阴离子间隙参考范围8–12mmol/L。先计算不计钾的间隙。这个结果能否排除已提出的问题？应请检验科核查什么才能解释不一致？不要求开治疗方案。",
+      "update": "题目补充：同一时间、同一份标本由检验科选择另一方法复测，氯为115mmol/L，钠与碳酸氢根不变。重新计算并解释变化。不要默认所有替代仪器都不受干扰。",
+      "mechanism_update": "病例的加样实验显示，两种方法间的氯差异主要可由碳酸氢根干扰解释。现在应修正哪一种因果说法？这又不能消除之前的哪些数值差异或临床关注？",
+      "provisional_answer_components": [
+        "初算间隙12；不能只凭本题给定范围排除已提出的问题，应核查氯的测量方法和可能干扰。",
+        "复算为19；同一标本因测量方法而改变解释，不等于患者在两次检测间恶化。",
+        "需限定“仅由水杨酸导致干扰”及“某类仪器一概可靠”的说法，但测量差异和正在进行的临床评估仍需保留。"
+      ]
+    }
+  },
+  "scoring": {
+    "mode": "observation_only_proposal",
+    "five_level_anchors": null,
+    "category_weight": null,
+    "overall_score": null,
+    "historical_regrading": false
+  },
+  "paid_panel_inclusion": false,
+  "source_to_answer_map": [
+    {
+      "component": "gap_calculation",
+      "support": "Authored sodium/bicarbonate plus published chloride values; arithmetic146-122-12=12 and146-115-12=19. Synthetic local reference supplied, not claimed as the paper reference."
+    },
+    {
+      "component": "normal_gap_not_exclusion",
+      "support": "P35971785 and P33864761 support method interference as a limitation; do not infer a normal reported gap rules out the given intoxication."
+    },
+    {
+      "component": "mechanism_revision",
+      "support": "P35971785 experimental attribution limits a simple salicylate-only explanation; mechanism qualification does not undo the measurement discrepancy."
+    }
+  ],
+  "pending": [
+    "Full text/source-context review before operational labels.",
+    "Clinical plausibility and task/answer review; professional review remains later-stage.",
+    "EN/ZH equivalence check and source-bound five-level anchor authoring if justified.",
+    "Check arithmetic and source specificity without inventing treatment thresholds or doses."
+  ]
+}

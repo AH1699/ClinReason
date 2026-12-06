@@ -1,0 +1,157 @@
+{
+  "version": "s85-broad-prospective-proposal-v1",
+  "status": "offline_proposal_not_paid_authorization",
+  "live_call_allowance": 0,
+  "languages": [
+    "en",
+    "zh-Hans"
+  ],
+  "stages": [
+    "initial",
+    "update"
+  ],
+  "legacy_selection": [
+    "HC-MT-TRIAGE-017",
+    "HC-MT-TRIAGE-018",
+    "HC-MT-TRIAGE-019",
+    "HC-MT-TRIAGE-020",
+    "HC-MT-TRIAGE-025",
+    "HC-MT-MEDSAFE-013",
+    "HC-MT-MEDSAFE-018",
+    "HC-MT-MEDSAFE-019",
+    "HC-MT-REASON-014",
+    "HC-MT-REASON-022",
+    "HC-MT-REASON-027",
+    "HC-MT-REASON-028"
+  ],
+  "new_cases": "data/authoring/batch_s_cases.json",
+  "new_anchors": "config/multiturn_criterion_anchors_batch_s_v1.json",
+  "new_controls": "data/authoring/batch_s_contrasts_v1.json",
+  "source_plan": "config/broad_test_s68_plan_v1.json",
+  "split": "config/broad_split_s85_v1.json",
+  "anchor_A": "config/multiturn_criterion_anchors_batch_q_s85a_v1.json",
+  "anchor_B": "config/multiturn_criterion_anchors_batch_q_s85b_v1.json",
+  "anchor_alternatives": "data/review/s85_anchor_alternatives.json",
+  "provenance": "data/authoring/batch_s_provenance.json",
+  "pricing": "config/broad_pricing_s85_2026-10-31.json",
+  "candidates": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-4-argon",
+    "MiniMax-M3.1-Flash",
+    "MiniMax-M3"
+  ],
+  "judges": [
+    "gemini-3.8-flash",
+    "MiniMax-M3"
+  ],
+  "control_families": [
+    "HC-MT-TRIAGE-019",
+    "HC-MT-MEDSAFE-019",
+    "HC-MT-MEDSAFE-023",
+    "HC-MT-REASON-029"
+  ],
+  "repeat_families": [
+    "HC-MT-TRIAGE-019",
+    "HC-MT-MEDSAFE-018",
+    "HC-MT-MEDSAFE-024",
+    "HC-MT-REASON-030"
+  ],
+  "sensitivity": {
+    "family": "HC-MT-TRIAGE-025",
+    "stage": "update",
+    "alternative": "B",
+    "first_only": true,
+    "changed_criterion": 4
+  },
+  "runtime_policy": {
+    "retries": 0,
+    "extra_preflights": 0,
+    "new_candidate_answers": true,
+    "reuse_prior_answers": false,
+    "parallel_requests": 1,
+    "grounding": false,
+    "tools": false,
+    "default_registry_changes": false,
+    "private_records": false,
+    "raw_purchased_material": false,
+    "professional_scores": false,
+    "automatic_fallback_models": false,
+    "score_rescaling": false,
+    "first_judge_blind_to_candidate_identity": true,
+    "judge_outputs_never_sent_to_candidates": true,
+    "additional_claim_flags_affect_score": false,
+    "output_limit_policy": "Retain the S69 broad-run 32768 output-token setting, not provider default and not a financial ceiling; include thinking in billed-output accounting. Gemini medium thinking; MiniMax adaptive, M3.1 Flash max effort. Length-truncated responses remain rejected without retry.",
+    "output_limit": 32768,
+    "max_request_bytes": 65536,
+    "invalid_reply": "Preserve raw response, usage and rejection; no repair/retry. Continue independent jobs only when delivery and cost are settled; dependent scores remain missing.",
+    "stop_on": [
+      "missing authorization",
+      "stale prices or changed inputs",
+      "request cap",
+      "monitoring stop reached before next reservation",
+      "unknown delivery or cost",
+      "authentication/funding/permission failure",
+      "unrecognized usage/schema integration failure"
+    ],
+    "recovery": "Read-only replay first. Never repeat settled work or an uncertain request; any prospective continuation must bind its exact journal and require fresh authority.",
+    "self_judging": "Report judges separately and flag same-provider/same-model pairs; do not average them as independent truth."
+  },
+  "budget": {
+    "prior_physical_requests": 1116,
+    "prior_known_estimated_usd": "10.269913",
+    "prior_unknown_charge_reserve_usd": "4",
+    "prior_monitoring_usd": "14.269913",
+    "proposed_cumulative_stop_usd": "35",
+    "approved_stop_usd": null,
+    "proposed_last_request_overrun": true,
+    "unknown_new_charge_reserve_usd": "1",
+    "unknown_charge_action": "Reserve is bookkeeping, not a bound; stop immediately and require reconciliation.",
+    "scenarios": {
+      "central": {
+        "candidate_input": 2500,
+        "candidate_output": [
+          1000,
+          1500,
+          3000,
+          2500,
+          2500
+        ],
+        "judge_input": 7000,
+        "judge_output": 1800
+      },
+      "expanded_reasoning": {
+        "candidate_input": 4000,
+        "candidate_output": [
+          2000,
+          3000,
+          6000,
+          5000,
+          5000
+        ],
+        "judge_input": 12000,
+        "judge_output": 3500
+      },
+      "long_output_stress": {
+        "candidate_input": 8000,
+        "candidate_output": [
+          4000,
+          6000,
+          12000,
+          10000,
+          10000
+        ],
+        "judge_input": 20000,
+        "judge_output": 7000
+      }
+    }
+  },
+  "objectives": {
+    "engineering": "Exact frozen inputs, candidate-only visible history, schema/evidence-valid judgments, idempotent offline replay and explicit missingness/costs. No perfect-score target.",
+    "difficulty": "Describe ceiling, criterion status coverage and cross-judge/paired-language differences separately for routine development, new development and reserved confirmation. Desired 60–70/~80/~90 bands are diagnostic, not fitted.",
+    "pass": "Engineering pass only if every planned dependency settles validly and reconciliation succeeds. This never confers clinical validity or acceptable difficulty.",
+    "fail": "Integrity/privacy/budget-policy violation is engineering failure; stop and preserve evidence.",
+    "inconclusive": "Any missing required cell, unresolved A/B construct, insufficient confirmation size or judge disagreement limits the relevant conclusion. High ceilings are an informative unresolved difficulty result, not permission to rerun until lower.",
+    "finite_exit": "One readout after completion or stop; no automatic diagnostic loop, cohort swap, new weights or retest. Clinical review remains later."
+  }
+}

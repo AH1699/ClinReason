@@ -1,0 +1,64 @@
+{
+  "version": "portable-saved-evidence-v1-failed-setup-closeout",
+  "native_turn": "01a1bf6e-f1c8-7fe0-8fa6-2f494451892e",
+  "as_of_date": "2026-11-09",
+  "timezone": "America/Los_Angeles",
+  "ready": false,
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m scripts.verify_portable_saved_v1",
+  "exit_code": 1,
+  "tests": {"methods_executed": 0, "setup_errors": 1, "seconds": 5.647, "passed": false},
+  "failure": "setUpClass: ValueError: Actual liability inventory changed",
+  "secondary_failure": "The verifier's post-test preservation check raised the same error before writing its planned JSON evidence or success receipt.",
+  "failed_artifact_sha256": {
+    "benchmark/partner_beta/portable_saved_v1.py": "ce45002ef8d1284f697b6de27e7adb398e5b14c9e81a1a3c92870182847f5bad",
+    "scripts/portable_saved_v1.py": "18b582c97d04ae9eb28d51b1edd0504a3ad2a9621f8a4c1ea7742ca9fbf8f742",
+    "tests/test_portable_saved_v1.py": "0b2217353968553e738f7f0e45a6fa886639426e18eab9b0f519ef84145cd13d",
+    "scripts/verify_portable_saved_v1.py": "f22759408235b039fe3e1e87f104dc5d5da42d843eb3f24981e16320b383c783",
+    "data/audit/portable_saved_v1_tests.txt": "2de1dd0c3d3e880a65930387177a9e88f8d9835a6aaf416719235b76eefd393e"
+  },
+  "preservation_anchor": {
+    "path": "data/audit/offline_comparison_v1_verified.json",
+    "sha256": "9a998e2127d9e695eeb0c82fd6df1b1ed986218ad091bab694f899cbe877c2aa"
+  },
+  "reconciliation": {
+    "original_ledger_count": 24,
+    "detected_ledger_count": 26,
+    "original_ledgers_changed": [],
+    "original_ledgers_missing": [],
+    "added_detected_files": {
+      "work/portable-saved-v1-inputs/relocated-offline-acceptance-v1-complete/archive/admission.sqlite": "34f75e23b95380793288885bf9669f112a8c9296aca2c391bc72ccfb0c6fa148",
+      "work/portable-saved-v1-inputs/relocated-offline-acceptance-v1-complete/archive/execution.sqlite": "ae2af737d6220cbb9a0b4daf69802b741a42e3d8cacba68dd2fcd715bb8b6fbb"
+    },
+    "copy_source": "data/fixtures/offline_operator_v1/acceptance-v1-complete",
+    "copy_destination": "work/portable-saved-v1-inputs/relocated-offline-acceptance-v1-complete",
+    "copied_files": 13,
+    "all_13_copied_files_match_source_bytes": true,
+    "prior_9_artifacts_unchanged": true,
+    "prior_1476_inherited_files_unchanged": true,
+    "original_1659_file_candidate_tree_unchanged": true,
+    "classification_cause": "DiskEvidence.ledgers scans work recursively for database-like filenames, including these inert archival copies.",
+    "current_automatic_inventory_verification": "blocked; no exclusions or classification change made"
+  },
+  "implemented_but_unverified": [
+    "Receipt-addressed relocated fixture archive replay and unchanged common-subset comparison",
+    "Distinct byte-authenticated sealed measured-readout reproduction with original model-specific contract, not new journal replay",
+    "CLI catalogue/report/compare and a finite 12-method test set"
+  ],
+  "planned_evidence_exported": false,
+  "success_receipt_exported": false,
+  "rendered_reports_exported": false,
+  "boundary_counters_exported": false,
+  "fixture_or_provider_dispatches": 0,
+  "new_execution_claims": 0,
+  "new_cost_usd": "0.000000",
+  "new_reservations_usd": "0.000000",
+  "holds_released": false,
+  "last_verified_estimated_reserved_usd": "39.923258",
+  "last_verified_remaining_usd": "10.076742",
+  "original_five_dollar_hold_retained": true,
+  "historical_regrade": false,
+  "automatic_successor": false,
+  "retry_performed": false,
+  "proposed_correction_not_executed": "Preserve failed sources/log; reconcile and recoverably relocate only these identified inert copies into data/fixtures; use an additive corrected harness there and reverify the unchanged 24-ledger inventory before testing. Do not weaken the scanner or any scoring/trust guard.",
+  "coordination": "CC notified of exact failure, preservation, budget and proposed bounded correction."
+}

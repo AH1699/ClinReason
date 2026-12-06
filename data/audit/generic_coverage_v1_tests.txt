@@ -1,0 +1,31 @@
+test_01_fresh_full_generic_end_to_end (tests.test_generic_coverage_v1.GenericCoverageTests) ... FAIL
+test_02_binding_before_both_stage_roles_and_stored_scores (tests.test_generic_coverage_v1.GenericCoverageTests) ... ok
+test_03_actual_unknown_stops_tail_and_never_resends (tests.test_generic_coverage_v1.GenericCoverageTests) ... ok
+test_04_actual_interval_uses_unchanged_scorer (tests.test_generic_coverage_v1.GenericCoverageTests) ... ok
+test_05_six_mechanical_floor_boundaries_not_controller (tests.test_generic_coverage_v1.GenericCoverageTests) ... ok
+test_06_mechanical_asymmetric_common_subset (tests.test_generic_coverage_v1.GenericCoverageTests) ... ok
+test_07_mechanical_interval_safety_language_category_arithmetic (tests.test_generic_coverage_v1.GenericCoverageTests) ... ok
+test_08_policy_source_settings_tamper_before_claim (tests.test_generic_coverage_v1.GenericCoverageTests) ... ok
+test_09_result_origin_score_and_archive_tamper_rejected (tests.test_generic_coverage_v1.GenericCoverageTests) ... ok
+test_10_concurrency_interruption_no_reopen (tests.test_generic_coverage_v1.GenericCoverageTests) ... ok
+test_11_real_model_compatibility_strict_and_profile_only (tests.test_generic_coverage_v1.GenericCoverageTests) ... ok
+test_12_default_live_lookup_and_old_archive_denied_before_io (tests.test_generic_coverage_v1.GenericCoverageTests) ... ok
+
+======================================================================
+FAIL: test_01_fresh_full_generic_end_to_end (tests.test_generic_coverage_v1.GenericCoverageTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/tests/test_generic_coverage_v1.py", line 39, in test_01_fresh_full_generic_end_to_end
+    self.assertEqual(r['overall']['point_exact'], b.policy.m.exact(Fraction(100)))
+AssertionError: {'numerator': '50', 'denominator': '1'} != {'numerator': '100', 'denominator': '1'}
+- {'denominator': '1', 'numerator': '50'}
+?                                    ^
+
++ {'denominator': '1', 'numerator': '100'}
+?                                    ^^
+
+
+----------------------------------------------------------------------
+Ran 12 tests in 114.248s
+
+FAILED (failures=1)

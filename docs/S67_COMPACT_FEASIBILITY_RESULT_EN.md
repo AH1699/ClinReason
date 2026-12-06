@@ -1,5 +1,7 @@
 # S67 — live feasibility completed; one criterion boundary still changes
 
+Subsequent planning decision: [S68](S68_BROAD_TEST_PLAN_EN.md) now prioritizes a separate broad exploratory run, carrying known holds forward instead of requiring another default small paid diagnostic. The results and original next-step discussion below remain the historical S67 record; its failed gate is unchanged.
+
 October 28, 2026, America/New_York. **The approved 16-request run is closed. All requests completed, but the predeclared overall gate did not pass.** No retries, historical rescores, new total model scores or clinical validation.
 
 ## What worked

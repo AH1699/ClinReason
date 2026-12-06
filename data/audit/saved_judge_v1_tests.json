@@ -1,0 +1,33 @@
+{
+  "version": "saved-judge-v1-offline-test-record",
+  "verified_suite": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_saved_judge_v1 tests.test_saved_judge_report_v1 -v",
+    "methods": 19,
+    "seconds": 328.216,
+    "result": "OK",
+    "real_provider_calls": 0,
+    "real_credentials_read": false,
+    "real_reservations_created": false,
+    "historical_ledger_hashes_checked_unchanged": 20,
+    "importer_preservation_bindings_checked_unchanged": 800
+  },
+  "targeted_additions": {
+    "status": "OK",
+    "seconds": 65.713,
+    "planned_methods": 7,
+    "new_methods": 3,
+    "total_distinct_methods_verified": 22,
+    "scope": "Shared-lock contention, successful commit with lost acknowledgement, baseline identity mismatch, and four repeated readout regressions after narrow renderer/evidence-status changes."
+  },
+  "development_attempts": [
+    "An initial single-method attempt exposed a fixture clock-construction TypeError; corrected before the full suite.",
+    "An earlier 15-method development invocation ended with one schema subcase IndexError while bound source files were edited during that invocation. It is not counted as a verified pass; a subsequent source-stable 19-method invocation passed."
+  ],
+  "timing": {
+    "path": "data/audit/saved_judge_v1_timing.json",
+    "repetitions": 1,
+    "seconds": 256.885,
+    "limitations": "The actual-history inert-HTTP timing overlapped the test suite. No isolated causal speedup, real provider latency or worst-case timing guarantee is claimed. Subsequent changes are tests and report-only, not the timed execution core; the long timing is not repeated."
+  },
+  "no_clinical_or_model_performance_validation_from_fixtures": true
+}

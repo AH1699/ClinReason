@@ -1,0 +1,66 @@
+{
+  "version": "partner-beta-single-minimax-practical-estimate-v1",
+  "review_status": "practical_conservative_estimate_not_verified_contractual_maximum",
+  "reviewed_at": "2026-11-06T04:04:43+00:00",
+  "valid_until": "2026-11-06T05:00:00+00:00",
+  "endpoint": "https://api.minimax.io/v1/chat/completions",
+  "model": "MiniMax-M3.1-Flash",
+  "payload_sha256": "8b5e04b6d9e2c945b29f0925a3eb1ed3719ca26e019005f09fe8cf9c591c2ccc",
+  "request_bytes": 1397,
+  "requested_max_completion_tokens": 32768,
+  "thinking": "adaptive",
+  "reasoning_effort": "max",
+  "arithmetic": {
+    "input_token_allowance": 1000000,
+    "generated_output_allowance": 524288,
+    "additional_reasoning_allowance": 524288,
+    "input_usd_per_million": "0.15",
+    "output_usd_per_million": "0.60",
+    "rounded_token_allowance_usd": "0.779146",
+    "tax_fee_rounding_and_other_uncertainty_reserve_usd": "4.220854",
+    "reserved_usd": "5.000000"
+  },
+  "source_findings": [
+    {
+      "url": "https://platform.minimax.io/docs/pricing/overview",
+      "finding": "Public USD pay-as-you-go rates are0.15/M input and0.60/M output for M3.1 Flash. Standard API usage deducts from balance and sums usage times applicable rates. No cache discount assumed."
+    },
+    {
+      "url": "https://platform.minimax.io/docs/api-reference/text-chat-openai",
+      "finding": "Exact endpoint supports adaptive/max and max_completion_tokens; the documented generated-token maximum is524288. The actual approved payload retains32768. This does not independently prove every billed reasoning component is included."
+    },
+    {
+      "url": "https://platform.minimax.io/docs/guides/text-generation",
+      "finding": "The named model has1000000 context; the thinking table maps OpenAI-compatible limiting to max_tokens/max_completion_tokens and separates reasoning_content. This supports, but does not prove, a combined billing interpretation."
+    },
+    {
+      "url": "https://platform.minimax.io/protocol/paid-agreement",
+      "finding": "Public terms defer applicable taxes, fees and commercial terms to checkout; payment-provider transaction fees may apply. No new purchase/payment is performed and no exemption or exact account tax rate is asserted."
+    }
+  ],
+  "assumptions_and_limits": [
+    "Estimate treats this existing funded standard API key as ordinary public pay-as-you-go, not an undisclosed bespoke contract; account-specific terms have not been viewed.",
+    "Uses the entire documented context for input although this exact request is only1397bytes; no byte-to-token ratio or exact count is claimed.",
+    "Reserves the full documented generation maximum plus another full maximum for potentially separately counted reasoning, despite the actual32768 setting. The additional allowance is conservatism, not a claim that the provider documents a separate bound.",
+    "Remaining USD4.220854 is a planning uncertainty allowance for unconfirmed per-call taxes/fees/rounding/other billing differences, not an invented tax percentage or fee exemption.",
+    "No tools, media, priority tier, new storage service, funding, subscription or new agreement is requested. Existing-service use only.",
+    "USD5 is considered a practical conservative commitment for this single small text request, not a contractual guarantee against arbitrary undisclosed charges or provider violations.",
+    "Keep the entire commitment for unknown delivery or unsupported usage settlement. Public token arithmetic after capture is not an invoice and cannot release the reserve.",
+    "No project/account delayed usage cap is relied on; same local aggregate ledger is reserved atomically before the single POST, with at leastUSD25 remaining for partner validation."
+  ],
+  "account_specific_terms_verified": false,
+  "usage_release_supported": false,
+  "provider_invoice_verified": false,
+  "baseline_before_send": {
+    "requests": 0,
+    "settled_usd": "0.000000",
+    "open_usd": "0.000000",
+    "unknown_usd": "0.000000",
+    "remaining_usd": "50.000000"
+  },
+  "after_reservation_if_baseline_unchanged": {
+    "committed_usd": "5.000000",
+    "remaining_usd": "45.000000"
+  },
+  "sources_accessed": "Public official docs and indexed public paid-service terms; no account login, console, model or balance endpoint"
+}

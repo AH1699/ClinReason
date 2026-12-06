@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import stat
 import sys
 import tempfile
 import unittest
@@ -14,6 +15,26 @@ from benchmark.partner_beta import offline_bundle as bundle
 
 
 class OfflineBundleTests(unittest.TestCase):
+    def test_manifest_overhead_is_bounded_separately_from_payload(self):
+        payload = b'fixture'
+        manifest = {'format': 'clinreason-offline-beta-bundle', 'local_only': True,
+                    'live_admission': False, 'members': {'fixture.txt': {
+                        'bytes': len(payload), 'sha256': bundle.sha(payload)}}}
+        raw = json.dumps(manifest).encode()
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / 'fixture.zip'
+            with zipfile.ZipFile(path, 'x') as archive:
+                for name, data in [('fixture.txt', payload), (bundle.MANIFEST_NAME, raw)]:
+                    info = zipfile.ZipInfo(name);info.external_attr = (stat.S_IFREG | 0o644) << 16
+                    archive.writestr(info, data)
+            with patch.object(bundle, 'MAX_TOTAL_BYTES', len(payload)), \
+                 patch.object(bundle, 'MAX_MANIFEST_BYTES', len(raw)):
+                self.assertEqual(bundle.verify(path)['uncompressed_bytes'], len(payload) + len(raw))
+            with patch.object(bundle, 'MAX_MANIFEST_BYTES', len(raw) - 1), self.assertRaisesRegex(ValueError, 'manifest exceeds'):
+                bundle.verify(path)
+            with patch.object(bundle, 'MAX_TOTAL_BYTES', len(payload) - 1), self.assertRaisesRegex(ValueError, 'payload limit'):
+                bundle.verify(path)
+
     def test_allowlist_excludes_native_runtime_and_credentials(self):
         selected = bundle.members()
         self.assertIn('scripts/beta.py', selected)
@@ -158,6 +179,15 @@ class OfflineBundleTests(unittest.TestCase):
             report = run('report', '--output-dir', str(root/'report'))
             self.assertEqual(report['broad_study']['coverage']['usable'], 293)
             self.assertTrue((root/'report/REPORT_ZH.md').is_file())
+            integrated = subprocess.run([sys.executable, '-m', 'benchmark.partner_beta.category_workflow',
+                'integrate', '--answers', str(root/'report/answers.json'),
+                '--reviews', str(root/'report/reviews.json'), '--output-dir', str(root/'combined')],
+                cwd=extracted, env=env, capture_output=True, text=True, timeout=30, check=True)
+            attached = json.loads(integrated.stdout)
+            self.assertEqual(attached['case_import']['summary']['review_counts'], {'missing_review': 48})
+            self.assertEqual((root/'combined/report.json').read_bytes(), (root/'report/report.json').read_bytes())
+            self.assertEqual((root/'combined/IMPORTED_ANSWERS.json').read_bytes(), (root/'report/answers.json').read_bytes())
+            self.assertTrue((root/'combined/CASE_IMPORT_ZH.md').is_file())
             # Commands do not create credentials, runtime data or cached bytecode.
             self.assertFalse((extracted/'work').exists())
             self.assertFalse((extracted/'.env.local').exists())

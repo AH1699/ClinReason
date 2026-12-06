@@ -1,0 +1,28 @@
+Partner-beta offline verification — observed tool output, 2026-11-06 UTC
+
+Command:
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_partner_beta tests.test_partner_beta_live tests.test_scoring_s36 tests.test_beta_report_s99 tests.test_beta_scope_s98 tests.test_coverage_history_s97a tests.test_coverage_results_s97 tests.test_case_category_report_s95 tests.test_beta_proposal_s96 -q
+
+Observed result:
+Ran 213 tests in 87.812s
+OK
+Exit code: 0
+
+Preservation command:
+PYTHONDONTWRITEBYTECODE=1 python3 -m scripts.beta_report_s99 --check
+Observed result: exports_match=true; eligible=241; unavailable=439;
+planned_score_cells=680; full_headlines_available=0; paid_calls=0.
+Exit code: 0
+
+Full fixture:
+python3 -m scripts.partner_beta rehearse --directory work/partner-beta-v1/rehearsal-003
+Observed result: 408/408 accepted; unreached=0; live_calls=0.
+Report generation and second deterministic report check both exited0.
+
+Real prospective preparation (offline only): reference-001, MiniMax-M3.1-Flash.
+Incomplete billing template yielded billing_proof_required, paid_calls=0,
+credential lookup not reached, real ledger requests=0, job directories=0.
+
+HTTP calls in unit tests were mocked and used temporary ledgers, not real provider requests.
+This is a scoped suite, not all repository tests. Earlier fixture snapshots001/002
+and ordinary development test failures were preserved/not relabelled release checks.

@@ -1,0 +1,37 @@
+Partner beta bounded-controller offline validation v2
+Recorded results summary, not a raw transcript.
+No real provider/model/account/preflight request; HTTP responses mocked.
+
+Focused:
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_partner_beta_controller tests.test_partner_beta tests.test_partner_beta_live -q
+Ran 98 tests in 11.486s; OK; exit 0.
+
+Combined:
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_partner_beta_controller tests.test_partner_beta tests.test_partner_beta_live tests.test_scoring_s36 tests.test_beta_report_s99 tests.test_beta_scope_s98 tests.test_coverage_history_s97a tests.test_coverage_results_s97 tests.test_case_category_report_s95 tests.test_beta_proposal_s96 -q
+Ran 236 tests in 111.256s; OK; exit 0.
+98 beta tests plus 138 preserved regression tests. Not full repository suite.
+
+Full retained command:
+PYTHONDONTWRITEBYTECODE=1 python3 -m scripts.partner_beta rehearse-command --candidate-config config/partner_beta_reference_v1.json --directory work/partner-beta-v1/command-rehearsal-001 --max-jobs 408 --max-seconds 3600
+complete_traversal; 408 accepted / 408 planned; 0 rejected, 0 skipped, 0 missing.
+408 simulated dispatches; 0 paid requests; simulated commitment USD0.000816 only.
+Reports generated then reproduced without overwrite; measured_model_scores=null.
+All 59 frozen source hashes match.
+
+Historical:
+PYTHONDONTWRITEBYTECODE=1 python3 -m scripts.beta_report_s99 --check
+exports_match=true; 241/680 eligible, 439 unavailable, no complete historical overall.
+Audited preservation snapshot matches before/after.
+Reference001 all5 files and rehearsal003 all1638 files unchanged.
+Nine archived v1 changed source/doc files match the original v1 receipt.
+
+Current reference:
+prepare-live created reference002 once, no dispatch.
+continue-live with empty proof template, --dry-run, --max-jobs60 --max-seconds3600:
+billing_proof_required; 0 attempts, 0 reservations, 0 paid requests; all59 source hashes match.
+Real ledger SHA256 unchanged across dry invocation:
+0014f86f39091ee73e7061761d4c0ca36c9a98447711a032fe47a70345f84bda
+Real requests0; paid_admission=false; USD0 committed / USD50 remaining.
+
+git diff --check: passed.
+No score/category/clinical-label tuning or historical replacement.

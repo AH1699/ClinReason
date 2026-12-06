@@ -1,0 +1,45 @@
+{
+  "version": "project-prospective-allowance-v1",
+  "epoch_id": "clinreason-additional-20261110T230600Z",
+  "effective_at": "2026-11-10T23:06:00Z",
+  "additional_limit_usd": "50.000000",
+  "currency": "USD",
+  "authority": {
+    "kind": "direct_user_authorization_relayed_by_authorized_coordinator",
+    "coordinator_thread_id": "01a166f2-5129-756d-82ea-7c82b4b47011",
+    "owner_thread_id": "01a10f39-6838-7782-998e-3797a5e041d2",
+    "user_statement": "Refresh the 50 dollar spending cap, you don’t need to check the provider balance it’s already there",
+    "continuation_statement": "its reconnected, keep working.Continue with the plan and avoid micromanaging",
+    "interpretation": "Fresh additional prospective $50 from the effective time; not $50 plus unused old headroom."
+  },
+  "scope": {
+    "providers": ["google", "minimax"],
+    "data": ["synthetic_benchmark_cases", "model_generated_answers", "reference_labels_and_scoring_instructions"],
+    "routine_calls_within_established_conditions_require_duplicate_consent": false,
+    "provider_balance_check_required": false,
+    "billing_export_required": false,
+    "resend_completed_or_uncertain": false,
+    "changes_historical_scores_or_holdouts": false,
+    "confers_runtime_or_history_clearance": false
+  },
+  "cutover": {
+    "parent_sha256": "3d1c476ea77ea9b8aeb959a548e382919c18f35fca07508a47e34b0d0977e1ea",
+    "metadata_sha256": "d9df0f424c23812da2c388662619e63848bec0984a2385c9b22882c9e00999b0",
+    "ledger_sha256": "b234701941fb142896ab8336ac2fec11ad378fe45fd3f6d584473f8e08536cf8",
+    "prior_receipt": "data/audit/semantic_handoff_v1_verified.json",
+    "prior_receipt_sha256": "03156d50173149d8efb6955c142ae1d0b246efbf58eeea05f813e920154c2d7a",
+    "prior_estimated_reserved_usd": "41.923258",
+    "old_unused_headroom_not_transferred_usd": "8.076742",
+    "original_five_dollar_hold_retained": true,
+    "unknown_A1_retained": true,
+    "old_child_0_469206_inside_old_outer_2": true
+  },
+  "accounting": {
+    "old_liabilities": "Retain all prior records and holds separately; no release or reset.",
+    "new_epoch": "Conservative estimated and reserved exposure attributable to new epoch-bound units only.",
+    "outer_and_child": "Count max(outer reservation, child exposure) per new unit, never outer plus contained children.",
+    "old_uncertainty_reconciliation": "A changed old liability requires explicit reconciliation; it cannot be silently erased or charged again as a new request.",
+    "estimate_not_invoice": true,
+    "is_paid_unit_reservation": false
+  }
+}

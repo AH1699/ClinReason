@@ -1,0 +1,35 @@
+{
+  "version": "partner-beta-five-practical-estimates-v1",
+  "reviewed_at": "2026-11-06T13:06:00+00:00",
+  "valid_until": "2026-11-06T18:00:00+00:00",
+  "review_status": "practical_conservative_planning_not_verified_contractual_maximum",
+  "account_specific_terms_verified": false,
+  "usage_release_supported": false,
+  "source_findings": [
+    {"url": "https://ai.google.dev/gemini-api/docs/pricing", "access": "Fresh official indexed excerpt; direct markdown fetch unsupported", "finding": "Gemini3.8 Flash standard USD0.75/M input and3.75/M output including thinking through Dec31,2026."},
+    {"url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash?authuser=3", "access": "Fresh official indexed excerpt", "finding": "Input1048576; output65536. Existing actual payload retains32768, medium thinking, standard tier, store:false."},
+    {"url": "https://platform.minimax.io/docs/pricing/overview", "access": "Official page refreshed", "finding": "M3.1Flash0.15/M input,0.60/M output; M3standard above512k input0.60/M input,2.40/M output. Ordinary paygo charges sum applicable usage times unit prices."},
+    {"url": "https://platform.minimax.io/docs/api-reference/text-chat-openai", "access": "Official page refreshed", "finding": "Named M3 models document generated token maximum524288. Actual payloads retain32768. Reasoning may be returned separately; separate billing-cap semantics not independently certified."},
+    {"url": "https://platform.minimax.io/docs/guides/text-generation", "access": "Official page refreshed", "finding": "Named models use1M context; existing OpenAI-compatible route and adaptive thinking retained."},
+    {"url": "https://platform.minimax.io/protocol/paid-agreement", "access": "Official indexed terms; no new agreement accepted", "finding": "Applicable taxes, fees and commercial terms may depend on checkout/account. No account-specific exemption, fee amount or bespoke term is asserted."}
+  ],
+  "models": {
+    "gemini-3.8-flash": {"input_allowance": 1048576, "generated_allowance": 65536, "extra_reasoning_planning_allowance": 0, "input_usd_per_million": "0.75", "output_usd_per_million": "3.75", "rounded_token_scenario_usd": "1.032192", "uncertainty_allowance_usd": "1.967808", "commitment_usd": "3.000000"},
+    "MiniMax-M3": {"input_allowance": 1000000, "generated_allowance": 524288, "extra_reasoning_planning_allowance": 524288, "input_usd_per_million": "0.60", "output_usd_per_million": "2.40", "rounded_token_scenario_usd": "3.116583", "uncertainty_allowance_usd": "1.883417", "commitment_usd": "5.000000"},
+    "MiniMax-M3.1-Flash": {"input_allowance": 1000000, "generated_allowance": 524288, "extra_reasoning_planning_allowance": 524288, "input_usd_per_million": "0.15", "output_usd_per_million": "0.60", "rounded_token_scenario_usd": "0.779146", "uncertainty_allowance_usd": "1.220854", "commitment_usd": "2.000000"}
+  },
+  "unit_new_commitment_usd": "18.000000",
+  "starting_open_commitment_usd": "5.000000",
+  "aggregate_after_unit_reservation_usd": "23.000000",
+  "aggregate_remaining_usd": "27.000000",
+  "per_job_bucket": ["reference", "contingency", "contingency", "reference", "calibration"],
+  "allocation_explanation": "Routine internal allocation of this same finite reference/calibration workflow: reference6, contingency7, calibration5; existing caps unchanged and partner25 untouched. These accounting buckets do not create a new study or owner budget.",
+  "assumptions": [
+    "Existing funded API keys are treated as ordinary standard public paygo, not an undisclosed bespoke rate. No account login, funding or agreement change occurs.",
+    "Full model input allowance is used without guessing tokens per byte. Future judge payloads are bound only after the real update exists and is inspected.",
+    "Extra MiniMax reasoning allowance is conservative planning, not a documented separate reasoning cap. Explicit remaining allowance covers unverified fees, taxes, rounding and billing differences; it is not a claimed tax rate.",
+    "Planning commitments are not guarantees against arbitrary undisclosed charges/provider violations. Stop on unexpected usage or uncertain transport; retain actual open liabilities, record any observed excess, and do not dispatch further.",
+    "No cache discount, free error, delayed account cap, tools, media, priority routing or new services are assumed.",
+    "Keep captured-call commitments until supported billing reconciliation. Release only new reserved slots proven never dispatched after this one-time unit closes; never reduce the oldUSD5."
+  ]
+}

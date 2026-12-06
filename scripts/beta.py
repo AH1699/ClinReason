@@ -44,6 +44,8 @@ PORTABLE_TEST_MODULES = (
     'tests.test_submission_comparison',
     'tests.test_interpretation_calibration',
     'tests.test_offline_scoring_examples',
+    'tests.test_reliability_report',
+    'tests.test_grading_resolution',
 )
 
 
@@ -342,9 +344,9 @@ def submission_details(value,language='en',family=None):
 def main(argv=None):
     if sys.version_info<(3,11):raise SystemExit('Use Python 3.11+; the maintained beta is tested with 3.11.13.')
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',nargs='?',default='status',choices=('status','check','scores','example','diagnostics','trace','report','comparisons','observations','submission-template','submission','submission-packet','submission-report','submission-compare','finer-packet','calibration','calibration-template','calibration-ready','calibration-replay','bundle'))
+    parser.add_argument('command',nargs='?',default='status',choices=('status','check','scores','example','diagnostics','trace','report','reliability','grading-draft','review-contract','transfer-report','compare-report','clarification-report','clause-report','balanced-report','harder-report','broad-report','next-report','evidence-check','comparisons','observations','submission-template','submission','submission-packet','submission-report','submission-compare','finer-packet','calibration','calibration-template','calibration-ready','calibration-replay','bundle'))
     parser.add_argument('--json',action='store_true');parser.add_argument('--language',choices=('en','zh-Hans'),default='en')
-    parser.add_argument('--output-dir',help='report/submission-report/bundle: create a new local output directory; never overwrite')
+    parser.add_argument('--output-dir',help='report/reliability/grading-draft/review-contract/submission-report/bundle: create a new local output directory; never overwrite')
     parser.add_argument('--input',help='submission commands/finer-packet/calibration: read local JSON; never sends or imports into history')
     parser.add_argument('--against',help='submission-compare only: second local submission; --input is the left side')
     parser.add_argument('--family',help='diagnostics/submission: focus text without changing scores/JSON; submission-packet: required exact family ID')
@@ -360,7 +362,7 @@ def main(argv=None):
     if args.model and args.command not in ('report','comparisons'):parser.error('--model is only supported by report or comparisons')
     if args.peer and args.command!='comparisons':parser.error('--peer is only supported by comparisons')
     if args.command=='comparisons' and bool(args.model)!=bool(args.peer):parser.error('comparisons pair focus requires both --model and --peer')
-    if args.output_dir and args.command not in ('report','submission-report','bundle'):parser.error('--output-dir is only supported by report, submission-report or bundle')
+    if args.output_dir and args.command not in ('report','reliability','grading-draft','review-contract','submission-report','bundle'):parser.error('--output-dir is only supported by report, reliability, grading-draft, review-contract, submission-report or bundle')
     if args.command=='bundle' and not args.output_dir:parser.error('bundle requires --output-dir')
     if args.command!='calibration' and (args.command in ('submission','submission-packet','submission-report','submission-compare','finer-packet')) != bool(args.input):parser.error('--input is required for submission, submission-packet, submission-report, submission-compare or finer-packet; optional for calibration')
     if (args.command=='submission-compare') != bool(args.against):parser.error('--against is required only for submission-compare')
@@ -442,6 +444,69 @@ def main(argv=None):
                 value=interpretation_calibration.read(args.input) if args.input else interpretation_calibration.analyze()
                 text=interpretation_calibration.render(value,args.language)
         except (OSError,ValueError) as exc:parser.error(str(exc))
+    elif args.command=='next-report':
+        from companions.broader_next_reporting_v3 import offline, report as next_report
+        value=offline.load();text=next_report.render(value)
+    elif args.command=='evidence-check':
+        from companions.evidence_review_v6 import offline
+        value=offline.build()
+        value['reason']='Offline schema/history checks only; active native status and paid admission are not queried here.'
+        value['native_run_status_not_queried']=True
+        text=(f"Offline schema checks: {value['corrected_schemas_checked']} packets; historical artifacts preserved. "
+              'This command sends no provider requests and does not report active-run progress or judge-gate acceptance. '
+              'See STATUS.md for the current native run; failed v5 results remain separate.')
+    elif args.command=='broad-report':
+        from companions.broader_benchmark_v1 import readout
+        value=readout.load();text=readout.render(value)
+    elif args.command in ('clause-report','balanced-report','harder-report'):
+        try:
+            from benchmark.partner_beta import prospective_pilot_readout
+            value=prospective_pilot_readout.load(args.command);text=value['text']
+        except ImportError:parser.error('Prospective report requires the native checkout.')
+        except ValueError as error:parser.error(str(error))
+    elif args.command=='clarification-report':
+        try:
+            from benchmark.partner_beta import clarification_check_readout_v1
+            value=clarification_check_readout_v1.load();text=value['text']
+        except ImportError:parser.error('Clarification report requires the native checkout.')
+        except (ValueError,OSError) as exc:parser.error(str(exc))
+    elif args.command=='compare-report':
+        try:
+            from benchmark.partner_beta import comparable_panel_readout_v1
+            value=comparable_panel_readout_v1.load();text=value['text']
+        except ImportError:parser.error('Comparison report requires the native checkout.')
+        except (ValueError,OSError) as exc:parser.error(str(exc))
+    elif args.command=='transfer-report':
+        try:
+            from benchmark.partner_beta import natural_transfer_readout_v1
+            value=natural_transfer_readout_v1.load();text=value['text']
+        except ImportError:parser.error('Transfer report requires the native checkout; historical portable bundles do not contain this study.')
+        except (ValueError,OSError) as exc:parser.error(str(exc))
+    elif args.command=='review-contract':
+        try:
+            from companions.compact_review_v1 import demo
+            value=demo.build();text=demo.render(value,args.language)
+            if args.output_dir:
+                demo.export(value,args.output_dir)
+                text='Created compact offline contract demonstration; no measured scores or provider calls.'
+        except ImportError:parser.error('Compact review contract requires the native checkout; it is not included in the portable historical bundle.')
+        except (ValueError,OSError) as exc:parser.error(str(exc))
+    elif args.command=='grading-draft':
+        from benchmark.partner_beta import grading_resolution_v1
+        try:
+            value=grading_resolution_v1.build();text=grading_resolution_v1.render(value,args.language)
+            if args.output_dir:
+                grading_resolution_v1.export(value,args.output_dir)
+                text='Created authored offline grading package in '+str(Path(args.output_dir).resolve())+'; no measured results or policy adoption.'
+        except (ValueError,OSError) as exc:parser.error('Grading draft requires intact local proposal material: '+str(exc))
+    elif args.command=='reliability':
+        from benchmark.partner_beta import reliability_v2
+        try:
+            value=reliability_v2.build();text=reliability_v2.render(value,args.language)
+            if args.output_dir:
+                reliability_v2.export(value,args.output_dir)
+                text='Created offline reliability dossier in '+str(Path(args.output_dir).resolve())+'; original scores and gates unchanged.'
+        except (ValueError,OSError) as exc:parser.error('Reliability report requires intact local V2 saved sources: '+str(exc))
     elif args.command=='report':
         from benchmark.partner_beta import model_report
         try:
@@ -514,15 +579,15 @@ def main(argv=None):
                   '0 recorded HTTP sends, 1 missing review. No response or ordinal/category score. '
                   '$0.23 retained; charge unknown, not verified zero. No retry or release of this old hold.\n'+last)
         text=('Offline beta ready; partner API not required. Live partner integration not performed.\n'
-              'Commands: check | scores | example | diagnostics | trace | report | comparisons | observations | submission-template | submission | submission-packet | submission-report | submission-compare | finer-packet | calibration | calibration-template | bundle (supports --json).\n'
-              f'Latest closed additional-budget snapshot: ${b["estimated_reserved_usd"]} estimated/reserved; ${b["available_usd"]} available. '
+              'Commands: check | scores | example | diagnostics | trace | report | reliability | grading-draft | review-contract | transfer-report | compare-report | clarification-report | clause-report | balanced-report | harder-report | broad-report | next-report | evidence-check | comparisons | observations | submission-template | submission | submission-packet | submission-report | submission-compare | finer-packet | calibration | calibration-template | bundle (supports --json).\n'
+              f'Earlier beta closed-budget snapshot (current V2 snapshot: reliability): ${b["estimated_reserved_usd"]} estimated/reserved; ${b["available_usd"]} available. '
               f'Local ledger matches: {b["local_ledger_matches_closed_snapshot"]}; this is not fresh admission.\n'
               +last)
         if args.language=='zh-Hans':
             text=('离线 beta 可用，不需要合作方 API；尚未完成合作方实时接入。\n'
-                  '命令：check | scores | example | diagnostics | trace | report | comparisons | observations | '
+                  '命令：check | scores | example | diagnostics | trace | report | reliability | grading-draft | review-contract | transfer-report | compare-report | clarification-report | clause-report | balanced-report | harder-report | broad-report | next-report | evidence-check | comparisons | observations | '
                   'submission-template | submission | submission-packet | submission-report | submission-compare | finer-packet | calibration | calibration-template | bundle（支持 --json）。\n'
-                  f"最近结项预算快照：额外预算估计／预留 ${b['estimated_reserved_usd']}，剩余 ${b['available_usd']}。"
+                  f"早期 beta 结项预算快照（当前 V2 快照见 reliability）：额外预算估计／预留 ${b['estimated_reserved_usd']}，剩余 ${b['available_usd']}。"
                   f"本地账本与快照匹配：{b['local_ledger_matches_closed_snapshot']}；这不是新的准入检查。\n")
             if value.get('latest_exposure_observation'):
                 text+=('之前的观察请求已经准入并关闭为未知：消费一次发送令牌，记录到的 HTTP 发送为 0，缺 1 条评审。'

@@ -1,0 +1,64 @@
+{
+  "version": "producer-authority-v1-inspection-decision-required",
+  "native_turn": "01a1bf87-5ad5-7f10-8d37-e1eb2a4f7c8a",
+  "as_of_date": "2026-11-09",
+  "timezone": "America/Los_Angeles",
+  "status": "blocked_on_material_trust_design_decision",
+  "producer_handoff_implemented": false,
+  "new_producer_acceptance_suite_run": false,
+  "new_producer_execution_integration_exercised": false,
+  "reason": "Existing private producer capabilities expire at context exit. Exported hashes and archived self-consistency data do not independently establish origin of an unanchored new run. No existing durable independently anchored producer witness was found.",
+  "source_findings": [
+    {"file": "benchmark/partner_beta/atomic_operator_v1.py", "line": 62, "finding": "Private _ENROLLED entry is removed when fixture enrollment exits."},
+    {"file": "benchmark/partner_beta/generic_coverage_v1.py", "line": 114, "finding": "Private run registration is removed at context exit; copied metadata is not continuing authority."},
+    {"file": "benchmark/partner_beta/atomic_admission_v1.py", "line": 166, "finding": "Temporary store capability is removed. Its fixture key is also stored within the archive and is not an independent durable signer."},
+    {"file": "benchmark/partner_beta/offline_operator_v1.py", "line": 284, "finding": "Output receipt binds run, expected source bytes and artifacts but does not add a separately trusted persistent producer witness."},
+    {"file": "benchmark/partner_beta/archived_operator_report_v1.py", "line": 143, "finding": "Read-only audit context uses the fixture_key from archive metadata. This checks archived consistency, not independently attested execution origin."},
+    {"file": "benchmark/partner_beta/portable_saved_v1.py", "line": 71, "finding": "Reader requires a previously independently anchored receipt; new caller hashes do not supply authority."}
+  ],
+  "exact_decision_required": "Designate a durable trusted producer/admission authority separate from imported archives, and establish its independently anchored identity/root plus run-start and closeout binding across process cleanup/restart. Define concurrency and rollback behavior. A caller-writable file or self-hash is insufficient.",
+  "recommended_beta_scope_not_adopted": "An explicit local trusted-producer boundary with an independently anchored application-controlled provenance record distinct from imported data. This is not remote attestation, arbitrary partner admission, a new signing key, or authority created by a pathname. The concrete persistence/protection mechanism must be selected and authorized before implementation.",
+  "rejected_substitutes": [
+    "Treat a source-code hash as proof that the code actually produced an archive",
+    "Accept a freshly computed or caller-supplied receipt hash as independent provenance",
+    "Turn the archived fixture_key into a new secret or signer",
+    "Relabel an existing run as a fresh execution or a fixture as measured output",
+    "Create another wrapper of the three known archives and call it new producer authority"
+  ],
+  "preservation_anchor": {
+    "path": "data/audit/portable_saved_v1_corrected_verified.json",
+    "sha256": "df1c26015f8221e3a3185d0700317e607179cd9b581c3d801eb7e6f1871e6a79"
+  },
+  "read_only_reconciliation_checks": {
+    "latest_independent_anchor": true,
+    "ten_latest_artifacts_unchanged": true,
+    "1486_inherited_files_unchanged": true,
+    "eight_failed_attempt_and_recovery_bindings_unchanged": true,
+    "exact_24_ledger_inventory_and_hashes": true,
+    "original_1659_file_candidate_tree_unchanged": true,
+    "recovered_13_file_package_identity_unchanged": true,
+    "three_existing_closed_receipts_keep_original_ids": true
+  },
+  "checks_passed": 8,
+  "checks_are_not_a_new_producer_acceptance_suite": true,
+  "existing_closed_original_run_ids": [
+    "offline-acceptance-v1-complete",
+    "offline-acceptance-v1-interval",
+    "offline-acceptance-v1-unknown"
+  ],
+  "existing_validated_portable_workflow_available": true,
+  "product_source_changed": false,
+  "historical_scores_changed": false,
+  "new_controller_or_fixture_executions": 0,
+  "new_provider_calls": 0,
+  "new_enrollments_or_claims": 0,
+  "new_cost_usd": "0.000000",
+  "new_reservations_usd": "0.000000",
+  "holds_released": false,
+  "estimated_reserved_exposure_usd": "39.923258",
+  "remaining_usd": "10.076742",
+  "original_five_dollar_hold_retained": true,
+  "invoice_claim": false,
+  "automatic_successor": false,
+  "cc_notified": true
+}

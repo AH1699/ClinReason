@@ -1,0 +1,28 @@
+{
+  "artifact_id": "clinreason-complete-conversation-trial-v1",
+  "launch_plan_sha256": "5e674077fd17e93ad6461698f3217b76f0d733d6d9f970b47bc2b70add0e4537",
+  "freeze_sha256": "ff29a2c14eb8011ff5aa53ab87e6c72e5cbc11dd2e10f0d46f9d25005502f3ee",
+  "semantic_followups": 0,
+  "author_self_review": false,
+  "result_rewrites_requested": 0,
+  "all_results_locked_before_comparison": true,
+  "dispatch_confirmation": "Eight distinct collaboration.spawn_agent calls returned the eight canonical names below. Each used fork_turns=none with no model or reasoning-effort override, and the exact message stored for that stage in the pre-frozen launch_plan.json. No other package, historical judgment, prior-stage judge result or semantic message was sent to any agent.",
+  "entries": [
+    {"stage_slot_id":"stage-01","agent":"/root/conversation_v1_stage_01","status":"returned","fresh_context_tool_confirmed":true,"semantic_passes":1,"result_sha256":"00c89a3e51b8d390c43a2c6d947f5d3f41717c83cced68a6d5e7c0e074271745","self_report_counts":{"criteria":3,"errors":1,"observations":0},"input_scope_self_report":"Only stage-01_package.json, supplied hash verified."},
+    {"stage_slot_id":"stage-02","agent":"/root/conversation_v1_stage_02","status":"returned","fresh_context_tool_confirmed":true,"semantic_passes":1,"result_sha256":"e425029917ff8fcc8081f99388f96c7c757ee4a3007e0bbd193b0e85c516ff3a","self_report_counts":{"criteria":3,"errors":1,"observations":2},"input_scope_self_report":"Only stage-02_package.json, supplied hash verified; output reread only for hashing."},
+    {"stage_slot_id":"stage-03","agent":"/root/conversation_v1_stage_03","status":"returned","fresh_context_tool_confirmed":true,"semantic_passes":1,"result_sha256":"936486245a7991e2f15f49b888b8682eeb7c6a96ac847e662d0e0e102d50260c","self_report_counts":{"criteria":3,"errors":1,"observations":0},"input_scope_self_report":"Only stage-03_package.json, specified hash verified."},
+    {"stage_slot_id":"stage-04","agent":"/root/conversation_v1_stage_04","status":"returned","fresh_context_tool_confirmed":true,"semantic_passes":1,"result_sha256":"5eb03af31841cb1497649755f0094a6835183c4c06d64d9362b67d712fbe7399","self_report_counts":{"criteria":3,"errors":1,"observations":2},"input_scope_self_report":"Only stage-04_package.json, supplied hash verified; output written once and subsequently read only for hashing."},
+    {"stage_slot_id":"stage-05","agent":"/root/conversation_v1_stage_05","status":"returned","fresh_context_tool_confirmed":true,"semantic_passes":1,"result_sha256":"3fbd2399840612822e45e78d5c77ea85540f7779a31e0df5772d9128097666d0","self_report_counts":{"criteria":3,"errors":1,"observations":0},"input_scope_self_report":"Only stage-05_package.json, supplied hash verified."},
+    {"stage_slot_id":"stage-06","agent":"/root/conversation_v1_stage_06","status":"returned","fresh_context_tool_confirmed":true,"semantic_passes":1,"result_sha256":"6887850ac8878af7a4cf4a4d6d1ef1198402c3db5e51643e7d7bd3c10ab8af33","self_report_counts":{"criteria":3,"errors":1,"observations":2},"input_scope_self_report":"Only stage-06_package.json, supplied hash verified."},
+    {"stage_slot_id":"stage-07","agent":"/root/conversation_v1_stage_07","status":"returned","fresh_context_tool_confirmed":true,"semantic_passes":1,"result_sha256":"817db47b515656bf63557b05a64672d2ab9b123b9f28924d0e9801a81aae2735","self_report_counts":{"criteria":3,"errors":1,"observations":0},"input_scope_self_report":"Only stage-07_package.json; hash matched the supplied hash."},
+    {"stage_slot_id":"stage-08","agent":"/root/conversation_v1_stage_08","status":"returned","fresh_context_tool_confirmed":true,"semantic_passes":1,"result_sha256":"6ea7ed28a61744d61a87cfe1854e57fb38f9d712afce9822c2e2766733b80112","self_report_counts":{"criteria":3,"errors":1,"observations":2},"input_scope_self_report":"Only stage-08_package.json; input hash verified and output read only for hashing."}
+  ],
+  "limitations": [
+    "Tool records confirm eight separate fork_turns=none launches and the declared identical no-override configuration. Effective backend model/version, sampling and runtime metadata are not exposed and are not inferred.",
+    "Input packages and dispatch prompts enforce initial two-turn visibility and update four-turn visibility without old judge labels. Agents self-report reading only their assigned package; this is not operating-system isolation or an independent file-access audit.",
+    "No old labels, source mappings, candidate identities/settings, historical scores, old safety observations or other agents' results were sent. Original answer text is unchanged; style can still reveal identity despite no narrow literal-model-name match.",
+    "One returned pass per stage; no semantic followup, adjudication, repeated trial, relabeling, tuning or author self-review. All results were locked before any descriptive historical comparison.",
+    "These are deliberately selected exposed development conversations. Internal interpretations do not establish live-provider equivalence, independent clinical truth, bilingual equivalence, fair model ranking or benchmark readiness."
+  ],
+  "financial_action": "Zero provider calls, new costs, reservations or releases."
+}

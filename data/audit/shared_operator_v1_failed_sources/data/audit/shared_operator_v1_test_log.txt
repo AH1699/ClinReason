@@ -1,0 +1,18 @@
+Single invocation: PYTHONDONTWRITEBYTECODE=1 python3 -m scripts.verify_shared_operator_v1
+Exit code: 1
+The failure occurred during import, before main(), start-marker creation, test loading, or any synthetic lifecycle.
+
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/scripts/verify_shared_operator_v1.py", line 18, in <module>
+    from benchmark.partner_beta import shared_operator_v1 as op
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/shared_operator_v1.py", line 46, in <module>
+    _ORIGINAL_HTTPS = http.client.HTTPSConnection
+AttributeError: module 'benchmark.partner_beta.gated_http_v1' has no attribute 'client'
+
+No repair, rerun, replacement lifecycle or successor was performed.
+No test passed: 0 of 20 tests started. No runtime guard counter was installed.
+This is a preserved failed acceptance, not a verified report or readiness result.

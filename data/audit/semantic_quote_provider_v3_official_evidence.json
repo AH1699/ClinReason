@@ -1,0 +1,38 @@
+{
+  "version": "semantic-quote-provider-v3-official-evidence",
+  "checked_local_date": "2026-11-10",
+  "timezone": "America/Los_Angeles",
+  "method": "Public primary documentation only; no provider, account or token-count requests",
+  "sources": [
+    {
+      "url": "https://aistudio.google.com/docs/structured-output",
+      "finding": "Interactions accepts text/application-json response_format with a schema subset. Length and uniqueness keywords are not grammar-enforced; excessive schema complexity can fail. REST example specifies Api-Revision 2026-05-20."
+    },
+    {
+      "url": "https://aistudio.google.com/api-reference/interactions-api",
+      "finding": "Interactions uses generation_config, response_format and steps/model_output/content/text. Completion status and usage are separately reported."
+    },
+    {
+      "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+      "finding": "gemini-3.8-flash supports structured output; input/output limits 1048576/65536 tokens. Thinking low/medium/high; minimal unsupported."
+    },
+    {
+      "url": "https://platform.minimax.io/docs/api-reference/text-chat-openai.md",
+      "finding": "POST /v1/chat/completions supports MiniMax-M3 and MiniMax-M3.1-Flash. response_format is absent from its request schema. max_completion_tokens maximum is 524288; reasoning_split separates reasoning. Nonstreaming output uses choices/message/content and usage."
+    },
+    {
+      "url": "https://platform.minimax.io/docs/api-reference/text-openai-api.md",
+      "finding": "Both listed models have 1000000-token context. New integrations use max_completion_tokens; thinking consumes the generation allowance. temperature and top_p do not control these models."
+    },
+    {
+      "url": "https://platform.minimax.io/docs/api-reference/text-post",
+      "finding": "This is a DIFFERENT deprecated /v1/text/chatcompletion_v2 endpoint. Its response_format entry only lists MiniMax-Text-01; not evidence of schema support on our target endpoint."
+    }
+  ],
+  "decisions": {
+    "google": "Compose only the documented schema subset, plus mandatory unchanged local validation. Documentation does not prove live acceptance of this particular schema.",
+    "minimax": "Do not infer unsupported capabilities from OpenAI compatibility. Refuse schema-required mode; explicit prompt_only is available without response_format, tools or fallback.",
+    "limits": "Local 2MiB request/response byte limit is not token counting or a spending cap. Full input tokens/schema complexity remain unverified offline.",
+    "status": "Unadopted pure codec. No transport, accounts, keys, reservations, live accuracy or runtime integration."
+  }
+}

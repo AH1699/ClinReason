@@ -1,0 +1,26 @@
+test_01_concrete_neutral_controller_lifecycle (tests.test_canonical_runtime_v4.ConcreteProjectTests) ... ERROR
+
+======================================================================
+ERROR: test_01_concrete_neutral_controller_lifecycle (tests.test_canonical_runtime_v4.ConcreteProjectTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/tests/test_canonical_runtime_v4.py", line 58, in test_01_concrete_neutral_controller_lifecycle
+    value = c.execute(NAMES[0], maximum_requests=4)
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/canonical_runtime_v4.py", line 294, in execute
+    audit.finish_project_unit(binding, folder)
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/project_bridge_v4.py", line 142, in finish_project_unit
+    v['store'].finish_unit(v['unit'], p.digest(folder / 'closure.json'))
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/project_store_v4.py", line 291, in finish_unit
+    self._write('finish:' + permit.unit_id, 'finish_unit', apply)
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/project_store_v4.py", line 163, in _write
+    result = mutate(db, before)
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/project_store_v4.py", line 288, in apply
+    p.require(row['state'] == 'running' and not any(r['state'] in ('reserved', 'dispatched') for r in own), 'Pending claim cannot be presented as closed result')
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/budget.py", line 21, in require
+    raise ValueError(message)
+ValueError: Pending claim cannot be presented as closed result
+
+----------------------------------------------------------------------
+Ran 1 test in 203.896s
+
+FAILED (errors=1)

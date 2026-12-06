@@ -1,0 +1,11 @@
+Offline readiness tests, 2026-11-07 UTC
+Command: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_finer_pilot_v1 tests.test_finer_pilot_live_v1 tests.test_beta_saved_interpretation_v1 tests.test_missing_reporting_v1 tests.test_coverage_proposal_counts_v1
+Ran 93 tests in 1.604s
+OK
+51 new pilot/controller tests + 42 retained interpretation, missingness and coverage tests.
+Full repository test suite not run.
+Earlier fixture-path failure: test used unresolved macOS temporary-directory symlink; corrected test to use resolved temporary path. No live call occurred.
+Frozen manifest reproduction check passed: 69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f
+Historical run tree:1659 files,679453c154a0ccf5dddd43fd4ff577ad982787e436bcf0a40f3d216d97cd35e1 unchanged.
+Preserved:1024 interpretation source bindings;18 prior gated-artifact bindings.
+No credential lookup or model request in these tests; fixture transport only.

@@ -1,0 +1,84 @@
+{
+  "version": "financial-uncertainty-stop-v2-focused-regression-closeout",
+  "native_turn": "01a1c647-9c98-7160-a7d0-a50299ea7b83",
+  "status": "passed_targeted_offline_verification",
+  "plan_sha256": "cc6f1ab6b3411d008e8c4c8a55613f2b92fefbc102cb5cc03e34c2d290ddda2d",
+  "started_sha256": "c6880fcbefb4c7050ee43fcb81d27a43e25f334771a3049098cf227eb09f6d90",
+  "verification_sha256": "920e51e9ebdf9419ddd7891a3d69edec985998eda3fac98b387bf3f6fca18613",
+  "changes": {
+    "product_implementation": "Byte-unchanged",
+    "test_expectations": "Same consumed-unit admission and stale slot0 send-operation checks now require the exact earlier Consumed operation identity; no replay error. They are duplicate/no-resume proof, not financial-guard proof.",
+    "independent_proof": "Added explicit ordinary eligibility assertions for distinct preapproved unclaimed slot1 and exact financial/lock denial evidence; no product guard bypass or fabricated request identity.",
+    "new_verifier": "scripts/verify_financial_uncertainty_stop_v2.py uses a distinct start/receipt identity. The consumed v1 verifier and receipts remain unchanged."
+  },
+  "tests": {
+    "invocations": 1,
+    "passed": 4,
+    "failed": 0,
+    "unrun": 0,
+    "elapsed_seconds": 11.23029,
+    "inert_http_calls": 6,
+    "inert_supplier_calls": 6,
+    "forbidden_real_callback_counts": 0,
+    "cases": {
+      "uncertain_fees": "One valid accepted judgment retained with raw outcome and full quoted reserve; stopped after one inert request; closed_uncertain; archive reopening verified.",
+      "usage_overflow": "One valid accepted judgment retained; observed usage required more than the request quote and the full calculated amount was retained; no next dispatch; archive reopening verified.",
+      "stale_concurrent_boundary": "Otherwise-eligible unclaimed slot1 denied by authoritative financial guard despite stale public snapshot. Concurrent contender denied by existing lock. No claim, supplier or HTTP progression.",
+      "known_fee_control": "All four exact slots progressed; no financial hold; discovery and archive checks passed."
+    }
+  },
+  "distinct_slot_evidence": {
+    "slot": 1,
+    "job_id": "experiment__6fe24305426fb4cc5692e1e06acfcb99e50ccf079cc8a3bfbc4a32bd52eaed62__B1",
+    "request_id": "2b98f90f27cbd39123e8358199aab1e737249543833af4f1bf0e46f2906cefe3",
+    "original_consumed_id": "3fedbd973246044d394225d34848512a4d477120c62b77b2e5519838120a7e8f",
+    "active_unit": true,
+    "otherwise_eligible": true,
+    "checks": ["exact installed plan and context", "account and sources", "order and dependencies", "request limit", "deadline", "funding", "unclaimed request and operation", "clear historical logical/payload/semantic exclusions", "no pending acknowledgement"],
+    "exact_financial_denial": "Unresolved financial outcome blocks new work; no settlement or retry",
+    "concurrent_contender_denial": "Project admission already locked; no automatic retry",
+    "requests_before_after": [1, 1],
+    "claim_operations_before_after": [1, 1],
+    "original_identity_and_required_liability_unchanged": true,
+    "subsequent_supplier_calls": 0,
+    "subsequent_http_calls": 0,
+    "direct_supplier_financial_guard_verified": true
+  },
+  "coverage_limit": "Stale slot0 request/send capabilities were denied by already-consumed operation identities. No genuinely unused financial-send capability was exercised; these checks do not claim that financial _advance was reached. The independent tested financial boundary is the eligible new claim and direct supplier gate.",
+  "preservation": {
+    "protected_files_unchanged_before_after": 50,
+    "actual_ledger_files_unchanged": 24,
+    "product_sources_unchanged": true,
+    "discovery_source_pins_unchanged": true,
+    "failed_test_verifier_archive": "data/audit/financial_uncertainty_stop_v2_prior",
+    "archive_hash_mapping": "data/audit/financial_uncertainty_stop_v2_plan.json",
+    "v1_failed_closeout_sha256": "2412f4de58d044190cf39eacffc09e0ef9a7e8d161bdd3566d0074c4b6124b0b",
+    "v1_failed_verification_sha256": "f2d587011f6a0c9d5a285e92ba122ce1173288dbb92f5b200fc4a0a6c111ae7e",
+    "old_sealed_acceptances_replayed": false,
+    "historical_scores_prompts_coverage_changed": false,
+    "all_holds_retained": true
+  },
+  "financial_effect": {
+    "new_cost_usd": "0.000000",
+    "new_reservations_usd": "0.000000",
+    "real_claims": 0,
+    "provider_calls": 0,
+    "real_supplier_invocations": 0,
+    "holds_released": false,
+    "fresh_financial_authority": false,
+    "same_cap_usd": "50.000000",
+    "expired_previous_budget_observation_not_refreshed": true
+  },
+  "remaining_real_prerequisites": [
+    "Actual account/application/opaque supplier installation",
+    "Complete independently authenticated actual request history",
+    "Exact intentional real experiment grant, source and finite slots",
+    "Fresh enforceable account-applicable prices/token bounds and current-liability admission"
+  ],
+  "production_catalogues_empty": true,
+  "real_triage_probe_admitted": false,
+  "automatic_successor": false,
+  "duplicate_user_message_required": false,
+  "summary_en": "All four targeted cases passed once with unchanged product code. Financial uncertainty blocks an otherwise-eligible unclaimed next slot without losing the valid judgment or required liability; known-fee work progresses. Duplicate-unit and stale-token denials are reported separately. No actual calls, credentials or financial changes occurred, and production remains inactive.",
+  "summary_zh": "四项针对性测试一次通过，产品代码没有改动。对费用仍有不确定性的已验收评分，程序保留答案、评分证据和应留费用，同时拒绝本来符合其余条件的下一条未执行请求；费用正常的对照组可继续完成。重复准入和旧令牌被拒绝的结果单独记录，不冒充费用拦截证明。本轮没有真实调用、读取密钥或改动预算，生产执行仍关闭。"
+}

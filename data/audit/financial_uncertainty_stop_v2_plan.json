@@ -1,0 +1,55 @@
+{
+  "version": "financial-uncertainty-stop-v2-test-expectation-correction",
+  "native_turn": "01a1c647-9c98-7160-a7d0-a50299ea7b83",
+  "scope": "Test-only exact consumed-operation expectations and independent otherwise-eligible next-slot financial proof. Product implementation unchanged.",
+  "prior_archive_root": "data/audit/financial_uncertainty_stop_v2_prior",
+  "prior_source_sha256": {
+    "tests/test_financial_uncertainty_stop_v1.py": "2aa43740f2d3828f8b487208d5a6e32d0f1f74521dd82a90ffdea34987ba9b28",
+    "scripts/verify_financial_uncertainty_stop_v1.py": "fffc24d42fa9327c4c8f18970f3d1d448400da95210f17b64d1c90ed09f3f62a"
+  },
+  "sealed_evidence": {
+    "data/audit/financial_uncertainty_stop_v1_closeout.json": "2412f4de58d044190cf39eacffc09e0ef9a7e8d161bdd3566d0074c4b6124b0b",
+    "data/audit/financial_uncertainty_stop_v1_verification.json": "f2d587011f6a0c9d5a285e92ba122ce1173288dbb92f5b200fc4a0a6c111ae7e",
+    "data/audit/financial_uncertainty_stop_v1_plan.json": "476dd9702a871e0f2e9c15e2adad17a54a789d7ed3d0c625dcfc971292258044",
+    "data/audit/financial_uncertainty_stop_v1_started.json": "572d8de0bcbc79f9db2ae12b0acbc4ac5e8d34d6171ec79900df01ee76937d0a",
+    "data/audit/account_bound_experiment_v1_plan.json": "a84b2cedcc6432b3deba5dbd725f9c5f59872b6501eb99c444e2ea8fbbd44cc2",
+    "scripts/verify_financial_uncertainty_stop_v1.py": "fffc24d42fa9327c4c8f18970f3d1d448400da95210f17b64d1c90ed09f3f62a"
+  },
+  "product_source_sha256": {
+    "benchmark/partner_beta/owned_coordinator_v1.py": "bbd80e4b08e07607aea62a9a9f1d19bc75f773fe8b05a441dfabdda8f8dc14fa",
+    "benchmark/partner_beta/shared_operator_v1.py": "256081ec96f679eff7f2c93142c4db29d4e44fcfe314d3198f83d50f4fef0c35",
+    "benchmark/partner_beta/experimental_slots_v1.py": "07683cd88d288475b498d9918b716a419e96a66894b1c87f032466b21edd9fd6",
+    "benchmark/partner_beta/shared_archive_v1.py": "6e7dfc44e1a42149141f7d0e33250219c3e41fde235e93a778a34933d4097ddc",
+    "benchmark/partner_beta/gated_http_v1.py": "68c26fdad4db9e3d701cd3ab3514e02334aaa35842e3c0f4bf6523079ce52788",
+    "benchmark/scoring_s36.py": "c6bf345cadd1afd9aea25ecb89069159cd084fdb6b540f9dd25f4299495dbe03",
+    "scripts/beta_status_v1.py": "2c5c2a22fd713c4ca15f125b9cb788924aa817dd8ecaebb3557b22d495343e24",
+    "tests/test_account_bound_experiment_v1.py": "e4bcdddf65b0bef3537014b80a751d5829f69e606b667d4a8b9748a656a37639"
+  },
+  "acceptance": {
+    "invocations": 1,
+    "maximum_seconds": 180,
+    "failfast": true,
+    "methods": [
+      "test_01_valid_judgment_uncertain_fees_stops_and_reopens",
+      "test_02_valid_judgment_usage_overflow_retains_full_liability",
+      "test_03_stale_progress_atomic_claim_supplier_and_send_boundaries",
+      "test_04_known_fee_control_and_preservation"
+    ],
+    "maximum_inert_http_calls": 6,
+    "maximum_inert_supplier_calls": 6,
+    "sealed_acceptance_rerun": false,
+    "full_panel_or_broad_history_audit": false
+  },
+  "independent_financial_proof": "Existing active unit; accepted slot0 with fees_uncertain; exact preapproved slot1 never claimed, otherwise eligible by source/account/history/order/dependency/deadline/budget checks. Atomic current read must reject financial uncertainty despite stale public snapshot and leave claim/event counts unchanged.",
+  "exact_expected_denials": {
+    "same_consumed_unit_and_stale_slot0_operations": "Consumed operation identity; no replay",
+    "eligible_unclaimed_slot1_financial_guard": "Unresolved financial outcome blocks new work; no settlement or retry",
+    "concurrent_lock_contender_only": "Project admission already locked; no automatic retry",
+    "direct_supplier_financial_guard": "Unresolved financial outcome blocks supplier access"
+  },
+  "stale_slot0_permit_scope": "Explicitly confirmed by CC before invocation: duplicate-capability/no-resume proof only; not proof financial _advance was reached. No genuinely unused financial-send capability is created or claimed.",
+  "product_edits_allowed": false,
+  "provider_calls": 0,
+  "real_financial_actions": 0,
+  "failure_policy": "Stop/seal first further unexpected failure; no product repair, automatic test loop, rerun or successor."
+}

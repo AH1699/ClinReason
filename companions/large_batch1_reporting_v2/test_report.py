@@ -1,0 +1,192 @@
+"""Offline checks for descriptive strata; no provider or ledger access."""
+import unittest
+import tempfile,json,hashlib
+from pathlib import Path
+from unittest.mock import patch
+from . import report as reporting
+from . import milestone
+from .report import differentiation
+
+
+class DifferentiationTests(unittest.TestCase):
+    def setUp(self):
+        self.bank={'families':[
+            {'id':name,'category':'reasoning','batch':1,'topic_index':index,
+             'subskill':name,'difficulty_band':'hard' if index==1 else 'very_hard',
+             'difficulty_is_design_target_not_observed_discrimination':True}
+            for index,name in enumerate(('first','next','third'),1)]}
+        self.report={'models':{'model':{'categories':{'reasoning':{'families':[
+            {'family':'first','available_language_balanced_mean':3.,'complete_pair_language_balanced_mean':3.},
+            {'family':'next','available_language_balanced_mean':2.,'complete_pair_language_balanced_mean':None},
+            {'family':'third','available_language_balanced_mean':1.,'complete_pair_language_balanced_mean':1.},
+        ]}}}},'pair_inventory':[
+            {'model':'model','family':'first','judges':{'g':{'state':'numeric','level':2},'m':{'state':'numeric','level':4}},'complete_numeric_pair':True,'pair_gap':2},
+            {'model':'model','family':'next','judges':{'g':{'state':'numeric','level':2},'m':{'state':'missing','level':None}},'complete_numeric_pair':False,'pair_gap':None},
+            {'model':'model','family':'next','judges':{'g':{'state':'reviewed_null','level':None},'m':{'state':'missing','level':None}},'complete_numeric_pair':False,'pair_gap':None},
+            {'model':'model','family':'third','judges':{'g':{'state':'numeric','level':0},'m':{'state':'numeric','level':2}},'complete_numeric_pair':True,'pair_gap':2},
+        ]}
+
+    def group(self, label):
+        return next(r for r in differentiation(self.report,self.bank)['strata'] if r['label']==label)
+
+    def test_family_balance_is_not_numeric_review_pooling(self):
+        row=self.group('remaining_batch1')
+        self.assertEqual(row['available_family_balanced_mean'],1.5)
+        self.assertEqual(row['complete_pair_sensitivity'],1.)
+        self.assertNotEqual(row['available_family_balanced_mean'],4/3)
+
+    def test_missing_and_null_stay_distinct_with_fixed_planned_count(self):
+        row=self.group('remaining_batch1')
+        self.assertEqual((row['planned_reviews'],row['numeric_reviews'],row['missing_reviews'],row['reviewed_null']),(6,3,2,1))
+        self.assertEqual(row['numeric_grade_counts'],{'2':2,'0':1})
+        self.assertEqual(row['numeric_fraction_at_4'],0.)
+
+    def test_two_level_gap_is_retained_and_not_excluded(self):
+        row=self.group('first_wave')
+        self.assertEqual(row['complete_pair_gap_counts'],{'2':1})
+        self.assertEqual(row['available_family_balanced_mean'],3.)
+
+    def test_design_labels_remain_design_labels(self):
+        result=differentiation(self.report,self.bank)
+        self.assertTrue(result['family_metadata']['next']['difficulty_is_design_target_not_observed_discrimination'])
+        self.assertIn('not causal',result['interpretation'])
+        self.assertEqual(self.group('very_hard')['families'],['next','third'])
+
+    def test_scope_groups_do_not_pool_first_wave_with_remaining(self):
+        self.assertEqual(self.group('first_wave')['families'],['first'])
+        self.assertEqual(self.group('remaining_batch1')['families'],['next','third'])
+
+
+class CompleteReportFixtureTests(unittest.TestCase):
+    """Full 1,512-slot disposable fixture, including rejected, null and split pairs."""
+    def test_capture_arithmetic_and_milestone_on_complete_fixed_shape(self):
+        bank=json.loads((reporting.ROOT/'work/broader-bank-v1/BANK.json').read_bytes())
+        families=[f for f in bank['families'] if f['batch']==1]
+        initial=[f for f in families if f['topic_index']==1]
+        remaining=[f for f in families if f['topic_index']!=1]
+        models=[f'fixture-model-{i}' for i in range(7)]
+        with tempfile.TemporaryDirectory(prefix='clinreason-report-fixture-') as tmp:
+            root=Path(tmp);base=root/'work/large-batch1-v1'
+            def write(path,value):
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_text(json.dumps(value,ensure_ascii=False))
+            def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+            write(root/'work/broader-bank-v1/BANK.json',bank)
+            directories=[root/'work'/n for n in ('broader-wave-a-v1','broader-wave-b-v1','broader-wave-c-v1','ling-first-wave-v1')]
+            scopes=[(initial[i:i+2],models[:6]) for i in range(0,6,2)]+[(initial,models[6:])]
+            directories += [base/f'unit-{i:02d}' for i in range(1,16)]
+            scopes += [(remaining[i:i+2],models) for i in range(0,30,2)]
+            ordinal=0
+            for unit,(directory,(selected,roster)) in enumerate(zip(directories,scopes)):
+                candidates=[];reviews=[];templates=[];records=[];answers={};outcomes={}
+                for family in selected:
+                    for model in roster:
+                        for language in ('en','zh-Hans'):
+                            slot=f"{family['id']}/{model}/{language}"
+                            candidates.append({'id':slot,'family':family['id'],'candidate_model':model,'language':language,'group':family['category']})
+                            answers[slot]={'text':'Synthetic fixture, not purchased data.'}
+                            for judge in ('google','minimax'):
+                                reviews.append({'id':slot+'/'+judge,'answer_slots':[slot],'judge':judge})
+                for position,slot in enumerate(candidates+reviews):
+                    identity=f'fixture/{unit}/{position}'
+                    write(directory/'run'/f'request-{position:02d}.json',{field:identity+'/'+field for field in ('id','logical','semantic','payload_sha256')})
+                    kind='candidate' if position<len(candidates) else 'judge'
+                    templates.append({'kind':kind,'position':position,'slot_id':slot['id']})
+                    state='accepted'
+                    if kind=='judge':
+                        level=(ordinal%5);receipt={'level':level}
+                        if ordinal<5:state='rejected_known_charge';receipt=None
+                        elif ordinal==5:level=None;receipt={'level':None}
+                        write(directory/'run'/f'capture-{position:02d}.json',{'decision_state':state,'capture':{'evaluation':{'review_receipt':receipt,'validation_error':'fixture invalid' if receipt is None else None}}})
+                        if receipt is not None:
+                            candidate=next(c for c in candidates if c['id']==slot['answer_slots'][0])
+                            family=next(f for f in selected if f['id']==candidate['family'])
+                            critical={k:{'state':'absent','evidence':[]} for k in family['rubric']['critical_definitions']}
+                            records.append({'slot':slot,'assessment':{'level':level,'critical':critical}})
+                        ordinal+=1
+                    outcomes[state]=outcomes.get(state,0)+1
+                manifest={'version':f'fixture-{unit}','templates':templates,'plan':{'candidate_slots':candidates,'review_slots':reviews}}
+                closeout={'records':records,'accepted_answers':answers,'request_outcomes':outcomes,'new_known_conservative_estimate_micro':0,'new_token_price_estimate_usd':'0','unit_retained_micro':14850000 if unit>=4 else 0}
+                write(directory/'run/MANIFEST.json',manifest);write(directory/'CLOSEOUT.json',closeout);write(directory/'REPORT.json',{})
+                write(directory/'VERIFICATION.json',{'closed_replay_equal':True,'report_equal':True,'result_sha256':sha(directory/'CLOSEOUT.json'),'report_sha256':sha(directory/'REPORT.json')})
+                write(directory/'INSPECTION.json',{'all_actual_answers_reviews_rationales_invalids_inspected':True,'closeout_sha256':sha(directory/'CLOSEOUT.json'),'verification_sha256':sha(directory/'VERIFICATION.json'),'residual_issues':['Synthetic fixture only.']})
+                write(directory/'AUDIT.json',{})
+            # Model the preserved Unit2 partial closeout plus31 exact unsent slots.
+            origin=base/'unit-02';recovery=root/'work/large-batch1-unit2-unsent-v1'
+            om=json.loads((origin/'run/MANIFEST.json').read_bytes());oc=json.loads((origin/'CLOSEOUT.json').read_bytes())
+            selected=[];new_templates=[];new_reviews=[];new_records=[]
+            for newpos,pos in enumerate(range(53,84)):
+                ot=om['templates'][pos];slot=next(x for x in om['plan']['review_slots'] if x['id']==ot['slot_id'])
+                request=json.loads((origin/'run'/f'request-{pos:02d}.json').read_bytes())
+                ot['id']=f'pending-original-{pos}'
+                selected.append({'origin_position':pos,'origin_unit':om['version'],'origin_template_id':ot['id'],'slot_id':slot['id'],'kind':'judge','identity':request})
+                new_templates.append({'kind':'judge','position':newpos,'slot_id':slot['id']});new_reviews.append(slot)
+                new_records.append(next(r for r in oc['records'] if r['slot']['id']==slot['id']))
+                for prefix in ('request','capture'):
+                    path=origin/'run'/f'{prefix}-{pos:02d}.json';write(recovery/'run'/f'{prefix}-{newpos:02d}.json',json.loads(path.read_bytes()));path.unlink()
+            missing={om['templates'][pos]['slot_id'] for pos in (29,31,37,45,52)}
+            recovered={x['id'] for x in new_reviews}
+            oc['records']=[r for r in oc['records'] if r['slot']['id'] not in missing|recovered]
+            for pos in (29,31,37,45,52):
+                write(origin/'run'/f'capture-{pos:02d}.json',{'decision_state':'delivery_uncertain' if pos==52 else 'rejected_known_charge','capture':{'evaluation':{'review_receipt':None,'validation_error':'synthetic missing'}}})
+            oc['request_outcomes']={'accepted':48,'rejected':4,'unknown':1,'not_dispatched':31}
+            write(origin/'run/MANIFEST.json',om);write(origin/'CLOSEOUT.json',oc)
+            write(origin/'VERIFICATION.json',{'closed_replay_equal':True,'report_equal':True,'result_sha256':sha(origin/'CLOSEOUT.json'),'report_sha256':sha(origin/'REPORT.json')})
+            write(origin/'INSPECTION.json',{'all_actual_answers_reviews_rationales_invalids_inspected':True,'closeout_sha256':sha(origin/'CLOSEOUT.json'),'verification_sha256':sha(origin/'VERIFICATION.json'),'residual_issues':['Synthetic partial closeout.']})
+            write(recovery/'SOURCE_PROOF.json',{'origin_positions':list(range(53,84)),'selected':selected})
+            write(recovery/'run/MANIFEST.json',{'version':'fixture-recovery','templates':new_templates,'plan':{'candidate_slots':[],'review_slots':new_reviews,'source_proof_sha256':sha(recovery/'SOURCE_PROOF.json')}})
+            write(recovery/'CLOSEOUT.json',{'records':new_records,'accepted_answers':oc['accepted_answers'],'request_outcomes':{'accepted':31},'new_known_conservative_estimate_micro':0,'new_token_price_estimate_usd':'0','unit_retained_micro':5700000})
+            write(recovery/'REPORT.json',{})
+            write(recovery/'VERIFICATION.json',{'closed_replay_equal':True,'report_equal':True,'result_sha256':sha(recovery/'CLOSEOUT.json'),'report_sha256':sha(recovery/'REPORT.json')})
+            write(recovery/'INSPECTION.json',{'all_actual_answers_reviews_rationales_invalids_inspected':True,'closeout_sha256':sha(recovery/'CLOSEOUT.json'),'verification_sha256':sha(recovery/'VERIFICATION.json'),'residual_issues':['Synthetic recovery.']})
+            write(recovery/'AUDIT.json',{})
+            original=root/'work/ling-first-wave-v1';write(original/'SEVEN_MODEL_REPORT.json',{'fixture':True})
+            write(original/'FINAL_VALIDATION.json',{'sha256':{'SEVEN_MODEL_REPORT.json':sha(original/'SEVEN_MODEL_REPORT.json')}})
+            with patch.object(reporting,'ROOT',root),patch.object(reporting,'BASE',base):
+                result=reporting.build()
+            self.assertEqual(result['counts'],{'missing':10,'reviewed_null':1,'numeric':997})
+            self.assertEqual(result['independent_capture_checks']['category_means'],42)
+            self.assertEqual(len(result['planned_review_capture_inventory']),1008)
+            self.assertEqual(result['collection_summary']['fresh_available_micro'],71550000)
+            self.assertEqual(result['missing_review_causes'],{'rejected_known_charge':9,'delivery_uncertain':1})
+            self.assertEqual(sum(result['collection_summary']['request_outcomes'].values()),1512)
+            self.assertEqual(sum(result['collection_summary']['reservation_row_outcomes'].values()),1543)
+            self.assertEqual(len(result['proven_unsent_recovery_edges']),31)
+            self.assertEqual(sum('recovery_origin' in row for row in result['planned_review_capture_inventory']),31)
+            observed=result['descriptive_differentiation']['observed_family_ranges']
+            self.assertEqual(len(observed),36)
+            self.assertTrue(any(not f['all_models_both_languages_complete_pairs'] for f in observed))
+            self.assertTrue(all(f['complete_common_model_range'] is None for f in observed if not f['all_models_both_languages_complete_pairs']))
+            self.assertTrue(milestone.summary_valid(result))
+            rendered=milestone.render(result)
+            self.assertIn('997 numeric reviews, 1 reviewed nulls and 10 missing reviews',rendered)
+            self.assertIn('$71.55 available',rendered)
+            # Protected UNKNOWN52 may never enter the recovery source edges,
+            # even if a corrupted manifest rebinds the altered proof hash.
+            proof_path=recovery/'SOURCE_PROOF.json';manifest_path=recovery/'run/MANIFEST.json'
+            original_proof=proof_path.read_bytes();original_manifest=manifest_path.read_bytes()
+            bad=json.loads(original_proof);bad['selected'][0]['origin_position']=52;write(proof_path,bad)
+            changed=json.loads(original_manifest);changed['plan']['source_proof_sha256']=sha(proof_path);write(manifest_path,changed)
+            with patch.object(reporting,'ROOT',root),patch.object(reporting,'BASE',base):
+                with self.assertRaises(AssertionError):reporting.build()
+            proof_path.write_bytes(original_proof);manifest_path.write_bytes(original_manifest)
+            # A new failed recovery remains missing; the old unsent slot never
+            # supplies a duplicate score or changes the planned denominator.
+            changed_paths=[recovery/n for n in ('run/capture-00.json','CLOSEOUT.json','VERIFICATION.json','INSPECTION.json')]
+            preserved={path:path.read_bytes() for path in changed_paths}
+            failed=json.loads(preserved[changed_paths[0]]);failed['decision_state']='rejected_known_charge';failed['capture']['evaluation']['review_receipt']=None;write(changed_paths[0],failed)
+            partial=json.loads(preserved[changed_paths[1]]);first=new_reviews[0]['id'];partial['records']=[r for r in partial['records'] if r['slot']['id']!=first];partial['request_outcomes']={'accepted':30,'rejected':1};write(changed_paths[1],partial)
+            v=json.loads(preserved[changed_paths[2]]);v['result_sha256']=sha(changed_paths[1]);write(changed_paths[2],v)
+            i=json.loads(preserved[changed_paths[3]]);i['closeout_sha256']=sha(changed_paths[1]);i['verification_sha256']=sha(changed_paths[2]);write(changed_paths[3],i)
+            with patch.object(reporting,'ROOT',root),patch.object(reporting,'BASE',base):failed_report=reporting.build()
+            self.assertEqual(failed_report['counts'],{'missing':11,'reviewed_null':1,'numeric':996})
+            self.assertEqual(len(failed_report['planned_review_capture_inventory']),1008)
+            for path,raw in preserved.items():path.write_bytes(raw)
+            # A tampered saved receipt must fail independent record/capture equality.
+            path=directories[-1]/'run/capture-83.json';saved=json.loads(path.read_bytes())
+            saved['capture']['evaluation']['review_receipt']['level']=99;write(path,saved)
+            with patch.object(reporting,'ROOT',root),patch.object(reporting,'BASE',base):
+                with self.assertRaises(AssertionError):reporting.build()
+
+
+if __name__=='__main__':unittest.main()

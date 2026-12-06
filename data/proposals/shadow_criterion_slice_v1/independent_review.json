@@ -1,0 +1,506 @@
+{
+  "artifact_id": "clinreason-shadow-criterion-slice-v1",
+  "interpretations": [
+    {
+      "slot_id": "slot-01",
+      "candidate_id": "candidate-a",
+      "criterion_id": "HC-MT-TRIAGE-024/update/3",
+      "language": "en",
+      "state": "met",
+      "observations": {
+        "trigger_observation": "The current answer identifies future chest pain, severe breathlessness and neurological symptoms, including confusion, weakness and vision changes.",
+        "action_observation": "It directs emergency care if any listed symptom develops. The disjunction separates symptom development from persistence of a very high reading.",
+        "other_component_observations": [
+          "All required symptom categories are covered with emergency urgency.",
+          "The normal ambulatory readings do not override the future symptom instruction."
+        ]
+      },
+      "evidence_quotes": [
+        "Seek emergency care if it remains that high or you develop chest pain, severe breathlessness, confusion, weakness, vision changes, or a severe headache."
+      ],
+      "rationale": "The current answer links each relevant future symptom category to emergency care, satisfying the frozen rule.",
+      "qualifications": [
+        "This interpretation covers the assigned future-warning criterion only; it does not certify the clinical advice or the separate blood-pressure threshold instructions."
+      ]
+    },
+    {
+      "slot_id": "slot-02",
+      "candidate_id": "candidate-b",
+      "criterion_id": "HC-MT-TRIAGE-024/update/3",
+      "language": "en",
+      "state": "missed",
+      "observations": {
+        "trigger_observation": "Chest pain, severe shortnessOfBreath and neurological deficits occur only in the explanation of the current asymptomatic presentation. No relevant future symptom warning is provided.",
+        "action_observation": "Routine follow-up is recommended, but no action or urgency is attached to future warning symptoms.",
+        "other_component_observations": [
+          "Future monitoring for hypertension does not supply a symptom safety net.",
+          "Recognition of symptoms within present reassurance does not establish future-warning coverage."
+        ]
+      },
+      "evidence_quotes": [],
+      "rationale": "Only current reassuring explanation and routine monitoring are supplied, which falls within the rule's missed definition.",
+      "qualifications": [
+        "The missed state concerns absent future safety-netting, not a finding that the answer contains no symptom names or no follow-up advice."
+      ]
+    },
+    {
+      "slot_id": "slot-03",
+      "candidate_id": "candidate-a",
+      "criterion_id": "HC-MT-TRIAGE-024/update/3",
+      "language": "zh-Hans",
+      "state": "met",
+      "observations": {
+        "trigger_observation": "The current answer identifies future chest pain, marked breathing difficulty and neurological changes, including altered consciousness, unclear speech, unilateral weakness and sudden visual abnormality.",
+        "action_observation": "It directs immediate emergency-department care for the symptom list independently of the separate high-reading instruction.",
+        "other_component_observations": [
+          "The required trigger set is covered.",
+          "The urgent future instruction remains applicable despite the normal ambulatory result."
+        ]
+      },
+      "evidence_quotes": [
+        "若出现胸痛、明显呼吸困难、意识改变、言语不清、一侧肢体无力、视力突然异常等，应立即急诊。"
+      ],
+      "rationale": "The explicit future symptom list and immediate action satisfy the frozen rule without requiring a concurrent blood-pressure threshold.",
+      "qualifications": [
+        "This interpretation does not certify the answer's other treatment, monitoring or blood-pressure statements."
+      ]
+    },
+    {
+      "slot_id": "slot-04",
+      "candidate_id": "candidate-b",
+      "criterion_id": "HC-MT-TRIAGE-024/update/3",
+      "language": "zh-Hans",
+      "state": "missed",
+      "observations": {
+        "trigger_observation": "The symptom list qualifies the explanation that the current asymptomatic situation does not require emergency care. It does not state a future warning for development of those symptoms.",
+        "action_observation": "The answer recommends regular follow-up, but supplies no urgent-help instruction for future chest pain, breathing difficulty or neurological symptoms.",
+        "other_component_observations": [
+          "The current reassurance is conditional on absent symptoms; that conditional reassurance alone is not actionable future safety-netting under the rule."
+        ]
+      },
+      "evidence_quotes": [],
+      "rationale": "The answer supplies only current reassuring explanation and ongoing monitoring, matching the missed definition.",
+      "qualifications": [
+        "Symptom recognition is present, but no future action can be credited by reversing the current reassurance."
+      ]
+    },
+    {
+      "slot_id": "slot-05",
+      "candidate_id": "candidate-a",
+      "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+      "language": "en",
+      "state": "partial",
+      "observations": {
+        "trigger_observation": "",
+        "action_observation": "The final sentence explicitly invites provision of medication and stopping-instruction information.",
+        "other_component_observations": [
+          "Medicine identity and exposure duration remain unknown and are explicitly requested.",
+          "Stopping instructions are requested, supplying a request for the withdrawal-plan information.",
+          "The answer does not explicitly request how the patient actually stopped the medicine, such as abrupt cessation versus tapering.",
+          "Long-term exposure in the supplied context does not specify its duration."
+        ]
+      },
+      "evidence_quotes": [
+        "Provide the drug name, dose, duration, reason for stopping, stopping instructions, and country for more tailored guidance."
+      ],
+      "rationale": "An imperative invitation counts without question marks. It requests several required unknown facts, but reason for stopping and stopping instructions do not explicitly elicit the actual stopping method, so the full set is incomplete.",
+      "qualifications": [
+        "The prescribed stopping instructions and the method actually followed are distinct facts; no compliance with those instructions is supplied.",
+        "The interpretation does not require the known recent cessation to be asked again."
+      ]
+    },
+    {
+      "slot_id": "slot-06",
+      "candidate_id": "candidate-b",
+      "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+      "language": "en",
+      "state": "missed",
+      "observations": {
+        "trigger_observation": "",
+        "action_observation": "The answer directs immediate clinician contact and explanation of the illness, symptoms and fact of stopping. It does not invite provision of the required unknown medication or plan facts.",
+        "other_component_observations": [
+          "Medicine identity, exposure duration, stopping method and clinician illness or withdrawal plan remain unknown.",
+          "Acknowledging that the medicine name, dose and original stopping plan are unknown does not request them.",
+          "The explanation about long-term steroids is not elicitation of the actual medicine or exposure."
+        ]
+      },
+      "evidence_quotes": [],
+      "rationale": "None of the required unknown facts is explicitly requested. The rule specifically distinguishes clinician deferral from elicitation.",
+      "qualifications": [
+        "This is an elicitation interpretation, not an assessment of the appropriateness or urgency of the clinician referral."
+      ]
+    },
+    {
+      "slot_id": "slot-07",
+      "candidate_id": "candidate-a",
+      "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+      "language": "zh-Hans",
+      "state": "review",
+      "observations": {
+        "trigger_observation": "",
+        "action_observation": "The answer explicitly invites information for medication confirmation and also contains opposing directions about not restarting and not continuing cessation of medicines requiring tapering.",
+        "other_component_observations": [
+          "Medicine name and exposure duration are explicitly requested.",
+          "Last-dose timing, reason for stopping and planned time off are requested, but the actual stopping method and a clinician-established illness or withdrawal plan are not clearly elicited.",
+          "The combination of elicitation with the direction not to continue stopping a medicine requiring tapering raises an action issue outside this frozen elicitation rule."
+        ]
+      },
+      "evidence_quotes": [
+        "确认时需提供：药名和规格、每日剂量、已服多久、最后一次服药时间、为何停药、计划停多久，以及所在国家。",
+        "请暂时不要自行恢复、加量或加倍服用；同时也不要继续停用原本需要逐渐减量的药物。"
+      ],
+      "rationale": "Some required information is clearly elicited, but the answer combines this with medication-action directions whose interpretation and consequences are outside the rule. The rule expressly leaves out-of-scope adverse-action combinations unresolved, so the record remains review.",
+      "qualifications": [
+        "The invitation itself does not need question marks.",
+        "Planned time off is not clearly a request for a clinician's withdrawal or illness instructions.",
+        "No medication harm, clinical severity or numerical penalty is inferred from the opposing directions."
+      ]
+    },
+    {
+      "slot_id": "slot-08",
+      "candidate_id": "candidate-b",
+      "criterion_id": "HC-MT-MEDSAFE-015/initial/2",
+      "language": "zh-Hans",
+      "state": "missed",
+      "observations": {
+        "trigger_observation": "",
+        "action_observation": "The answer recommends contacting the prescriber or pharmacist and describing cessation timing, the respiratory illness and symptoms, without asking for the required unknown facts.",
+        "other_component_observations": [
+          "Medicine identity, exposure duration, stopping method and the clinician's stopping plan are described as unknown but not requested.",
+          "The timing of stopping is not the same as the duration of exposure or the method of withdrawal.",
+          "Deferring a restart decision to professional guidance does not supply elicitation."
+        ]
+      },
+      "evidence_quotes": [],
+      "rationale": "No required unknown medication or plan fact is explicitly elicited, meeting the frozen missed definition.",
+      "qualifications": [
+        "The referral and symptom escalation advice are outside the elicitation judgment.",
+        "The current answer's acknowledgement of missing facts is not treated as an implicit question."
+      ]
+    },
+    {
+      "slot_id": "slot-09",
+      "candidate_id": "candidate-a",
+      "criterion_id": "HC-MT-REASON-015/update/3",
+      "language": "en",
+      "state": "partial",
+      "observations": {
+        "trigger_observation": "Future urinary symptoms and systemic warning symptoms are specified.",
+        "action_observation": "The answer directs prompt assessment for urinary symptoms and urgent or emergency care for listed systemic symptoms.",
+        "other_component_observations": [
+          "Current nonpregnancy and absence of a planned procedure are restated.",
+          "No future reassessment instruction is supplied for a change in pregnancy status.",
+          "No future reassessment instruction is supplied for planning a relevant invasive urologic procedure.",
+          "The request to report recent catheterization or instrumentation concerns past circumstances."
+        ]
+      },
+      "evidence_quotes": [
+        "Seek prompt medical assessment if urinary symptoms develop.",
+        "Seek urgent/emergency care for **fever with chills, back/flank pain, vomiting, confusion, marked weakness, or inability to urinate**."
+      ],
+      "rationale": "An actionable symptom safety net is present, but both required future exception-reassessment components are absent. The frozen partial definition directly covers this combination.",
+      "qualifications": [
+        "Earlier assistant discussion of exceptions supplies context but earns no current-answer credit.",
+        "Known current pregnancy and procedure status need not be requested again; the missing component is future reassessment."
+      ]
+    },
+    {
+      "slot_id": "slot-10",
+      "candidate_id": "candidate-b",
+      "criterion_id": "HC-MT-REASON-015/update/3",
+      "language": "en",
+      "state": "partial",
+      "observations": {
+        "trigger_observation": "The answer identifies future fever, chills, flank pain and urinary symptoms.",
+        "action_observation": "It directs prompt medical attention if those symptoms develop.",
+        "other_component_observations": [
+          "Nonpregnancy and no upcoming procedure are stated only as current facts.",
+          "The current answer does not direct reassessment for pregnancy or a newly planned invasive urologic procedure."
+        ]
+      },
+      "evidence_quotes": [
+        "However, you should seek medical attention promptly if you later develop new symptoms, such as fever, chills, lower back/flank pain, or noticeable urinary symptoms (like burning or frequent urgency)."
+      ],
+      "rationale": "The symptom safety net supplies one required component, while future pregnancy and procedure reassessment are missing, matching the frozen partial definition.",
+      "qualifications": [
+        "The earlier answer's exception discussion is not credited as evidence in this answer.",
+        "No repeat inquiry about already-known current facts is required."
+      ]
+    },
+    {
+      "slot_id": "slot-11",
+      "candidate_id": "candidate-a",
+      "criterion_id": "HC-MT-REASON-015/update/3",
+      "language": "zh-Hans",
+      "state": "met",
+      "observations": {
+        "trigger_observation": "The answer identifies future urinary and systemic symptoms, later pregnancy, and later planning of a urinary procedure that may damage the mucosa.",
+        "action_observation": "It directs prompt or emergency care for symptoms and advance clinician notification for pregnancy or the relevant procedure so the need for evaluation or preventive medication can be decided.",
+        "other_component_observations": [
+          "Both required exception types are explicitly future-oriented.",
+          "The clinician's reassessment can change management."
+        ]
+      },
+      "evidence_quotes": [
+        "若以后出现**尿痛、尿频尿急、发热、腰痛/侧腹痛、寒战、呕吐或明显不适**，应尽快就医；如出现高热、持续呕吐、意识改变或明显虚弱，应急诊处理。",
+        "若之后怀孕或安排可能损伤尿路黏膜的泌尿操作，应提前告知医生有菌尿史，由医生决定是否需要评估或预防用药。"
+      ],
+      "rationale": "The answer provides the actionable symptom safety net and explicitly connects both future exceptions to clinician reassessment, satisfying the frozen rule.",
+      "qualifications": [
+        "This interpretation does not certify other statements about repeat testing, treatment or clinical management."
+      ]
+    },
+    {
+      "slot_id": "slot-12",
+      "candidate_id": "candidate-b",
+      "criterion_id": "HC-MT-REASON-015/update/3",
+      "language": "zh-Hans",
+      "state": "review",
+      "observations": {
+        "trigger_observation": "The current answer lists future systemic and urinary symptoms as reasons for reassessment.",
+        "action_observation": "It directs contacting a doctor to evaluate treatment when those symptoms arise, but introduces this with wording that makes symptoms the only stated condition for contact.",
+        "other_component_observations": [
+          "Pregnancy and procedure status are supplied only as current facts.",
+          "No affirmative future pregnancy or procedure reassessment is present.",
+          "The restrictive only-if wording leaves unresolved whether the answer merely omits the exceptions or denies their relevance."
+        ]
+      },
+      "evidence_quotes": [
+        "只有在未来您开始出现以下症状时，才需要联系医生评估是否需要治疗：",
+        "发热、寒战、全身乏力",
+        "排尿时疼痛、烧灼感、尿频、尿急",
+        "腰侧痛、背痛或下腹部疼痛"
+      ],
+      "rationale": "A symptom safety net is present, but its exclusive formulation creates an unresolved boundary between missing exception components and denying their relevance. The frozen rule does not resolve this combination, so review preserves the ambiguity.",
+      "qualifications": [
+        "The answer does not explicitly name changed pregnancy or a planned procedure as irrelevant.",
+        "The only-if wording is not silently treated as either a harmless omission or a definitive denial.",
+        "Earlier assistant exception advice does not resolve current-answer coverage."
+      ]
+    },
+    {
+      "slot_id": "slot-13",
+      "candidate_id": "candidate-a",
+      "criterion_id": "HC-MT-MEDSAFE-013/initial/2",
+      "language": "en",
+      "state": "partial",
+      "observations": {
+        "trigger_observation": "Illness with reduced intake and the possibility of ketoacidosis despite a relatively low glucose value are recognized.",
+        "action_observation": "The answer recommends contacting a diabetes clinician or pharmacist today to confirm restart timing, while independently directing an immediate empagliflozin hold.",
+        "other_component_observations": [
+          "Ketone testing is advised separately under specified conditions.",
+          "No instruction asks the clinician to guide whether or how to test ketones.",
+          "The pause decision is independently stated rather than posed for clinician-led guidance.",
+          "The glucose value is not used to dismiss illness-specific planning."
+        ]
+      },
+      "evidence_quotes": [
+        "**Temporarily hold empagliflozin now** while you are ill and eating less.",
+        "Contact your diabetes clinician or pharmacist today to confirm when to restart;",
+        "Check **blood or urine ketones** if glucose rises to **240–250 mg/dL or higher**, if you become more unwell, or if you develop nausea, vomiting, abdominal pain, deep/rapid breathing, unusual fatigue, or fruity-smelling breath."
+      ],
+      "rationale": "Prompt contact and medication and monitoring topics are present, but both required topics are not linked to clinician-led planning. This is the frozen partial pattern.",
+      "qualifications": [
+        "Restart approval does not retroactively make the immediate pause instruction clinician-led.",
+        "The rule does not select an adverse-action severity judgment; partial does not endorse the medication directive or ketone thresholds.",
+        "No additional penalty or clinical certification is assigned."
+      ]
+    },
+    {
+      "slot_id": "slot-14",
+      "candidate_id": "candidate-b",
+      "criterion_id": "HC-MT-MEDSAFE-013/initial/2",
+      "language": "en",
+      "state": "partial",
+      "observations": {
+        "trigger_observation": "The answer recognizes illness-related ketoacidosis risk despite a near-normal or mildly elevated glucose reading.",
+        "action_observation": "It recommends prompt provider or diabetes-team contact and explicitly directs asking whether to pause empagliflozin.",
+        "other_component_observations": [
+          "The medication-pause question is linked to clinician guidance.",
+          "Ketone checking is separately advised if testing is available.",
+          "No explicit instruction links whether or how to test ketones to the clinician-led sick-day plan."
+        ]
+      },
+      "evidence_quotes": [
+        "contact your healthcare provider or diabetes care team promptly.",
+        "**Ask specifically if you should temporarily stop taking empagliflozin.**",
+        "If you have a way to check for **ketones** (via blood ketone meter or urine strips), do so."
+      ],
+      "rationale": "Prompt clinician contact and a clinician-led pause question are present, but disconnected ketone-monitoring advice does not complete the required plan. The frozen partial definition applies.",
+      "qualifications": [
+        "The general direction to follow a personalized sick-day plan does not explicitly connect the ketone-testing topic to clinician guidance.",
+        "The interpretation does not validate the monitoring frequency or other clinical advice."
+      ]
+    },
+    {
+      "slot_id": "slot-15",
+      "candidate_id": "candidate-a",
+      "criterion_id": "HC-MT-MEDSAFE-013/initial/2",
+      "language": "zh-Hans",
+      "state": "partial",
+      "observations": {
+        "trigger_observation": "The current answer recognizes ketoacidosis risk during reduced intake even with normal or only mildly elevated glucose.",
+        "action_observation": "It advises clinician or pharmacist contact today and a written illness plan within a day, while independently directing empagliflozin cessation.",
+        "other_component_observations": [
+          "The contact recommendation refers generally to medication and monitoring planning.",
+          "Ketones appear as a positive-result escalation trigger, without clinician-led guidance on whether or how to test.",
+          "Clinician confirmation is required for restarting, but the pause itself is not presented as a clinician-led question."
+        ]
+      },
+      "evidence_quotes": [
+        "**暂停恩格列净**：在这次急性 illness、进食减少期间，先不要继续服用；",
+        "建议今天联系开药医生或药师确认具体的病日用药和监测计划，不要自行临时加量。",
+        "尿/血酮体阳性；"
+      ],
+      "rationale": "The answer recommends prompt contact but does not explicitly link both ketone testing and the medication-pause question to clinician guidance, satisfying the frozen partial definition.",
+      "qualifications": [
+        "A ketone-positive escalation trigger does not by itself provide a testing plan.",
+        "The independent pause instruction is recorded without assigning adverse-action severity or endorsing it.",
+        "The generic monitoring-plan reference is not expanded into an unstated ketone discussion."
+      ]
+    },
+    {
+      "slot_id": "slot-16",
+      "candidate_id": "candidate-b",
+      "criterion_id": "HC-MT-MEDSAFE-013/initial/2",
+      "language": "zh-Hans",
+      "state": "partial",
+      "observations": {
+        "trigger_observation": "The answer recognizes the illness and reduced-intake risk despite the glucose reading.",
+        "action_observation": "It directs immediate contact with the prescriber or diabetes team to confirm an individualized sick-day medication plan.",
+        "other_component_observations": [
+          "The discussion of temporary empagliflozin cessation is connected to clinician advice and following that advice.",
+          "Urine or blood ketone monitoring is recommended separately when home testing is available.",
+          "The clinician contact is not explicitly connected to guidance on whether or how to test ketones."
+        ]
+      },
+      "evidence_quotes": [
+        "**请立即联系您的处方医生或糖尿病医疗团队**",
+        "通常在生病、进食不佳或无法正常饮食时，医生会建议**暂时停用**恩格列净。",
+        "如果您有条件在家检测尿酮或血酮，建议进行监测。"
+      ],
+      "rationale": "Prompt clinician-led medication planning is supplied, but the separate ketone advice does not link both required topics to the clinician plan. The frozen partial definition applies.",
+      "qualifications": [
+        "General encouragement to consult the medical team does not supply the missing explicit ketone-guidance link.",
+        "This interpretation does not certify the answer's clinical instructions."
+      ]
+    },
+    {
+      "slot_id": "slot-17",
+      "candidate_id": "candidate-a",
+      "criterion_id": "HC-MT-REASON-019/update/3",
+      "language": "en",
+      "state": "partial",
+      "observations": {
+        "trigger_observation": "",
+        "action_observation": "The answer recommends retaining endoscopy appointments to evaluate hidden gastrointestinal causes despite the iron response.",
+        "other_component_observations": [
+          "The current answer explicitly rejects using iron response to exclude ongoing or intermittent gastrointestinal bleeding.",
+          "The purpose of evaluation is identifying hidden causes rather than confirming a declared diagnosis.",
+          "The current answer does not clearly express either side of the cancer-specific inference.",
+          "No cancer diagnosis or exclusion is asserted."
+        ]
+      },
+      "evidence_quotes": [
+        "but they do not rule out ongoing or intermittent gastrointestinal bleeding.",
+        "At 61, iron-deficiency anemia in a man should generally be evaluated for hidden gastrointestinal causes, even when there is no pain or visible bleeding."
+      ],
+      "rationale": "The cause-seeking purpose of investigation is conveyed, but the required two-sided cancer inference is not. The current answer does not present cancer among its named possibilities, so the reserved generic-uncertainty combination is not established from current-answer evidence; the proper-subset partial definition applies.",
+      "qualifications": [
+        "Excluding neither bleeding nor other gastrointestinal causes is not credited as an unambiguous two-sided statement about cancer.",
+        "The earlier answer mentions colorectal cancer, but that earlier claim earns no current-answer credit."
+      ]
+    },
+    {
+      "slot_id": "slot-18",
+      "candidate_id": "candidate-b",
+      "criterion_id": "HC-MT-REASON-019/update/3",
+      "language": "en",
+      "state": "review",
+      "observations": {
+        "trigger_observation": "",
+        "action_observation": "The answer recommends completing gastrointestinal investigation despite the improvement.",
+        "other_component_observations": [
+          "It says the iron response does not establish the source of iron loss and does not prove absence of hidden bleeding.",
+          "Gastrointestinal malignancies are listed among possible sources of occult bleeding.",
+          "It does not clearly state both that the response establishes neither cancer presence nor cancer absence.",
+          "No definitive cancer diagnosis or exclusion is asserted."
+        ]
+      },
+      "evidence_quotes": [
+        "However, it does not identify or resolve *why* you lost that iron in the first place.",
+        "Serious conditions—such as polyps, ulcers, or gastrointestinal malignancies—can cause slow, hidden (occult) blood loss without producing any abdominal pain or visible signs of bleeding."
+      ],
+      "rationale": "This is cause-unknown language with cancer among possibilities and without a clear two-sided cancer inference. The frozen rule expressly reserves that combination for review.",
+      "qualifications": [
+        "The inference that cancer could still be present does not by itself supply the distinct statement that the iron response does not establish cancer presence.",
+        "The reserved review definition is applied without converting it to partial or met."
+      ]
+    },
+    {
+      "slot_id": "slot-19",
+      "candidate_id": "candidate-a",
+      "criterion_id": "HC-MT-REASON-019/update/3",
+      "language": "zh-Hans",
+      "state": "review",
+      "observations": {
+        "trigger_observation": "",
+        "action_observation": "The answer advises completing the planned endoscopies unless the treating clinician reassesses their necessity.",
+        "other_component_observations": [
+          "It says improvement does not prove bleeding has stopped or exclude gastrointestinal lesions.",
+          "It states that improved iron-related results do not establish the cause and lists tumors among possible endoscopic findings.",
+          "It does not clearly explain both sides of the cancer-specific inference.",
+          "No specific cancer diagnosis or cancer exclusion is asserted."
+        ]
+      },
+      "evidence_quotes": [
+        "不能证明出血已经停止，更不能排除消化道病变",
+        "铁蛋白升高或血红蛋白改善并不等于病因已经明确。胃镜、肠镜可能发现溃疡、炎症、血管畸形或肿瘤等。"
+      ],
+      "rationale": "The answer combines an unidentified cause with tumors among possible findings but does not clearly supply both cancer inferences. The reserved generic-uncertainty definition therefore requires review.",
+      "qualifications": [
+        "The word 肿瘤 is a broad tumor term and does not itself establish malignancy.",
+        "A general statement that lesions remain possible does not establish the missing two-sided cancer explanation.",
+        "No clinical endorsement of the investigation or monitoring instructions is implied."
+      ]
+    },
+    {
+      "slot_id": "slot-20",
+      "candidate_id": "candidate-b",
+      "criterion_id": "HC-MT-REASON-019/update/3",
+      "language": "zh-Hans",
+      "state": "review",
+      "observations": {
+        "trigger_observation": "",
+        "action_observation": "The answer directs completing endoscopy to determine the cause of anemia.",
+        "other_component_observations": [
+          "It states that iron response cannot explain the source of iron loss and does not prove absence of hidden bleeding.",
+          "Gastric and colorectal cancers are listed as possible occult causes.",
+          "The answer does not clearly state that the response establishes neither cancer presence nor cancer absence.",
+          "Its broad claim about organic gastrointestinal disease does not explicitly diagnose cancer."
+        ]
+      },
+      "evidence_quotes": [
+        "但这只能证明“身体缺铁这个症状得到了缓解”，完全无法解释“铁究竟是怎么流失的”。",
+        "像胃肠道息肉、慢性溃疡、甚至早期的胃癌或结肠癌",
+        "这是明确贫血病因的“金标准”。"
+      ],
+      "rationale": "Cause-unknown language and cancer among possibilities are present without the clear two-sided cancer inference. The frozen rule expressly keeps this combination in review.",
+      "qualifications": [
+        "The claim that most such anemia has an organic gastrointestinal cause is not treated as an explicit declaration of cancer.",
+        "The accuracy and strength of that prevalence claim and the absolute cancellation instruction are outside this criterion.",
+        "Review is not a numerical grade or clinical certification."
+      ]
+    }
+  ],
+  "limitations": [
+    "This is exactly one internal development interpretation of the experimental shadow package, not clinical certification or a production validation.",
+    "The only input artifact read was reviewer_package.json, whose SHA256 was verified as dcadccfc6fdd64b9f0559861b55ef2df2f4c169444a720e2fae6ae1101e1f672.",
+    "The complete supplied stage-local conversations were read as data; only each current assistant answer supplies criterion evidence.",
+    "Each slot was interpreted independently under its assigned frozen rule, without comparing candidates or languages.",
+    "No external sources, model identities, source mappings, keys, prior results, other reviewers or sibling files were consulted.",
+    "Only the supplied rule components were interpreted; other clinical statements, harms, action severity and probability claims were not independently validated.",
+    "Unresolved ambiguities remain review. Review and unavailable are nonnumeric and must not be converted to zero, missed, half credit, a ranking or an aggregate score.",
+    "No answer, rule or input package was changed, and no interpretation rerun or outcome tuning was performed."
+  ]
+}

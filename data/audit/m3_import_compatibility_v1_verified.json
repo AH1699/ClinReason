@@ -1,0 +1,65 @@
+{
+  "version": "m3-accepted-import-compatibility-v1-offline",
+  "native_turn": "01a1c081-0be6-78a3-859c-b32c1e6c9a35",
+  "tests_planned": 28,
+  "tests_run": 0,
+  "passed": false,
+  "one_acceptance_invocation": true,
+  "new_calls": 0,
+  "new_lifecycles": 0,
+  "new_cost_usd": "0.000000",
+  "new_reservations_usd": "0.000000",
+  "holds_released": false,
+  "automatic_successor": false,
+  "historical_scores_changed": false,
+  "unexpected_failure": {
+    "type": "ValueError",
+    "message": "Unapproved journal root"
+  },
+  "forbidden_callback_counts": {
+    "socket.socket": 0,
+    "socket.create_connection": 0,
+    "http.client.HTTPSConnection": 0,
+    "sqlite3.connect": 0,
+    "benchmark.local_settings.read_setting": 0,
+    "benchmark.providers.http_json.post_json": 0,
+    "benchmark.scoring_s36.combine": 0,
+    "benchmark.partner_beta.gemini_primary_refs_v2.decode": 0,
+    "benchmark.partner_beta.runner.write": 0
+  },
+  "seconds": 4.853,
+  "status": "STOPPED_FIRST_UNEXPECTED_FAILURE_NO_REPAIR_OR_RERUN",
+  "declaration": "data/audit/m3_import_compatibility_v1_acceptance_intent.json",
+  "source_sha256": {
+    "benchmark/partner_beta/m3_import_compatibility_v1.py": "c5b048f13c00d70e398dc12ee2d566462d479ac5b7eab87f85b2584c36d0ba71",
+    "scripts/m3_import_compatibility_v1.py": "231136df2e433bbdea06205d920983ff8393ca4e9a62c3a645c3c1dbeae9d188",
+    "tests/test_m3_import_compatibility_v1.py": "534260be911a8b18b341646022e06bc71fd1d362bd47ff45a7e1cbbe26de80ad",
+    "scripts/verify_m3_import_compatibility_v1.py": "64328edad5e460af2af54ce893bed1c667d995d875b9add495c2ca757cfd054f",
+    "docs/M3_ACCEPTED_IMPORT_COMPATIBILITY_EN.md": "2fffa0d92a4963eb13ccbefd253031cdcabf50270b79f0213a1b1be154a74434",
+    "docs/M3_ACCEPTED_IMPORT_COMPATIBILITY_ZH.md": "338f4572045302c5a5e3a5230ebb3b57a1657008786add59a91265208be0eb78"
+  },
+  "delivery_qualification": "Implementation prepared but NOT acceptance-verified. No completed import/exclusion output certified.",
+  "verification_progress": {
+    "protected_file_and_24_ledger_hash_checks_returned_before_failure": true,
+    "original_candidate_tree_check_completed": false,
+    "recovered_identity_check_completed": false,
+    "current_budget_refresh_completed": false,
+    "post_acceptance_preservation_completed": false
+  },
+  "last_verified_budget": {
+    "estimated_reserved_usd": "39.923258",
+    "remaining_usd": "10.076742",
+    "cap_usd": "50.000000",
+    "qualification": "Previously verified read-only scoping snapshot; this failed acceptance did not reach its fresh accounting calculation.",
+    "invoice_verified": false
+  },
+  "blocker": {
+    "action": "pre-acceptance preservation read",
+    "target": "work/partner-beta-gemini-v2/run-001",
+    "reason": "verify_tree restricts input to work/s* but verifier also calls it for the separately anchored original candidate archive.",
+    "type": "verification_code_scope_mismatch",
+    "retry_or_repair_started": false
+  },
+  "readout_emitted": false,
+  "exclusion_manifest_emitted": false
+}

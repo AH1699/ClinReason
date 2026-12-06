@@ -1,0 +1,39 @@
+{
+  "version": "source-data-reuse-v1-narrow-policy",
+  "native_turn": "01a1c65a-d943-7961-8350-235413dc0d56",
+  "scope": "Explicit independently bound accepted-source reuse only within the existing finite installed experiment; all new-request exclusions remain mandatory",
+  "prior_archive_root": "data/audit/source_data_reuse_v1_prior",
+  "prior_source_sha256": {
+    "benchmark/partner_beta/owned_coordinator_v1.py": "bbd80e4b08e07607aea62a9a9f1d19bc75f773fe8b05a441dfabdda8f8dc14fa",
+    "benchmark/partner_beta/experimental_slots_v1.py": "07683cd88d288475b498d9918b716a419e96a66894b1c87f032466b21edd9fd6",
+    "scripts/beta_status_v1.py": "2c5c2a22fd713c4ca15f125b9cb788924aa817dd8ecaebb3557b22d495343e24"
+  },
+  "sealed_evidence": {
+    "data/audit/triage_component_probe_readiness_v1.json": "ff5c38bcfb87e37e7f633438e84816ce024dd933297343bd32301cecaa1ba2e6",
+    "data/audit/financial_uncertainty_stop_v2_verification.json": "920e51e9ebdf9419ddd7891a3d69edec985998eda3fac98b387bf3f6fca18613",
+    "data/audit/financial_uncertainty_stop_v2_closeout.json": "517114733fc67a4929af8a2e67cdf3f60903616b2aab43ce49f563bd97d993d8"
+  },
+  "acceptance": {
+    "invocations": 1,
+    "maximum_seconds": 180,
+    "maximum_inert_http_calls": 0,
+    "maximum_inert_supplier_calls": 0,
+    "methods": [
+      "test_01_explicit_source_reuse_preserves_history_and_consumption",
+      "test_02_default_uncertain_source_and_unbound_policy_deny",
+      "test_03_new_request_logical_payload_semantic_collisions_deny",
+      "test_04_baseline_wire_collision_provenance_and_discovery"
+    ],
+    "stop_first_failure": true,
+    "automatic_repair_or_rerun": false
+  },
+  "constraints": {
+    "actual_provider_or_account_calls": false,
+    "settings_or_supplier_invocations": false,
+    "financial_reader_or_real_ledger_action": false,
+    "old_acceptance_replay": false,
+    "activation": false,
+    "historical_scores_or_exclusions_changed": false,
+    "automatic_successor": false
+  }
+}

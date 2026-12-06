@@ -1,0 +1,56 @@
+{
+  "observed_at_utc": "2026-11-07T07:02:33Z",
+  "retrieval_method": "Official ai.google.dev indexed documentation via web search; no provider API or credential access",
+  "retrieval_limits": [
+    "Direct opens of the base structured-output and interactions-api URLs failed with tool HTTP 400 Unsupported content-type: text/markdown. This is a technical retrieval limitation, not authorization denial.",
+    "Indexed official pages were labelled crawled last month or two months ago, not freshly fetched origin specifications. Observation time does not renew price evidence or paid admission.",
+    "Search results from discuss.ai.google.dev were excluded: forum assertions are not the official specification. Legacy generateContent responseSchema/responseJsonSchema fields were not substituted for Interactions response_format."
+  ],
+  "sources": {
+    "interactions": {
+      "url": "https://ai.google.dev/api/interactions-api?authuser=5&hl=en",
+      "canonical_url": "https://ai.google.dev/api/interactions-api",
+      "sections": ["Create interaction: response_format", "Data Models: TextResponseFormat"],
+      "crawl_label": "last month",
+      "finding": "The text response-format object accepts application/json and a schema object. This establishes the envelope, not every keyword or combination."
+    },
+    "structured": {
+      "url": "https://ai.google.dev/gemini-api/docs/structured-output?authuser=683989221",
+      "canonical_url": "https://ai.google.dev/gemini-api/docs/structured-output",
+      "sections": ["JSON schema support", "Type-specific properties", "Best practices", "Limitations"],
+      "crawl_label": "2 months ago",
+      "finding": "Lists basic types including nullable type arrays, object constraints, string/numeric enums and array item/cardinality constraints. Complex schemas can be rejected; application validation remains necessary. The observed supported list does not establish pattern or its regex dialect."
+    },
+    "conditional_example": {
+      "url": "https://ai.google.dev/gemini-api/docs/structured-output?authuser=14&hl=en",
+      "canonical_url": "https://ai.google.dev/gemini-api/docs/structured-output",
+      "sections": ["Structured output examples: Content Moderation, REST"],
+      "crawl_label": "last month",
+      "finding": "The Interactions example demonstrates anyOf. It does not demonstrate this plan's nested branch/regex/cardinality combination or a maximum supported branch count."
+    }
+  },
+  "keyword_status": {
+    "type": {"status": "documented_supported", "source": "structured", "section": "JSON schema support"},
+    "properties": {"status": "documented_supported", "source": "structured", "section": "Type-specific properties: object"},
+    "required": {"status": "documented_supported", "source": "structured", "section": "Type-specific properties: object"},
+    "additionalProperties": {"status": "documented_supported", "source": "structured", "section": "Type-specific properties: object"},
+    "enum": {"status": "documented_supported", "source": "structured", "section": "Type-specific properties: string/number/integer"},
+    "items": {"status": "documented_supported", "source": "structured", "section": "Type-specific properties: array"},
+    "minItems": {"status": "documented_supported", "source": "structured", "section": "Type-specific properties: array"},
+    "maxItems": {"status": "documented_supported", "source": "structured", "section": "Type-specific properties: array"},
+    "anyOf": {"status": "documented_supported", "source": "conditional_example", "section": "Content Moderation: REST"},
+    "pattern": {"status": "not_established", "source": "structured", "section": "JSON schema support and Limitations", "reason": "No explicit pattern guarantee or regex dialect found in retrieved Interactions documentation; omission is not an explicit incompatibility."}
+  },
+  "combination_status": [
+    {"feature": "text/application-json/schema envelope", "status": "documented_supported", "source": "interactions"},
+    {"feature": "object-or-null evidence_ref with required children and additionalProperties false", "status": "not_established", "reason": "Component vocabulary documented; exact nullable-object composition not accepted in this audit."},
+    {"feature": "stage flags length 0 initial / 2 update; assessments fixed length", "status": "not_established", "reason": "Array bounds documented individually; exact nested composition not provider-tested; identity/order remain local."},
+    {"feature": "criterion/state/level branches and point intervals; ascending unclear interval", "status": "not_established", "reason": "anyOf, enums, types and array limits documented individually; complete composition unverified. Strict representation and ascending uncertainty bounds remain local."},
+    {"feature": "exact empty-string or none sentinel versus regex explanation", "status": "not_established", "reason": "Enum vocabulary documented. The exact regex, negative lookaheads, whitespace behavior and nested alternatives are unverified."},
+    {"feature": "all 12 unique full schemas, repeated as 16 planned payloads", "status": "not_established", "reason": "No exact acceptance or enforcement test; published complexity warning supplies no bound proving these schemas admissible."}
+  ],
+  "explicit_incompatibilities_found": [],
+  "provider_calls": 0,
+  "price_refresh": false,
+  "admission_renewal": false
+}

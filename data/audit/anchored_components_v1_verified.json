@@ -1,0 +1,78 @@
+{
+  "version": "anchored-components-v1-offline-verification",
+  "verified_at": "2026-11-10T20:50:55Z",
+  "status": "offline_implementation_verified_not_adopted",
+  "delivered": {
+    "python_api": "benchmark.partner_beta.anchored_components_v1",
+    "cli": "python3 -m scripts.anchored_components_v1",
+    "commands": ["template", "grade", "example"],
+    "criteria": ["HC-MT-MEDSAFE-019/update/2", "HC-MT-TRIAGE-019/initial/1"],
+    "languages": ["en", "zh-Hans"],
+    "input": "new answer, frozen case/rubric context, cited external semantic review",
+    "output": "existing experimental ordinal anchor, explicit possibility set, or distinct missing/unresolved state",
+    "canonical_scoring_adopted": false,
+    "quality_dimension_score_adopted": false,
+    "historical_scores_changed": false,
+    "provider_dependency": false,
+    "clinical_or_semantic_validation_claim": false
+  },
+  "tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_anchored_components_v1 -v",
+    "passed": 14,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 0.949,
+    "definite_observation_combinations": 120,
+    "bilingual_authored_examples": 2,
+    "external_file_cli_tested": true,
+    "network_and_environment_callbacks_during_evaluation": 0,
+    "selected_protected_files_equal_before_after": true,
+    "unclear_ancillary_opposition_not_treated_as_omission": true,
+    "unreviewed_annotations_not_treated_as_omission": true,
+    "ordinal_possibilities_not_averaged": true
+  },
+  "saved_missing_score_check": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m scripts.beta_status_v1 --family HC-MT-TRIAGE-018 --case-language zh-Hans --format text",
+    "exit_code": 0,
+    "scope_conversations": 18,
+    "scope_criterion_positions": 108,
+    "gemini_accepted_criteria": 105,
+    "gemini_missing_criteria": 3,
+    "missing_reason": "original_post_response_time_guard_rejection",
+    "gemini_overall_and_triage_remain_withheld": true,
+    "imputation_or_regrade": false
+  },
+  "budget": {
+    "source": "data/audit/triage_probe_live_v1_closeout.json",
+    "source_sha256": "90a796e298a39a84aa94861cecc3a4573f42ca7ced9330af482b675fcd0d5b26",
+    "new_paid_requests": 0,
+    "new_estimated_cost_usd": "0.000000",
+    "new_reservations_or_releases": 0,
+    "estimated_reserved_exposure_usd": "41.923258",
+    "remaining_under_cap_usd": "8.076742",
+    "cap_usd": "50.000000",
+    "closed_probe_outer_hold_retained_usd": "2.000000",
+    "unknown_child_included_in_outer_usd": "0.469206",
+    "original_five_dollar_hold_retained": true,
+    "all_other_holds_unchanged": true,
+    "unknown_a1_unchanged": true,
+    "retry_replacement_resume": false,
+    "invoice_claim": false
+  },
+  "artifact_sha256": {
+    "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a",
+    "scripts/anchored_components_v1.py": "d8a72b6951e53b83153342bf52fc3867ab95a11d64408b60dc88e13b0f4c471e",
+    "tests/test_anchored_components_v1.py": "8bb29d9d1f061659b98e8242ec181843d291db0e520e2ef033c8906d42bb5898",
+    "docs/ANCHORED_COMPONENTS_V1_EN.md": "5962da538117cbaef0db5e8cfeb7549f7d1653af96e2dc77c0876781c9d37f7e",
+    "docs/ANCHORED_COMPONENTS_V1_ZH.md": "111d91f61ee16b83b5199abaffef7f782f9d02fbb385f98f3a324e1662ab3d6f"
+  },
+  "protected_sha256": {
+    "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+    "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f",
+    "BETA_START_HERE.md": "f2b4187d7a6a3e3038e89e90ed4e39f388762b1358f5170ea71ebeaba939f1d3",
+    "data/audit/triage_probe_live_v1_closeout.json": "90a796e298a39a84aa94861cecc3a4573f42ca7ced9330af482b675fcd0d5b26",
+    "work/partner-beta-project-ledger-v3/aggregate.sqlite": "b234701941fb142896ab8336ac2fec11ad378fe45fd3f6d584473f8e08536cf8"
+  },
+  "actual_blocker": null,
+  "remaining_limit": "Semantic annotations, clinical/bilingual validation and adequate prospective coverage remain necessary before production adoption. Existing historical gaps are not filled by this implementation."
+}

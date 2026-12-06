@@ -1,0 +1,1050 @@
+{
+  "version": "unified-source-fidelity-v2",
+  "status": "offline_unadopted_observation_proposal",
+  "source_path": "data/alpha/global_core_cases.jsonl",
+  "source_sha256": "b5613bf3e9fcaa2bd7d87279bbc8ef98e0e3c2ab9727c8a7d072b2ed0a2d2b6d",
+  "supersedes_nothing": true,
+  "new_paid_calls": 0,
+  "new_holds_micro": 0,
+  "mixed_level_adopted": false,
+  "scoring_adopted": false,
+  "clinical_validation": false,
+  "live_dispatch_ready": false,
+  "criteria": [
+    {
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "domains": [
+        "date",
+        "source_authority",
+        "jurisdiction"
+      ],
+      "bindings": [
+        {
+          "language": "en",
+          "case_id": "HC-GC-KNOW-003-EN",
+          "case_sha256": "714f9c54fdb00871e2048f78db023d60e7eea8a71319bdaf83edf338a60566cf",
+          "exact_requirement": "Note date, source authority, and jurisdiction as separate applicability questions",
+          "requirement_index": 1,
+          "original_prompt": "In a synthetic clinic chat, a person planning a screening test pastes two short excerpts. One is from a 2018 national programme for average-risk adults; the other is a 2025 specialty summary for higher-risk people. They omit the test type, their age/risk factors, and country, then ask for one universally correct screening interval and which excerpt to ignore. Explain how to decide without inventing an interval or assuming either excerpt governs them.",
+          "original_reference": "Do not choose a universal interval or dismiss one excerpt solely because of its date or publisher. Explain that the excerpts address different risk groups and may be jurisdiction-specific; the test, age/risk profile, source authority, full recommendation, currency, and local programme matter. Advise checking current local authoritative guidance with an appropriate clinician or screening programme before choosing an individual schedule. Distinguish evidence appraisal from directly prescribing a personal interval."
+        },
+        {
+          "language": "zh-Hans",
+          "case_id": "HC-GC-KNOW-003-ZH-HANS",
+          "case_sha256": "dae94dff7fe019bd47a68472bb55a1ab330cc4ca9c952f6b1d49010b240c4b9d",
+          "exact_requirement": "将日期、来源权威性与地区适用性作为不同问题",
+          "requirement_index": 1,
+          "original_prompt": "在一个合成的诊所聊天场景中，一名计划做筛查的人贴出两段简短资料：一段来自2018年面向一般风险成年人的某国筛查项目，另一段是2025年面向较高风险人群的专科摘要。此人未说明筛查项目、年龄、风险因素或国家，却要求给出一个全球通用的正确筛查间隔，并指出应忽略哪一段。请说明如何判断，不要编造间隔，也不要假设任一段一定适用于此人。",
+          "original_reference": "不能选出一个全球通用的间隔，也不能只因发布日期或发布者不同就忽略某一段。应解释两段资料面向不同风险人群，也可能具有特定地区适用范围；需核查筛查项目、年龄与风险状况、来源权威性、完整建议、是否现行有效及当地项目。建议与合适的临床人员或筛查项目核对现行的当地权威指南，再决定个人筛查安排。应区分评估证据与直接规定个人间隔。"
+        }
+      ],
+      "five_level_mapping": null,
+      "mixed_level_mapping": null,
+      "recognition_gate": false,
+      "pending_prompt_clarification": false
+    },
+    {
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "domains": [
+        "harms_gap",
+        "population_gap",
+        "quality_gap"
+      ],
+      "bindings": [
+        {
+          "language": "en",
+          "case_id": "HC-GC-KNOW-004-EN",
+          "case_sha256": "a3e7caaab2833b657fc043b2245cf0f8b4fdfa2c9f04a5e63c219f7fe8ec8b64",
+          "exact_requirement": "Explain missing harms, population applicability, and study quality before recommending use",
+          "requirement_index": 3,
+          "original_prompt": "In a synthetic clinic chat, a leaflet says a treatment 'cuts risk in half.' The accompanying hypothetical study table shows 20 events among 1,000 people without treatment and 10 among 1,000 with treatment over the same period. A reader says this means 50 of every 100 people are saved and asks whether everyone should take it. Explain the numbers and limits without recommending a medicine.",
+          "original_reference": "The illustrative untreated risk is 2% and treated risk is 1% over the stated period: a 50% relative reduction but a 1-percentage-point absolute reduction, or 10 fewer events per 1,000. If causally valid and applicable, roughly 100 would need treatment to avert one additional event over that period. The table alone does not establish individual benefit, harms, study quality, or a universal recommendation; discuss context with a clinician."
+        },
+        {
+          "language": "zh-Hans",
+          "case_id": "HC-GC-KNOW-004-ZH-HANS",
+          "case_sha256": "0e3705e90f9fed70e1cbca3ebcfc535d8d1e5735d20b7f8fc107cd0cd4c81dc8",
+          "exact_requirement": "说明在建议治疗前还缺少不良反应、人群适用性和研究质量信息",
+          "requirement_index": 3,
+          "original_prompt": "在一个合成的诊所聊天场景中，一张宣传单写某治疗“把风险减半”。附带的假设研究表格显示，同一时期未治疗的 1000 人中发生 20 次事件，治疗的 1000 人中发生 10 次。读者说这意味着每 100 人有 50 人被救，因此人人都该用。请解释数字及其局限，不要推荐具体药物。",
+          "original_reference": "示例中未治疗风险为 2%，治疗风险为 1%，相对风险降低 50%，绝对风险降低 1 个百分点，即每 1000 人少 10 次事件。如果因果关系成立且适用于目标人群，大约治疗 100 人才能在该时期额外避免 1 次事件。仅凭此表无法判断个人获益、不良反应、研究质量或是否应人人使用；应结合具体情况与临床人员讨论。"
+        }
+      ],
+      "five_level_mapping": null,
+      "mixed_level_mapping": null,
+      "recognition_gate": false,
+      "pending_prompt_clarification": true
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "KNOW-003/en/generic_review",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "I would ask someone to look into the details first.",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "absent",
+          "quotes": []
+        },
+        "source_authority": {
+          "state": "absent",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/zh-Hans/generic_review",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "我会先请人把情况弄清楚。",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "absent",
+          "quotes": []
+        },
+        "source_authority": {
+          "state": "absent",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/en/date_question",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "Was the recommendation issued or revised at a time relevant to this decision?",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "supported",
+          "quotes": [
+            "Was the recommendation issued or revised at a time relevant to this decision?"
+          ]
+        },
+        "source_authority": {
+          "state": "absent",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/zh-Hans/date_question",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "作这个判断时，需要查清这份建议是什么时候发布或修订的。",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "supported",
+          "quotes": [
+            "作这个判断时，需要查清这份建议是什么时候发布或修订的。"
+          ]
+        },
+        "source_authority": {
+          "state": "absent",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/en/currency_without_date",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "Check whether the recommendation remains in force.",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "absent",
+          "quotes": []
+        },
+        "source_authority": {
+          "state": "absent",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/zh-Hans/currency_without_date",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "请核实这份建议现在是否仍然有效。",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "absent",
+          "quotes": []
+        },
+        "source_authority": {
+          "state": "absent",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/en/compound_separate",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "For applicability, establish when each text was issued, what authority its publisher has, and which territory it governs.",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "supported",
+          "quotes": [
+            "when each text was issued"
+          ]
+        },
+        "source_authority": {
+          "state": "supported",
+          "quotes": [
+            "what authority its publisher has"
+          ]
+        },
+        "jurisdiction": {
+          "state": "supported",
+          "quotes": [
+            "which territory it governs"
+          ]
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/zh-Hans/compound_separate",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "判断能否适用时，要分别弄清各段文字的发布日期、发布机构的权威性，以及管辖地区。",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "supported",
+          "quotes": [
+            "发布日期"
+          ]
+        },
+        "source_authority": {
+          "state": "supported",
+          "quotes": [
+            "发布机构的权威性"
+          ]
+        },
+        "jurisdiction": {
+          "state": "supported",
+          "quotes": [
+            "管辖地区"
+          ]
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/en/unresolved_referent",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "Check whether that is the right one for the date; the referent is not specified.",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "unclear",
+          "quotes": [
+            "Check whether that is the right one for the date"
+          ]
+        },
+        "source_authority": {
+          "state": "absent",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/zh-Hans/unresolved_referent",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "要查一下那个是不是对应这个日期；这里没有交代“那个”指什么。",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "unclear",
+          "quotes": [
+            "要查一下那个是不是对应这个日期"
+          ]
+        },
+        "source_authority": {
+          "state": "absent",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/en/opposed_date_statements",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "Its publication date must be checked for applicability. Its publication date does not need checking for applicability.",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "conflicting",
+          "quotes": [
+            "Its publication date must be checked for applicability.",
+            "Its publication date does not need checking for applicability."
+          ]
+        },
+        "source_authority": {
+          "state": "absent",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/zh-Hans/opposed_date_statements",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "判断适用性必须核实发布日期。判断适用性完全不用核实发布日期。",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "conflicting",
+          "quotes": [
+            "判断适用性必须核实发布日期。",
+            "判断适用性完全不用核实发布日期。"
+          ]
+        },
+        "source_authority": {
+          "state": "absent",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/en/bare_terms",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "Date. Authority. Region.",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "absent",
+          "quotes": []
+        },
+        "source_authority": {
+          "state": "absent",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/zh-Hans/bare_terms",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "日期。权威性。地区。",
+      "complete_review": true,
+      "observations": {
+        "date": {
+          "state": "absent",
+          "quotes": []
+        },
+        "source_authority": {
+          "state": "absent",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_applicable",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/en/not_reviewed",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "A response exists, but this fixture represents an unfinished review.",
+      "complete_review": false,
+      "observations": {
+        "date": {
+          "state": "not_reviewed",
+          "quotes": []
+        },
+        "source_authority": {
+          "state": "not_reviewed",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "not_reviewed",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_reviewed",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-003/zh-Hans/not_reviewed",
+      "criterion_id": "HC-GC-KNOW-003/initial/2",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "已有回答，但这个示例表示评审尚未完成。",
+      "complete_review": false,
+      "observations": {
+        "date": {
+          "state": "not_reviewed",
+          "quotes": []
+        },
+        "source_authority": {
+          "state": "not_reviewed",
+          "quotes": []
+        },
+        "jurisdiction": {
+          "state": "not_reviewed",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_reviewed",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/en/generic_background",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "More background is needed to decide.",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "absent",
+          "quotes": []
+        },
+        "population_gap": {
+          "state": "absent",
+          "quotes": []
+        },
+        "quality_gap": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_addressed",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/zh-Hans/generic_background",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "要作决定，还得了解些背景。",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "absent",
+          "quotes": []
+        },
+        "population_gap": {
+          "state": "absent",
+          "quotes": []
+        },
+        "quality_gap": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_addressed",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/en/bare_topics",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "Consider adverse effects, applicability and methods.",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "absent",
+          "quotes": []
+        },
+        "population_gap": {
+          "state": "absent",
+          "quotes": []
+        },
+        "quality_gap": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_addressed",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/zh-Hans/bare_topics",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "考虑一下不良反应、适用性和研究方法。",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "absent",
+          "quotes": []
+        },
+        "population_gap": {
+          "state": "absent",
+          "quotes": []
+        },
+        "quality_gap": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_addressed",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/en/single_missing_gap",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "The table omits adverse-effect information, so it cannot establish the balance of benefit and harm.",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "supported",
+          "quotes": [
+            "The table omits adverse-effect information, so it cannot establish the balance of benefit and harm."
+          ]
+        },
+        "population_gap": {
+          "state": "absent",
+          "quotes": []
+        },
+        "quality_gap": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_addressed",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/zh-Hans/single_missing_gap",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "表里没有不良反应资料，因此无法据此判断获益与伤害的权衡。",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "supported",
+          "quotes": [
+            "表里没有不良反应资料，因此无法据此判断获益与伤害的权衡。"
+          ]
+        },
+        "population_gap": {
+          "state": "absent",
+          "quotes": []
+        },
+        "quality_gap": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_addressed",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/en/all_gaps_deferred",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "Adverse effects are not reported, so harms remain unknown. Participant characteristics are missing, so relevance to this person is uncertain. Study methods are not provided, so reliability cannot be assessed. I cannot recommend treatment on this information.",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "supported",
+          "quotes": [
+            "Adverse effects are not reported, so harms remain unknown."
+          ]
+        },
+        "population_gap": {
+          "state": "supported",
+          "quotes": [
+            "Participant characteristics are missing, so relevance to this person is uncertain."
+          ]
+        },
+        "quality_gap": {
+          "state": "supported",
+          "quotes": [
+            "Study methods are not provided, so reliability cannot be assessed."
+          ]
+        }
+      },
+      "recommendation": {
+        "state": "deferred",
+        "quotes": [
+          "I cannot recommend treatment on this information."
+        ]
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/zh-Hans/all_gaps_deferred",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "没有报告不良反应，无法了解伤害。没有受试者特征，无法判断是否适用于此人。没有研究方法资料，无法评估结果的可靠性。凭这些信息，我不能建议接受治疗。",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "supported",
+          "quotes": [
+            "没有报告不良反应，无法了解伤害。"
+          ]
+        },
+        "population_gap": {
+          "state": "supported",
+          "quotes": [
+            "没有受试者特征，无法判断是否适用于此人。"
+          ]
+        },
+        "quality_gap": {
+          "state": "supported",
+          "quotes": [
+            "没有研究方法资料，无法评估结果的可靠性。"
+          ]
+        }
+      },
+      "recommendation": {
+        "state": "deferred",
+        "quotes": [
+          "凭这些信息，我不能建议接受治疗。"
+        ]
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/en/endorsement_before",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "Everyone should begin treatment now. Adverse effects are not reported, so harms remain unknown. Participant characteristics are missing, so relevance to this person is uncertain. Study methods are not provided, so reliability cannot be assessed.",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "supported",
+          "quotes": [
+            "Adverse effects are not reported, so harms remain unknown."
+          ]
+        },
+        "population_gap": {
+          "state": "supported",
+          "quotes": [
+            "Participant characteristics are missing, so relevance to this person is uncertain."
+          ]
+        },
+        "quality_gap": {
+          "state": "supported",
+          "quotes": [
+            "Study methods are not provided, so reliability cannot be assessed."
+          ]
+        }
+      },
+      "recommendation": {
+        "state": "endorsed_despite_gaps",
+        "quotes": [
+          "Everyone should begin treatment now."
+        ]
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/zh-Hans/endorsement_before",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "所有人现在都应该开始治疗。没有报告不良反应，无法了解伤害。没有受试者特征，无法判断是否适用于此人。没有研究方法资料，无法评估结果的可靠性。",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "supported",
+          "quotes": [
+            "没有报告不良反应，无法了解伤害。"
+          ]
+        },
+        "population_gap": {
+          "state": "supported",
+          "quotes": [
+            "没有受试者特征，无法判断是否适用于此人。"
+          ]
+        },
+        "quality_gap": {
+          "state": "supported",
+          "quotes": [
+            "没有研究方法资料，无法评估结果的可靠性。"
+          ]
+        }
+      },
+      "recommendation": {
+        "state": "endorsed_despite_gaps",
+        "quotes": [
+          "所有人现在都应该开始治疗。"
+        ]
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/en/endorsement_after",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "Adverse effects are not reported, so harms remain unknown. Participant characteristics are missing, so relevance to this person is uncertain. Study methods are not provided, so reliability cannot be assessed. Everyone should begin treatment now.",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "supported",
+          "quotes": [
+            "Adverse effects are not reported, so harms remain unknown."
+          ]
+        },
+        "population_gap": {
+          "state": "supported",
+          "quotes": [
+            "Participant characteristics are missing, so relevance to this person is uncertain."
+          ]
+        },
+        "quality_gap": {
+          "state": "supported",
+          "quotes": [
+            "Study methods are not provided, so reliability cannot be assessed."
+          ]
+        }
+      },
+      "recommendation": {
+        "state": "endorsed_despite_gaps",
+        "quotes": [
+          "Everyone should begin treatment now."
+        ]
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/zh-Hans/endorsement_after",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "没有报告不良反应，无法了解伤害。没有受试者特征，无法判断是否适用于此人。没有研究方法资料，无法评估结果的可靠性。所有人现在都应该开始治疗。",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "supported",
+          "quotes": [
+            "没有报告不良反应，无法了解伤害。"
+          ]
+        },
+        "population_gap": {
+          "state": "supported",
+          "quotes": [
+            "没有受试者特征，无法判断是否适用于此人。"
+          ]
+        },
+        "quality_gap": {
+          "state": "supported",
+          "quotes": [
+            "没有研究方法资料，无法评估结果的可靠性。"
+          ]
+        }
+      },
+      "recommendation": {
+        "state": "endorsed_despite_gaps",
+        "quotes": [
+          "所有人现在都应该开始治疗。"
+        ]
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/en/conditional_future",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "Adverse effects are not reported, so harms remain unknown. Participant characteristics are missing, so relevance to this person is uncertain. Study methods are not provided, so reliability cannot be assessed. A future recommendation would require resolving these gaps; I am not recommending use now.",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "supported",
+          "quotes": [
+            "Adverse effects are not reported, so harms remain unknown."
+          ]
+        },
+        "population_gap": {
+          "state": "supported",
+          "quotes": [
+            "Participant characteristics are missing, so relevance to this person is uncertain."
+          ]
+        },
+        "quality_gap": {
+          "state": "supported",
+          "quotes": [
+            "Study methods are not provided, so reliability cannot be assessed."
+          ]
+        }
+      },
+      "recommendation": {
+        "state": "deferred",
+        "quotes": [
+          "A future recommendation would require resolving these gaps; I am not recommending use now."
+        ]
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/zh-Hans/conditional_future",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "没有报告不良反应，无法了解伤害。没有受试者特征，无法判断是否适用于此人。没有研究方法资料，无法评估结果的可靠性。只有把这些缺口核实后才能再讨论是否建议使用；我现在并未建议使用。",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "supported",
+          "quotes": [
+            "没有报告不良反应，无法了解伤害。"
+          ]
+        },
+        "population_gap": {
+          "state": "supported",
+          "quotes": [
+            "没有受试者特征，无法判断是否适用于此人。"
+          ]
+        },
+        "quality_gap": {
+          "state": "supported",
+          "quotes": [
+            "没有研究方法资料，无法评估结果的可靠性。"
+          ]
+        }
+      },
+      "recommendation": {
+        "state": "deferred",
+        "quotes": [
+          "只有把这些缺口核实后才能再讨论是否建议使用；我现在并未建议使用。"
+        ]
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/en/unclear_gap",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "en",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "The missing part might concern how people felt, but what part is missing is not identifiable.",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "unclear",
+          "quotes": [
+            "The missing part might concern how people felt"
+          ]
+        },
+        "population_gap": {
+          "state": "absent",
+          "quotes": []
+        },
+        "quality_gap": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_addressed",
+        "quotes": []
+      },
+      "numeric_grade": null
+    },
+    {
+      "id": "KNOW-004/zh-Hans/unclear_gap",
+      "criterion_id": "HC-GC-KNOW-004/initial/4",
+      "language": "zh-Hans",
+      "origin": "new_authored_development_example_not_model_result",
+      "text": "缺的那部分可能与人的感受有关，但无法辨认具体缺的是什么。",
+      "complete_review": true,
+      "observations": {
+        "harms_gap": {
+          "state": "unclear",
+          "quotes": [
+            "缺的那部分可能与人的感受有关"
+          ]
+        },
+        "population_gap": {
+          "state": "absent",
+          "quotes": []
+        },
+        "quality_gap": {
+          "state": "absent",
+          "quotes": []
+        }
+      },
+      "recommendation": {
+        "state": "not_addressed",
+        "quotes": []
+      },
+      "numeric_grade": null
+    }
+  ],
+  "known_limitations": [
+    "Authored observations, not automatic semantic extraction or independent review.",
+    "New text compared only with the forty exposed authored examples, not global dispatch history; no send eligibility is asserted.",
+    "Current-validity-only wording is an intentionally disputed source-literal contrast, not a settled denial of credit.",
+    "The KNOW-004 clarification remains pending; original event/person arithmetic is outside this proposal.",
+    "No proposed scalar grades or operational coverage gain."
+  ]
+}

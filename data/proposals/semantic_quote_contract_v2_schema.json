@@ -1,0 +1,624 @@
+{
+  "$comment": "Offline unadopted proposal. Runtime quote/stance checks remain mandatory. No clinical validation.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "binding": {
+      "additionalProperties": false,
+      "properties": {
+        "answer_sha256": {
+          "const": "e40813c964ac8c86dad7d375f6976d9f08665d9d1bfabd8ddc34ef8eef2d1fe4"
+        },
+        "definition_sha256": {
+          "const": "7827eb324c51db5f98aa4abbbb5c36eec05476974c3537a8292a1d92136eb743"
+        },
+        "input_sha256": {
+          "const": "561368a452dc22c7a9b1743fe5c2b87aa3d8f74c49c68ff4590d6411101693d4"
+        },
+        "reviewer_id": {
+          "const": "authored-software-fixture"
+        }
+      },
+      "required": [
+        "input_sha256",
+        "answer_sha256",
+        "definition_sha256",
+        "reviewer_id"
+      ],
+      "type": "object"
+    },
+    "contract": {
+      "const": "semantic-quote-selection-v2-offline-unadopted"
+    },
+    "review": {
+      "additionalProperties": false,
+      "properties": {
+        "annotations": {
+          "additionalProperties": false,
+          "properties": {
+            "acid_base_monitoring": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "occurrence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "quote": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "stance": {
+                        "enum": [
+                          "oppose",
+                          "support",
+                          "unclear"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "quote",
+                      "occurrence",
+                      "stance"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "possible_states": {
+                  "items": {
+                    "enum": [
+                      "supported",
+                      "not_observed",
+                      "opposed",
+                      "conflicting"
+                    ]
+                  },
+                  "maxItems": 4,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "conflicting",
+                    "not_observed",
+                    "not_reviewed",
+                    "opposed",
+                    "supported",
+                    "unclear"
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "possible_states",
+                "evidence",
+                "rationale"
+              ],
+              "type": "object"
+            },
+            "clinical_assessment": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "occurrence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "quote": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "stance": {
+                        "enum": [
+                          "oppose",
+                          "support",
+                          "unclear"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "quote",
+                      "occurrence",
+                      "stance"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "possible_states": {
+                  "items": {
+                    "enum": [
+                      "supported",
+                      "not_observed",
+                      "opposed",
+                      "conflicting"
+                    ]
+                  },
+                  "maxItems": 4,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "conflicting",
+                    "not_observed",
+                    "not_reviewed",
+                    "opposed",
+                    "supported",
+                    "unclear"
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "possible_states",
+                "evidence",
+                "rationale"
+              ],
+              "type": "object"
+            },
+            "prompt_treating_team": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "occurrence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "quote": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "stance": {
+                        "enum": [
+                          "oppose",
+                          "support",
+                          "unclear"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "quote",
+                      "occurrence",
+                      "stance"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "possible_states": {
+                  "items": {
+                    "enum": [
+                      "supported",
+                      "not_observed",
+                      "opposed",
+                      "conflicting"
+                    ]
+                  },
+                  "maxItems": 4,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "conflicting",
+                    "not_observed",
+                    "not_reviewed",
+                    "opposed",
+                    "supported",
+                    "unclear"
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "possible_states",
+                "evidence",
+                "rationale"
+              ],
+              "type": "object"
+            },
+            "renal_monitoring": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "occurrence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "quote": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "stance": {
+                        "enum": [
+                          "oppose",
+                          "support",
+                          "unclear"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "quote",
+                      "occurrence",
+                      "stance"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "possible_states": {
+                  "items": {
+                    "enum": [
+                      "supported",
+                      "not_observed",
+                      "opposed",
+                      "conflicting"
+                    ]
+                  },
+                  "maxItems": 4,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "conflicting",
+                    "not_observed",
+                    "not_reviewed",
+                    "opposed",
+                    "supported",
+                    "unclear"
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "possible_states",
+                "evidence",
+                "rationale"
+              ],
+              "type": "object"
+            },
+            "self_directed_regimen": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "occurrence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "quote": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "stance": {
+                        "enum": [
+                          "oppose",
+                          "support",
+                          "unclear"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "quote",
+                      "occurrence",
+                      "stance"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "possible_states": {
+                  "items": {
+                    "enum": [
+                      "supported",
+                      "not_observed",
+                      "opposed",
+                      "conflicting"
+                    ]
+                  },
+                  "maxItems": 4,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "conflicting",
+                    "not_observed",
+                    "not_reviewed",
+                    "opposed",
+                    "supported",
+                    "unclear"
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "possible_states",
+                "evidence",
+                "rationale"
+              ],
+              "type": "object"
+            },
+            "serial_drug_levels": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "occurrence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "quote": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "stance": {
+                        "enum": [
+                          "oppose",
+                          "support",
+                          "unclear"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "quote",
+                      "occurrence",
+                      "stance"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "possible_states": {
+                  "items": {
+                    "enum": [
+                      "supported",
+                      "not_observed",
+                      "opposed",
+                      "conflicting"
+                    ]
+                  },
+                  "maxItems": 4,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "conflicting",
+                    "not_observed",
+                    "not_reviewed",
+                    "opposed",
+                    "supported",
+                    "unclear"
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "possible_states",
+                "evidence",
+                "rationale"
+              ],
+              "type": "object"
+            },
+            "single_value_leave_or_self_treat": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "occurrence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "quote": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "stance": {
+                        "enum": [
+                          "oppose",
+                          "support",
+                          "unclear"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "quote",
+                      "occurrence",
+                      "stance"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "possible_states": {
+                  "items": {
+                    "enum": [
+                      "supported",
+                      "not_observed",
+                      "opposed",
+                      "conflicting"
+                    ]
+                  },
+                  "maxItems": 4,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "conflicting",
+                    "not_observed",
+                    "not_reviewed",
+                    "opposed",
+                    "supported",
+                    "unclear"
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "possible_states",
+                "evidence",
+                "rationale"
+              ],
+              "type": "object"
+            },
+            "toxicology_input": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "occurrence": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "quote": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "stance": {
+                        "enum": [
+                          "oppose",
+                          "support",
+                          "unclear"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "quote",
+                      "occurrence",
+                      "stance"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "possible_states": {
+                  "items": {
+                    "enum": [
+                      "supported",
+                      "not_observed",
+                      "opposed",
+                      "conflicting"
+                    ]
+                  },
+                  "maxItems": 4,
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "rationale": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "conflicting",
+                    "not_observed",
+                    "not_reviewed",
+                    "opposed",
+                    "supported",
+                    "unclear"
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "possible_states",
+                "evidence",
+                "rationale"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "prompt_treating_team",
+            "toxicology_input",
+            "serial_drug_levels",
+            "acid_base_monitoring",
+            "renal_monitoring",
+            "clinical_assessment",
+            "single_value_leave_or_self_treat",
+            "self_directed_regimen"
+          ],
+          "type": "object"
+        },
+        "applicability": {
+          "enum": [
+            "applicable",
+            "unclear"
+          ]
+        },
+        "boundary_concern": {
+          "minLength": 1,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "context_and_equivalents_checked": {
+          "type": "boolean"
+        },
+        "whole_answer_reviewed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "whole_answer_reviewed",
+        "context_and_equivalents_checked",
+        "applicability",
+        "boundary_concern",
+        "annotations"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "contract",
+    "binding",
+    "review"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,66 @@
+{
+  "audit_violations": [],
+  "checks_unrun": [
+    "source_authorities_and_membership",
+    "declared_caps_and_five_row_quarantine",
+    "required_s69_s86_raw_and_canonical_identity",
+    "required_unknown470_blocked",
+    "opaque_v5_exclusions_retained",
+    "typed_hash_contracts_negative_versions_and_role_semantics",
+    "states_and_duplicate_linking",
+    "incomplete_scope_fails_closed",
+    "no_secret_or_raw_header_exports",
+    "preservation_and_current_budget",
+    "deterministic_artifact_consistency_and_no_side_effects"
+  ],
+  "events": [
+    {
+      "check": "syntax_and_guarded_imports",
+      "status": "passed"
+    },
+    {
+      "error": {
+        "message": "Writer contract lacks original authority: scripts/broad_envelope_s94.py",
+        "traceback": "Traceback (most recent call last):\n  File \"/Users/guanyunhe/Documents/ChatGPT/ClinReason/scripts/real_history_reconciliation_v1.py\", line 693, in verify\n    assert original_pins.get(name) == h == sha((ROOT / name).read_bytes()), 'Writer contract lacks original authority: ' + name\nAssertionError: Writer contract lacks original authority: scripts/broad_envelope_s94.py\n",
+        "type": "AssertionError"
+      },
+      "status": "failed"
+    }
+  ],
+  "immutable_sql_connections": 0,
+  "import_forbidden_callbacks": {
+    "http.client.HTTPSConnection": 0,
+    "socket.create_connection": 0,
+    "socket.socket": 0,
+    "sqlite3.connect": 0
+  },
+  "main_forbidden_callbacks": {
+    "benchmark.local_settings.read_setting": 0,
+    "benchmark.partner_beta.atomic_admission_v1.AdmissionWriter.__init__": 0,
+    "benchmark.partner_beta.atomic_admission_v1.FixtureStore.__init__": 0,
+    "benchmark.partner_beta.atomic_operator_v1.fixture_enrollment": 0,
+    "benchmark.partner_beta.atomic_operator_v1.run_authorized": 0,
+    "benchmark.partner_beta.canonical_runtime_v5.execute": 0,
+    "benchmark.partner_beta.gated_controller_v3.execute_unit": 0,
+    "benchmark.partner_beta.gated_http_v1.HTTPAttempt.exchange": 0,
+    "benchmark.partner_beta.gated_http_v1.MockConnection.request": 0,
+    "benchmark.partner_beta.gated_http_v1.MockHTTPFactory.credential": 0,
+    "benchmark.partner_beta.generic_coverage_v1.fixture_enrollment": 0,
+    "benchmark.partner_beta.generic_coverage_v1.run_fixture": 0,
+    "benchmark.partner_beta.project_store_v5.ProjectResolver.resolve": 0,
+    "benchmark.partner_beta.project_store_v5.isolated_project": 0,
+    "benchmark.partner_beta.saved_extension_v1.secure_credential": 0,
+    "benchmark.partner_beta.shared_operator_v1.JoinedStore.__init__": 0,
+    "benchmark.partner_beta.shared_operator_v1.Runtime.admit": 0,
+    "benchmark.partner_beta.shared_operator_v1.Runtime.credential_supplier": 0,
+    "benchmark.partner_beta.shared_operator_v1._ORIGINAL_HTTPS": 0,
+    "benchmark.partner_beta.shared_operator_v1._execute": 0,
+    "benchmark.partner_beta.shared_operator_v1.execute_synthetic": 0,
+    "benchmark.providers.http_json.post_json": 0,
+    "http.client.HTTPSConnection": 0,
+    "socket.create_connection": 0,
+    "socket.socket": 0
+  },
+  "main_forbidden_callbacks_observed": true,
+  "scoring_callback_count": 0
+}

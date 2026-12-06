@@ -1,0 +1,54 @@
+{
+  "version": "semantic-development-public-prices-v1",
+  "observed_at": "2026-11-10T22:03:21Z",
+  "currency": "USD",
+  "mode": "standard_text_only_non_streaming_no_tools_no_paid_grounding_no_explicit_cache_no_priority",
+  "quotes": {
+    "candidate": {
+      "provider": "minimax",
+      "model": "MiniMax-M3.1-Flash",
+      "input_per_million": "0.15",
+      "output_per_million": "0.60",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview"
+    },
+    "review_google": {
+      "provider": "google",
+      "model": "gemini-3.8-flash",
+      "input_per_million": "0.75",
+      "output_per_million": "3.75",
+      "output_includes_thinking": true,
+      "source_url": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+      "published_period_end": "2026-12-31"
+    },
+    "review_minimax": {
+      "provider": "minimax",
+      "model": "MiniMax-M3",
+      "input_per_million": "0.30",
+      "output_per_million": "1.20",
+      "input_band": "at_most_512k_tokens",
+      "source_url": "https://platform.minimax.io/docs/pricing/overview"
+    }
+  },
+  "reserve_multiplier": "1.30",
+  "reserve_fee_usd": "0.10",
+  "usage_fee_usd": "0.01",
+  "semantics": "Planning estimates, not invoices or provider billing caps. No cache discount assumed. Stop on unattributable usage, fees, overrun or uncertainty that threatens retained exposure.",
+  "evidence_validity_hours": 24,
+  "source_method": "Read current official public documentation; no authenticated provider or account request.",
+  "minimax_wire_contract": {
+    "source_url": "https://platform.minimax.io/docs/api-reference/text-chat-openai",
+    "parameter": "max_tokens",
+    "status": "documented_legacy_deprecated",
+    "replacement_not_used_after_freeze": "max_completion_tokens",
+    "token_usage": "prompt_tokens and completion_tokens; total must reconcile",
+    "models": "MiniMax-M3.1-Flash and MiniMax-M3"
+  },
+  "google_wire_contract": {
+    "source_url": "https://aistudio.google.com/docs/interactions-overview",
+    "api": "interactions",
+    "store": false,
+    "usage": "total_input_tokens + total_output_tokens + total_thought_tokens; total must reconcile"
+  },
+  "account_funds_or_validity_checked": false,
+  "new_paid_calls": 0
+}

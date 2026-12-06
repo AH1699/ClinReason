@@ -1,0 +1,145 @@
+"""Future single-use native Batch 2 launch. Missing go/freeze refuses before network."""
+import base64,hashlib,json,sys,time
+from concurrent.futures import ProcessPoolExecutor,wait,FIRST_COMPLETED
+from multiprocessing import get_context
+from pathlib import Path
+from .common import *
+from . import preflight,policy
+from .native import NativeRuntime,compile_review,replacement,router,ling,wire,account
+from companions.bank_v2_m5.release_registry import SharedLease
+from .transport import native_send
+
+
+def build_request(runtime,spec,root=ROOT):
+ state=runtime.snapshot();b=state['meta']['bindings'];slot=state['slots'][spec['id']]
+ if spec['kind']=='candidate':return read(local(root,b['candidate_request_paths'][spec['id']]))
+ parent=state['slots'][spec['parent_slot']]
+ if parent['state']!='accepted':return None
+ request=compile_review(spec,b['families'][spec['family_id']],parent['answer'],b['reference_prices'],b['reference_prices']['observed_at'])
+ return replacement(request,request['id']) if slot['state']=='replacement_pending' else request
+
+
+def verify_saved(runtime,run):
+ result=runtime.verify();state=runtime.snapshot()
+ for a in state['attempts'].values():
+  directory=run/'attempts'/a['id'];request=read(directory/'REQUEST.json');require(request==a['request'],'Saved request matches durable intent')
+  path=directory/'HTTP_CAPTURE.json'
+  if not path.exists():require(a['outcome']=='unknown','Only uncertain intent can lack capture');continue
+  cap=read(path);raw=base64.b64decode(cap['raw_base64'],validate=True)
+  require(cap['request_id']==a['id'] and cap['payload_sha256']==request['payload_sha256'] and cap['raw_sha256']==hashlib.sha256(raw).hexdigest(),'Independent capture identity/hash')
+  require(a.get('http_capture_sha256')==digest(cap),'Capture hash committed with settlement')
+  if a['cost_micro'] is not None:
+   require(cap['complete'] is True and cap['status']==200,'Known cost complete envelope')
+   if a['provider']=='openrouter':
+    captured=(ling if request['model'].startswith('inclusionai/') else router).capture({k:v for k,v in request.items() if k!='wire_base64'},cap['status'],raw,cap['complete']);cost=captured['accounting']['conservative_estimate_micro']
+   else:
+    data=wire.strict_json(raw,wire.LIMIT);require(data['model']==request['model'],'Exact charged model');cost=account({'judge':a['provider'],'model':request['model'],'quote':request['quote']},data)['estimate_micro']
+   require(cost==a['cost_micro'],'Independent conservative cost')
+  if a['kind']=='judge' and a['outcome'] in ('accepted','format_reject'):
+   data=wire.strict_json(raw,wire.LIMIT);text=wire.usage.original_wire._text(a['provider'],data).encode()
+   require(text==base64.b64decode(a['review_raw_base64']) and hashlib.sha256(text).hexdigest()==a['review_raw_sha256'],'Exact extracted review bytes')
+   if a['outcome']=='accepted':
+    receipt=a['accepted_review_receipt'];slot=state['slots'][a['slot_id']]
+    require(digest(receipt)==slot['review_sha256'] and receipt['level']==slot['level'],'Saved accepted receipt binding; no decoder rerun')
+ return {**result,'offline_only':False,'accepted_only':True,'saved_results_regraded':False,'native_captures_verified':len(state['attempts']),'aggregate_current_protected_micro':RETAINED+state['meta']['held_micro'],'historical_retained_micro':RETAINED,'cap_micro':CAP}
+
+
+def wait_for_decision(runtime,run,pause):
+ key=digest(pause);path=run/'decisions'/(key+'.json')
+ while not path.exists():time.sleep(5)
+ return read(path)
+
+
+def execute(runtime,run,pool,send=native_send,boundary=preflight.boundary,pause_waiter=wait_for_decision,root=ROOT,package=WORK):
+ """Three provider streams, one leased journal writer; pause drains, never resends."""
+ runtime._require_lease();pending={};last_unit=None;last_pause=None
+ def settle(future,info):
+  spec,r,directory=info
+  try:cap=future.result()
+  except BaseException as exc:cap={'status':0,'complete':False,'raw_base64':'','error_class':type(exc).__name__}
+  raw=base64.b64decode(cap['raw_base64'],validate=True);cap={**cap,'request_id':r['id'],'payload_sha256':r['payload_sha256'],'raw_sha256':hashlib.sha256(raw).hexdigest()}
+  save(directory/'HTTP_CAPTURE.json',cap)
+  try:runtime.settle_http(r['id'],cap)
+  except BaseException:
+   # If an ambiguous commit already settled, inspect instead of settling twice.
+   if runtime.snapshot()['attempts'][r['id']]['outcome'] is None:runtime.settle_unclassified_http(r['id'],cap)
+   runtime.stop('unclassified_settlement_failure')
+ try:
+  while True:
+   state=runtime.snapshot();plan=state['meta']['plan'];block=runtime._dispatch_block(state)
+   if block and pending:
+    done,_=wait(pending,timeout=1,return_when=FIRST_COMPLETED)
+    for future in done:settle(future,pending.pop(future))
+    continue
+   if state['meta']['stop_reasons']:break
+   if block:
+    pause=runtime.pause_record();key=digest(pause)
+    if key!=last_pause:save(run/'pauses'/(key+'.json'),{'pause':pause,'readout':runtime.report()});last_pause=key
+    decision=pause_waiter(runtime,run,pause)
+    if decision is None:return {'paused':True,'pause':pause,'closed':False}
+    # Fresh free checks before accepting a resume; a stop needs no network.
+    if decision.get('action')=='resume':boundary(runtime,run/'boundaries'/('resume-'+str(time.time_ns())),root=root,package=package)
+    runtime.accept_decision(decision,root=root);continue
+   complete=policy.completed_units(plan['slots'],state['slots'])
+   unit=next((u for u in range(1,7) if u not in complete),None)
+   if unit is None:break
+   if unit!=last_unit:
+    if unit!=1:boundary(runtime,run/'boundaries'/('unit-'+str(unit)),root=root,package=package)
+    last_unit=unit
+   busy={info[0]['provider'] for info in pending.values()};sent=False
+   current=runtime.snapshot()
+   for spec in plan['slots']:
+    if spec['unit']!=unit or spec['provider'] in busy or current['slots'][spec['id']]['state'] not in ('pending','replacement_pending'):continue
+    if runtime._dispatch_block(current):break
+    try:r=build_request(runtime,spec,root)
+    except ValueError as exc:
+     if 'input exceeds reserved cap' in str(exc):runtime.input_bound_pause(spec['id']);break
+     raise
+    if r is None:continue
+    directory=run/'attempts'/r['id'];save(directory/'REQUEST.json',r)
+    runtime.claim(spec['id'],r)
+    future=pool.submit(send,r);pending[future]=(spec,r,directory);busy.add(spec['provider']);sent=True
+    if len(busy)==3:break
+    current=runtime.snapshot()
+   if pending:
+    done,_=wait(pending,timeout=1,return_when=FIRST_COMPLETED)
+    for future in done:settle(future,pending.pop(future))
+   elif not sent and not runtime._dispatch_block(runtime.snapshot()):raise ValueError('No eligible slot but incomplete unit')
+ except BaseException as exc:runtime.stop('execution_failure:'+type(exc).__name__)
+ # Drain submitted calls even on control/IO failures. No new claim occurs here.
+ for future,info in list(pending.items()):
+  try:settle(future,info)
+  except BaseException:runtime.stop('drain_capture_or_settlement_failure')
+ runtime.recover_uncertain_intents();runtime.close()
+ verification=verify_saved(runtime,run);save(run/'VERIFICATION.json',verification);report=runtime.report();save(run/'READOUT.json',report);return report
+
+
+def launch(go_path,root=ROOT,directory=WORK):
+ root=Path(root);directory=Path(directory)
+ require(go_path is not None and Path(go_path).is_file(),'Future single-use owner go record missing; no network')
+ require(sys.version_info[:3]==(3,11,13),'Maintained Python 3.11.13')
+ run=directory/'execution/batch2';require(not run.exists(),'Consumed run: never relaunch or delete')
+ # Failure receipts block automatic retry even when no intent was consumed.
+ require(not list((directory/'launch-preflight').glob('*/PREFLIGHT_FAILED.json')),'Prior free failure: explicit owner instruction/new reviewed retry record required')
+ with SharedLease(root):
+  require(not run.exists(),'Consumed run')
+  evidence=directory/'launch-preflight'/str(time.time_ns())
+  try:
+   plan,bindings,go,admission=preflight.run_preflight(root,directory,Path(go_path),evidence)
+   require(0<=time.time()-go['go_message_at']<=21600 and admission['fresh_prices']['observed_at']<=time.time()<admission['fresh_prices']['expires_at'],'Age/price immediately before claim of go')
+   run.mkdir(parents=True,exist_ok=False);save(run/'GO_CONSUMED.json',{'go':go,'go_file_sha256':file_hash(go_path),'at':time.time(),'preflight_path':str(evidence.relative_to(root))})
+  except BaseException as exc:
+   save(evidence/'PREFLIGHT_FAILED.json',{'error_class':type(exc).__name__,'paid_calls':0,'go_consumed':run.exists(),'stop_no_automatic_retry':True});raise
+  try:
+   save(run/'ADMISSION.json',admission);runtime=NativeRuntime.create_native(run/'book.sqlite',plan,admission,bindings)
+  except BaseException as exc:
+   save(run/'ADMISSION_FAILED.json',{'error_class':type(exc).__name__,'paid_calls':0,'go_consumed':True});raise
+  with runtime.lease(),ProcessPoolExecutor(max_workers=3,mp_context=get_context('spawn')) as pool:
+   require(not runtime.snapshot()['attempts'],'New execution only')
+   return execute(runtime,run,pool,root=root,package=directory)
+
+
+def main():
+ import argparse
+ p=argparse.ArgumentParser(description='Batch 2 original-flat fallback; future sealed owner go required');p.add_argument('--go',type=Path,required=True);args=p.parse_args();print(json.dumps(launch(args.go)))
+if __name__=='__main__':main()

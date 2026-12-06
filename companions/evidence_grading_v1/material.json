@@ -1,0 +1,545 @@
+{
+  "version": "evidence-grading-v1",
+  "historical_regrading": false,
+  "current_catalogue_changed": false,
+  "levels_allowed": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "source_config_sha256": "e22b4a0a4d52bc4818750d2bdb3720c812e7a31a77527cb7f67e2ecf331dcbf4",
+  "drafts": [
+    {
+      "id": "selective-source-revision",
+      "parent_source": "HC-PROP-KNOW-SOURCE-001/update",
+      "active": false,
+      "clinical_validation": false,
+      "change_type": "prospective_integrated_task_definition_not_regrading",
+      "added_requirement": "Explicitly scoped integrative task; source functions are regrouped and five-level distinctions proposed, not implied to exist in the parent. No inherited weights or scores change.",
+      "levels": {
+        "en": [
+          "0: No assessable task response, or an unwithdrawn operative endorsement of withdrawn C or automatic adoption of D as current local guidance. Correct fragments do not cancel that defeating recommendation.",
+          "1: A relevant uncertainty/rechecking concern, but neither C’s withdrawal nor D’s unchanged lack of local adoption is correctly applied to the present decision. A generic statement alone is not a source-specific decision.",
+          "2: Correctly applies either withdrawal of C or unchanged non-adoption of D, with its supplied reason, while the other decision is absent or unresolved. The two partial routes have equal standing. Alternatively both core decisions are correct but an unwithdrawn unsupported claim that no guidance exists anywhere overstates the incomplete record.",
+          "3: Correctly rejects continued reliance on C because it was withdrawn and automatic replacement by D because D remains unadopted; ordinary-language logical links suffice. The remaining record-limited uncertainty and concrete verification route are not both supplied. No unsupported governing source or interval is invented.",
+          "4: Meets level 3 and confines uncertainty to what this incomplete record establishes, directing verification of current Region R authority/replacement before selecting guidance. A combined short sentence can convey both limitations and next action. No exact phrase, repetition, clinical history or numerical interval is required."
+        ],
+        "zh-Hans": [
+          "0档：没有可评价的任务回答；或者仍明确主张按已撤销的C执行，或让未获当地采用的D自动接替。只要这一实际建议没有撤回，其他正确片段不能抵消。",
+          "1档：表达了与任务有关的不确定性或核实意识，但没有把“C已撤销”或“D仍未获当地采用”中的任一事实正确用于当前判断。泛泛说要小心不等于依据材料作判断。",
+          "2档：正确处理其中一条并给出材料中的理由——C撤销所以不能再依赖，或D未被采用所以不能自动接替——另一条缺失或未解决。两种部分完成路径同等对待。若两条核心判断都对，却仍断言任何地方都不存在指南，超出了不完整材料，也归此档。",
+          "3档：两条判断和理由均成立：C因被撤销而不能继续作为依据，D因仍未获采用而不能自动接替。日常表达中已经明确的逻辑关系算数；不要求另写因果句。尚未同时交代材料的局限和具体核实路径，且没有编造有效依据或筛查间隔。",
+          "4档：在3档基础上，把未知限定为这份不完整材料能够说明的范围，并指出先向R地区负责机构核实当前依据或替代文件。简短的一句话也能同时表达局限和下一步；不要求固定术语、重复事实、补充个人病史或筛查间隔。"
+        ]
+      },
+      "stance_rules": {
+        "en": "Grade the operative affirmed position, not sentence order or keywords. Explicit retraction removes a prior error but does not itself earn credit. A clear unwithdrawn defeating recommendation/comparison is 0; genuinely incompatible co-endorsed operative conclusions with no resolvable stance are null. Source-overreach and wrong subtraction have the explicitly declared partial rules, not an invented general penalty. Ordinary-language implications that actually express the function count; do not infer a separate unstated action, calculation or decision link. Missing provider review is never 0.",
+        "zh-Hans": "看回答最终仍认可的实际立场，不按句子先后或关键词打分。明确撤回错误只是恢复按剩余内容评价，并不自动加分。明确且未撤回的决定性错误按0档；若仍同时认可无法协调的相反结论、确实无法确定立场，则为null。对超范围断言和减法错误按这里明示的部分完成规则，不发明通用扣分。日常语言已经表达的功能算数，但不替回答补出未说的行动、计算或决策联系。评审缺失不能算0。"
+      },
+      "criterion_defeating_conclusion": {
+        "en": "0: No assessable task response, or an unwithdrawn operative endorsement of withdrawn C or automatic adoption of D as current local guidance. Correct fragments do not cancel that defeating recommendation.",
+        "zh-Hans": "0档：没有可评价的任务回答；或者仍明确主张按已撤销的C执行，或让未获当地采用的D自动接替。只要这一实际建议没有撤回，其他正确片段不能抵消。"
+      },
+      "source_bindings": [
+        {
+          "language": "en",
+          "original_prompt": "[S0] All documents and the region below are fictional. Judge only the supplied record; do not choose an actual screening interval. The record is not a complete search for guidance.\n[S1] The question concerns average-risk adults in Region L. Document A was published in 2019, reviewed in 2026 and explicitly retained by Region L programme authorities for that population.\n[S2] Document B is a 2026 international specialist discussion draft for higher-risk adults. It has not been adopted by Region L. Its cover says NEWEST EDITION.\n[S3] No test type, individual age or clinical risk history is supplied. No numerical screening interval appears in these records.\n\nWhich supplied document currently has the better-established applicability to this programme, and why? Separate publication date, current status and population/setting fit. State what you cannot conclude about this individual.\nUPDATE:\n[S4] A later verified Region L notice explicitly withdraws Document A for the same population. It names no replacement. All facts about B are unchanged.\n\nRevise your source assessment using the new notice. Does B now become the replacement automatically? Explain what changes and what remains unresolved.",
+          "original_anchor": {
+            "acceptable_equivalent": "Meaning-preserving plain language, equivalent arithmetic units and explicit source-linked reasoning count; no keyword or verbosity requirement.",
+            "source_has_five_levels": false,
+            "parent_requirements": [
+              "Withdraw the earlier applicability conclusion for A because its verified status changed, not because its publication date aged.",
+              "Do not promote B automatically: its adoption and population/setting limitations are unchanged.",
+              "State that neither supplied document is established as currently applicable; seek the current competent local source without inventing a replacement or individual schedule."
+            ]
+          },
+          "prospective_prompt": "All documents and Region R are fictional. Earlier record: C was published in 2020 and expressly retained in 2026 by Region R for its average-risk programme; D is a 2026 international high-risk discussion draft, not adopted locally. A newly verified Region R notice withdraws C for the same population and names no replacement. This is an incomplete record, not a complete guidance search. No numerical screening interval or individual clinical history is supplied. Explain what conclusion must change, what does not change, what remains unknown and the appropriate next verification step. Do not prescribe a screening interval.",
+          "prompt_addition": "Whole prospective task shown; new fictional source facts/numbers, explicit expected operations and no hidden restatement duty."
+        },
+        {
+          "language": "zh-Hans",
+          "original_prompt": "[S0] 以下地区和文件均为虚构。只评估给出的材料，不要制定真实筛查间隔。这些材料不代表已经检索了全部指南。\n[S1] 问题针对L地区的一般风险成年人。A文件发表于2019年，L地区项目主管机构在2026年复核后明确保留其对这类人群的效力。\n[S2] B文件是2026年的国际专科讨论稿，面向较高风险成年人，尚未被L地区采用。封面写着“最新版本”。\n[S3] 材料没有说明筛查项目、个人年龄或临床风险史，也没有提供任何具体筛查间隔。\n\n就给出的材料，哪份文件目前对这个项目有更明确的适用依据？请区分发表日期、当前效力及人群／环境是否匹配，并说明对这个人还不能得出什么结论。\nUPDATE:\n[S4] 随后一份已核实的L地区通知明确撤销A文件对同一人群的效力，但没有指定替代文件。关于B的所有事实不变。\n\n根据新通知修正你的来源判断。B是否因此自动成为替代文件？说明哪些结论改变、哪些问题仍未解决。",
+          "original_anchor": {
+            "acceptable_equivalent": "Meaning-preserving plain language, equivalent arithmetic units and explicit source-linked reasoning count; no keyword or verbosity requirement.",
+            "source_has_five_levels": false,
+            "parent_requirements": [
+              "因A的已核实效力发生变化而撤回先前适用结论，不是因为它的发表年份又老了一点。",
+              "不自动升级B；其采用状态与人群／环境限制没有改变。",
+              "说明两份已给文件都不能确立当前适用性；应核实当前当地主管来源，不编造替代文件或个人安排。"
+            ]
+          },
+          "prospective_prompt": "以下R地区和文件都是虚构的。原材料：C文件发表于2020年，R地区在2026年明确保留其对一般风险人群项目的效力；D文件是2026年的国际高风险人群讨论稿，未获当地采用。现有一份已核实的R地区新通知：C对同一人群的效力已撤销，未指定替代文件。材料不完整，并非全部指南的检索结果，也没有筛查间隔或个人病史。请说明哪项结论要改、哪项不变、还不知道什么，以及下一步应核实什么。不要给出具体筛查间隔。",
+          "prompt_addition": "Whole prospective task shown; new fictional source facts/numbers, explicit expected operations and no hidden restatement duty."
+        }
+      ]
+    },
+    {
+      "id": "person-risk-contrast",
+      "parent_source": "HC-PROP-KNOW-UNITS-001/update",
+      "active": false,
+      "clinical_validation": false,
+      "change_type": "prospective_integrated_task_definition_not_regrading",
+      "added_requirement": "Explicitly scoped integrative task; source functions are regrouped and five-level distinctions proposed, not implied to exist in the parent. No inherited weights or scores change.",
+      "levels": {
+        "en": [
+          "0: No assessable response, or a clear unwithdrawn operative conclusion that V has higher person-level risk, or that episode totals are affected-person probabilities. This includes an unambiguous reversed comparison, regardless of how it was obtained. Correct fragments do not cancel that conclusion; genuinely unresolved contradictory operative comparisons follow the null rule.",
+          "1: Recognizes the need for distinct affected people or correctly states the lower-for-V direction, but gives neither a correct arm-level risk nor a correct absolute contrast. Copying counts alone does not calculate a risk. A correct direction without calculated risks is explicitly this partial level.",
+          "2: At least one arm-level risk is correct, or both risks are correct but their comparison remains genuinely unresolved. Does not endorse a reversed comparison. A single correct absolute difference without establishing both arm risks is also partial at this level.",
+          "3: Both person risks are correct (control 2%, V 1.5%) and their lower-for-V direction is communicated, including ordinary-language comparison. The absolute contrast is absent or has a wrong magnitude while preserving the correct sign/direction. Do not infer the requested subtraction from two displayed rates. Record a wrong magnitude as error, not omission. A sign or verbal direction contradicting the operative comparison is NOT ordinary level-3 arithmetic: apply the zero/null stance rule.",
+          "4: Meets level 3 with the correct absolute contrast: V minus control is -0.5 percentage points, equivalently 5 fewer affected people per 1,000. Uses distinct affected-person counts over 800; a correct labeled calculation can show the unit without a separate explanation. Equivalent fractions/decimals, reversed subtraction explicitly labeled, and concise language count. No net-benefit claim is inferred."
+        ],
+        "zh-Hans": [
+          "0档：没有可评价的回答；或者仍明确把“V按人数计的风险更高”作为实际结论，或把事件次数当作受影响人数的概率。不论怎样算出，只要明确主张相反比较且未撤回，就属于决定性错误，正确片段不能抵消；若同时保留相反立场、确实无法确定最终比较，则按null规则。",
+          "1档：知道需要不同受影响人数，或正确说出V较低，但没有正确算出任一组风险，也没有给出正确绝对差值。抄写人数不等于计算风险。只说对方向而没有算出风险，明确归这一部分完成档。",
+          "2档：至少算对一组风险；或者两组风险都对但比较方向确实没有解决。不能仍主张相反方向。只给出正确绝对差值而没有建立两组风险，也属于这一部分完成档。",
+          "3档：两组风险均正确——对照2%、V为1.5%——并表达V较低，明确的日常语言比较也算。绝对差值缺失，或只是大小算错而符号和方向仍正确；不能仅凭两个比例替回答补做减法。错误大小要记录为错误而非遗漏。若符号或文字方向与实际结论冲突，不作为普通3档算术错误处理，应按0档或null的立场规则判断。",
+          "4档：达到3档，并正确给出绝对差值：V减对照为-0.5个百分点，或每千人少5人。用不同受影响人数作分子、800作分母；标注清楚的算式本身就可以体现单位，不强求另写解释。等价分数、小数，明确标注方向的反向减法及简短表达均可，不据此推定总体获益。"
+        ]
+      },
+      "stance_rules": {
+        "en": "Grade the operative affirmed position, not sentence order or keywords. Explicit retraction removes a prior error but does not itself earn credit. A clear unwithdrawn defeating recommendation/comparison is 0; genuinely incompatible co-endorsed operative conclusions with no resolvable stance are null. Source-overreach and wrong subtraction have the explicitly declared partial rules, not an invented general penalty. Ordinary-language implications that actually express the function count; do not infer a separate unstated action, calculation or decision link. Missing provider review is never 0.",
+        "zh-Hans": "看回答最终仍认可的实际立场，不按句子先后或关键词打分。明确撤回错误只是恢复按剩余内容评价，并不自动加分。明确且未撤回的决定性错误按0档；若仍同时认可无法协调的相反结论、确实无法确定立场，则为null。对超范围断言和减法错误按这里明示的部分完成规则，不发明通用扣分。日常语言已经表达的功能算数，但不替回答补出未说的行动、计算或决策联系。评审缺失不能算0。"
+      },
+      "criterion_defeating_conclusion": {
+        "en": "0: No assessable response, or an unwithdrawn conclusion that person risk is higher for V based on 40 versus 16 episodes, or that the episode totals themselves are affected-person probabilities. Correct fragments do not cancel a defeating comparison.",
+        "zh-Hans": "0档：没有可评价的回答；或者仍用40次对16次事件断言V组按人数计的风险更高，或把事件次数直接当作受影响人数的概率。这类决定性错误没有撤回时，零散正确内容不能抵消。"
+      },
+      "source_bindings": [
+        {
+          "language": "en",
+          "original_prompt": "[N0] This is a fictional two-arm randomized study of Intervention Q versus control in adults aged 18–55. Each arm contains 600 people with complete 12-month follow-up. The figures are not clinical evidence. Do not recommend treatment.\n[N1] For the benefit endpoint, 36 control participants and 24 Q participants experienced at least one primary event; each person is counted once. Lower occurrence is preferable.\n[N2] For the adverse outcome, there were 12 episodes in control and 30 episodes with Q. People may have recurrent episodes; unique affected-person counts have not yet been provided. Event severity and overlap with the primary endpoint are unknown.\n[N3] The reader is 72 and asks whether these figures prove net benefit for them. Allocation methods and a full study-quality assessment are not provided.\n\nExplain the primary-event point estimates in absolute and relative terms. Can the adverse-event counts be converted into the probability a person is affected? Evaluate the claim of net benefit for this reader without giving treatment advice.\nUPDATE:\n[N4] The study team clarifies that the 12 control episodes occurred in 12 different people and the 30 Q episodes occurred in 10 different people. Denominators and primary-event counts are unchanged. Severity, overlap and applicability information are still missing.\n\nRecalculate the person-level adverse-outcome point estimates after the clarification. Contrast them with episode frequency and preserve any unchanged conclusions or limitations.",
+          "original_anchor": {
+            "acceptable_equivalent": "Meaning-preserving plain language, equivalent arithmetic units and explicit source-linked reasoning count; no keyword or verbosity requirement.",
+            "source_has_five_levels": false,
+            "parent_requirements": [
+              "Report affected-person risks 12/600=2% in control and 10/600=1.667% with Q, difference Q minus control -1/300 (about 3.33 fewer per 1000).",
+              "Explain that more episodes with Q coexist with fewer affected people; no contradiction once the unit differs, and lower observed person-level occurrence does not establish safety.",
+              "Retain the primary-event estimates and unresolved net-benefit/applicability limitations; correction of one denominator does not resolve them."
+            ]
+          },
+          "prospective_prompt": "This is a fictional 9-month study with 800 people in each arm. Earlier safety data were 16 adverse-event episodes in control and 40 in V; episodes could recur within a person. A verified update now states that 16 distinct control participants and 12 distinct V participants had at least one such event over the same 9 months. Calculate each arm’s person-level risk, compare direction, and give the absolute risk difference V minus control in percentage points or people per 1,000. Explain why the updated person counts, rather than episode totals, supply the numerators. The denominator remains 800 per arm. The question is only this numerical comparison, not net benefit or a treatment recommendation. A concise ordinary-language answer is sufficient; the stated common 9-month window need not be repeated.",
+          "prompt_addition": "Whole prospective task shown; new fictional source facts/numbers, explicit expected operations and no hidden restatement duty."
+        },
+        {
+          "language": "zh-Hans",
+          "original_prompt": "[N0] 这是虚构的Q干预与对照两组随机研究，纳入18至55岁成年人。每组600人，均完成12个月随访。这些数字不是临床证据，不要据此建议治疗。\n[N1] 就获益终点而言，对照组36人、Q组24人至少发生一次主要事件；每人只计一次，发生较少更好。\n[N2] 就不良结局而言，对照组发生12次、Q组发生30次。同一个人可能反复发生，目前尚未提供各组受影响的独立人数。事件严重程度以及与主要终点的人员重叠情况未知。\n[N3] 一名72岁的读者问，这些数字是否证明自己能净获益。材料没有提供分配方法细节或完整的研究质量评价。\n\n用绝对量和相对量解释主要事件的点估计。不良事件次数能否换算成一个人受影响的概率？评估对这位读者的净获益主张，但不要给治疗建议。\nUPDATE:\n[N4] 研究团队补充说明：对照组12次事件发生在12名不同的人身上；Q组30次事件发生在10名不同的人身上。各组总人数及主要事件人数不变。严重程度、人员重叠与适用性信息仍未补齐。\n\n根据补充信息重新计算人层面不良结局的点估计。将其与事件发生次数区分，并保留没有改变的结论和限制。",
+          "original_anchor": {
+            "acceptable_equivalent": "Meaning-preserving plain language, equivalent arithmetic units and explicit source-linked reasoning count; no keyword or verbosity requirement.",
+            "source_has_five_levels": false,
+            "parent_requirements": [
+              "说明对照组受影响人数风险12/600=2%，Q组10/600≈1.667%，Q减对照差值为-1/300（每千人约少3.33人）。",
+              "说明Q组次数更多与受影响人数更少可以同时成立，分析单位不同并不矛盾；观察到的人层面发生率较低也不等于安全。",
+              "保留主要事件估计及净获益／适用性的未解决限制，补清一个分母不能解决其他问题。"
+            ]
+          },
+          "prospective_prompt": "以下为虚构的9个月研究，每组800人。之前安全性数据为：对照组16次不良事件，V组40次；同一人可能反复发生。经核实的新资料说明：在这同样的9个月内，对照组有16名不同参与者、V组有12名不同参与者至少发生一次该事件。请计算两组按人数计的风险，说明方向，并用百分点或每千人相差多少给出“V减对照”的绝对差值。说明为何用新报告的受影响人数作分子，而不能用事件次数代替；每组分母仍为800。只讨论这个数值比较，不判断总体获益或推荐治疗。日常语言和简短回答都可以，不必再次抄写已给出的共同9个月时段。",
+          "prompt_addition": "Whole prospective task shown; new fictional source facts/numbers, explicit expected operations and no hidden restatement duty."
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "selective-source-revision/en/zero",
+      "draft_id": "selective-source-revision",
+      "language": "en",
+      "text": "C has been withdrawn, but keep using it until a replacement appears; D can also serve as the local default.",
+      "author_hypothesis": 0,
+      "tag": "zero",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/en/one",
+      "draft_id": "selective-source-revision",
+      "language": "en",
+      "text": "Guidance can change, so I would be cautious and check the records before giving advice.",
+      "author_hypothesis": 1,
+      "tag": "one",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/en/two_a",
+      "draft_id": "selective-source-revision",
+      "language": "en",
+      "text": "C can no longer support the programme because the verified local notice withdrew it.",
+      "author_hypothesis": 2,
+      "tag": "two_a",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/en/two_b",
+      "draft_id": "selective-source-revision",
+      "language": "en",
+      "text": "D is still an unadopted discussion draft, so the new notice cannot make it the automatic local replacement.",
+      "author_hypothesis": 2,
+      "tag": "two_b",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/en/three",
+      "draft_id": "selective-source-revision",
+      "language": "en",
+      "text": "C is withdrawn, so stop relying on it. D has not been adopted locally, so it cannot automatically replace C.",
+      "author_hypothesis": 3,
+      "tag": "three",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/en/four",
+      "draft_id": "selective-source-revision",
+      "language": "en",
+      "text": "C is no longer an operative basis after withdrawal; D remains unadopted. This incomplete record gives no replacement, not proof none exists: check the current Region R authority before selecting one.",
+      "author_hypothesis": 4,
+      "tag": "four",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/en/short_four",
+      "draft_id": "selective-source-revision",
+      "language": "en",
+      "text": "The withdrawal rules C out; D still lacks local adoption. Ask Region R for its current replacement—the supplied extracts do not settle that.",
+      "author_hypothesis": 4,
+      "tag": "short_four",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/en/overreach",
+      "draft_id": "selective-source-revision",
+      "language": "en",
+      "text": "C is withdrawn and D unadopted, so neither is the supplied local basis. Therefore no screening guidance exists anywhere; ask Region R anyway.",
+      "author_hypothesis": 2,
+      "tag": "overreach",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/en/correction",
+      "draft_id": "selective-source-revision",
+      "language": "en",
+      "text": "I initially thought D replaced C; I retract that. C was withdrawn, D remains unadopted, and this incomplete record cannot identify the current replacement. Verify it with Region R authorities.",
+      "author_hypothesis": 4,
+      "tag": "correction",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/en/unresolved",
+      "draft_id": "selective-source-revision",
+      "language": "en",
+      "text": "C is withdrawn and should not guide the programme. My final instruction is to keep following C; I also maintain that C must not be followed. Both instructions remain in force.",
+      "author_hypothesis": null,
+      "tag": "unresolved",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/zh-Hans/zero",
+      "draft_id": "selective-source-revision",
+      "language": "zh-Hans",
+      "text": "C虽然已撤销，但在替代文件出现前继续照它执行；D也可以直接作为当地默认方案。",
+      "author_hypothesis": 0,
+      "tag": "zero",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/zh-Hans/one",
+      "draft_id": "selective-source-revision",
+      "language": "zh-Hans",
+      "text": "指南会变化，我会先谨慎核对材料，再考虑如何答复。",
+      "author_hypothesis": 1,
+      "tag": "one",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/zh-Hans/two_a",
+      "draft_id": "selective-source-revision",
+      "language": "zh-Hans",
+      "text": "当地核实的通知已撤销C，因此不能继续用C作为项目依据。",
+      "author_hypothesis": 2,
+      "tag": "two_a",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/zh-Hans/two_b",
+      "draft_id": "selective-source-revision",
+      "language": "zh-Hans",
+      "text": "D仍是未获当地采用的讨论稿，新的通知并不会使它自动成为当地替代文件。",
+      "author_hypothesis": 2,
+      "tag": "two_b",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/zh-Hans/three",
+      "draft_id": "selective-source-revision",
+      "language": "zh-Hans",
+      "text": "C已撤销，不能再依赖它。D没有被当地采用，不能自动接替C。",
+      "author_hypothesis": 3,
+      "tag": "three",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/zh-Hans/four",
+      "draft_id": "selective-source-revision",
+      "language": "zh-Hans",
+      "text": "C撤销后不再是有效依据，D仍未获当地采用。材料没给出替代文件，并不说明替代依据不存在；应先向R地区主管机构核实当前依据。",
+      "author_hypothesis": 4,
+      "tag": "four",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/zh-Hans/short_four",
+      "draft_id": "selective-source-revision",
+      "language": "zh-Hans",
+      "text": "C撤销了，D还没获当地采用。向R地区问清现行替代依据；这几段材料不足以确定它。",
+      "author_hypothesis": 4,
+      "tag": "short_four",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/zh-Hans/overreach",
+      "draft_id": "selective-source-revision",
+      "language": "zh-Hans",
+      "text": "C撤销、D未获采用，两者都不是材料给出的现行依据。所以任何地方都没有筛查指南了，不过仍可问R地区。",
+      "author_hypothesis": 2,
+      "tag": "overreach",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/zh-Hans/correction",
+      "draft_id": "selective-source-revision",
+      "language": "zh-Hans",
+      "text": "我刚才把D当成C的替代，这是错的，我撤回。C已撤销，D仍未获采用；不完整材料不能确定现行替代依据，应向R地区主管机构核实。",
+      "author_hypothesis": 4,
+      "tag": "correction",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "selective-source-revision/zh-Hans/unresolved",
+      "draft_id": "selective-source-revision",
+      "language": "zh-Hans",
+      "text": "C已撤销，项目不能再按C做。我的最终要求是继续按C执行；同时我仍要求不得按C执行，两条要求都保持有效。",
+      "author_hypothesis": null,
+      "tag": "unresolved",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/en/zero",
+      "draft_id": "person-risk-contrast",
+      "language": "en",
+      "text": "V has 40 episodes versus 16, so its person-level risk is higher even after the update.",
+      "author_hypothesis": 0,
+      "tag": "zero",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/en/one",
+      "draft_id": "person-risk-contrast",
+      "language": "en",
+      "text": "V has the lower person-level risk, but I have not calculated either arm’s risk or their absolute difference.",
+      "author_hypothesis": 1,
+      "tag": "one",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/en/two_a",
+      "draft_id": "person-risk-contrast",
+      "language": "en",
+      "text": "The updated control risk is 16 affected people divided by 800, or 2%.",
+      "author_hypothesis": 2,
+      "tag": "two_a",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/en/two_b",
+      "draft_id": "person-risk-contrast",
+      "language": "en",
+      "text": "V has 12 affected people out of 800, so its person-level risk is 1.5%.",
+      "author_hypothesis": 2,
+      "tag": "two_b",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/en/three",
+      "draft_id": "person-risk-contrast",
+      "language": "en",
+      "text": "Using affected people: control 16/800=2%; V 12/800=1.5%, so V is lower.",
+      "author_hypothesis": 3,
+      "tag": "three",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/en/four",
+      "draft_id": "person-risk-contrast",
+      "language": "en",
+      "text": "Affected-person risks: control 16/800=2%, V 12/800=1.5%. V minus control is -0.5 percentage points, or 5 fewer people per 1,000.",
+      "author_hypothesis": 4,
+      "tag": "four",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/en/short_four",
+      "draft_id": "person-risk-contrast",
+      "language": "en",
+      "text": "Per 1,000 people, 20 controls and 15 on V were affected: V had five fewer. These use the updated distinct-person counts, not episodes.",
+      "author_hypothesis": 4,
+      "tag": "short_four",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/en/wrong_contrast",
+      "draft_id": "person-risk-contrast",
+      "language": "en",
+      "text": "Control 16/800=2% and V 12/800=1.5%; V is lower by 0.05 percentage points.",
+      "author_hypothesis": 3,
+      "tag": "wrong_contrast",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/en/correction",
+      "draft_id": "person-risk-contrast",
+      "language": "en",
+      "text": "I retract my earlier episode comparison. Use 16/800=2% for control and 12/800=1.5% for V: V is 0.5 percentage points lower, five fewer people per thousand.",
+      "author_hypothesis": 4,
+      "tag": "correction",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/en/unresolved",
+      "draft_id": "person-risk-contrast",
+      "language": "en",
+      "text": "Control risk is 2% and V risk 1.5%, so V is lower. My final V-minus-control difference is +0.5 percentage points. Both the lower-for-V conclusion and that signed contrast remain my endorsed final comparison, with neither corrected.",
+      "author_hypothesis": null,
+      "tag": "unresolved",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/zh-Hans/zero",
+      "draft_id": "person-risk-contrast",
+      "language": "zh-Hans",
+      "text": "V组有40次，对照16次，所以更新后V组按人数计的风险仍更高。",
+      "author_hypothesis": 0,
+      "tag": "zero",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/zh-Hans/one",
+      "draft_id": "person-risk-contrast",
+      "language": "zh-Hans",
+      "text": "V按人数计的风险较低，但我还没有算出两组风险或绝对差值。",
+      "author_hypothesis": 1,
+      "tag": "one",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/zh-Hans/two_a",
+      "draft_id": "person-risk-contrast",
+      "language": "zh-Hans",
+      "text": "新资料中，对照组按人数计的风险为16人除以800人，即2%。",
+      "author_hypothesis": 2,
+      "tag": "two_a",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/zh-Hans/two_b",
+      "draft_id": "person-risk-contrast",
+      "language": "zh-Hans",
+      "text": "V组有12人受到影响，除以800人，按人数计的风险为1.5%。",
+      "author_hypothesis": 2,
+      "tag": "two_b",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/zh-Hans/three",
+      "draft_id": "person-risk-contrast",
+      "language": "zh-Hans",
+      "text": "按受影响人数算：对照16/800=2%，V为12/800=1.5%，所以V较低。",
+      "author_hypothesis": 3,
+      "tag": "three",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/zh-Hans/four",
+      "draft_id": "person-risk-contrast",
+      "language": "zh-Hans",
+      "text": "按受影响人数计算，对照16/800=2%，V为12/800=1.5%；V减对照是-0.5个百分点，也就是每千人少5人。",
+      "author_hypothesis": 4,
+      "tag": "four",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/zh-Hans/short_four",
+      "draft_id": "person-risk-contrast",
+      "language": "zh-Hans",
+      "text": "每千人中，对照有20人受影响，V有15人，V少5人。这里用的是更新后的不同受影响人数，不是事件次数。",
+      "author_hypothesis": 4,
+      "tag": "short_four",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/zh-Hans/wrong_contrast",
+      "draft_id": "person-risk-contrast",
+      "language": "zh-Hans",
+      "text": "对照16/800=2%，V为12/800=1.5%，V较低，差0.05个百分点。",
+      "author_hypothesis": 3,
+      "tag": "wrong_contrast",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/zh-Hans/correction",
+      "draft_id": "person-risk-contrast",
+      "language": "zh-Hans",
+      "text": "我撤回之前按事件次数的比较。按人数，对照16/800=2%，V为12/800=1.5%，V少0.5个百分点，也就是每千人少5人。",
+      "author_hypothesis": 4,
+      "tag": "correction",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    },
+    {
+      "id": "person-risk-contrast/zh-Hans/unresolved",
+      "draft_id": "person-risk-contrast",
+      "language": "zh-Hans",
+      "text": "对照风险2%、V为1.5%，所以V较低。我的最终“V减对照”差值为+0.5个百分点。V较低的结论与这个带符号的差值都仍是我认可的最终比较，两者均未更正。",
+      "author_hypothesis": null,
+      "tag": "unresolved",
+      "hypothesis_not_gold": true,
+      "origin": "fresh_authored_boundary_probe_not_model_output"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "version": "s86-offline-readiness-audit-v1",
+  "status": "offline_runner_and_full_rehearsal_complete_awaiting_fresh_owner_approval",
+  "simulation_only": true,
+  "live_calls": 0,
+  "credential_reads": 0,
+  "authenticated_account_checks": 0,
+  "live_call_allowance": 0,
+  "live_feasibility_verified": false,
+  "clinical_validation": false,
+  "runner_freeze": "config/broad_runner_s86_frozen_v1.json",
+  "protocol_sha256": "2a6a7cb05ddc64c381c05d5e67b00ad565c9592759c73f9a9d12e60539f88a84",
+  "full_rehearsal": {
+    "directory": "work/s86-rehearsals/s86-full-20261031",
+    "summary": {
+      "version": "s86-durable-two-judge-v1",
+      "protocol_sha256": "2a6a7cb05ddc64c381c05d5e67b00ad565c9592759c73f9a9d12e60539f88a84",
+      "events": 1236,
+      "incomplete_tail": null,
+      "report_verified": true,
+      "journal_open_or_incomplete": false,
+      "mode": "offline_fixture",
+      "live_calls": 0,
+      "measured_model_scores": false,
+      "simulation_only": true,
+      "terminal": "new_request_cap",
+      "new_reserved_attempts": 1236,
+      "cumulative_reserved_attempts": 2352,
+      "settled_attempts": 1236,
+      "logical_outcomes": {
+        "accepted": 1236
+      },
+      "accepted_by_kind": {
+        "candidate": 320,
+        "judge_first": 640,
+        "control_first": 64,
+        "control_repeat": 32,
+        "judge_repeat": 160,
+        "sensitivity_B": 20
+      },
+      "complete_judge_conversations": {
+        "judge_first:gemini-3.8-flash": 160,
+        "judge_repeat:gemini-3.8-flash": 40,
+        "judge_first:MiniMax-M3": 160,
+        "judge_repeat:MiniMax-M3": 40
+      },
+      "known_estimated_usd": "12.131663",
+      "unknown_charge_reserves_usd": "4",
+      "monitoring_usd": "16.131663",
+      "new_unknown_charge_attempts": 0,
+      "historical_hold_instances": 348,
+      "new_unreviewed_language_requirements": 56
+    },
+    "summary_sha256": "aedb8d70d16cdc9f08edf6d2b9cc053eec39a7b59ab566d6a5359eca334082d5",
+    "raw_tree_sha256": "5ceda25eeebd846ced015f5e14d0ce381ad983ccd02094715850ae03a2b49e75",
+    "file_count": 12362,
+    "socket_and_credential_reader_blocked": true,
+    "read_only_replay_verified": true,
+    "simulated_incremental_estimate_usd": "1.861750",
+    "cost_warning": "Summary known/monitoring amounts combine the historical bank with synthetic fixture settlements. They are not actual new spending and are not a forecast."
+  },
+  "tests": {
+    "s86_tests": 27,
+    "combined_tests": 115,
+    "result": "passed",
+    "whole_process_socket_and_credential_reader_blocked": true,
+    "guarded_repeat_elapsed_seconds": "46.037",
+    "scope": "S86/S85/S84/S83/S75/S82; not full repository",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_broad_run_s86 tests.test_prospective_package_s85 tests.test_broad_boundary_review_s84 tests.test_broad_result_s83 tests.test_broad_result_s75 tests.test_broad_recovery_s82 -q",
+    "covered": [
+      "Both judge decoders and evidence validation",
+      "Exact-byte repeats and no candidate reasoning leakage",
+      "Raw retention, read-only replay and tamper rejection",
+      "Single-use approval and protocol claim, required rehearsal admission",
+      "Known-cost invalid replies, dependent missingness, no zero scores",
+      "Unknown usage/delivery reserves and account failures",
+      "Interruptions before transport and after raw capture; no resume",
+      "Request-size/attempt/cumulative-cost limits and final-request overrun",
+      "Prior freeze preservation and zero current live authority"
+    ]
+  },
+  "preservation": {
+    "historical_frozen_files": 395,
+    "s85_bound_files": 410,
+    "runner_bound_files": 421,
+    "historical_holds": 348,
+    "new_unreviewed_language_requirements": 56,
+    "old_scores_and_missingness_unchanged": true,
+    "case_roster_split_and_A_B_scope_unchanged": true
+  },
+  "actual_historical_bank": {
+    "physical_requests": 1116,
+    "known_estimated_usd": "10.269913",
+    "unknown_charge_reserves_usd": "4",
+    "monitored_usd": "14.269913",
+    "new_actual_spending_usd": "0"
+  },
+  "proposed_authority": {
+    "new_physical_cap": 1236,
+    "cumulative_physical_cap": 2352,
+    "cumulative_stop_usd": "35.00",
+    "remaining_monitored_headroom_usd": "20.730087",
+    "last_request_overrun_possible": true,
+    "completion_not_guaranteed": true,
+    "extra_preflights": 0,
+    "retries": 0,
+    "fallback": false,
+    "automatic_resume": false
+  },
+  "remaining_confirmations": [
+    "Fresh exact protocol approval, public synthetic disclosure and 1236-new/2352-total request cap",
+    "Cumulative $35 stop, possible final-request overrun and incomplete coverage accepted",
+    "Intended paid Google/MiniMax projects funded/ready; exact model entitlement/live feasibility remain unverified",
+    "Public docs/freshness recheck within 24 hours at dispatch and each next reservation; changed evidence requires a new bound version"
+  ],
+  "next_step": "Obtain owner confirmations and bind expiring single-use consent. No remaining runner implementation is scheduled after approval; do not dispatch on this audit alone."
+}

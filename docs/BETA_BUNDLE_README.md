@@ -1,17 +1,230 @@
+# Current offline beta — confirmed-unsent continuation
+
+November 15, 2026. The distinct continuation is closed and independently replayed.
+New outcomes, out of eleven planned: **11 accepted, 0 rejected,
+0 unknown, 0 not dispatched**. Stop reason:
+`planned_scope_complete`. Only original slots21–31 were eligible; original0–20 are
+unchanged. The original Google timeout at slot20 was not resent and remains unknown.
+
+The new combined view retains all32 original planned reviews: 29
+numeric grades and 3 missing/unresolved. Grades:
+{'0': 10, '3': 11, '4': 4, '1': 4}. Sixteen planned ordering comparisons: {'ordered': 13, 'unavailable': 3}.
+Sixteen planned judge pairs: {'matching': 13, 'incomplete': 3}. These are development
+observations under the already frozen rules, not clinical validation. The closed
+parent projection, historical scores and original rejected reviews remain intact.
+
+**Budget:** $51.82 retained / **$48.18 available**
+under the owner's new **$100 cap**. All inherited $49.82 holds remain, including
+the full parent **$5 carried forward as unknown**. The new $2
+hold includes the known conservative estimate **$0.182768**;
+actual charges are unknown. Older $81.253258 liabilities remain separate. No hold
+release, duplicate, retry, resume, refill or automatic successor occurred.
+
+The category milestone is unchanged: eight compatible variants,16 accepted
+candidate answers,15/32 accepted reviews and5/16 paired scores. Four unresolved
+communication variants remain observation-only and deferred. Missing scores are
+not zero; no new overall score or representative ranking is claimed.
+
+The report, case workflow and offline package include both the preserved parent
+and the new continuation/combined analysis. Native safeguards passed on disposable
+copies before admission (six checks); portable analysis checks cover exact identity,
+missing values and the original denominator. See verification for the final
+portable-suite count, report hashes and recoverable local checkpoint. No publish.
+
+Use `python3.11 -m scripts.beta report --output-dir NEW_REPORT` and
+`python3.11 -m scripts.beta check`. This package has no native writer, authority
+ledger or credentials. Current and preserved closeouts remain separate.
+
+## Preserved earlier package notes
+
+# Current offline beta package — November 15, 2026
+
+Use `python3.11 -m scripts.beta report --output-dir NEW_REPORT` and
+`python3.11 -m scripts.beta check` without provider credentials. For case-import
+commands, see docs/BETA_WORKFLOW.md. Always choose a new output directory.
+This package excludes native paid runners, authority databases, credentials and
+raw journals; it cannot reopen a closed unit.
+
+The category collection completed 48 eligible calls: 16 accepted candidate answers,
+15 accepted reviews and 17 rejected reviews. Five of 16 eligible answers have both
+numeric reviews. Four unresolved communication variants remain observation-only
+and deferred; the full plan stays 24 answers / 48 reviews. One category/language
+slice is complete; the others and overall score remain null. Available-case means
+are separately labelled, never replacements for missing planned scores.
+
+The separate finer-grading unit stopped after a Google timeout: 18 accepted,
+two rejected, one unknown and eleven unsent out of 32 planned. Eight of sixteen
+judge pairs and six of sixteen order comparisons are complete. The anemia/risk
+overlap contrast has no usable linked-anemia result and remains untested.
+Read CATEGORY_FINER_READOUT.md in the exported report for bilingual interpretation.
+New operational definitions do not change historical scores or establish clinical
+validation. The span-ID prototype uses authored fixtures only, not model evidence.
+
+Current saved exposure is **$49.82 retained / $0.18 available**. Known new
+conservative estimates total $1.273152 inside the full retained holds; actual
+charges remain unknown. No hold was released, request resent or successor launched.
+This snapshot is not an invoice, live balance or paid-execution authorization.
+
+All **272 portable checks passed**. Native transaction tests and sealed acceptance
+records are separate lanes. A report has 44 manifest-bound files; a combined case
+import has 49. This archive has 207 allowlisted payloads. Historical model scores,
+SCORE_DISPLAY and earlier closeout exports remain unchanged.
+
+中文：本包离线呈现类别实测、更细等级开发结果和病例导入。类别只有 5/16 份回答
+具备双评成绩；四个沟通版本继续只作观察。更细等级因一次 Google 超时停止，
+贫血与额外风险对照仍缺证据。失败、未知、未发送分别保留，不补零、不重发。
+累计保留 $49.82、可用 $0.18，已知估计不是账单。旧记录和预留都不变。
+
+Older notes below are preserved version history, not current budgets or launch rules.
+
+## Preserved generalization package
+
+# Current offline beta package — November 15, 2026
+
+Run `python3.11 -m scripts.beta report --output-dir NEW_REPORT` or
+`python3.11 -m scripts.beta check` without provider credentials. To attach supplied
+case files, use the integrate command in the preserved workflow notes below.
+Choose a new output directory for each export. This ZIP cannot launch or resume a
+paid unit: it excludes native writers, authority databases, credentials and raw
+journals. Standing paid authority in the full project does not make this package
+a live execution tool.
+
+The latest generalization unit is closed: 36 dispatched, 33 accepted, three rejected,
+zero new unknown/unsent. The 21 numeric grades include levels 1, 3 and 4; twelve
+accepted boundary judgments remain unresolved. Nine of twelve planned ordering
+comparisons are assessable and ordered; three are unavailable. Read
+GENERALIZATION_READOUT.md in the exported report for the important authored
+hypothesis finding and separate judge/language counts. These controls do not provide
+candidate-model rankings, clinical validation or a new overall/category score.
+
+CATEGORY_SCORE_BRIDGE.json/.md are explicitly synthetic software demonstrations
+of the existing aggregator for eight compatible variants. Four communication
+variants remain unscored, with unresolved applicability/severity. Real category
+coverage is still 0/24 answers and 0/48 reviews. Historical scores stay unchanged;
+missing values are not zeros and imported fixtures are not model evidence.
+
+The saved budget snapshot is **$35.82 retained / $14.18 available**; new conservative
+estimate $0.616821 is included in the retained $8 hold. No holds were released.
+Actual invoices are unknown. This package is neither a live balance nor authority
+to resend a consumed request. Older notes below belong to earlier preserved
+versions; their balances, test counts and former offline-only restriction are historical.
+
+中文：本包可离线查看历史结果、最新开发对照和病例导入示例，不含原生发送程序、
+密钥或预算数据库。21 个新数值等级、12 个未决等级以及 3 份失败评审分别保留，
+不能把缺失当零，也不能把软件示例当作临床或模型测评结论。预算快照为保留
+$35.82、可用 $14.18，旧预留不释放。下方旧版本说明仅供追溯。
+
+All **256 maintained portable checks** pass. Native transaction tests and sealed
+historical acceptance are separate lanes, not part of this bundle's check command.
+The ordinary report exports 36 hash-verified files; a combined case import adds
+five more. Historical model-score data and score-display bytes remain unchanged.
+
+## Preserved earlier package instructions
+
+# Unified offline report and case import
+
+Start with `python3.11 -m scripts.beta report --output-dir NEW_REPORT`.
+To attach validated copies of saved case observations to the same report, use:
+
+```sh
+python3.11 -m benchmark.partner_beta.category_workflow integrate --answers PATH/answers.json --reviews PATH/reviews.json --output-dir NEW_COMBINED_REPORT
+```
+
+This adds a bilingual descriptive appendix and byte-identical copies of the input
+files, bound by the export manifest. Original report JSON, scores, closeouts and
+measured category coverage stay unchanged. Authored fixtures remain examples;
+missing answers/reviews keep the full 24/48 plan and never become zeros. No calls,
+reservations, regrading or provider-provenance authentication occur. Choose a new
+output directory. The owner currently requests offline work only.
+
+中文：新命令将已有评测和输入病例的描述性附录一起导出。输入原文按字节保留，
+旧成绩、真实覆盖数和缺失状态不变；示例不是模型结果，也不产生总分或类别分。
+所有操作均为离线，不调用模型、不变动预留。请使用尚不存在的输出目录。
+
+All **247 portable checks** pass, including this integrated command from an
+extracted bundle without the original checkout or native journals. Earlier check
+counts below belong to their preserved dated deliveries.
+
+## Preserved package evidence
+
+# Current local offline package
+
+This package includes the closed balanced authored-control cohort: 24 accepted
+judgments, grades 0/2/4 eight each, 24 ordered prospective comparisons and 12
+matching judge pairs. These are development controls on two exposed criteria,
+not clinical gold or measured candidate-model performance. Historical overall/
+category scores stay unchanged. The saved current budget is $27.82 retained and
+$22.18 available; this package is not a live balance or dispatch authority.
+
+The report exports the new control materials and a separate category import
+example. Its 16 authored answers and 48 missing reviews do not increase real
+category coverage. No unresolved communication metadata or numeric method was
+adopted. Use `python3.11 -m scripts.beta report` and `python3.11 -m scripts.beta check`.
+No native sender, authority database, private credentials or raw provider journals
+are included. All paid units are closed; this archive cannot resume them.
+All 242 maintained portable checks pass; the current bilingual report export
+contains 30 verified files and preserves historical score JSON unchanged.
+
+中文：新附的平衡对照结果与历史模型成绩分开。对照中的等级差异不是临床验证，
+病例导入示例也不是模型输出。这个离线包不含运行预算库或原生发送器，不能恢复
+已结项的调用；原总分、类别分及缺失状态保持不变。
+
+## Preserved preceding package notes
+
+# Latest complete saved-review evidence
+
+The report now includes all 22 remaining reviews: 13 accepted, 9 rejected,
+0 new unknown and 0 unsent. All 13 usable grades are ordinal level 4. This does
+not establish finer-grade discrimination or calibration completion. Historical
+overall/category scores remain unchanged; rejected reviews are missing, not zero.
+
+Current dated exposure: $22.32 retained / $27.68 available. Known new conservative
+estimate $0.498951 is inside the $4.40 retained hold. Earlier holds and unknown
+charges remain; invoice costs are not asserted. Separate closeout files retain
+earlier units without silently pooling execution-policy changes.
+
+The category compiler adds eight inert existing-rubric review templates and
+four explicitly blocked variants. All twelve variants and 24/48 missing real
+answers/reviews remain in the denominator. No severities, numeric method or
+clinical validation are adopted. Candidate-facing prompts exclude references.
+Native senders, databases, credentials and private raw journals are not bundled.
+The stage-lineage inspector remains local to the full checkout.
+
+## Preserved earlier package notes
+
+# Latest saved-data integration
+
+The offline report now includes the verified exact-unsent continuation closeout:
+0 accepted / 0 rejected / 1 unknown / 22 not dispatched, with $17.92 retained
+and $32.08 available as a dated snapshot. The $0 known usage estimate means no
+usage was captured, not zero cost. All previous holds remain. The original
+24 distinct targets have one rejected result, one unknown and 22 unsent;
+24 grades remain null. Historical scores and old closeouts are preserved.
+
+`BROADER_UNSENT_CLOSEOUT.json` and `BROADER_LIVE_CLOSEOUT.json` show the separate
+attempts. The ZIP includes public projections and offline reporting/import
+code, not the native sender, authority database, credentials, provider raw
+responses or private work directories. The reusable stage-lineage inspector is
+available only in the full local checkout; its mock example is not model data
+or a tool bundled here. No successor or new category scoring rule was adopted.
+
+## Preserved prior bundle notes
+
 # ClinReason offline beta — local evaluation copy
 
 Model-evidence, coverage/report and authored-example build template, updated
-November 13, 2026 (Hawaii). Earlier delivered ZIPs remain unchanged; the member
+November 15, 2026 UTC. Earlier delivered ZIPs remain unchanged; the member
 manifest identifies the contents of each separately built package.
 
 This package runs without a partner API, API keys, package installation or native
-run journals. It contains selected saved results and the frozen synthetic
-34-family bilingual case scope, not a complete audit-history backup.
+run journals. It contains selected saved results, the frozen synthetic
+34-family bilingual case scope, and a separate six-family development panel,
+not a complete audit-history backup.
 
 Use Python 3.11.13 (the tested runtime). Open a terminal in the extracted folder:
 
 ```sh
-python3.11 -m scripts.beta
+python3.11 -m scripts.beta report --output-dir unified-report
 python3.11 -m scripts.beta check
 python3.11 -m scripts.beta scores
 python3.11 -m scripts.beta report
@@ -51,8 +264,9 @@ source statements stay unchanged. Submission reports also list the exact
 category/language groups blocking an overall score, with required counts and
 missing reasons. These are evidence gaps, not instructions to resend requests.
 
-The current ready-to-read reports are in `reports/model_comparison_beta_v1/`;
-the earlier `reports/beta_handoff/` remains preserved. Exact category scores,
+Generate the current report with the command above. The reports in
+`reports/model_comparison_beta_v1/` and `reports/beta_handoff/` remain preserved
+historical artifacts. Exact category scores,
 planned/usable counts and unresolved judge differences stay in their original
 cohorts. Missing scores are not zero. No scores or labels are revised by this
 package. All results remain provisional and clinically unvalidated.
@@ -72,9 +286,62 @@ slices, the original mean display strings, explicit usable/planned/missing count
 and missing-stage causes. Cohort-specific overall eligibility stays separate;
 undefined or withheld scores remain null. This is a compact display contract for
 later integration, not a new scorer or ranking. The existing report JSON and
-text remain unchanged. The manifest covers the new file. The old 96-request
+artifacts remain unchanged; fresh reports also add the current workflow. The
+manifest covers all exported files. The old 96-request
 proposal paragraph in the full report is preserved history; that unit is closed
 and is not a runnable next step.
+
+Fresh exports add `CURRENT_WORKFLOW.json`, bilingual explanations and
+`CASE_WORKFLOW.md`. The completed compact unit has 13 accepted evaluations,
+10 numeric component levels and 3 unresolved/null boundaries; these are excluded
+from canonical overall/category scores. Its dated budget snapshot retains $8.52
+with $41.48 available, not a live balance or verified invoice. The old default
+`status` command remains source-pinned to historical closeouts; it does not
+supersede this report's `current_workflow`.
+
+The separate case export has 12 selected bilingual prompts, 24 empty answer
+slots and 48 empty review slots. Validate local saved files without calls:
+
+```sh
+python3.11 -m benchmark.partner_beta.category_workflow validate --answers unified-report/answers.json --reviews unified-report/reviews.json
+python3.11 -m benchmark.partner_beta.category_workflow report --answers unified-report/answers.json --reviews unified-report/reviews.json --output-dir case-import-report
+```
+
+Templates are not results; imported coverage is not a numeric quality score.
+KNOW-004 uses its separately identified development version; optional variants
+and reserves are unselected. All missing observations and category/overall
+scores stay null. Exact quote checks do not establish semantic or clinical truth.
+No runner, ledger or new paid authority is included.
+
+The current export also includes a fixed **12 saved-answer / 24-review**
+development preparation. Four histories match the frozen exemplar; eight update
+histories use the exact verified prior candidate answer. The new review templates
+are all empty. `DEVELOPMENT_SOURCE_CONTEXTS.json` contains public saved contexts
+and answers; `DEVELOPMENT_PREPARATION.json` records scope, missingness and the
+$4.70 planning envelope. No reservation or dispatch is possible from this ZIP.
+
+`BROADER_LIVE_CLOSEOUT.json` records the subsequent real development attempt:
+24 planned, one Google HTTP 200 response rejected by the review contract, and
+23 never dispatched. Usage was consistent; the missing 24 levels stay null.
+Current retained exposure is $13.22 / available $36.78; the $0.016449 conservative
+new estimate is included within the $4.70 hold. Original results are unchanged.
+The raw provider envelope and authority remain local; the public view contains
+the rejected structured review and provenance hashes for transparent diagnosis.
+
+`CURRENT_WORKFLOW.json` also preserves the earlier dated offline-readiness snapshot. The
+native extension passed synthetic response/transaction tests on disposable
+copies; that offline step added no real unit or hold. Its writer, transport, launch command,
+SQLite files and approval records are excluded from this bundle. The pure
+response/usage adapter tests are included in `check`. Preparation JSON retains
+its earlier implementation notes; use the current workflow snapshot for the
+later offline result. Neither document is paid authorization or a new score.
+
+`CATEGORY_AUTHORED_CONTRASTS.json` contains 24 author-written fixture answers,
+with intended coverage/omission labels, not evaluator judgments. These do not
+fill the real category panel's 24 missing answers or 48 missing reviews. No
+historical scores or new category grades are created. The finer ordinal
+interpreter uses the existing anchor functions and exact source/context bindings;
+it does not infer semantic observations from text.
 
 The separately included `reports/record_completeness_bilingual_v1/` distinguishes
 authored examples from the verified result of one simple bilingual control:
@@ -234,3 +501,22 @@ Python 3.11.13。新的中英文现成报表在 `reports/model_comparison_beta_v
 清单和 SHA256 用于检查文件有没有变，不等于签名认证或临床背书。本次只
 生成本地文件，没有对外发送，也没有公开发布。临床、语言和必要的资料
 再分发审查仍保留；不要把这个工程包直接当成已获准公开传播的产品。
+
+## Saved V2 reliability report (local records required)
+
+`python3.11 -m scripts.beta reliability` reads the closed V2 study and its separate
+agent-authored evidence dossier. It preserves grades, gates and missingness; it
+does not merge V2 into historical reports or produce official scores. The portable
+package includes the reader and behavior tests, but excludes native `work/` study
+records. Without those sources it reports unavailability instead of reconstructing
+evidence. Use the native checkout for this command and its saved budget snapshot.
+
+中文：`reliability` 是封存 V2 研究的离线证据报告，不改旧分或解除限制。便携包包含
+读取代码和行为测试，不打包本机 `work/` 记录；缺少原始文件时明确报不可用，不补造
+证据。查看该报告及 V2 预算快照请使用本机项目。
+
+`grading-draft` similarly requires local `data/proposals/grading_resolution_v1.json`.
+Its contract and tests are portable, but that unadopted authored material is not
+shipped. The command is an offline prototype, not a model benchmark or new policy.
+中文：`grading-draft` 的观察合同与测试可便携运行，未采用的本机草案材料不打包；
+缺少材料时明确报不可用，不生成替代内容或模型成绩。

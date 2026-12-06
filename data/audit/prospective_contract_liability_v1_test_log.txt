@@ -1,0 +1,23 @@
+Command:
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_finer_stage_contract_v3 tests.test_partner_liability_binding_v1 tests.test_judge_output_contract_audit_v1 tests.test_finer_representation_closed_v2 tests.test_finer_representation_live_v2 tests.test_finer_representation_v2 tests.test_finer_pilot_v1 tests.test_finer_pilot_live_v1 tests.test_finer_pilot_closed_v1
+
+..............................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 174 tests in 9.338s
+
+OK
+
+Exit code: 0.
+29 new tests and 145 retained focused tests; full repository suite not run.
+New contract probes: 1044 total, 1044 passed, 192 accepted, 852 rejected.
+106 probes fit the finite schema shape but fail local semantics as intended.
+The retained old audit's 944 expected-current-behavior probes still expose its
+8 historical acceptance defects; old implementations were not patched.
+New tests guard network, credential access and SQLite connections; liability
+mutations are in-memory only. Retained execution tests use fake transports and
+isolated temporary ledgers. No provider calls or real ledger writes.
+
+Development check: the first 29-test run passed 28 and failed one assertion
+because the test compared the frozen controller's integer micro-USD BASE to a
+dollar string. The new test was corrected to assert 28708905 micro-USD. No old
+controller, cost, hold, result or protocol was changed to resolve that test.

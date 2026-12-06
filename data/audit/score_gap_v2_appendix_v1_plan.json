@@ -1,0 +1,60 @@
+{
+  "version": "score-gap-v2-evidence-appendix-v1-bounded-plan",
+  "native_turn": "01a1c3b9-f324-7250-8a23-4274dfe2afb6",
+  "scope": "Additive saved-evidence appendix for every one of the 17 differing accepted criterion-language positions in score_gap_v2. No new score or clinical adjudication.",
+  "source_bounds": {
+    "accepted_measured_receipt": "reports/score_gap_v2/verification.json",
+    "accepted_entry_receipt": "reports/beta_entry_v1/verification.json",
+    "existing_mapping_receipt": "data/audit/full_panel_tracks_v1_verified.json",
+    "existing_mapping": "data/proposals/full_panel_dimensions_v1.json",
+    "mapping_status": "proposed_diagnostic_not_adopted",
+    "selected_detail": "17 criterion-language positions, 14 unique accepted stages, 28 complete saved answer transcripts; only their stored assessments, source packets and existing mapping rows",
+    "preservation": "Fixed saved receipt pins, all 24 known ledger byte hashes, accepted entry/report artifacts and 14 stopped diagnostics; no history inventory scan or SQL",
+    "max_unique_project_files": 240,
+    "max_project_file_size_bytes": 33554432,
+    "max_total_selected_file_size_bytes": 134217728,
+    "max_elapsed_seconds": 120
+  },
+  "artifact_bounds": [
+    "benchmark/partner_beta/score_gap_v2_appendix_v1.py",
+    "tests/test_score_gap_v2_appendix_v1.py",
+    "scripts/verify_score_gap_v2_appendix_v1.py",
+    "data/audit/score_gap_v2_appendix_v1_plan.json",
+    "reports/score_gap_v2_appendix_v1/APPENDIX_EN.md",
+    "reports/score_gap_v2_appendix_v1/APPENDIX_ZH.md",
+    "reports/score_gap_v2_appendix_v1/COMPLETE_ANSWERS.md",
+    "reports/score_gap_v2_appendix_v1/appendix.json",
+    "reports/score_gap_v2_appendix_v1/started.json",
+    "reports/score_gap_v2_appendix_v1/tests.txt",
+    "reports/score_gap_v2_appendix_v1/verification.json"
+  ],
+  "acceptance": {
+    "passes": 1,
+    "methods": 16,
+    "preflight": "AST syntax inspection and fixed digest checks, then guarded stdlib-only imports; no project scorer/runtime imports",
+    "checks": [
+      "All 17 positions exactly once; all 18 conversations/108 positions retained, 105 accepted and three missing",
+      "Stored requirement, anchors, statuses, rationales and identity bound to accepted sources",
+      "Complete answer and transcript accessible, with exact or original-normalization quote binding; absent quote explicitly named, never fabricated",
+      "Existing 11 single-primary and six mixed classifications copied from authenticated proposed mapping; no split credit",
+      "Original arithmetic, category/overall cells, safety flags and case-level rounding preserved",
+      "Both EN and independently written Chinese explanatory framing, verbatim original evidence not translated into new claims",
+      "Timing-rejected Chinese TRIAGE018 update body never decoded; overall/triage/full68 withheld",
+      "Different settings, numeric_comparison_eligible=false, unmeasured same-provider bias, provisional clinical limits",
+      "Negative modified/missing source, missing rationale/designation, mismatched identity/excerpt and rejected state",
+      "Old entry/status bindings, all selected accepted/stopped artifacts and known ledger bytes unchanged"
+    ],
+    "failure_policy": "Stop and seal first unexpected failure or material uncertainty. No repairs, repeated acceptance or automatic successor."
+  },
+  "financial": {
+    "new_calls": 0,
+    "new_cost_usd": "0.000000",
+    "new_reservations_usd": "0.000000",
+    "holds_released": false,
+    "same_cap_usd": "50.000000",
+    "historical_estimated_reserved_usd": "39.923258",
+    "historical_remaining_usd": "10.076742",
+    "fresh_accounting_or_authority": false
+  },
+  "prohibited": "No provider/account/network calls, credentials/settings/restricted-session access, raw response decoding, rescoring, mapping changes, historical score changes, ledger mutation, production activation, old-suite/replay/importer/witness/adapter/profiler work."
+}

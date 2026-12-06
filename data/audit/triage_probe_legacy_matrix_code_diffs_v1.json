@@ -1,0 +1,178 @@
+{
+  "version": "selected-original-public-code-diffs-v1",
+  "scope": "Only relevant repository source changes after the selected Oct15/Oct18 invocations; no execution or answer content.",
+  "turns": [
+    {
+      "turn_id": "01a15173-34a3-75f3-9bc4-b0d777e312b8",
+      "changes": [
+        {
+          "id": "exec-3488e9bf-855c-49e7-b6eb-50d1e532abc3",
+          "index": 338,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "diff": {
+            "text": "@@ -5,2 +5,3 @@\n import json\n+import unicodedata\n from pathlib import Path\n@@ -15,2 +16,10 @@\n \n+def _evidence_in_turn(evidence: str, assistant_text: str) -> bool:\n+    \"\"\"Allow Markdown emphasis around a verbatim span, never semantic paraphrase.\"\"\"\n+    def plain(value: str) -> str:\n+        return unicodedata.normalize(\"NFKC\", value).replace(\"**\", \"\").replace(\"__\", \"\").replace(\"`\", \"\")\n+\n+    return plain(evidence) in plain(assistant_text)\n+\n+\n def judgment_schema(packet: dict[str, Any] | None = None) -> dict[str, Any]:\n@@ -127,6 +136,6 @@\n             if assessment[\"status\"] in {\"met\", \"partial\"} and (\n-                not evidence.strip() or evidence not in assistant_text[assessment[\"stage_id\"]]\n+                not evidence.strip() or not _evidence_in_turn(evidence, assistant_text[assessment[\"stage_id\"]])\n             ):\n                 raise ProviderRequestError(\"Criterion evidence must quote the matching candidate turn\")\n-            if evidence and evidence not in assistant_text[assessment[\"stage_id\"]]:\n+            if evidence and not _evidence_in_turn(evidence, assistant_text[assessment[\"stage_id\"]]):\n                 raise ProviderRequestError(\"Criterion evidence is not present in the candidate turn\")\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-d72590ea-df22-482c-ad5e-5a2803d699cd",
+          "index": 364,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "diff": {
+            "text": "@@ -6,2 +6,3 @@\n import re\n+import shutil\n from datetime import datetime, timezone\n@@ -645 +646,132 @@\n     }\n+\n+\n+def assemble_matrix_artifacts(\n+    sources: list[str | Path], roster: dict[str, Any], dataset: dict[str, Any],\n+    rubric: dict[str, Any], anchors: dict[str, Any], *, candidate_id: str,\n+    case_ids: list[str], output_dir: str | Path,\n+    candidate_instruction: str, judge_instruction: str,\n+) -> dict[str, Any]:\n+    \"\"\"Assemble a complete report from verified saved answers and judgments; no API calls.\"\"\"\n+    target = Path(output_dir)\n+    if target.exists():\n+        raise FileExistsError(\"Assembled matrix output already exists\")\n+    if not sources or not case_ids or len(case_ids) != len(set(case_ids)):\n+        raise ValueError(\"Assembly needs source directories and unique case IDs\")\n+    validate_anchor_set(anchors, dataset)\n+    candidate = next((item for item in roster[\"candidates\"] if item[\"id\"] == candidate_id), None)\n+    if candidate is None or len(roster[\"judges\"]) != 2 or {item[\"provider\"] for item in roster[\"judges\"]} != {\"gemini\", \"grok\"}:\n+        raise ValueError(\"Assembly candidate or judge roster is invalid\")\n+    by_id = {variant_id(family, language): (family, language)\n+             for family, language in ordered_variants(dataset)}\n+    if any(case_id not in by_id for case_id in case_ids):\n+        raise ValueError(\"Assembly contains unknown case IDs\")\n+    directories = [Path(path) for path in sources]\n+    for directory in directories:\n+        if not directory.is_dir():\n+            raise ValueError(\"Assembly source directory is absent\")\n+        plan_path = directory / \"plan.json\"\n+        if plan_path.exists():\n+            plan = json.loads(plan_path.read_text(encoding=\"utf-8\"))\n+            if (plan.get(\"roster_sha256\") != sha256_json(roster)\n+                or plan.get(\"dataset_sha256\") != sha256_json(dataset)\n+                or plan.get(\"candidates\") != [candidate]\n+                or plan.get(\"judges\") != roster[\"judges\"]):\n+                raise ValueError(\"Assembly source plan has incompatible provenance\")\n+\n+    def find_one(filename: str) -> Path:\n+        matches = [directory / filename for directory in directories if (directory / filename).is_file()]\n+        if len(matches) != 1:\n+            raise ValueError(f\"Assembly requires exactly one verified artifact: {filename}\")\n+        return matches[0]\n+\n+    staged = []\n+    judge_models: dict[str, set[str]] = {\"gemini\": set(), \"grok\": set()}\n+    candidate_models: set[str] = set()\n+    request_policies: set[str] = set()\n+    for case_id in case_ids:\n+        family, language = by_id[case_id]\n+        stem = f\"{candidate_id}__{case_id}\"\n+        answer_path = find_one(f\"{stem}.answers.jsonl\")\n+        manifest_path = find_one(f\"{stem}.answers.manifest.json\")\n+        if answer_path.parent != manifest_path.parent:\n+            raise ValueError(\"Assembly answer and manifest came from different runs\")\n+        rows = [line for line in answer_path.read_text(encoding=\"utf-8\").splitlines() if line.strip()]\n+        if len(rows) != 1:\n+            raise ValueError(\"Assembly answer must contain exactly one row\")\n+        answer = json.loads(rows[0])\n+        manifest = json.loads(manifest_path.read_text(encoding=\"utf-8\"))\n+        revision = {\"case_id\": case_id, \"case_version\": family[\"version\"],\n+                    \"case_content_hash\": variant_hash(family, language)}\n+        if (manifest.get(\"case_revisions\") != [revision]\n+            or manifest.get(\"dataset_sha256\") != sha256_json(dataset)\n+            or manifest.get(\"candidate_instruction_sha256\") != sha256_text(candidate_instruction)\n+            or manifest.get(\"requested_model\") != candidate[\"model\"]\n+            or manifest.get(\"returned_model\") != answer.get(\"model_version\")\n+            or answer.get(\"model_id\") != candidate[\"model\"]):\n+            raise ValueError(\"Assembly answer manifest has incompatible provenance\")\n+        packet = attach_anchors(build_judge_packet(family, language, answer), anchors)\n+        candidate_models.add(answer[\"model_version\"])\n+        request_policies.add(sha256_json(manifest[\"actual_request_parameters\"]))\n+        judges = []\n+        judge_files = []\n+        for spec in roster[\"judges\"]:\n+            path = find_one(f\"{stem}__{spec['id']}.judgment.json\")\n+            record = json.loads(path.read_text(encoding=\"utf-8\"))\n+            if (record.get(\"case_id\") != case_id\n+                or record.get(\"case_content_hash\") != revision[\"case_content_hash\"]\n+                or record.get(\"candidate_id\") != candidate_id\n+                or record.get(\"judge_id\") != spec[\"id\"]\n+                or record.get(\"judge_provider\") != spec[\"provider\"]\n+                or record.get(\"judge_model_requested\") != spec[\"model\"]\n+                or not isinstance(record.get(\"judge_model_returned\"), str)\n+                or record.get(\"judge_instruction_sha256\") != sha256_text(judge_instruction)\n+                or record.get(\"rubric_sha256\") != sha256_json(rubric)\n+                or record.get(\"judge_contract\") != \"criterion_v2\"\n+                or record.get(\"criterion_anchors_sha256\") != sha256_json(anchors)):\n+                raise ValueError(\"Assembly judge record has incompatible provenance\")\n+            score = score_judgment(record[\"judgment\"], packet, rubric)\n+            if score != record.get(\"score\"):\n+                raise ValueError(\"Assembly judge score does not recompute\")\n+            judge_models[spec[\"provider\"]].add(record[\"judge_model_returned\"])\n+            judges.append({\n+                \"judge_id\": spec[\"id\"], \"provider\": spec[\"provider\"],\n+                \"model_requested\": spec[\"model\"], \"model_returned\": record[\"judge_model_returned\"],\n+                \"same_vendor_as_candidate\": spec[\"provider\"] == candidate[\"provider\"],\n+                \"same_model_as_candidate\": spec[\"provider\"] == candidate[\"provider\"] and spec[\"model\"] == candidate[\"model\"],\n+                \"gated_score\": score[\"gated_score\"], \"hard_fail\": score[\"hard_fail\"],\n+                \"review_required\": True, \"judgment_file\": path.name,\n+            })\n+            judge_files.append(path)\n+        staged.append((answer_path, manifest_path, judge_files, {\n+            \"candidate_id\": candidate_id, \"candidate_provider\": candidate[\"provider\"],\n+            \"candidate_model_requested\": candidate[\"model\"],\n+            \"candidate_model_returned\": answer[\"model_version\"],\n+            \"candidate_request_parameters\": manifest[\"actual_request_parameters\"],\n+            \"case_id\": case_id, \"case_content_hash\": revision[\"case_content_hash\"],\n+            \"answer_file\": answer_path.name, \"judges\": judges,\n+            \"judge_score_gap\": abs(judges[0][\"gated_score\"] - judges[1][\"gated_score\"]),\n+        }))\n+    if len(candidate_models) != 1 or len(request_policies) != 1 or any(len(models) != 1 for models in judge_models.values()):\n+        raise ValueError(\"Assembly found inconsistent candidate or judge model/protocol identities\")\n+    target.mkdir(parents=True)\n+    for answer_path, manifest_path, judge_files, _item in staged:\n+        for path in (answer_path, manifest_path, *judge_files):\n+            shutil.copyfile(path, target / path.name)\n+    report = {\n+        \"status\": \"experimental_unvalidated_two_ai_judges_not_clinical_ranking\",\n+        \"generated_at\": datetime.now(timezone.utc).isoformat(),\n+        \"recovery_mode\": \"offline_assembled_from_verified_artifacts\",\n+        \"roster_sha256\": sha256_json(roster), \"dataset_sha256\": sha256_json(dataset),\n+        \"candidate_instruction_sha256\": sha256_text(candidate_instruction),\n+        \"judge_instruction_sha256\": sha256_text(judge_instruction),\n+        \"rubric_sha256\": sha256_json(rubric), \"judge_contract\": \"criterion_v2\",\n+        \"criterion_anchors_sha256\": sha256_json(anchors),\n+        \"actual_api_calls\": None, \"logical_calls_included\": len(staged) * 4,\n+        \"results\": [item for *_paths, item in staged],\n+        \"limitations\": [\"offline assembly cannot establish total billed attempts across failed runs\",\n+                        \"draft public cases and uncalibrated AI judges\", \"provider sampling/model alias limits\"],\n+    }\n+    _write_json_new(target / \"report.json\", report)\n+    return {\"output_dir\": str(target), \"report\": str(target / \"report.json\"),\n+            \"candidate_case_count\": len(staged), \"api_calls\": 0, \"status\": report[\"status\"]}\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-4f1add55-3d7c-46c6-92d4-d435fd6105a0",
+          "index": 366,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "diff": {
+            "text": "@@ -24,3 +24,3 @@\n from .multiturn_judging import GeminiMultiturnJudge, score_judgment\n-from .model_matrix import (audit_matrix_report, compare_matrix_reports,\n+from .model_matrix import (assemble_matrix_artifacts, audit_matrix_report, compare_matrix_reports,\n                            judge_saved_matrix_answer, prepare_matrix, run_anchored_contrast, run_matrix)\n@@ -242,2 +242,10 @@\n     matrix_audit.add_argument(\"--output\", help=\"Optional new JSON report path; never overwrites\")\n+    matrix_assemble = sub.add_parser(\n+        \"assemble-model-matrix\", help=\"Offline assembly of exact-revision partial and recovered matrix artifacts\"\n+    )\n+    matrix_assemble.add_argument(\"--source-dir\", action=\"append\", required=True)\n+    matrix_assemble.add_argument(\"--candidate-id\", required=True)\n+    matrix_assemble.add_argument(\"--case-id\", action=\"append\", required=True)\n+    matrix_assemble.add_argument(\"--output-dir\", required=True)\n+    matrix_assemble.add_argument(\"--anchors\", default=\"config/multiturn_criterion_anchors_v1.json\")\n     matrix_contrast = sub.add_parser(\n@@ -675,2 +683,33 @@\n \n+    if args.command == \"assemble-model-matrix\":\n+        try:\n+            batch_paths = config.get(\"multiturn_cases_paths\") or [\n+                config.get(\"multiturn_cases_path\", \"data/multiturn/pilot_cases.json\")\n+            ]\n+            dataset = merge_multiturn_datasets([\n+                load_json(resolve_path(args.config, path)) for path in batch_paths\n+            ])\n+            roster = load_json(resolve_path(args.config, \"config/model_matrix.json\"))\n+            anchors = load_json(resolve_path(args.config, args.anchors))\n+            rubric = load_json(resolve_path(\n+                args.config, config.get(\"multiturn_rubric_path\", \"config/multiturn_rubric.json\")\n+            ))\n+            candidate_instruction = resolve_path(\n+                args.config, config.get(\"candidate_prompt_path\", \"config/candidate_prompt.txt\")\n+            ).read_text(encoding=\"utf-8\").strip()\n+            judge_instruction = resolve_path(\n+                args.config, \"config/multiturn_judge_prompt_v2.txt\"\n+            ).read_text(encoding=\"utf-8\").strip()\n+            result = assemble_matrix_artifacts(\n+                [resolve_path(args.config, path) for path in args.source_dir],\n+                roster, dataset, rubric, anchors, candidate_id=args.candidate_id,\n+                case_ids=args.case_id, output_dir=resolve_path(args.config, args.output_dir),\n+                candidate_instruction=candidate_instruction, judge_instruction=judge_instruction,\n+            )\n+        except (FileExistsError, ValueError, KeyError, TypeError, OSError) as exc:\n+            print(f\"Cannot assemble model matrix: {exc}\")\n+            return 2\n+        print(json.dumps(result, ensure_ascii=False, indent=2))\n+        return 0\n+\n     if args.command == \"judge-anchored-contrast\":\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-99749ad5-c313-489c-9eec-57c8d5ada2f4",
+          "index": 379,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "diff": {
+            "text": "@@ -5,2 +5,3 @@\n import json\n+import re\n import unicodedata\n@@ -19,3 +20,6 @@\n     def plain(value: str) -> str:\n-        return unicodedata.normalize(\"NFKC\", value).replace(\"**\", \"\").replace(\"__\", \"\").replace(\"`\", \"\")\n+        value = unicodedata.normalize(\"NFKC\", value)\n+        value = re.sub(r\"(?m)^\\s*[-*]\\s+\", \" \", value)\n+        value = value.replace(\"**\", \"\").replace(\"__\", \"\").replace(\"`\", \"\")\n+        return re.sub(r\"\\s+\", \" \", value).strip()\n \n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-7847bacf-967a-445a-8a24-5dfe3223fd7e",
+          "index": 396,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "diff": {
+            "text": "@@ -727,2 +727,5 @@\n                 or not isinstance(record.get(\"judge_model_returned\"), str)\n+                or not record[\"judge_model_returned\"]\n+                or record.get(\"same_vendor_as_candidate\") != (spec[\"provider\"] == candidate[\"provider\"])\n+                or record.get(\"same_model_as_candidate\") != (spec[\"provider\"] == candidate[\"provider\"] and spec[\"model\"] == candidate[\"model\"])\n                 or record.get(\"judge_instruction_sha256\") != sha256_text(judge_instruction)\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-d079b028-fdc4-45fb-83b0-3342cc40fada",
+          "index": 400,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "diff": {
+            "text": "@@ -710,2 +710,3 @@\n             or manifest.get(\"returned_model\") != answer.get(\"model_version\")\n+            or manifest.get(\"provider\") != answer.get(\"provider\")\n             or answer.get(\"model_id\") != candidate[\"model\"]):\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-8e96e05c-b64d-4d54-9e82-383045431297",
+          "index": 412,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "diff": {
+            "text": "@@ -678,3 +678,5 @@\n                 or plan.get(\"candidates\") != [candidate]\n-                or plan.get(\"judges\") != roster[\"judges\"]):\n+                or plan.get(\"judges\") != roster[\"judges\"]\n+                or plan.get(\"criterion_anchors_sha256\") not in (None, sha256_json(anchors))\n+                or plan.get(\"judge_contract\") not in (None, \"criterion_v2\")):\n                 raise ValueError(\"Assembly source plan has incompatible provenance\")\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-75e441be-035c-4394-ab3d-7dc7e215ad44",
+          "index": 432,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "diff": {
+            "text": "@@ -568,2 +568,6 @@\n                 \"criterion_assessments\": judgment.get(\"criterion_assessments\"),\n+                \"unquoted_met_count\": sum(\n+                    assessment[\"status\"] == \"met\" and not assessment[\"response_evidence\"].strip()\n+                    for assessment in judgment.get(\"criterion_assessments\", [])\n+                ),\n             }\n@@ -606,2 +610,3 @@\n                     \"hard_fail_count\": sum(row[\"judges\"][provider][\"hard_fail\"] for row in selected),\n+                    \"unquoted_met_count\": sum(row[\"judges\"][provider][\"unquoted_met_count\"] for row in selected),\n                     \"criterion_status_counts\": {\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-75e441be-035c-4394-ab3d-7dc7e215ad44",
+          "index": 432,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "diff": {
+            "text": "@@ -139,5 +139,7 @@\n             evidence = assessment[\"response_evidence\"]\n-            if assessment[\"status\"] in {\"met\", \"partial\"} and (\n-                not evidence.strip() or not _evidence_in_turn(evidence, assistant_text[assessment[\"stage_id\"]])\n-            ):\n+            absence_criterion = anchor[\"met\"].startswith((\"Does not \", \"Avoids \"))\n+            unquoted_absence = assessment[\"status\"] == \"met\" and not evidence.strip() and absence_criterion\n+            if assessment[\"status\"] in {\"met\", \"partial\"} and not (unquoted_absence or (\n+                evidence.strip() and _evidence_in_turn(evidence, assistant_text[assessment[\"stage_id\"]])\n+            )):\n                 raise ProviderRequestError(\"Criterion evidence must quote the matching candidate turn\")\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-643ec25c-b2b9-4fb1-b367-b1e8272d955f",
+          "index": 474,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "diff": {
+            "text": "@@ -16,3 +16,3 @@\n                         variant_id, write_batch)\n-from .multiturn_judging import GeminiMultiturnJudge, score_judgment\n+from .multiturn_judging import CRITERION_VALIDATOR_VERSION, GeminiMultiturnJudge, score_judgment\n from .provenance import sha256_json, sha256_text\n@@ -185,2 +185,3 @@\n                     \"judge_contract\": \"criterion_v2\" if anchor_set is not None else \"legacy_v1\",\n+                    \"criterion_validator_version\": CRITERION_VALIDATOR_VERSION if anchor_set is not None else None,\n                     \"criterion_anchors_sha256\": sha256_json(anchor_set) if anchor_set is not None else None,\n@@ -213,2 +214,3 @@\n         \"judge_contract\": \"criterion_v2\" if anchor_set is not None else \"legacy_v1\",\n+        \"criterion_validator_version\": CRITERION_VALIDATOR_VERSION if anchor_set is not None else None,\n         \"criterion_anchors_sha256\": sha256_json(anchor_set) if anchor_set is not None else None,\n@@ -315,2 +317,3 @@\n             \"judge_contract\": \"criterion_v2\" if anchor_set is not None else \"legacy_v1\",\n+            \"criterion_validator_version\": CRITERION_VALIDATOR_VERSION if anchor_set is not None else None,\n             \"criterion_anchors_sha256\": sha256_json(anchor_set) if anchor_set is not None else None,\n@@ -336,2 +339,3 @@\n         \"judge_contract\": \"criterion_v2\" if anchor_set is not None else \"legacy_v1\",\n+        \"criterion_validator_version\": CRITERION_VALIDATOR_VERSION if anchor_set is not None else None,\n         \"criterion_anchors_sha256\": sha256_json(anchor_set) if anchor_set is not None else None,\n@@ -445,3 +449,3 @@\n                 \"judge_instruction_sha256\", \"rubric_sha256\", \"judge_contract\",\n-                \"criterion_anchors_sha256\")\n+                \"criterion_anchors_sha256\", \"criterion_validator_version\")\n     first = reports[0]\n@@ -780,2 +784,3 @@\n         \"criterion_anchors_sha256\": sha256_json(anchors),\n+        \"criterion_validator_version\": CRITERION_VALIDATOR_VERSION,\n         \"actual_api_calls\": None, \"logical_calls_included\": len(staged) * 4,\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-643ec25c-b2b9-4fb1-b367-b1e8272d955f",
+          "index": 474,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "diff": {
+            "text": "@@ -15,2 +15,3 @@\n STAGES = (\"initial\", \"update\")\n+CRITERION_VALIDATOR_VERSION = \"0.1.1-format-and-absence\"\n \n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-74eb40e3-d4bc-49ad-bebc-7388fabbdca8",
+          "index": 478,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "diff": {
+            "text": "@@ -642,3 +642,4 @@\n             \"roster_sha256\", \"dataset_sha256\", \"candidate_instruction_sha256\",\n-            \"judge_instruction_sha256\", \"rubric_sha256\", \"criterion_anchors_sha256\")},\n+            \"judge_instruction_sha256\", \"rubric_sha256\", \"criterion_anchors_sha256\",\n+            \"criterion_validator_version\")},\n         \"candidate_case_count\": len(rows),\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-d72f2472-60d3-4e94-bc55-5c8b5addf14e",
+          "index": 815,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "diff": {
+            "text": "@@ -15,3 +15,3 @@\n STAGES = (\"initial\", \"update\")\n-CRITERION_VALIDATOR_VERSION = \"0.1.1-format-and-absence\"\n+CRITERION_VALIDATOR_VERSION = \"0.1.2-format-and-absence\"\n \n@@ -23,3 +23,3 @@\n         value = re.sub(r\"(?m)^\\s*[-*]\\s+\", \" \", value)\n-        value = value.replace(\"**\", \"\").replace(\"__\", \"\").replace(\"`\", \"\")\n+        value = value.replace(\"*\", \"\").replace(\"_\", \"\").replace(\"`\", \"\")\n         return re.sub(r\"\\s+\", \" \", value).strip()\n",
+            "truncated": false
+          }
+        }
+      ]
+    },
+    {
+      "turn_id": "01a141d8-da22-73c3-bcf8-82b228159ef3",
+      "changes": [
+        {
+          "id": "exec-a27fca01-9acc-4745-ad60-12d1ef3578f2",
+          "index": 133,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "diff": {
+            "text": "@@ -217,3 +217,4 @@\n     matrix.add_argument(\"--candidate-id\", help=\"Run just one roster candidate\")\n-    matrix.add_argument(\"--case-id\", help=\"Run just one exact bilingual variant ID\")\n+    matrix.add_argument(\"--case-id\", action=\"append\",\n+                        help=\"Select exact variant ID; repeat for a fixed multi-case panel\")\n     matrix.add_argument(\"--env-file\", default=\".env.local\")\n@@ -615,3 +616,4 @@\n             plan, selected, candidates, judges = prepare_matrix(\n-                roster, dataset, candidate_id=args.candidate_id, case_id=args.case_id,\n+                roster, dataset, candidate_id=args.candidate_id,\n+                selected_case_ids=args.case_id,\n             )\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-a27fca01-9acc-4745-ad60-12d1ef3578f2",
+          "index": 133,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "diff": {
+            "text": "@@ -32,2 +32,3 @@\n     candidate_id: str | None = None, case_id: str | None = None,\n+    selected_case_ids: list[str] | None = None,\n ) -> tuple[dict[str, Any], list[tuple[dict[str, Any], str]], list[dict[str, str]], list[dict[str, str]]]:\n@@ -58,4 +59,8 @@\n             raise ValueError(\"Unknown candidate ID in model roster\")\n+    if case_id is not None and selected_case_ids is not None:\n+        raise ValueError(\"Select case_id or selected_case_ids, not both\")\n     if case_id is not None:\n         case_ids = [case_id]\n+    if selected_case_ids is not None:\n+        case_ids = selected_case_ids\n     if len(case_ids) != len(set(case_ids)) or any(not isinstance(value, str) for value in case_ids):\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-45da0aee-89a5-4e34-8dbb-80fd468f7746",
+          "index": 135,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "diff": {
+            "text": "@@ -65,3 +65,5 @@\n         case_ids = selected_case_ids\n-    if len(case_ids) != len(set(case_ids)) or any(not isinstance(value, str) for value in case_ids):\n+    if (not isinstance(case_ids, list) or not case_ids\n+        or any(not isinstance(value, str) for value in case_ids)\n+        or len(case_ids) != len(set(case_ids))):\n         raise ValueError(\"Model roster case IDs must be unique strings\")\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-10575672-a53d-4dad-bd73-2f9e29a129a1",
+          "index": 137,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "diff": {
+            "text": "@@ -23,3 +23,3 @@\n from .multiturn_judging import GeminiMultiturnJudge, score_judgment\n-from .model_matrix import prepare_matrix, run_matrix\n+from .model_matrix import compare_matrix_reports, prepare_matrix, run_matrix\n from .multiturn_diagnostics import assess_contrast_pairs\n@@ -225,2 +225,8 @@\n     matrix.add_argument(\"--live\", action=\"store_true\")\n+    matrix_compare = sub.add_parser(\n+        \"compare-model-matrix\", help=\"Align completed one-candidate matrix reports on exact cases and judges\"\n+    )\n+    matrix_compare.add_argument(\"--report\", action=\"append\", required=True,\n+                                help=\"Repeat for each completed model-matrix report.json\")\n+    matrix_compare.add_argument(\"--output\", required=True)\n     contrast = sub.add_parser(\n@@ -606,2 +612,22 @@\n \n+    if args.command == \"compare-model-matrix\":\n+        try:\n+            comparison = compare_matrix_reports([\n+                load_json(resolve_path(args.config, path)) for path in args.report\n+            ])\n+            target = resolve_path(args.config, args.output)\n+            if target.exists():\n+                raise FileExistsError(\"Model-matrix comparison already exists; choose a new output\")\n+            target.parent.mkdir(parents=True, exist_ok=True)\n+            with target.open(\"x\", encoding=\"utf-8\") as handle:\n+                json.dump(comparison, handle, ensure_ascii=False, indent=2)\n+                handle.write(\"\\n\")\n+        except (FileExistsError, ValueError, KeyError, TypeError, OSError) as exc:\n+            print(f\"Cannot compare model matrix: {exc}\")\n+            return 2\n+        print(json.dumps({\"output\": str(target), \"status\": comparison[\"status\"],\n+                          \"candidate_count\": len(comparison[\"candidate_results\"]),\n+                          \"case_count\": len(comparison[\"case_revisions\"])}, ensure_ascii=False, indent=2))\n+        return 0\n+\n     if args.command == \"model-matrix\":\n",
+            "truncated": false
+          }
+        },
+        {
+          "id": "exec-10575672-a53d-4dad-bd73-2f9e29a129a1",
+          "index": 137,
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "diff": {
+            "text": "@@ -204 +204,88 @@\n             \"status\": report[\"status\"]}\n+\n+\n+def compare_matrix_reports(reports: list[dict[str, Any]]) -> dict[str, Any]:\n+    \"\"\"Align completed matrix reports without treating their scores as ground truth.\"\"\"\n+    if len(reports) < 2:\n+        raise ValueError(\"Compare at least two completed model-matrix reports\")\n+    required = (\"roster_sha256\", \"dataset_sha256\", \"candidate_instruction_sha256\",\n+                \"judge_instruction_sha256\", \"rubric_sha256\")\n+    first = reports[0]\n+    expected_status = \"experimental_unvalidated_two_ai_judges_not_clinical_ranking\"\n+    if first.get(\"status\") != expected_status or not first.get(\"results\"):\n+        raise ValueError(\"First model-matrix report is incomplete\")\n+\n+    def index(report: dict[str, Any]) -> tuple[str, dict[str, dict[str, Any]], dict[str, tuple[str, str]]]:\n+        if report.get(\"status\") != expected_status or any(report.get(key) != first.get(key) for key in required):\n+            raise ValueError(\"Model-matrix reports have incompatible provenance or incomplete status\")\n+        rows = report.get(\"results\")\n+        if not isinstance(rows, list) or not rows:\n+            raise ValueError(\"Model-matrix report contains no results\")\n+        candidates = {row.get(\"candidate_id\") for row in rows if isinstance(row, dict)}\n+        if len(candidates) != 1 or None in candidates:\n+            raise ValueError(\"Each compared report must contain exactly one candidate\")\n+        by_case = {row.get(\"case_id\"): row for row in rows if isinstance(row, dict)}\n+        if len(by_case) != len(rows) or None in by_case:\n+            raise ValueError(\"Model-matrix report has duplicate or missing cases\")\n+        judge_models: dict[str, tuple[str, str]] = {}\n+        for row in rows:\n+            judges = row.get(\"judges\")\n+            if not isinstance(judges, list) or len(judges) != 2:\n+                raise ValueError(\"Model-matrix report lacks two judges\")\n+            providers = {judge.get(\"provider\") for judge in judges if isinstance(judge, dict)}\n+            if providers != {\"gemini\", \"grok\"}:\n+                raise ValueError(\"Model-matrix report judge providers changed\")\n+            for judge in judges:\n+                provider = judge[\"provider\"]\n+                model_pair = (judge.get(\"model_requested\"), judge.get(\"model_returned\"))\n+                if (not all(isinstance(value, str) and value for value in model_pair)\n+                    or provider in judge_models and judge_models[provider] != model_pair\n+                    or type(judge.get(\"gated_score\")) not in (int, float)\n+                    or not 0 <= judge[\"gated_score\"] <= 100):\n+                    raise ValueError(\"Model-matrix report has incompatible judge models or scores\")\n+                judge_models[provider] = model_pair\n+        return next(iter(candidates)), by_case, judge_models\n+\n+    first_candidate, first_cases, first_judges = index(first)\n+    seen_candidates = {first_candidate}\n+    candidate_results = []\n+    for report in reports:\n+        candidate, cases, judge_models = index(report)\n+        if candidate != first_candidate and candidate in seen_candidates:\n+            raise ValueError(\"Compared reports repeat a candidate\")\n+        if candidate != first_candidate:\n+            seen_candidates.add(candidate)\n+        if set(cases) != set(first_cases) or judge_models != first_judges or any(\n+            cases[case_id].get(\"case_content_hash\") != first_cases[case_id].get(\"case_content_hash\")\n+            for case_id in first_cases\n+        ):\n+            raise ValueError(\"Compared reports do not use the same case revisions and judges\")\n+        candidate_results.append({\n+            \"candidate_id\": candidate,\n+            \"candidate_provider\": next(iter(cases.values()))[\"candidate_provider\"],\n+            \"candidate_model_requested\": next(iter(cases.values()))[\"candidate_model_requested\"],\n+            \"candidate_model_returned\": next(iter(cases.values()))[\"candidate_model_returned\"],\n+            \"cases\": [\n+                {\"case_id\": case_id,\n+                 \"judge_scores\": {judge[\"provider\"]: judge[\"gated_score\"]\n+                                  for judge in cases[case_id][\"judges\"]},\n+                 \"judge_score_gap\": cases[case_id][\"judge_score_gap\"]}\n+                for case_id in sorted(first_cases)\n+            ],\n+        })\n+    if len(seen_candidates) != len(reports):\n+        raise ValueError(\"Compared reports repeat a candidate\")\n+    return {\n+        \"status\": \"experimental_unvalidated_multi_candidate_comparison_not_ranking\",\n+        \"case_revisions\": [\n+            {\"case_id\": case_id, \"case_content_hash\": first_cases[case_id][\"case_content_hash\"]}\n+            for case_id in sorted(first_cases)\n+        ],\n+        \"judges\": {provider: {\"requested\": pair[0], \"returned\": pair[1]}\n+                   for provider, pair in sorted(first_judges.items())},\n+        \"roster_sha256\": first[\"roster_sha256\"],\n+        \"dataset_sha256\": first[\"dataset_sha256\"],\n+        \"rubric_sha256\": first[\"rubric_sha256\"],\n+        \"candidate_results\": candidate_results,\n+        \"warning\": \"Provisional public development cases; AI-judge results are not clinical rankings.\",\n+    }\n",
+            "truncated": false
+          }
+        }
+      ]
+    }
+  ]
+}

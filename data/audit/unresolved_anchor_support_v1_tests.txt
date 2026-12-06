@@ -1,0 +1,18 @@
+ERROR
+
+======================================================================
+ERROR: setUpClass (tests.test_unresolved_anchor_support_v1.UnresolvedAnchorSupportTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/tests/test_unresolved_anchor_support_v1.py", line 20, in setUpClass
+    cls.before = a.preservation(); cls.proposal = a.build(); cls.fixtures = a.labelled_fixtures(cls.proposal)
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/unresolved_anchor_support_v1.py", line 184, in build
+    p.require(all(path == SELF or preserved['files'].get(path) == digest for path, digest in scope.items()),
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/finer_pilot_v1.py", line 29, in require
+    raise ValueError(why)
+ValueError: Evidence was not already in protected approved local history
+
+----------------------------------------------------------------------
+Ran 0 tests in 8.781s
+
+FAILED (errors=1)

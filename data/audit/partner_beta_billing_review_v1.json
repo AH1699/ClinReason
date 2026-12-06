@@ -1,0 +1,22 @@
+{
+  "version": "partner-beta-public-billing-review-v1",
+  "observed_date_utc": "2026-11-06",
+  "dispatchable": false,
+  "new_provider_or_account_requests": 0,
+  "status": "Public rates reviewed; no complete exact-request all-component liability profile admitted",
+  "sources": [
+    {"url": "https://ai.google.dev/gemini-api/docs/pricing?authuser=2", "access": "Official search-index excerpt; direct page fetch redirected to inaccessible AI Studio", "model": "gemini-3.8-flash", "standard_input_usd_per_million": "0.75", "standard_output_including_thinking_usd_per_million": "3.75", "rate_end_date": "2026-12-31"},
+    {"url": "https://ai.google.dev/gemini-api/docs/thinking?authuser=09&hl=en", "access": "Official search-index excerpt", "observation": "max_output_tokens described as combined thinking and output; exact endpoint/model enforcement and usage evidence still require a bound review"},
+    {"url": "https://platform.minimax.io/docs/pricing/overview", "access": "Official page", "model_rates_usd_per_million": {"MiniMax-M3.1-Flash": {"input": "0.15", "output": "0.60"}, "MiniMax-M3_standard_at_most_512k_input": {"input": "0.30", "output": "1.20"}, "MiniMax-M3_standard_over_512k_input": {"input": "0.60", "output": "2.40"}}},
+    {"url": "https://platform.minimax.io/docs/api-reference/text-chat-openai", "access": "Official page", "observation": "Generated-content max_completion_tokens parameter documented up to524288; separate reasoning_content field. These observations alone are not an audited all-components billing bound."}
+  ],
+  "remaining_before_paid_admission": [
+    "Bind exact input payload, system/schema overhead and enforced token envelope to the actual endpoint and model; do not substitute a guessed byte/token ratio",
+    "Establish total thinking plus visible output liability and the response usage accounting semantics",
+    "Bound applicable account fees, tax, rounding, currency and tier; advertised token rates alone do not certify those components",
+    "Reconfirm the durable incremental baseline, unexpired evidence and aggregate/allocation headroom immediately before reservation"
+  ],
+  "not_requested": ["Additional routine paid approval", "New subscription or purchase", "Change to scoring or old results"],
+  "hard_cap_policy": "No dispatch using a point estimate, an assumed-free error or a non-bounding reserve. A complete documented global provider envelope may be used conservatively when applicable; an exact token count is not the only permissible proof.",
+  "clinical_or_model_inference": false
+}

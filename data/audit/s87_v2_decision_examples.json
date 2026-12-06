@@ -1,0 +1,233 @@
+{
+  "version": "s87-v2-synthetic-decision-examples",
+  "protocol_sha256": "98816311f3e2b6b48fb7c9e63e95ca801f0e48f64cef98854ec5690d8983744c",
+  "clinical_cases_authored": 0,
+  "model_calls": 0,
+  "purpose": "Numeric unit fixtures, not model outputs, S36 clinical scoring tests, an experiment or a prepared60-family clinical panel.",
+  "examples": [
+    {
+      "name": "point76_sd15",
+      "synthetic_only": true,
+      "decision": "accept_provisional_scope",
+      "reasons": [
+        "point_target_and_separate_precision_reliability_gates_met"
+      ],
+      "per_judge": {
+        "gemini-3.8-flash": {
+          "reference_mean": 76.0,
+          "interval": [
+            71.27496031762695,
+            80.72503968237305
+          ],
+          "halfwidth": 4.725039682373048,
+          "point_estimate_in_target_band": true,
+          "precision_adequate": true,
+          "interval_containment_used_for_decision": false,
+          "perfect_score_denominator": 600,
+          "uncertainty_family_clusters": 60
+        },
+        "MiniMax-M3": {
+          "reference_mean": 76.0,
+          "interval": [
+            71.27496031762695,
+            80.72503968237305
+          ],
+          "halfwidth": 4.725039682373048,
+          "point_estimate_in_target_band": true,
+          "precision_adequate": true,
+          "interval_containment_used_for_decision": false,
+          "perfect_score_denominator": 600,
+          "uncertainty_family_clusters": 60
+        }
+      }
+    },
+    {
+      "name": "point84_sd15",
+      "synthetic_only": true,
+      "decision": "accept_provisional_scope",
+      "reasons": [
+        "point_target_and_separate_precision_reliability_gates_met"
+      ],
+      "per_judge": {
+        "gemini-3.8-flash": {
+          "reference_mean": 84.0,
+          "interval": [
+            79.27496031762695,
+            88.72503968237305
+          ],
+          "halfwidth": 4.725039682373048,
+          "point_estimate_in_target_band": true,
+          "precision_adequate": true,
+          "interval_containment_used_for_decision": false,
+          "perfect_score_denominator": 600,
+          "uncertainty_family_clusters": 60
+        },
+        "MiniMax-M3": {
+          "reference_mean": 84.0,
+          "interval": [
+            79.27496031762695,
+            88.72503968237305
+          ],
+          "halfwidth": 4.725039682373048,
+          "point_estimate_in_target_band": true,
+          "precision_adequate": true,
+          "interval_containment_used_for_decision": false,
+          "perfect_score_denominator": 600,
+          "uncertainty_family_clusters": 60
+        }
+      }
+    },
+    {
+      "name": "endpoint75_sd15",
+      "synthetic_only": true,
+      "decision": "accept_provisional_scope",
+      "reasons": [
+        "point_target_and_separate_precision_reliability_gates_met"
+      ],
+      "per_judge": {
+        "gemini-3.8-flash": {
+          "reference_mean": 75.0,
+          "interval": [
+            70.27496031762695,
+            79.72503968237305
+          ],
+          "halfwidth": 4.725039682373048,
+          "point_estimate_in_target_band": true,
+          "precision_adequate": true,
+          "interval_containment_used_for_decision": false,
+          "perfect_score_denominator": 600,
+          "uncertainty_family_clusters": 60
+        },
+        "MiniMax-M3": {
+          "reference_mean": 75.0,
+          "interval": [
+            70.27496031762695,
+            79.72503968237305
+          ],
+          "halfwidth": 4.725039682373048,
+          "point_estimate_in_target_band": true,
+          "precision_adequate": true,
+          "interval_containment_used_for_decision": false,
+          "perfect_score_denominator": 600,
+          "uncertainty_family_clusters": 60
+        }
+      }
+    },
+    {
+      "name": "point80_insufficient_precision",
+      "synthetic_only": true,
+      "decision": "stop_inconclusive",
+      "reasons": [
+        "insufficient_precision:gemini-3.8-flash",
+        "insufficient_precision:MiniMax-M3"
+      ],
+      "per_judge": {
+        "gemini-3.8-flash": {
+          "reference_mean": 80.0,
+          "interval": [
+            73.69994709016927,
+            86.30005290983073
+          ],
+          "halfwidth": 6.30005290983073,
+          "point_estimate_in_target_band": true,
+          "precision_adequate": false,
+          "interval_containment_used_for_decision": false,
+          "perfect_score_denominator": 600,
+          "uncertainty_family_clusters": 60
+        },
+        "MiniMax-M3": {
+          "reference_mean": 80.0,
+          "interval": [
+            73.69994709016927,
+            86.30005290983073
+          ],
+          "halfwidth": 6.30005290983073,
+          "point_estimate_in_target_band": true,
+          "precision_adequate": false,
+          "interval_containment_used_for_decision": false,
+          "perfect_score_denominator": 600,
+          "uncertainty_family_clusters": 60
+        }
+      }
+    },
+    {
+      "name": "point74_9_interval_overlaps_band",
+      "synthetic_only": true,
+      "decision": "one_bounded_revision_proposal",
+      "reasons": [
+        "complete_stable_panel_point_target_or_ceiling_fail"
+      ],
+      "per_judge": {
+        "gemini-3.8-flash": {
+          "reference_mean": 74.9,
+          "interval": [
+            74.58499735450847,
+            75.21500264549154
+          ],
+          "halfwidth": 0.3150026454915346,
+          "point_estimate_in_target_band": false,
+          "precision_adequate": true,
+          "interval_containment_used_for_decision": false,
+          "perfect_score_denominator": 600,
+          "uncertainty_family_clusters": 60
+        },
+        "MiniMax-M3": {
+          "reference_mean": 74.9,
+          "interval": [
+            74.58499735450847,
+            75.21500264549154
+          ],
+          "halfwidth": 0.3150026454915346,
+          "point_estimate_in_target_band": false,
+          "precision_adequate": true,
+          "interval_containment_used_for_decision": false,
+          "perfect_score_denominator": 600,
+          "uncertainty_family_clusters": 60
+        }
+      }
+    },
+    {
+      "name": "second_revision_fail_stops",
+      "synthetic_only": true,
+      "decision": "stop_inconclusive",
+      "reasons": [
+        "complete_stable_panel_point_target_or_ceiling_fail"
+      ],
+      "per_judge": {
+        "gemini-3.8-flash": {
+          "reference_mean": 95.0,
+          "interval": [
+            95.0,
+            95.0
+          ],
+          "halfwidth": 0.0,
+          "point_estimate_in_target_band": false,
+          "precision_adequate": true,
+          "interval_containment_used_for_decision": false,
+          "perfect_score_denominator": 600,
+          "uncertainty_family_clusters": 60
+        },
+        "MiniMax-M3": {
+          "reference_mean": 95.0,
+          "interval": [
+            95.0,
+            95.0
+          ],
+          "halfwidth": 0.0,
+          "point_estimate_in_target_band": false,
+          "precision_adequate": true,
+          "interval_containment_used_for_decision": false,
+          "perfect_score_denominator": 600,
+          "uncertainty_family_clusters": 60
+        }
+      }
+    },
+    {
+      "name": "attestation_does_not_enable_real_use",
+      "decision": "stop_inconclusive",
+      "reasons": [
+        "unadopted_illustration_not_applicable_to_real_runs"
+      ]
+    }
+  ]
+}

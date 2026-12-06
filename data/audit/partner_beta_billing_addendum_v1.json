@@ -1,0 +1,36 @@
+{
+  "version": "partner-beta-billing-addendum-v1",
+  "observed_date_utc": "2026-11-06",
+  "prior_checkpoint": "data/audit/partner_beta_verification_v1.json",
+  "prior_review_preserved": "data/audit/partner_beta_billing_review_v1.json",
+  "new_paid_requests": 0,
+  "new_account_login_or_support_actions": 0,
+  "live_admission_enabled": false,
+  "narrowed_findings": [
+    {
+      "source": "https://platform.minimax.io/docs/pricing/overview",
+      "locator": "Pay-as-you-go Billing; How Billing Works; How Charges Are Calculated",
+      "finding": "The public standard pay-as-you-go formula is a USD balance deduction summing applicable usage times unit prices. Funding transactions are distinct and none are authorized or performed here.",
+      "effect": "Do not continue describing standard per-call fees as wholly undocumented. Account-specific deviations are not established by the public page. No invented extra fee or arbitrary tax multiplier has been admitted."
+    },
+    {
+      "source": "https://platform.minimax.io/docs/guides/text-generation",
+      "locator": "Supported Models; Thinking; Thinking depth table",
+      "finding": "M3.1 Flash and M3 are listed with a1000000-token context. The thinking protocol table maps OpenAI-compatible output limiting to max_tokens/max_completion_tokens, with thinking returned separately.",
+      "effect": "A documented global envelope is a possible conservative route; an exact tokenizer or guessed bytes-per-token ratio is not required. The reference request is plain text with max_completion_tokens32768, adaptive/max, no service_tier for M3.1 Flash, no tools or media."
+    },
+    {
+      "source": "https://platform.minimax.io/docs/api-reference/text-chat-openai",
+      "locator": "max_completion_tokens; Response usage",
+      "finding": "The generated-token parameter has a documented maximum524288. The displayed usage schema/sample gives prompt_tokens, completion_tokens and total_tokens.",
+      "effect": "The visible sample does not by itself demonstrate that completion_tokens counts every billed reasoning token, nor should reasoning_content be mistaken for all generated thinking."
+    }
+  ],
+  "specific_unresolved_binding": {
+    "dispatch_bound": "The prepared proof has not yet established, for this exact text-only OpenAI-compatible call, whether max_completion_tokens and its global maximum cap the combined billable thinking+visible generation or a separately returned component. The thinking-table mapping supports this interpretation, but is not recorded here as an explicit combined-billing enforcement statement.",
+    "liability_release": "Before narrowing a full reservation using returned usage, establish whether completion_tokens includes all billable thinking and whether any additional usage component is charged outside prompt_tokens+completion_tokens. An example whose total is their sum is not sufficient semantic verification.",
+    "google_judge": "The first reference answer depends next on the Gemini judge. Its complete exact-request billable input/combined-output and usage profile also remains unadmitted; a MiniMax-only public-rate review would not make the full408-job panel live-ready."
+  },
+  "disposition": "Keep paid admission closed; no extra diagnostic calls, forced true review flags, spending-policy relaxation, or account/support action. The213-test offline checkpoint, full408-job rehearsal, prospective preparation and reports remain available. Complete the narrow billing contract interpretation before a paid launch; another routine approval is not requested.",
+  "real_ledger_state_at_addendum": {"requests": 0, "committed_usd": "0.000000", "remaining_usd": "50.000000"}
+}

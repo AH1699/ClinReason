@@ -1,0 +1,22 @@
+ERROR
+
+======================================================================
+ERROR: setUpClass (tests.test_closed_outcome_report_v1.ClosedOutcomeReportTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/tests/test_closed_outcome_report_v1.py", line 111, in setUpClass
+    cls.small = build(small=True)
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/tests/test_closed_outcome_report_v1.py", line 96, in build
+    card = next(x for x in a.r.scorecards(manifest['cells'], accepted, bundle, config['model']) if x['judge'] == a.prior.refs.MODEL)
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/runner.py", line 289, in scorecards
+    card={'candidate':model,'judge':judge,'headline':reporting.aggregate(bank,families),'categories':{},
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/scripts/beta_report_s99.py", line 63, in aggregate
+    require(set(cells)==keys,'Exact planned membership required, including missing cells')
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/scripts/case_category_report_s95.py", line 48, in require
+    raise ValueError(message)
+ValueError: Exact planned membership required, including missing cells
+
+----------------------------------------------------------------------
+Ran 0 tests in 1.130s
+
+FAILED (errors=1)

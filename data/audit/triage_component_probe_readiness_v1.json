@@ -1,0 +1,99 @@
+{
+  "version": "triage-component-probe-readiness-v1",
+  "native_turn": "01a1c652-6ff8-7dc2-a427-8a803b13e8ef",
+  "status": "not_admitted_read_only_readiness_closed",
+  "scope": {
+    "family": "HC-MT-TRIAGE-019",
+    "language": "en",
+    "stage": "initial",
+    "candidate": "gemini-3.5-flash-lite",
+    "judge": "gemini-3.8-flash",
+    "arms": ["original S36", "s36-component-evidence-rationale-v1-unadopted"],
+    "schedule": ["A1", "B1", "B2", "A2"],
+    "maximum_dispatches_if_admissible": 4,
+    "purpose": "Local repeat agreement and rationale inspectability only; not calibration, ranking, clinical validation or historical regrading"
+  },
+  "source_checks": {
+    "data/multiturn/batch_g_cases.json": "74d7a21f74d26a755286b858eb65cf29df3535397acd3ac972caf3795790f761",
+    "config/broad_runner_s86_frozen_v1.json": "a6dd9e6ae45b3c57df1150fc11da4c475af13976df91716c59b5a30b5238b203",
+    "frozen_batch_digest_matches": true,
+    "scope": "Four synthetic bilingual patient development controls; source declares none adapted from published patient narrative",
+    "data/audit/s94_development_repeat_attribution_v1.json": "cb78b3079de0b6cbd371b5f34af8974ca0238d25ba3e7e01a4dc2ce5b41e2cef",
+    "data/audit/s94_window9_closed_readout.json": "5e4e7ed24c3f206df04397e6856c9926a517e0ec3449a875f953a983ffe22ab9",
+    "binding_pointer": "/repeat_stability/payload_bindings/16",
+    "answer_sha256": "f4c1d8617b45c0784b18d2a04f1a0e97a7d5c5b750d79e2b274c59893310b313",
+    "packet_sha256": "514acbdc4700171b208f2fafc91f1184179db613566591a5606b01f8299c4957",
+    "historical_payload_sha256": "831441ee3f2f9a17f4d415f5c3e4fbe2efb880a3f150a02c9c20ae13bf1d8c8f",
+    "first_job": "judge_first__HC-MT-TRIAGE-019__en__gemini-3.5-flash-lite__initial__gemini-3.8-flash",
+    "repeat_job": "judge_repeat__HC-MT-TRIAGE-019__en__gemini-3.5-flash-lite__initial__gemini-3.8-flash",
+    "first_status": "accepted",
+    "repeat_status": "accepted",
+    "new_composed_or_wire_hashes_bound": false,
+    "complete_project_history_authenticated": false
+  },
+  "blockers": [
+    {
+      "kind": "missing_actual_application_account_supplier_binding",
+      "evidence": "shared_operator_v1 production operator and transport catalogues and OwnedCoordinator application catalogue are empty. No reviewed account/project/resolved model/alias/endpoint/opaque supplier record is installed. Historical S86 endpoint metadata explicitly has account_access_verified=false and is not current installation authority.",
+      "next_need": "A legitimate existing nonsecret account/route/model binding and approved opaque supplier capability, followed by application-owned installation. Do not infer these from a key, historical success or a caller readiness flag. No new access grant was attempted."
+    },
+    {
+      "kind": "selected_completed_source_conflicts_with_current_exclusion_policy",
+      "evidence": "OwnedCoordinator.claim checks the experiment source's original historical semantic, logical and payload identities against complete history. The exact selected initial judgment and its byte-identical historical repeat are accepted. The finite grant permits within-grant replicas but does not waive that original-source exclusion.",
+      "next_need": "A substantive, separately scoped policy/design decision distinguishing a new prospective experiment on an already-scored answer from replay of a completed request. Under the unchanged current rule this selected completed source cannot be declared unconsumed. Do not omit it from history, rename it, fabricate novelty, relax the gate or substitute a study."
+    }
+  ],
+  "remaining_unassessed_admission_requirements": [
+    "Complete independently authenticated actual history and canonical account/model aliases",
+    "Exact new four-slot installed grant and composed/wire source bindings",
+    "Fresh official account-applicable Google prices and enforceable input/output plus reasoning bounds",
+    "Conservative finite unit reservation and atomic admission under the same $50"
+  ],
+  "readiness_limit": "Stopped on established account and source-policy blockers. No production run entry or installer was invoked; this is not an observed provider failure or a completed runtime admission. No official-price lookup or numeric call-reservation calculation was attempted after these blockers.",
+  "budget_observation": {
+    "reader": "benchmark.partner_beta.canonical_contract_v2.current_snapshot",
+    "invocations": 1,
+    "observed_at": "2026-11-10T16:41:39.580451+00:00",
+    "expires_at": "2026-11-10T16:46:39.580451+00:00",
+    "snapshot_sha256": "aadcf1485f44a780099cbe00c881cc3c807ae6cbfaa545ad0fe88144d6c25162",
+    "actual_ledger_files_matched": 24,
+    "estimated_reserved_total_usd": "39.923258",
+    "remaining_usd": "10.076742",
+    "same_cap_usd": "50.000000",
+    "outer_retained_reserve_usd": "2.000000",
+    "child_estimated_reserved_usd": "1.636413",
+    "child_counted_twice": false,
+    "original_five_dollar_reservation_retained": true,
+    "all_old_holds_retained": true,
+    "invoice_verified": false,
+    "not_a_spend_permit": true,
+    "terminal_evidence_sha256": "bef85c5467263da74ef6b724f8d53a804fa38ba2335e7a9722271cdb5ba99358",
+    "closeout_evidence_sha256": "1980d079bdce4165b755f22cba635cb504c816f6886944632ba59cba804a169c"
+  },
+  "unchanged_verified_sources": {
+    "benchmark/partner_beta/owned_coordinator_v1.py": "bbd80e4b08e07607aea62a9a9f1d19bc75f773fe8b05a441dfabdda8f8dc14fa",
+    "benchmark/partner_beta/shared_operator_v1.py": "256081ec96f679eff7f2c93142c4db29d4e44fcfe314d3198f83d50f4fef0c35",
+    "benchmark/partner_beta/experimental_slots_v1.py": "07683cd88d288475b498d9918b716a419e96a66894b1c87f032466b21edd9fd6",
+    "benchmark/partner_beta/gated_http_v1.py": "68c26fdad4db9e3d701cd3ab3514e02334aaa35842e3c0f4bf6523079ce52788",
+    "benchmark/scoring_s36.py": "c6bf345cadd1afd9aea25ecb89069159cd084fdb6b540f9dd25f4299495dbe03",
+    "scripts/beta_status_v1.py": "2c5c2a22fd713c4ca15f125b9cb788924aa817dd8ecaebb3557b22d495343e24",
+    "data/audit/financial_uncertainty_stop_v2_verification.json": "920e51e9ebdf9419ddd7891a3d69edec985998eda3fac98b387bf3f6fca18613",
+    "data/audit/financial_uncertainty_stop_v2_closeout.json": "517114733fc67a4929af8a2e67cdf3f60903616b2aab43ce49f563bd97d993d8"
+  },
+  "effects": {
+    "provider_calls": 0,
+    "account_preflight_calls": 0,
+    "credentials_read_or_suppliers_invoked": 0,
+    "new_cost_usd": "0.000000",
+    "new_reservations_usd": "0.000000",
+    "real_claims": 0,
+    "holds_released": false,
+    "code_or_scoring_policy_changes": false,
+    "historical_scores_changed": false,
+    "tests_or_sealed_acceptance_replays": 0,
+    "installation_or_run_attempted": false,
+    "automatic_successor": false
+  },
+  "summary_en": "Readiness is closed without dispatch. Synthetic source scope and the existing financial-stop fix were checked, and the read-only liability reader matched all 24 ledgers. Real account/supplier installation is absent, and the chosen already-accepted source conflicts with the unchanged original-source exclusion. No repeated blanket user approval is needed; the unresolved issues are concrete account binding and a substantive experiment-versus-replay policy decision. Offline examples, category scores and missing-score reporting remain available independently of this probe.",
+  "summary_zh": "本轮只做准备条件核查，未发出任何模型请求。已核对合成案例来源、现有费用不确定性拦截代码，并通过只读预算程序核对24个账本文件。当前缺少正式安装的真实账户与安全凭证调用绑定；同时，选中的原始评分早已被验收，现行规则禁止把这种已完成来源重新当成未执行任务。问题不是需要用户重复授权，而是需要落实账户绑定，并明确区分新的前瞻性实验与重发旧请求的规则。本轮没有修改规则、旧分数或预留费用。离线示例、类别分和缺分展示不依赖这个实验，也不受合作方API限制。"
+}

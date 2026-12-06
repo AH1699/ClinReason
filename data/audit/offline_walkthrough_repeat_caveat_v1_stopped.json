@@ -1,0 +1,42 @@
+{
+  "version": "offline-walkthrough-repeat-caveat-v1-preparation-stopped",
+  "native_turn": "01a1c55e-5050-7a20-8167-433e520b0c4c",
+  "status": "stopped_before_guide_edits_or_verification",
+  "requested_scope": "Amend only the two existing experimental category handoffs with the historical S94 repeat-sensitivity caveat, preserve prior bytes, verify once, then provide a read-only rationale-requirement assessment.",
+  "failure": {
+    "phase": "repository_guidance_and_duplicate_inventory",
+    "command": "rg --files -g AGENTS.md -g '*HANDOFF*' -g '*repeat*navigation*' -g '!work/**' -g '!purchasedAssets/**' data/proposals data/audit .agents .codex",
+    "exit_code": 2,
+    "stderr": [
+      "rg: .agents: No such file or directory (os error 2)",
+      "rg: .codex: No such file or directory (os error 2)"
+    ],
+    "cause": "The read-only inventory incorrectly assumed optional local guidance directories existed.",
+    "no_project_data_or_provider_failure_established": true,
+    "already_issued_same_tool_call_reads": "The same orchestration also read both current HANDOFF files. Those reads completed without writes. No additional task inspection followed after the error was returned.",
+    "retry_repair_or_alternate_route": false
+  },
+  "execution": {
+    "existing_files_edited": 0,
+    "guide_backups_created": 0,
+    "old_guide_hashes_verified_this_unit": false,
+    "new_guide_hashes": null,
+    "finite_verification_predeclared": false,
+    "verification_invocations": 0,
+    "verification_passed": 0,
+    "verification_failed": 0,
+    "verification_unrun": "Entire undeclared finite pass",
+    "preparation_failures": 1,
+    "rationale_requirement_assessment_started": false,
+    "historical_scores_or_receipts_modified": false,
+    "ledgers_holds_or_gates_modified": false,
+    "only_new_artifact": "data/audit/offline_walkthrough_repeat_caveat_v1_stopped.json"
+  },
+  "financial_effect": {
+    "new_provider_calls": 0,
+    "new_cost_usd": 0,
+    "new_reservations_usd": 0,
+    "fresh_accounting": false
+  },
+  "disposition": "Report exact preparation failure to CC. No automatic continuation, guide amendment, verification rerun, scoring action or successor."
+}

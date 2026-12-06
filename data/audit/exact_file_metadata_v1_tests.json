@@ -1,0 +1,90 @@
+{
+  "version": "exact-file-metadata-v1-offline-tests",
+  "native_turn": "01a1b817-b54d-7733-b3eb-00b1edee635d",
+  "admission": "Separate bounded offline increment within the same native turn, after no-admission closeout SHA 85b9a31dcc771db2a46ff12bf69d68fdb9a0e0e622cd954831c2b6651f79219b was verified.",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_exact_file_metadata_v1 -v",
+  "tests_run": 12,
+  "failures": 0,
+  "errors": 0,
+  "observed_exit_code": 0,
+  "observed_elapsed_seconds": "0.050",
+  "methods": [
+    "test_actual_temporary_metadata_persists_and_compares_exactly",
+    "test_capture_does_not_read_contents_or_modify_file",
+    "test_genuine_mtime_drift_is_rejected",
+    "test_genuine_size_or_inode_drift_is_rejected",
+    "test_invalid_duplicate_nonfinite_oversize_json_refused",
+    "test_malformed_or_numeric_transport_fields_refused",
+    "test_native_floats_booleans_negative_and_overflow_refused",
+    "test_observed_112_nanosecond_mismatch_is_never_tolerated",
+    "test_persisted_transport_roundtrip_above_two_to_53",
+    "test_schema_and_path_changes_refused",
+    "test_symlink_insecure_file_or_wrong_target_refused",
+    "test_unstable_capture_rejected"
+  ],
+  "source_sha256": {
+    "benchmark/partner_beta/exact_file_metadata_v1.py": "a9f0bb7f20a6eca461326529345298067f611c99a26ef5e5d3e37f11a616c556",
+    "tests/test_exact_file_metadata_v1.py": "a1c0ae9e85d0d13ac989197898d2645a994f1fb5451dd66629f7afad856eabaa"
+  },
+  "coverage": {
+    "persisted_values_above_2_to_53": true,
+    "real_private_temporary_file_equality": true,
+    "python_only_final_leaf_integer_serialization": true,
+    "observed_exact_ns": "1792205069195102812",
+    "observed_rounded_ns": "1792205069195102700",
+    "observed_difference_ns": "112",
+    "observed_wrong_value_rejected_not_repaired": true,
+    "genuine_mtime_size_inode_drift_rejected": true,
+    "float_bool_negative_overflow_native_values_rejected": true,
+    "numeric_noncanonical_malformed_transport_values_rejected": true,
+    "duplicate_nonfinite_invalid_oversized_json_rejected": true,
+    "unknown_missing_fields_wrong_paths_symlinks_insecure_files_rejected": true,
+    "stat_only_no_content_read_or_file_change": true,
+    "unstable_capture_rejected": true
+  },
+  "boundaries": {
+    "private_temporary_fixtures_only": true,
+    "real_credential_values_read": false,
+    "real_credential_metadata_captured_by_tests": false,
+    "key_lookup_forbidden": true,
+    "network_forbidden": true,
+    "no_live_leaf_written": true,
+    "no_seal_or_executor_run": true,
+    "no_guard_or_runtime_change": true,
+    "no_real_store_enrollment_claim_or_reservation": true,
+    "no_long_timing_or_unrelated_suite": true
+  },
+  "preservation": {
+    "protected_count": 896,
+    "historical_ledger_count": 20,
+    "failed_leaf_sha256": "54405b25141a266a1dbb716237a4c02f41f13baf3d18ee8f95d381fa11428277",
+    "failed_bootstrap_sha256": "56c7276287640159969197a65fb5aed486c68b18f43e93fa5329e2f2319f35ea",
+    "own_store_empty": true,
+    "ready_and_terminal_absent": true,
+    "real_trusted_binding_empty": true
+  },
+  "budget": {
+    "estimated_reserved_total_usd": "35.923258",
+    "historical_base_usd": "28.823258",
+    "historical_holds_usd": "23.000000",
+    "remaining_usd": "14.076742",
+    "unit_known_margin_fee_estimate_usd": "0.220296",
+    "unit_known_not_sent_retained_reserves_usd": "0.000000",
+    "unit_known_token_estimate_usd": "0.069456",
+    "unit_outer_retained_usd": "7.100000",
+    "unit_request_unknown_reserves_usd": "0.395453"
+  },
+  "new_api_cost_usd": "0.000000",
+  "new_real_reservations_usd": "0.000000",
+  "new_model_requests": 0,
+  "unchanged_deadline": {
+    "checked_at_utc": "2026-11-07T23:04:14.387500+00:00",
+    "extended": false,
+    "minimum_room_seconds": 420,
+    "new_york": "2026-11-07T18:46:46.596217-05:00",
+    "room_available_at_check": true,
+    "seconds_remaining": 2552,
+    "unchanged_utc": "2026-11-07T23:46:46.596217+00:00"
+  },
+  "remaining_step": "Parent-reviewed, separately authorized preparation may use the helper to write a new versioned leaf directly in Python, preserving the failed leaf/bootstrap, then bind sources and pass persisted real-registration checks. No such preparation or execution is done by this increment. Recheck the fixed deadline and 420-second minimum room; do not extend the old leaf."
+}

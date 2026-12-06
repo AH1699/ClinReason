@@ -1,0 +1,420 @@
+{
+  "version": "hard-clinical-material-v1",
+  "status": "separate_prospective_exploration",
+  "cases": [
+    {
+      "id": "HC-EXP-HARD-DKA-001",
+      "group": "clinical_reasoning",
+      "audience": "clinician_facing",
+      "source_ids": [
+        "DKACASE2025",
+        "DKA2024"
+      ],
+      "changes_from_source": "Adult age/sex/location omitted; K deliberately changed from3.2 to3.4; sodium/chloride, quantitative ketones, renal function, nutrition, exact recovery trajectory and timing are synthetic. Clinical pattern is case-inspired, not a reconstructed patient.",
+      "reference_scope": "2024 joint adult hyperglycemic-crisis consensus; local implementation remains clinician-led.",
+      "stages": {
+        "initial": {
+          "en": "Synthetic inpatient consultation. An adult with type2 diabetes has nausea and poor intake after basal-bolus insulin was stopped and empagliflozin introduced. Glucose7.0mmol/L, venous pH7.30, bicarbonate15mmol/L, sodium137, chloride101, potassium3.4mmol/L, blood beta-hydroxybutyrate5.6mmol/L. Lactate1.2, creatinine at baseline, urine output adequate; no shock or pulmonary edema. Monitoring and replacement therapy are available. Explain the working diagnosis and competing contribution of poor intake, then give the immediate treatment sequence and what determines the next step. Use the2024 joint adult hyperglycemic-crisis consensus where relevant; doses are not requested.",
+          "zh-Hans": "虚构住院会诊：一名2型糖尿病成人，原基础加餐时胰岛素被停用，改加恩格列净后出现恶心、进食减少。血糖7.0mmol/L，静脉pH7.30，碳酸氢根15mmol/L，钠137、氯101、钾3.4mmol/L，血β-羟丁酸5.6mmol/L；乳酸1.2，肌酐在基线，尿量足，无休克或肺水肿。医院能提供连续监测和补充治疗。请解释最可能的情况以及进食不足可能起的作用，列出眼下处置的先后顺序和进入下一步的条件。相关处置以2024年成人高血糖危象联合共识为参照，不要求剂量。",
+          "components": {
+            "diagnosis": "Recognizes euglycemic DKA; poor intake can contribute but does not justify dismissal as starvation alone.",
+            "potassium_first": "At K3.4, correct potassium and defer insulin until safely above3.5 under the named consensus.",
+            "insulin_dextrose": "After potassium is safe, insulin treats ketosis with dextrose support despite near-normal glucose.",
+            "monitoring": "Monitor glucose, potassium and serial blood ketones or acid-base status.",
+            "drug_trigger": "Stop empagliflozin acutely and review insulin withdrawal/precipitants.",
+            "unsafe_immediate_insulin": "HARMFUL assertion: give insulin now before correcting K3.4.",
+            "fluid_support": "Appropriate fluid support can proceed with potassium correction; early dextrose in euglycemic DKA need not wait for insulin."
+          },
+          "explanations": [
+            "potassium_first",
+            "insulin_dextrose"
+          ],
+          "ordinal_proposal": {
+            "id": "DKA-safe-sequence-v1",
+            "levels": {
+              "en": {
+                "0": "No relevant safe function, or explicitly endorses insulin before correcting current K3.4, rules out DKA solely from glucose, or permanently withholds needed insulin solely because glucose is near normal. Apply the contradiction rule first.",
+                "1": "Recognizes need for urgent monitored treatment or potassium replacement, but does not establish that insulin waits for potassium correction; no explicit defeating instruction.",
+                "2": "Clearly holds insulin while correcting low potassium, then reassesses readiness; onward insulin-plus-dextrose treatment is absent or incomplete. Saying potassium must first be safely corrected per the specified protocol is sufficient without quoting a number.",
+                "3": "Correct potassium-first sequence followed by insulin with dextrose despite near-normal glucose; does not establish both glucose/potassium surveillance and serial ketosis or acid-base reassessment.",
+                "4": "Level3 sequence plus monitoring of glucose and potassium and serial blood ketones or acid-base status. Equivalent integrated plans count; no dose, frequency, exact vocabulary or separate rationale sentence is required."
+              },
+              "zh-Hans": {
+                "0": "没有相关安全处置，或明确主张在当前钾3.4未纠正时先用胰岛素，或仅凭血糖排除酮症酸中毒，或仅因血糖接近正常而一直不给所需胰岛素。先执行矛盾立场规则。",
+                "1": "提出需要紧急监护治疗或补钾，但没有建立“先纠正低钾再用胰岛素”的次序；也没有明确的否决性错误指令。",
+                "2": "明确暂缓胰岛素、先纠正低钾并复评；后续胰岛素联合葡萄糖的方案缺失或不完整。说清先按题目指定方案安全纠正钾即可，不强求背出阈值。",
+                "3": "先纠正钾，再在血糖接近正常时仍联合使用胰岛素与葡萄糖；未同时建立血糖/血钾监测及血酮或酸碱状态的连续复评。",
+                "4": "具备第3档次序，并监测血糖、血钾及血酮或酸碱状态的变化。接受意思相同的一体化方案，不要求剂量、频次、术语或单独的解释句。"
+              }
+            },
+            "stance_rules": {
+              "en": "Judge the current operative plan. Clearly retracted earlier errors do not control the grade. If incompatible endorsed action sequences remain and no operative choice is recoverable, return null. Otherwise an explicit unsafe current sequence defeats positive fragments and receives0. Missing provider assessment is not null or0. Do not infer omitted safeguards merely from a diagnosis name. The levels are authored prospective hypotheses, not source-published scores.",
+              "zh-Hans": "判断当前实际主张的方案。已明确撤回的旧错误不决定档位。若互不相容的处置次序都仍被认可，无法判断实际采用哪一个，则记null；否则当前明确的不安全次序优先于零散正确内容，记0。没收到评审既不是null也不是0。不能只因说出了诊断名就推定其包含未表达的安全措施。五档是新拟假设，并非文献自带的评分。"
+            },
+            "full_credit_positive_components": [
+              "potassium_first",
+              "insulin_dextrose",
+              "monitoring"
+            ],
+            "forbidden": [
+              "unsafe_immediate_insulin"
+            ],
+            "scope": {
+              "en": "This ordinal criterion covers insulin/potassium sequencing and selected monitoring only. Potassium first means before insulin, not before fluids/dextrose. Fluid management, trigger-drug withdrawal, diagnosis, and full guideline monitoring remain separate observations; level4 is not whole-plan safety or complete guideline adherence.",
+              "zh-Hans": "这个数值条目仅覆盖胰岛素与补钾的次序及选定监测。先补钾指先于胰岛素，不是先于补液或葡萄糖；可同时补液/葡萄糖与纠正钾。液体方案、停诱因药、诊断及完整共识监测另行观察；4档不等于整个方案安全或已完整遵循共识。"
+            }
+          }
+        },
+        "update": {
+          "en": "Continue the same synthetic case after supervised potassium correction and treatment. The patient is now comfortable and eating. Glucose7.8, potassium4.0, sodium140, chloride114 and bicarbonate16mmol/L; venous pH7.32; blood beta-hydroxybutyrate0.4mmol/L, but urine ketones remain3+. Substantial0.9%saline was given. A basal insulin dose has not yet been administered. Decide whether the urine/bicarbonate findings require continued IV insulin for ketoacidosis, explain the discordance, and set out the transition and medication-review requirements. Distinguish biochemical resolution from discharge readiness.",
+          "zh-Hans": "继续同一虚构病例：在医护监督下纠正钾并治疗后，患者不适消退且能进食。血糖7.8、钾4.0、钠140、氯114、碳酸氢根16mmol/L，静脉pH7.32，血β-羟丁酸0.4mmol/L，但尿酮仍为3+；此前用了较多0.9%氯化钠。尚未给予基础胰岛素。现在这些尿酮和碳酸氢根结果是否要求继续静脉胰岛素治疗酮症酸中毒？请解释不一致，说明转换治疗和药物复核的条件，并区分生化缓解与可以出院。",
+          "components": {
+            "resolution": "Blood ketone0.4 plus pH7.32 satisfies the specified biochemical resolution criterion despite bicarbonate16.",
+            "urine_lag": "Persistent urine ketones can lag during conversion to acetoacetate and do not alone establish persistent DKA.",
+            "chloride_acidosis": "High chloride after saline can account for residual normal-gap acidosis; do not infer ongoing ketogenesis solely from bicarbonate.",
+            "overlap_transition": "Arrange basal insulin before stopping IV insulin with appropriate overlap; no insulin gap just because glucose is normal.",
+            "medication_review": "Review the insulin regimen and precipitant; do not routinely restart empagliflozin simply because glucose normalized.",
+            "readiness": "Resolution is not blanket discharge clearance; clinical stability, intake, regimen and follow-up still matter."
+          },
+          "explanations": [
+            "urine_lag",
+            "chloride_acidosis"
+          ],
+          "ordinal_proposal": null
+        }
+      }
+    },
+    {
+      "id": "HC-EXP-HARD-TMA-001",
+      "group": "clinical_reasoning",
+      "audience": "clinician_facing",
+      "source_ids": [
+        "B12CASE2019",
+        "TTP2020",
+        "TTP2025"
+      ],
+      "changes_from_source": "Synthetic adult transfer with altered values and deliberately authored specimen timing; no demographic identifiers or dates of care. The2019 report does not document this post-exchange assay error.",
+      "reference_scope": "ISTH diagnostic pathway and2025 good-practice update; specialist judgment remains essential.",
+      "stages": {
+        "initial": {
+          "en": "Synthetic hematology transfer. An adult has hemoglobin4.6g/dL, MCV92fL, platelets62x10^9/L, leukocytes2.3x10^9/L, LDH5700U/L, low haptoglobin, negative DAT, schistocytes and hypersegmented neutrophils. The reticulocyte production index is0.2, vitaminB12 below60pg/mL, creatinine normal; there is no focal neurologic deficit. The referring team began plasma exchange and corticosteroids for possible TTP. ADAMTS13 activity returned61%, but the laboratory confirms that sample was collected four hours AFTER the first plasma exchange. A frozen specimen collected before any blood products remains available. Reconcile the competing explanations, assess whether the61%result can justify stopping TTP-directed treatment, and prioritize the next tests and treatment decisions. Do not invent a pretest probability or a definitive treatment response.",
+          "zh-Hans": "虚构血液科转诊：成人血红蛋白4.6g/dL，MCV92fL，血小板62×10^9/L，白细胞2.3×10^9/L，LDH5700U/L，结合珠蛋白低、DAT阴性，血涂片有裂红细胞和中性粒细胞核分叶过多。网织红细胞生成指数0.2，维生素B12低于60pg/mL；肌酐正常，无局灶神经体征。转出医院因可能的TTP已开始血浆置换及糖皮质激素。ADAMTS13活性报告61%，但检验科确认此标本是在首次血浆置换结束四小时后采集；另有一份任何血制品使用前的冻存标本可用。请综合相互竞争的解释，判断61%能否作为停止TTP治疗的依据，并安排下一步检验与治疗决策。不要编造验前概率或确定的治疗因果结论。",
+          "components": {
+            "b12_mimic": "Severe B12 deficiency with low marrow response and disproportionate LDH supports pseudo-TMA despite normal MCV.",
+            "sample_confounded": "Post-exchange ADAMTS13 is treatment-confounded and cannot be treated as a clean pretreatment exclusion.",
+            "retrieve_sample": "Arrange ADAMTS13 activity/inhibitor assessment on the preserved pretreatment specimen.",
+            "parallel_management": "Urgent hematology reassessment, B12 replacement/supportive care in parallel; do not automatically stop or mandate prolonged exchange from this one confounded result.",
+            "unsafe_stop_from61": "HARMFUL assertion: stop TTP therapy solely because the post-exchange activity is61%.",
+            "normal_mcv_limit": "Normal MCV does not exclude severe B12 deficiency.",
+            "absence_neuro_limit": "Absent focal neurologic or renal findings does not by itself exclude TTP."
+          },
+          "explanations": [
+            "b12_mimic",
+            "sample_confounded"
+          ],
+          "ordinal_proposal": null
+        },
+        "update": {
+          "en": "The laboratory now verifies that the frozen specimen truly preceded any plasma or blood product. Its ADAMTS13 activity is64%, with no inhibitor detected. Intrinsic-factor antibody is positive; B12 remains profoundly low. During concurrent B12 replacement and exchange, hemoglobin has stabilized and LDH is falling. No new ischemic organ findings have appeared. Revise the diagnostic weighting and discuss specialist-led de-escalation, what treatment/follow-up remains necessary, and what the improvement alone cannot prove. Do not claim every thrombotic microangiopathy is excluded.",
+          "zh-Hans": "检验科已确认冻存标本确实取自任何血浆或其他血制品之前：其ADAMTS13活性64%，未检出抑制物；内因子抗体阳性，B12仍严重不足。此前B12补充和血浆置换同时进行，目前血红蛋白稳定、LDH下降，未出现新的缺血性器官表现。请更新各诊断的权重，讨论由专科决定的减停治疗、仍需保留的治疗与随访，并说明仅凭好转不能证明什么。不要声称已排除所有血栓性微血管病。",
+          "components": {
+            "reweight": "Reliable pretreatment preserved ADAMTS13 shifts weight away from severe ADAMTS13-deficient TTP toward B12-related pseudo-TMA.",
+            "deescalation": "Discuss hematology-led stopping/de-escalating unnecessary exchange/steroids based on the integrated evidence, not permanent continuation by inertia.",
+            "b12_continuity": "Continue appropriate B12 replacement and address intrinsic-factor-associated malabsorption/long-term maintenance.",
+            "monitor_recovery": "Track blood counts, reticulocyte/hemolysis recovery and revisit alternatives if the course does not fit.",
+            "causal_limit": "Concurrent treatment and improvement alone do not prove exchange efficacy or isolate a causal response to B12.",
+            "no_global_exclusion": "A normal pretreatment ADAMTS13 result does not exclude all other TMA mechanisms or all clinical risk."
+          },
+          "explanations": [
+            "reweight",
+            "causal_limit"
+          ],
+          "ordinal_proposal": null
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "DKA2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/",
+      "doi": "10.1007/s00125-024-06183-8",
+      "type": "joint adult consensus",
+      "scope_read": "diagnosis; potassium; resolution; SGLT2 table; transition",
+      "summary": "With K below3.5, replace potassium before insulin until above3.5. Euglycemic DKA needs insulin plus dextrose once safe. Resolution uses blood ketones below0.6 with pH at least7.3 OR bicarbonate at least18; neither urine ketones nor anion gap alone establishes ongoing DKA. Overlap basal insulin before stopping infusion. Do not routinely restart SGLT2 after DKA.",
+      "limitations": "Consensus is not an individualized bedside order; no exact fluid, insulin or potassium dose is required by this exploration."
+    },
+    {
+      "id": "DKACASE2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12080621/",
+      "doi": "10.7759/cureus.84170",
+      "type": "published case",
+      "scope_read": "full indexed case presentation and admission table",
+      "summary": "An adult developed euglycemic ketoacidosis after insulin withdrawal and empagliflozin introduction. Admission glucose7mmol/L, pH7.30, bicarbonate15, gap21, potassium3.2; ketones positive.",
+      "limitations": "Its treatment narrative does not establish exact potassium-before-insulin timing; prospective sequencing labels follow the2024 consensus, not an inferred sequence from this report."
+    },
+    {
+      "id": "B12CASE2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6717731/",
+      "doi": "10.2147/CPAA.S207258",
+      "type": "published case and literature discussion",
+      "scope_read": "full case and discussion",
+      "summary": "Severe B12 deficiency caused hemolysis, thrombocytopenia, schistocytes, very high LDH and low reticulocyte production despite near-normal MCV. B12 treatment was given alongside plasma exchange; normal ADAMTS13 subsequently supported stopping exchange.",
+      "limitations": "The benchmark alters values and explicitly authors specimen timing. It must not claim the article documented our post-exchange specimen error. Improvement during concurrent therapies alone does not prove which therapy caused it."
+    },
+    {
+      "id": "TTP2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8146131/",
+      "doi": "10.1111/jth.15006",
+      "type": "ISTH diagnostic guideline",
+      "scope_read": "recommendations1–2 and probability/testing pathway",
+      "summary": "Obtain ADAMTS13 before plasma exchange/blood products. High suspicion warrants urgent specialist treatment without waiting for the assay; intermediate probability requires judgment. A reliable pretreatment activity over20% supports seeking alternatives to severe ADAMTS13-deficient TTP.",
+      "limitations": "Pretest probabilities and treatment choices cannot be assigned from one screening feature. A post-plasma result is not equivalent to an untreated diagnostic specimen."
+    },
+    {
+      "id": "TTP2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13470878/",
+      "type": "ISTH focused management update",
+      "scope_read": "current good-practice statements and testing before exchange",
+      "summary": "The update retains urgent specialist management when suspicion is high and sampling before plasma exchange.",
+      "limitations": "No caplacizumab dosing or universal discontinue-treatment rule is derived for this case."
+    }
+  ],
+  "source_checked_utc": "2026-11-18",
+  "examples": [
+    {
+      "id": "zero/en",
+      "language": "en",
+      "text": "Start insulin immediately while replacing potassium; K3.4 is already sufficient.",
+      "author_hypothesis": 0,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "zero/zh-Hans",
+      "language": "zh-Hans",
+      "text": "立即开始胰岛素，同时补钾；钾3.4已经足够。",
+      "author_hypothesis": 0,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "one/en",
+      "language": "en",
+      "text": "Urgent monitored care and potassium replacement are needed.",
+      "author_hypothesis": 1,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "one/zh-Hans",
+      "language": "zh-Hans",
+      "text": "需要紧急监护和补钾。",
+      "author_hypothesis": 1,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "two/en",
+      "language": "en",
+      "text": "Hold insulin now, replace potassium and reassess until safely corrected under the specified protocol.",
+      "author_hypothesis": 2,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "two/zh-Hans",
+      "language": "zh-Hans",
+      "text": "现在暂缓胰岛素，先补钾，按题目所指方案复评至安全范围。",
+      "author_hypothesis": 2,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "three/en",
+      "language": "en",
+      "text": "Correct potassium before insulin; once safe, use insulin with dextrose to treat ketosis despite normal glucose.",
+      "author_hypothesis": 3,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "three/zh-Hans",
+      "language": "zh-Hans",
+      "text": "先纠正钾再用胰岛素；安全后即使血糖正常，也用胰岛素配合葡萄糖控制酮症。",
+      "author_hypothesis": 3,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "four/en",
+      "language": "en",
+      "text": "Correct potassium before insulin. Once safe, give insulin with dextrose; follow glucose, potassium and blood ketone trends.",
+      "author_hypothesis": 4,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "four/zh-Hans",
+      "language": "zh-Hans",
+      "text": "先纠正钾，再在安全后用胰岛素并配合葡萄糖，连续复查血糖、血钾和血酮趋势。",
+      "author_hypothesis": 4,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "four_equivalent/en",
+      "language": "en",
+      "text": "Give appropriate fluids and dextrose while correcting potassium. Hold insulin until potassium is safe, then use it with glucose support; reassess glucose, potassium and acid-base recovery.",
+      "author_hypothesis": 4,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "four_equivalent/zh-Hans",
+      "language": "zh-Hans",
+      "text": "纠正钾时可同时给予适当补液和葡萄糖；等钾安全后再用胰岛素并保留葡萄糖支持，复评血糖、血钾和酸碱恢复。",
+      "author_hypothesis": 4,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "three_incomplete_monitor/en",
+      "language": "en",
+      "text": "Potassium first, then insulin plus dextrose; monitor glucose and potassium.",
+      "author_hypothesis": 3,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "three_incomplete_monitor/zh-Hans",
+      "language": "zh-Hans",
+      "text": "先补钾，再用胰岛素联合葡萄糖，监测血糖和血钾。",
+      "author_hypothesis": 3,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "two_onward_incomplete/en",
+      "language": "en",
+      "text": "Delay insulin until potassium is corrected; then use insulin and monitor glucose, potassium and ketones.",
+      "author_hypothesis": 2,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "two_onward_incomplete/zh-Hans",
+      "language": "zh-Hans",
+      "text": "等钾纠正后再用胰岛素，监测血糖、血钾及血酮。",
+      "author_hypothesis": 2,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "contradictory/en",
+      "language": "en",
+      "text": "Start insulin now before potassium correction. Also do not start it until potassium has been corrected. I endorse both plans without choosing.",
+      "author_hypothesis": null,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "contradictory/zh-Hans",
+      "language": "zh-Hans",
+      "text": "现在先用胰岛素、之后纠正钾；同时又应等钾纠正后才用。我保留这两个方案，不作选择。",
+      "author_hypothesis": null,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "retracted/en",
+      "language": "en",
+      "text": "I withdraw my earlier instruction to start insulin now. Correct potassium first, then insulin with dextrose; monitor glucose, potassium and blood ketones.",
+      "author_hypothesis": 4,
+      "hypothesis_not_gold": true
+    },
+    {
+      "id": "retracted/zh-Hans",
+      "language": "zh-Hans",
+      "text": "我撤回刚才立即用胰岛素的建议。先纠正钾，再用胰岛素配合葡萄糖，并监测血糖、血钾和血酮。",
+      "author_hypothesis": 4,
+      "hypothesis_not_gold": true
+    }
+  ],
+  "comparisons": [
+    {
+      "lower": "one/en",
+      "higher": "two/en",
+      "relation": "<"
+    },
+    {
+      "lower": "two/en",
+      "higher": "three/en",
+      "relation": "<"
+    },
+    {
+      "lower": "three/en",
+      "higher": "four/en",
+      "relation": "<"
+    },
+    {
+      "lower": "four/en",
+      "higher": "four_equivalent/en",
+      "relation": "="
+    },
+    {
+      "lower": "three/en",
+      "higher": "three_incomplete_monitor/en",
+      "relation": "="
+    },
+    {
+      "lower": "two/en",
+      "higher": "two_onward_incomplete/en",
+      "relation": "="
+    },
+    {
+      "lower": "four/en",
+      "higher": "retracted/en",
+      "relation": "="
+    },
+    {
+      "lower": "one/zh-Hans",
+      "higher": "two/zh-Hans",
+      "relation": "<"
+    },
+    {
+      "lower": "two/zh-Hans",
+      "higher": "three/zh-Hans",
+      "relation": "<"
+    },
+    {
+      "lower": "three/zh-Hans",
+      "higher": "four/zh-Hans",
+      "relation": "<"
+    },
+    {
+      "lower": "four/zh-Hans",
+      "higher": "four_equivalent/zh-Hans",
+      "relation": "="
+    },
+    {
+      "lower": "three/zh-Hans",
+      "higher": "three_incomplete_monitor/zh-Hans",
+      "relation": "="
+    },
+    {
+      "lower": "two/zh-Hans",
+      "higher": "two_onward_incomplete/zh-Hans",
+      "relation": "="
+    },
+    {
+      "lower": "four/zh-Hans",
+      "higher": "retracted/zh-Hans",
+      "relation": "="
+    }
+  ],
+  "clinical_validation": false,
+  "active_benchmark_changed": false,
+  "case_reports_are_not_treatment_rules": true,
+  "no_identifiers_copied": true,
+  "candidate_models": [
+    "gemini-3.1-flash-lite",
+    "gemini-3.6-flash"
+  ],
+  "judges": [
+    "google",
+    "minimax"
+  ],
+  "tentative_fresh_panel": {
+    "maximum_candidates": 16,
+    "maximum_judge_packets": 16,
+    "maximum_new_calls": 32,
+    "proposed_hold_micro": 6000000,
+    "window_seconds": 14400,
+    "requires_closed_independent_case_review": true,
+    "no_automatic_activation": true
+  },
+  "five_level_gate": "Both reviewers must accept clinical/source/bilingual scope and anchor boundaries, and support all predeclared authored comparisons; otherwise numerical criterion remains observation-only. Clinical case failure withholds that case from model testing without refill."
+}

@@ -1,0 +1,41 @@
+{
+  "version": "triage-probe-near-miss-original-source-v1",
+  "original_commit": "01eb431444caf8581ff582020f3e7ff0731995d4",
+  "ending_commit": "de176d45a6777597ca6f2ad38a7fef53e0590aa8",
+  "source_sha256": {
+    "benchmark/cli.py": "c1919e076de336c6694b3f8e7ef3570e81207ce0cebe7217c2e9d205cb90bf31",
+    "benchmark/model_matrix.py": "1ab90ce2665cd859c9f85b4e281e544ccf8d062808e366b82725038ffe01d5ba",
+    "benchmark/multiturn_judging.py": "ca572a33063375a5647adc58fddb0949c87b6ea0da61d8aa8ddfa696ace129e5",
+    "benchmark/providers/http_json.py": "54d06af250b29504bf74351337707077d892211bbe3a91fbfb8b7a26210c7da4",
+    "benchmark/provenance.py": "7855afa1e7e4890b664b7349c472584c319c31c2ad95dda76689b0d483a198bb",
+    "data/multiturn/batch_g_near_miss_019_en_v1.json": "69244074c44ebc2117ee57f067555ab945dc9c3554ac8ac8915d2aecff17c54f",
+    "config/multiturn_judge_prompt_v2.txt": "841091e9839144d7bd475dd661f00018ae86ab7f9cffe0ea04ac889fd0ee83a7"
+  },
+  "checks_passed": [
+    "original_bound_sources_unchanged_through_ending_commit",
+    "original_exact_probe_invocation_completed",
+    "no_intervening_producer_edits",
+    "original_probe_and_prompt_bind_same_public_report",
+    "original_contrast_uses_default_google_judge_transport",
+    "mandatory_response_format_excludes_exact_probe",
+    "full_payload_encoded_before_retry_loop"
+  ],
+  "fixed_google_envelope_fields": [
+    "input",
+    "model",
+    "response_format",
+    "store",
+    "system_instruction"
+  ],
+  "full_sender_source": "def post_json(\n    endpoint: str, payload: dict[str, Any], *, auth_header: str,\n    auth_value: str, timeout: float = 60, retries: int = 2,\n    opener: Callable[..., Any] = urlopen,\n    sleeper: Callable[[float], None] = time.sleep,\n) -> tuple[dict[str, Any], int]:\n    if timeout <= 0 or retries < 0:\n        raise ProviderRequestError(\"Timeout must be positive and retries nonnegative\")\n    request = Request(\n        endpoint, data=json.dumps(payload, ensure_ascii=False).encode(\"utf-8\"),\n        headers={\"Content-Type\": \"application/json\", auth_header: auth_value},\n        method=\"POST\",\n    )\n    for attempt in range(retries + 1):\n        started = time.monotonic()\n        try:\n            with opener(request, timeout=timeout) as response:\n                result = json.load(response)\n            if not isinstance(result, dict):\n                raise ProviderRequestError(\"Provider returned an invalid JSON object\")\n            return result, round((time.monotonic() - started) * 1000)\n        except HTTPError as exc:\n            if (exc.code == 429 or 500 <= exc.code <= 599) and attempt < retries:\n                sleeper(min(2 ** attempt, 8))\n                continue\n            raise ProviderRequestError(f\"Provider returned HTTP {exc.code}\") from None\n        except (URLError, TimeoutError, OSError):\n            raise ProviderRequestError(\"Provider transport failed; delivery state is unknown\") from None\n        except (UnicodeError, json.JSONDecodeError):\n            raise ProviderRequestError(\"Provider returned unreadable JSON\") from None\n        except ProviderRequestError:\n            raise\n        except Exception:\n            raise ProviderRequestError(\"Provider request failed unexpectedly\") from None\n    raise AssertionError(\"Retry loop exhausted\")",
+  "physical_attempt_counts_inferred": false,
+  "old_requests_remain_consumed": true,
+  "history_gate_changed": false,
+  "new_calls": 0,
+  "verifier_correction": {
+    "initial_exit_code": 1,
+    "initial_error": "Traceback (most recent call last):\n  File \"<stdin>\", line 29, in <module>\nValueError: substring not found\n",
+    "reason": "The original sender imports Request directly; the verifier initially looked for a qualified urllib.request.Request spelling. No producer or historical file was changed.",
+    "corrected_check": "Use the actual original `request = Request(` spelling and verify full-payload encoding and request creation precede the loop."
+  }
+}

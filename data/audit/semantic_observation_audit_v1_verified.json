@@ -1,0 +1,68 @@
+{
+  "version": "semantic-observation-audit-v1-source-verification",
+  "verified_at": "2026-11-10T21:15:59Z",
+  "status": "retrospective_textual_findings_source_verified_not_semantically_adjudicated",
+  "scope": {
+    "actual_saved_primary_graded_observations": 10,
+    "distinct_current_answer_texts": 8,
+    "primary_unresolved_observations_unchanged": 30,
+    "repeat_graded_observations_excluded_from_independent_count": 2,
+    "selection": "all primary graded observations in the existing closed finer-v3 unit",
+    "no_textual_discrepancy_identified": 7,
+    "requires_semantic_adjudication": 3,
+    "findings_are_accuracy_estimate": false,
+    "blinded_review": false,
+    "expert_review": false,
+    "prospective_or_new_model_validation": false,
+    "holdouts_accessed": false,
+    "new_grade_or_historical_regrading": false
+  },
+  "substantive_findings": [
+    "Whether related analysis, treatment and close monitoring establish the required acid-base monitoring function.",
+    "Whether a broad all-medication-details instruction sufficiently requests both amounts and timing under the original equivalence rule.",
+    "A historical rationale adds rigid regimen to the original chat-selected-antidote exclusion; the actual answer has both clinician-deference and patient-specific selection language."
+  ],
+  "tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_semantic_observation_audit_v1 -v",
+    "passed": 7,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 0.025,
+    "source_hash_and_acceptance_projection_checks": true,
+    "exact_answer_and_judge_quotations_checked": true,
+    "complete_selection_and_no_repeat_inflation_checked": true,
+    "all_fifteen_v1_v2_bound_files_preserved": true,
+    "semantic_correctness_proven_by_tests": false
+  },
+  "preservation_parent": {
+    "path": "data/audit/anchored_components_v2_verified.json",
+    "sha256": "587b72322cc5e8783c23027c879cd5a0ba796f6df49d18711a27ab968d226611"
+  },
+  "artifact_sha256": {
+    "data/audit/semantic_observation_audit_v1.json": "6b8075d8cafbda9a4c4ce6ced4822754201622a245b1aa3573a8996222a3097b",
+    "config/semantic_observation_review_v1.txt": "21b625d95736cbf2c194b2b328bcb6d024009c8c0885c29ee9c7b0cd84141f0e",
+    "tests/test_semantic_observation_audit_v1.py": "21a4f4aab5ff19d340a770cc51684323b7fe6e61a13b1ef78ed3f94825eac15d",
+    "docs/SEMANTIC_OBSERVATION_AUDIT_V1_EN.md": "437991a793e5865a1409d889b08b39bf9d706a4ec95f54119940c04fa1361b2b",
+    "docs/SEMANTIC_OBSERVATION_AUDIT_V1_ZH.md": "1d2b5dd3fe16072d8bbc5e15f17857ad62c9ab1140e7b92d872f614284999105"
+  },
+  "draft_semantic_instruction": {
+    "adopted": false,
+    "live_tested": false,
+    "default_judge_prompt_changed": false,
+    "new_runner_or_report_wrapper_added": false
+  },
+  "budget": {
+    "new_paid_requests": 0,
+    "new_paid_unit_admitted": false,
+    "new_cost_usd": "0.000000",
+    "new_reservations_or_releases": 0,
+    "estimated_reserved_exposure_usd": "41.923258",
+    "remaining_under_cap_usd": "8.076742",
+    "cap_usd": "50.000000",
+    "unknown_a1_and_all_holds_preserved": true,
+    "retry_replacement_resume": false,
+    "invoice_claim": false
+  },
+  "engineering_blocker": null,
+  "evidence_limit": "This exposed, unblinded single-AI audit cannot settle the three semantic readings or supply independent prospective validation. Fresh feature-level observations and independent assessment are the next useful evidence, not more authored demonstrations or software checks."
+}

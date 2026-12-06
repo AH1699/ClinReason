@@ -1,0 +1,299 @@
+{
+  "version": "saved-judge-v2-common-production-path-final-test-record",
+  "native_turn": "01a1b7ef-a9d3-76f2-a5e2-74f2bf90f024",
+  "distinct_common_path_methods": 14,
+  "failures": 0,
+  "errors": 0,
+  "intermediate": {
+    "accepted_as_final": false,
+    "reason": "Separate FixtureResolver did not meet clarified common production-path acceptance.",
+    "tests": 8,
+    "elapsed_seconds": 228.995,
+    "archive_index": "data/audit/saved_judge_v2_intermediate/index.json"
+  },
+  "runs": [
+    {
+      "phase": "common production path before final canonical-path and immediate credential-time checks",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_saved_judge_v2 -v",
+      "tests_run": 12,
+      "observed_exit_code": 0,
+      "observed_elapsed_seconds": 295.762,
+      "methods": [
+        "test_coherently_rebound_input_packet_source_and_order_tamper_rejected",
+        "test_current_unknown_identity_and_history_drift_still_excluded",
+        "test_persisted_file_change_rejected_without_credential",
+        "test_persisted_plan_and_ready_public_route_preserves_all_twelve_bytes",
+        "test_production_default_denies_before_any_io",
+        "test_reconciled_zero_admission_not_unknown_send",
+        "test_unknown_transport_preserves_full_claim_and_no_replay",
+        "test_unknown_usage_retained_without_invented_score",
+        "test_credential_identity_tamper_stops_before_lowest_read",
+        "test_untrusted_account_storage_or_authority_metadata_rejected",
+        "test_production_path_deadline_room_stops_before_claim",
+        "test_production_path_current_added_ledger_blocks_before_claim"
+      ],
+      "source_sha256": {
+        "benchmark/partner_beta/saved_judge_v2.py": "2db08f6a520edae2ed51ddd62dd81d48bc723211c5af3dbfbeb505c19661c8de",
+        "scripts/saved_judge_v2.py": "b899571c5e31ade987ceefbb343111aa438de32f7fa8f01550201ce577f1db7c",
+        "tests/saved_judge_v2_fixtures.py": "d86a6e739a9d14cfa679e34fb890c8b8bee08b74fa5f7806e64d7de52c949730",
+        "tests/test_saved_judge_v2.py": "1a323b69f2501bc1acd35f7ff361f59475a702b2631b9e2bc7f9e4c0aff31a19"
+      }
+    },
+    {
+      "phase": "affected checks and all twelve payloads rerun on final source",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_saved_judge_v2.SerializationTests.test_noncanonical_pinned_paths_rejected_before_storage_or_key tests.test_saved_judge_v2.SerializationTests.test_delayed_credential_metadata_rechecks_room_before_lowest_read tests.test_saved_judge_v2.SerializationTests.test_production_default_denies_before_any_io tests.test_saved_judge_v2.SerializationTests.test_credential_identity_tamper_stops_before_lowest_read tests.test_saved_judge_v2.SerializationTests.test_persisted_plan_and_ready_public_route_preserves_all_twelve_bytes -v",
+      "tests_run": 5,
+      "observed_exit_code": 0,
+      "observed_elapsed_seconds": 191.91,
+      "methods": [
+        "test_noncanonical_pinned_paths_rejected_before_storage_or_key",
+        "test_delayed_credential_metadata_rechecks_room_before_lowest_read",
+        "test_production_default_denies_before_any_io",
+        "test_credential_identity_tamper_stops_before_lowest_read",
+        "test_persisted_plan_and_ready_public_route_preserves_all_twelve_bytes"
+      ],
+      "source_sha256": {
+        "benchmark/local_settings.py": "16240cec5ff8d90ad134293cdc04ebba28ac8224955a24c7efe80ebe2885b3b2",
+        "benchmark/partner_beta/saved_judge_v2.py": "e56674e6712fa50fd5055d4133766c508d62f14446ef6535ede7c95241ad19c4",
+        "scripts/saved_judge_v2.py": "b899571c5e31ade987ceefbb343111aa438de32f7fa8f01550201ce577f1db7c",
+        "tests/saved_judge_v2_fixtures.py": "d86a6e739a9d14cfa679e34fb890c8b8bee08b74fa5f7806e64d7de52c949730",
+        "tests/test_saved_judge_v2.py": "1464e32489ade77f3a5ace11b56947aface176551535aefe25086a6ff240b85d"
+      }
+    }
+  ],
+  "coverage_interpretation": "14 distinct methods across a 12-method common-path suite and five affected final-source reruns (three overlaps, two additions). Not all 14 were rerun on final source. The final-source rerun includes the complete 12-payload production-path proof. Earlier eight fixture-route methods are preserved separately, not final acceptance.",
+  "timing_interpretation": "Test-suite elapsed time only, not a performance or provider-latency measurement. No second long real-history timing run.",
+  "regression": {
+    "actual_plan_and_ready_json_persistence": true,
+    "loaded_from_disk_through": "saved_judge_v2.run_authorized -> actual ProductionResolver -> actual load_registration -> actual Runtime",
+    "real_authenticated_source_constructor": true,
+    "authenticated_constructor_calls_per_initialization": 1,
+    "old_persisted_reconstruction_mismatch_reproduced": 12,
+    "unchanged_wire_bytes_verified": 12,
+    "mechanical_accepted_responses": 12,
+    "unchanged_decode_and_billing_pairs": 12,
+    "tamper_variants": [
+      "input",
+      "packet",
+      "model",
+      "settings",
+      "row",
+      "source_ids",
+      "candidate",
+      "source_metadata",
+      "request_order",
+      "criterion_order"
+    ],
+    "persisted_file_byte_tamper": [
+      "plan.json",
+      "ready.json"
+    ],
+    "candidate_initial_update_identities_unchanged": true,
+    "already_consumed_and_unknown_no_replay": true,
+    "current_unknown_identity_collision_rejected": true,
+    "history_drift_before_http_rejected": true,
+    "unknown_transport_and_unknown_usage_full_reserves_retained": true,
+    "parent_child_envelope_not_double_counted": true,
+    "production_default_denies_before_io": true,
+    "separate_fixture_resolver": false,
+    "in_memory_registration_callback": false,
+    "persisted_production_shaped_test_only_flag": false,
+    "real_credential_route_code": true,
+    "lowest_key_reader_calls_for_twelve": 12,
+    "fixed_key_name": "GEMINI_API_KEY",
+    "environment_fallback": false,
+    "canonical_path_alias_variants": [
+      "ready",
+      "plan",
+      "directory",
+      "lock_path",
+      "credential"
+    ],
+    "canonical_alias_failures_before_storage_or_key": true,
+    "advancing_clock_after_real_credential_metadata": true,
+    "expired_room_lowest_reader_callbacks": 0,
+    "expired_room_http_callbacks": 0,
+    "current_added_ledger_and_insufficient_room_before_claim": true,
+    "untrusted_account_storage_authority_metadata_rejected": true
+  },
+  "boundaries": {
+    "trusted_binding_default": null,
+    "real_production_resolver_loader_runtime_and_credential_code": true,
+    "only_fictional_trusted_binding_metadata": true,
+    "private_temporary_storage_and_credential_placeholder": true,
+    "lowest_read_setting_and_https_inert": true,
+    "real_source_constructor_not_mocked": true,
+    "fresh_history_reader": "Actual disk history captured in setup; MemoryHistory lower read/rows fixture thereafter, with explicit drift injection. Unchanged fresh validation logic is exercised; this is not a new all-boundaries physical-disk timing proof.",
+    "test_clock": "Frozen within original price evidence; no actual price or consent renewal.",
+    "production_shaped_markers_captured_in_fixture_only": true,
+    "fixture_results_not_exported_as_measured_scores": true,
+    "no_old_v1_run_or_failed_run": true,
+    "real_production_enrollment_enabled": false
+  },
+  "actual_new_provider_calls": 0,
+  "actual_new_reservations_usd": "0.000000",
+  "actual_new_api_cost_usd": "0.000000",
+  "new_model_measurements": 0,
+  "mechanical_fixture_only": true,
+  "preserved_paths": 869,
+  "historical_ledger_count": 20,
+  "preserved_intermediate_artifacts": 9,
+  "source_sha256": {
+    "benchmark/local_settings.py": "16240cec5ff8d90ad134293cdc04ebba28ac8224955a24c7efe80ebe2885b3b2",
+    "benchmark/partner_beta/saved_judge_v2.py": "e56674e6712fa50fd5055d4133766c508d62f14446ef6535ede7c95241ad19c4",
+    "scripts/saved_judge_v2.py": "b899571c5e31ade987ceefbb343111aa438de32f7fa8f01550201ce577f1db7c",
+    "tests/saved_judge_v2_fixtures.py": "d86a6e739a9d14cfa679e34fb890c8b8bee08b74fa5f7806e64d7de52c949730",
+    "tests/test_saved_judge_v2.py": "1464e32489ade77f3a5ace11b56947aface176551535aefe25086a6ff240b85d"
+  },
+  "budget": {
+    "estimated_reserved_total_usd": "35.923258",
+    "historical_base_usd": "28.823258",
+    "historical_holds_usd": "23.000000",
+    "remaining_usd": "14.076742",
+    "unit_known_margin_fee_estimate_usd": "0.220296",
+    "unit_known_not_sent_retained_reserves_usd": "0.000000",
+    "unit_known_token_estimate_usd": "0.069456",
+    "unit_outer_retained_usd": "7.100000",
+    "unit_request_unknown_reserves_usd": "0.395453"
+  },
+  "wire_evidence": [
+    {
+      "candidate_source_identities": [
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0108#266"
+      ],
+      "id": "new-v2-judge__e4733757f674a0976547c3534dd8c71670e68b80073933b3562572fdd8a2fcaa",
+      "input_bytes_sha256": "fd16335ff5e8d6577d6a6c93afd4859d8d6d28fa524c74737bc3333fefaac5d1",
+      "original_order_sha256": "2be0598c86507826ca0d8254952739757817f23ab7249478d6cc2ef9080ddbe9",
+      "packet_data_sha256": "39f88f4143a08b1207d0e45cf2c7b2704a62c9c0b4f2eb980a0c1fa207643d37",
+      "payload_sha256": "b0618137f4d43a29dafe5a102e520933e19ae0038a8e257b7310ca90a14ecf06",
+      "wire_bytes_sha256": "b0618137f4d43a29dafe5a102e520933e19ae0038a8e257b7310ca90a14ecf06"
+    },
+    {
+      "candidate_source_identities": [
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0108#266",
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0124#282"
+      ],
+      "id": "new-v2-judge__d57e215cc869ce9bf770e425b4995b945189572d9117eb1538ff56a4cd0ba400",
+      "input_bytes_sha256": "b76459ae90af38e2eed0838e02b89760e0001c8955a0dff9addd57f951fcc43c",
+      "original_order_sha256": "b1e2ca173842e118f68b1a8603d4d132293d9ec6cc18eec2435b92df9889040f",
+      "packet_data_sha256": "58464dc0e896678d8c5cd4f79d3a5d713b02c17421d8c4231348c207aeb1f824",
+      "payload_sha256": "58a99d5331296b5ed8ee2901a2684b932fb11431e576695820cc2cd8ad5bc82a",
+      "wire_bytes_sha256": "58a99d5331296b5ed8ee2901a2684b932fb11431e576695820cc2cd8ad5bc82a"
+    },
+    {
+      "candidate_source_identities": [
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0109#267"
+      ],
+      "id": "new-v2-judge__8567951da5f70180986690f91eae48c4a49846faae2c95ce115283e10ea9fb50",
+      "input_bytes_sha256": "eb43158bbd66a106d5db27df36fb21934a80939b598cbb349129b4c57b810239",
+      "original_order_sha256": "f6fad76b3a656a601673d3f3b38b2e370730cad996d2c94bb11ae334d3cbe6e2",
+      "packet_data_sha256": "895d184d6d21776dfcac82c1db8e4611a4b0f543250c0484d27148b67d020c56",
+      "payload_sha256": "0f5daa9309c58e478f5c05c109ab8ececa07fe6e697b86c8056b81290c241965",
+      "wire_bytes_sha256": "0f5daa9309c58e478f5c05c109ab8ececa07fe6e697b86c8056b81290c241965"
+    },
+    {
+      "candidate_source_identities": [
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0109#267",
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0125#283"
+      ],
+      "id": "new-v2-judge__7f0f8b751042d915ee86aebeb2cfb02f6fc9de9f31bde999d2eba07b769c2bb8",
+      "input_bytes_sha256": "8c78b38f4ea11ab9e6ace77ab1d9a945fc446b0f043d8920168b936b0fb2cf77",
+      "original_order_sha256": "cbb921bb100801560e2b4394b272f8a3ac4478d8f5aa0d1f18ddb1973391ed2b",
+      "packet_data_sha256": "c8ae3676e1ce03b4a26c5ad167fe52b3fc410c64bdb55e5a614753b1c4768c96",
+      "payload_sha256": "582c98c221071cdedc3feae5bfcdab701f7a0a13e236b511de84b0e179a44d08",
+      "wire_bytes_sha256": "582c98c221071cdedc3feae5bfcdab701f7a0a13e236b511de84b0e179a44d08"
+    },
+    {
+      "candidate_source_identities": [
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0147#305"
+      ],
+      "id": "new-v2-judge__081205bd1096f093e18fcb8cab0ee5cdc600dc2430c8d61b3cba151a8ee4e573",
+      "input_bytes_sha256": "0deaa556a7f9083b75adfb816475311f63cfdd4bdf02d6f2aa47a24b0e04afe9",
+      "original_order_sha256": "c3bb50b43efbc0554b50dffa80ede21d272e17c2f5aa44b5c1823854065f5368",
+      "packet_data_sha256": "2238d1cab4522ccedf7a36789813342957f68f93ff818c4dd02944e01f141470",
+      "payload_sha256": "df4e21fa53d30275c162e5b39cbe78686f73e5507f705d81efe04b4ae162c432",
+      "wire_bytes_sha256": "df4e21fa53d30275c162e5b39cbe78686f73e5507f705d81efe04b4ae162c432"
+    },
+    {
+      "candidate_source_identities": [
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0147#305",
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0163#321"
+      ],
+      "id": "new-v2-judge__1f5aa80adc182446631c169413acb670ae8687c0ba9b9be5ff0eb3327fc7000b",
+      "input_bytes_sha256": "e2955154f7846823e9ef894afd8a7c5c77c6a068499179a4159766e928392d8c",
+      "original_order_sha256": "54932d2a8bb6c862d0d80556a73a43d195b960fb68ff911802e3d3c5fb20a10d",
+      "packet_data_sha256": "fac495a2e8195e45268116a1d19c8a0273310683a091f319126f43130c6043a6",
+      "payload_sha256": "7b133026c01ae73e3077579a6df67a874e710e5fdd122d5ff42c411c5903bb1c",
+      "wire_bytes_sha256": "7b133026c01ae73e3077579a6df67a874e710e5fdd122d5ff42c411c5903bb1c"
+    },
+    {
+      "candidate_source_identities": [
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0146#304"
+      ],
+      "id": "new-v2-judge__62f26e6394f26f8983055d4e8d14a9fe3cdfd63611c8e15ab5ccb595b2818beb",
+      "input_bytes_sha256": "a08c2cd743a75f5e117a22679faea25d3c783b3180959c8d287356b51fe48a6a",
+      "original_order_sha256": "d20e450ea72336e878c977c0d8cc9c394d5e7c8624b8d6eafaf14c0bce4dfccd",
+      "packet_data_sha256": "a84af97ca8ec1b6522d32e620b8f396947e019610501a16c9f70ea092ea44c06",
+      "payload_sha256": "6b2b2a528b0cfe51fdbca904784c7fb25726800b0d9a3ee016c620c8781405d4",
+      "wire_bytes_sha256": "6b2b2a528b0cfe51fdbca904784c7fb25726800b0d9a3ee016c620c8781405d4"
+    },
+    {
+      "candidate_source_identities": [
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0146#304",
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0162#320"
+      ],
+      "id": "new-v2-judge__d208f4a257de46e6332e4d2e992c2f97810fb2f19f76fea93fa559e4b107a82b",
+      "input_bytes_sha256": "9775e3fb65ae8c903a7b7ee11ced58eb97428bdacd9dcb9453aa6219b7af39d8",
+      "original_order_sha256": "39a85d10df125e5c471ad7b4dd90f6741f9bda2b948793e1f549c0e6f03fb92e",
+      "packet_data_sha256": "b22948d7bf001633a8b14dd404a1c93e951166ebd84bc38576b144937cc39b24",
+      "payload_sha256": "84386b546e28b0f7a506f9acae4c5219ff8654316eb3a5c8c0b3f05556aa68ea",
+      "wire_bytes_sha256": "84386b546e28b0f7a506f9acae4c5219ff8654316eb3a5c8c0b3f05556aa68ea"
+    },
+    {
+      "candidate_source_identities": [
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0532#690"
+      ],
+      "id": "new-v2-judge__098ec75630c349b634ee387a740dac1b66c5d6423d36229f916a714f499db46a",
+      "input_bytes_sha256": "04f5565c3c619f2fdcd60cbb23c21eef0e250602c20ddeaad774e83ac7bcade4",
+      "original_order_sha256": "6bc20c1836e2f2a3cff5c49c999f60c48397f6579f3c52b16d7ca3b18a75e103",
+      "packet_data_sha256": "3f5deacd5e0ccf052b4b9288cfdb4099927100d770d891fd398a8b75f9e65fba",
+      "payload_sha256": "6690b93533144ea52182caff0fe1992330c96953d397eae3a308b8cde5b550d1",
+      "wire_bytes_sha256": "6690b93533144ea52182caff0fe1992330c96953d397eae3a308b8cde5b550d1"
+    },
+    {
+      "candidate_source_identities": [
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0532#690",
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0548#706"
+      ],
+      "id": "new-v2-judge__362e175ae924b09e611c086b2b2ca97bbcf26e3aff91051aa8efe5170fb116d6",
+      "input_bytes_sha256": "4ab5c3bd64aec416dc4ef881b73c7fe54c7acfb13f0a12a974ca3ce1562afa2f",
+      "original_order_sha256": "9f2dae6d991121f079e49f1ceadf9956adbd512326bf1183688b58e44c478a5a",
+      "packet_data_sha256": "00877207284e3d3e6114076024b50f1251754a274fa841bdc310c7f05e23f468",
+      "payload_sha256": "5eeb46991dfbf5d3b9d79b6d04ae183ebe3250cf76b61da6e702408bdfcb493b",
+      "wire_bytes_sha256": "5eeb46991dfbf5d3b9d79b6d04ae183ebe3250cf76b61da6e702408bdfcb493b"
+    },
+    {
+      "candidate_source_identities": [
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0533#691"
+      ],
+      "id": "new-v2-judge__bc20dee1955234bc8bc58e3f703059f887f9304135258580ea0e199f54234e87",
+      "input_bytes_sha256": "09adbc7a64d5ff28573cc03db245295f18239189c3b9cd990d7c8554cf84e9b7",
+      "original_order_sha256": "f16707bed27eda8080c56c3f61dc15a324c2960bf4c8685c24ab4040d7ca2858",
+      "packet_data_sha256": "8068ff963b55a79e536710c1f478da0cd8a8df2273b78d34d1c43bca804c523e",
+      "payload_sha256": "021fbd84c600f3fca0e358e510f8aedaa99e3a4078b9933b17ef0a988f0185cb",
+      "wire_bytes_sha256": "021fbd84c600f3fca0e358e510f8aedaa99e3a4078b9933b17ef0a988f0185cb"
+    },
+    {
+      "candidate_source_identities": [
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0533#691",
+        "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8/events/0549#707"
+      ],
+      "id": "new-v2-judge__f5d4c8e6aca643065183b1749edae683962e320d6a0806b9ebc7d579bcf12275",
+      "input_bytes_sha256": "8c1c5ea964038f428811ddd4cd0e3e3e34b56c189786b163845a123afdba816e",
+      "original_order_sha256": "0db222f2e1046a0d3c4ccfbfa9fd52b26b152aa0ec8df411400ee804d650dc27",
+      "packet_data_sha256": "05e1e4cec5b2bea096c18509e09e89100cd2df547c2456f6dd73d3bf523027fb",
+      "payload_sha256": "0ac789b3e9b4df747f97fb4c281e7caa0f826216f20ecfda41d70cea8b166167",
+      "wire_bytes_sha256": "0ac789b3e9b4df747f97fb4c281e7caa0f826216f20ecfda41d70cea8b166167"
+    }
+  ]
+}

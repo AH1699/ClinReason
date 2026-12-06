@@ -1,0 +1,30 @@
+test_consumed_ids_and_payloads_excluded (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+test_default_denial_before_any_io_or_access (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+test_exact_metadata_and_persisted_plan_tamper_before_key (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+test_invalid_wall_monotonic_or_missing_clocks_fail_closed (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+test_missing_or_contradictory_capture_timing_cannot_accept (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+test_own_budget_and_next_allocation_protections (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+test_partial_unknown_and_unknown_usage_hold_allocation_no_resend (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+test_persisted_initial_update_near_boundary_all_24_exact_wires (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+test_proven_timing_math_and_exchange_order_reused (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+test_shared_lock_excludes_concurrent_writer (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+test_source_and_account_guards_preserved (tests.test_saved_answer_timing_v1.SavedTimingTests) ... FAIL
+test_stored_timing_metadata_cannot_be_invented_or_changed (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+test_true_transport_overrun_rejected_known_bill_retained (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+test_unit_expiry_during_integrity_or_output_validation (tests.test_saved_answer_timing_v1.SavedTimingTests) ... ok
+
+======================================================================
+FAIL: test_source_and_account_guards_preserved (tests.test_saved_answer_timing_v1.SavedTimingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/tests/test_saved_answer_timing_v1.py", line 109, in test_source_and_account_guards_preserved
+    rows=h.rows();self.assertEqual(rows[0]['state'],'rejected');self.assertIsNotNone(rows[0]['billing'])
+AssertionError: 'dispatched' != 'rejected'
+- dispatched
++ rejected
+
+
+----------------------------------------------------------------------
+Ran 14 tests in 518.260s
+
+FAILED (failures=1)

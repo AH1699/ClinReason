@@ -1,0 +1,56 @@
+{
+  "version": "s94-development-repeat-attribution-v1-preparation-stopped",
+  "native_turn": "01a1c545-53d2-7d23-8440-65c75708aa95",
+  "status": "stopped_before_attribution_or_acceptance",
+  "scope": "One saved-data-only development candidate repeat attribution assessment coordinated by CC",
+  "failure": {
+    "phase": "read_only_source_schema_discovery",
+    "target": "config/broad_runner_s86_frozen_v1.json",
+    "command": "jq '{keys:keys,plan_keys:(.plan|keys)}' config/broad_runner_s86_frozen_v1.json",
+    "stderr": "jq: error (at config/broad_runner_s86_frozen_v1.json:521): null (null) has no keys",
+    "cause": "Preparation query assumed a .plan object without first establishing this file's schema.",
+    "shell_command_group_exit_code": 0,
+    "shell_exit_caveat": "The shell continued to a second read-only jq/head command and returned zero; the first jq error remains an unexpected failure and is not treated as success.",
+    "subsequent_command_already_in_same_call": "jq '{version,verification,job_coverage,repeat_by_split}' data/audit/s94_window9_closed_readout.json | head -75",
+    "repair_retry_or_alternate_route": false,
+    "provider_or_dataset_failure_established": false
+  },
+  "preliminary_discovery_only": {
+    "source": "data/audit/s94_window9_closed_readout.json",
+    "membership": "config/broad_split_s85_v1.json",
+    "intended_development_conversation_repeat_slots": 40,
+    "saved_complete_development_candidate_pairs": 35,
+    "missing_development_conversation_pairs": 5,
+    "development_repeat_families": ["HC-MT-TRIAGE-019", "HC-MT-MEDSAFE-018"],
+    "missing_slot_stage_statuses": {"rejected_initial": 1, "skipped_update": 4},
+    "not_finally_verified": true,
+    "identity_fields_available": ["payload_sha256", "packet_sha256", "assistant_answer_hashes", "same_request_bytes", "same_answer_and_reference_packet", "score_version"],
+    "identity_verification_complete": false,
+    "duplicate_search": "Prior exact candidate vectors and aggregate repeat statistics exist in S94. Search also found criterion transition analyses of other studies or protocols, not a completed S94 development-only numeric attribution. Discovery was stopped before final duplicate disposition.",
+    "new_semantic_review": false,
+    "new_attribution_calculations": 0
+  },
+  "verification": {
+    "mechanical_acceptance_pass_invocations": 0,
+    "acceptance_passed": 0,
+    "acceptance_failed": 0,
+    "acceptance_unrun": "Entire proposed mechanical pass; finite checks had not yet been declared.",
+    "preparation_failures": 1,
+    "no_old_acceptance_scorer_or_study_replay_invoked": true
+  },
+  "preservation": {
+    "existing_files_edited": 0,
+    "historical_scores_changed": false,
+    "frozen_sources_or_journals_changed": false,
+    "ledgers_holds_or_production_gates_changed": false,
+    "post_failure_hash_audit_performed": false,
+    "only_new_file": "data/audit/s94_repeat_attribution_v1_stopped.json"
+  },
+  "financial_effect": {
+    "provider_calls": 0,
+    "new_cost_usd": 0,
+    "new_reservations_usd": 0,
+    "fresh_budget_reconciliation_performed": false
+  },
+  "next_step": "Report the exact preparation failure to CC. No automatic retry, successor, paid request or further attribution in this stopped unit."
+}

@@ -1,0 +1,21 @@
+{
+  "version": "partner-beta-single-alternative-route-review-v1",
+  "observed_date_utc": "2026-11-06",
+  "purpose": "One finite check of an already-permitted concrete route, separate from MiniMax; no paid diagnostic or roster change",
+  "route": {"provider": "gemini", "model": "gemini-3.8-flash", "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions", "role_already_planned": "judge", "request_conditions": ["text only", "stateless", "standard tier", "max_output_tokens32768", "thinking_level medium", "no tools, grounding, media, background or long-decode hops"]},
+  "source_findings": [
+    {"url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash?authuser=993749347", "finding": "Official model specification lists1048576 input and65536 output token limits."},
+    {"url": "https://ai.google.dev/gemini-api/docs/thinking?authuser=09&hl=en", "finding": "Official Interactions thinking documentation describes max_output_tokens as combined thinking/output and output pricing as their sum."},
+    {"url": "https://ai.google.dev/gemini-api/docs/long-decode", "finding": "Without background, documented output ceiling65536; repeated billed inputs occur in the long-decode hop mode, excluded here."},
+    {"url": "https://ai.google.dev/api/interactions-api-v1?authuser=5", "finding": "Official usage reference separately defines input, generated responses and thoughts, with total including other internal tokens. Any nonzero unexplained remainder must retain the full bound."}
+  ],
+  "evidence_access": "Official search-index excerpts; no provider/model/account endpoint called",
+  "maximum_vs_release": {
+    "maximum": "Combined-output enforcement is more explicit on this route than the unresolved MiniMax interpretation. A conservative global model envelope is supported as a candidate bound; no arbitrary byte/token ratio is needed.",
+    "release": "Usage interpretation is a separate decision. If a complete maximum is proved but release is not, retain its full reservation; do not block solely because a smaller settled figure is unavailable."
+  },
+  "not_yet_certified": "This public-source check does not establish the applicable Google account-level all-in USD charging terms/tax/rounding or certify that no billable internal component falls outside the documented input plus combined output envelope. It therefore does not mark a concrete profile verified_complete or enable paid dispatch.",
+  "disposition": "No new candidate selected, no source/score/holdout changes, no account/support action, no extra provider route search. Preserve this evidence for the narrow concrete billing-profile review; finish the offline operational CLI regardless.",
+  "new_paid_requests": 0,
+  "real_paid_admission": false
+}

@@ -1,0 +1,95 @@
+{
+  "version": "s94-window6-expired-admission-review-v1",
+  "reviewed_at": "2026-11-02T18:48:19Z",
+  "owner_request": "approve s94 window 6",
+  "disposition": "not_launched_expired_absolute_deadline",
+  "original_packet": "data/audit/s94_window6_decision_packet.json",
+  "original_latest_expiry": "2026-11-02T16:07:23Z",
+  "original_protocol_sha256": "69f0efa37bcda039a7c4be2527f722fc5ff80a23a4513dfec210643514a57e07",
+  "original_window6_scope_sha256": "0e0696f76fe7b10cd307bb13a9d8e33c8ba905f9f3ff56062cc2df58a84d7a7a",
+  "starting_state_sha256": "b8759d620e2b8d45ff776e0c091f39887021b3bb36f947afec88b4386482b127",
+  "frozen_files_checked": 462,
+  "frozen_hash_mismatches": [],
+  "window6_manifest_present": false,
+  "existing_live_path_counts": {
+    "s94-runs": 5,
+    "s94-launches": 5,
+    "s94-approvals": 6,
+    "s94-claims": 20
+  },
+  "new_paid_requests": 0,
+  "new_model_or_account_preflights": 0,
+  "new_approval_records": 0,
+  "new_live_runs": 0,
+  "credentials_read": false,
+  "frozen_code_config_or_journals_modified": false,
+  "public_price_observation": {
+    "checked_at": "2026-11-02T18:48:19Z",
+    "authenticated_requests": 0,
+    "account_funding_verified": false,
+    "rates_changed": false,
+    "google_url": "https://aistudio.google.com/docs/pricing",
+    "minimax_url": "https://platform.minimax.io/docs/pricing/overview",
+    "window6_models": [
+      {
+        "model": "gemini-3.8-flash",
+        "input_usd_per_million": "0.75",
+        "output_including_thinking_usd_per_million": "3.75",
+        "tier": "Standard",
+        "promotional_valid_through": "2026-12-31"
+      },
+      {
+        "model": "MiniMax-M3",
+        "standard_input_usd_per_million": "0.30",
+        "standard_output_usd_per_million": "1.20",
+        "retained_monitor_input_usd_per_million": "0.45",
+        "retained_monitor_output_usd_per_million": "1.80",
+        "tier_note": "For <=512k input tokens. Preserve the existing higher priority-rate estimate, without requesting priority. The existing 16k reported-input guard remains."
+      }
+    ],
+    "evidence_scope": "Public price observation only. Does not renew consent, alter frozen evidence, prove account readiness, or authorize admission."
+  },
+  "price_only_renewal_proposal": {
+    "proposal_only": true,
+    "renewal_approved": false,
+    "launch_ready": false,
+    "implementation_required": "A separately versioned and tested admission binding must accept refreshed evidence while preserving the original protocol, source chain, window6 ordered scope, payloads and all enforcement. Do not edit historical frozen files or bypass expiry.",
+    "maximum_new_requests": 60,
+    "maximum_cumulative_requests": 2186,
+    "starting_physical_requests": 2126,
+    "known_estimated_usd": "21.074684",
+    "unresolved_charge_reserves_usd": "5.000000",
+    "starting_monitoring_usd": "26.074684",
+    "stop_threshold_usd": "35",
+    "hard_billing_cap": false,
+    "maximum_elapsed_seconds": 3600,
+    "proposed_latest_expiry": "2026-11-03T18:48:19Z",
+    "proposed_latest_expiry_new_york": "2026-11-03 13:48:19 EST",
+    "expiry_rule": "Earlier of fresh renewal approval +24 hours and refreshed evidence check +24 hours. Continue checking expiry between requests; no implicit further extension.",
+    "by_kind": {
+      "judge_first": 14,
+      "control_repeat": 8,
+      "judge_repeat": 38
+    },
+    "by_model": {
+      "gemini-3.8-flash": 32,
+      "MiniMax-M3": 28
+    },
+    "unchanged_scope": "Exactly original window6 in the decision packet, in original order. No candidate generation, refill, replacements, tuning or recovery of rejected scores.",
+    "disclosure": "Frozen public benchmark prompts, saved candidate answers, reference labels and judge instructions to Google Gemini and MiniMax. No private Xi'an or purchased raw records.",
+    "risks": "Possible final-request time/cost overrun; unresolved charges may exceed reserves; incomplete coverage, executor interruption and provisional two-judge reporting.",
+    "prohibitions": [
+      "retries",
+      "fallback",
+      "resume",
+      "replacement jobs",
+      "automatic successor",
+      "post-exposure confirmation tuning",
+      "reuse as untouched confirmation"
+    ],
+    "later_windows_authorized": [],
+    "requires_owner_funding_confirmation": true,
+    "owner_confirmation_requested": "Approve the price-evidence/deadline-only renewal and execution of original S94 window 6 after offline admission checks, under the unchanged 60-new/2186-total request limits, $35 cumulative stop, one-hour between-request limit and public-material disclosure/risk restrictions. Extend expiry only to November 3, 2026 at 1:48:19 p.m. New York EST (or earlier approval expiry). Google and MiniMax are funded and ready. No later window."
+  },
+  "next_step": "Obtain the explicit expiry-renewal decision and funding-readiness confirmation. Then implement and verify the bounded evidence-only admission renewal before any paid dispatch. This audit record grants no spending authority."
+}

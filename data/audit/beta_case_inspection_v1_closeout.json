@@ -1,0 +1,71 @@
+{
+  "version": "beta-case-inspection-v1-closeout",
+  "native_turn": "01a1c65a-d943-7961-8350-235413dc0d56",
+  "status": "implemented_and_tested",
+  "implementation": "Extended the existing beta_status_v1 command with fixed saved-family and language filters plus readable text output; no new runner, report regeneration or scoring logic",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m scripts.beta_status_v1 --family HC-MT-TRIAGE-018 --case-language zh-Hans --format text",
+  "default_no_argument_behavior": "Existing saved-status JSON retained",
+  "verification": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v -f tests.test_beta_case_inspection_v1",
+    "passed": 4,
+    "failed": 0,
+    "unrun": 0,
+    "seconds": 0.383,
+    "standalone_text_cli_exit": 0,
+    "standalone_text_cli_inspected": true,
+    "blocked_network_settings_database_callbacks": 0,
+    "protected_paths_unchanged": 53,
+    "actual_ledger_files_in_protected_set": 24,
+    "measured_report_unchanged": true,
+    "coverage": [
+      "Exact saved scores, labels and original missing reasons retained",
+      "Both-language filter copies original evidence without recomputing a headline",
+      "No-argument JSON, selected-case JSON and Chinese text CLI paths",
+      "Unknown family/language rejected; saved hash-verification failure emits no score output"
+    ],
+    "limit": "Four focused tests and one real local CLI invocation, not a full repository test or new clinical/scoring validation"
+  },
+  "unchanged_measurement": {
+    "planned_conversations": 18,
+    "planned_criterion_positions": 108,
+    "gemini_complete_conversations": 17,
+    "gemini_accepted_criterion_positions": 105,
+    "unavailable_criterion_positions": 3,
+    "missing_is_zero": false,
+    "subset_headline_computed": false,
+    "interval_midpoints_used": false,
+    "gemini_overall_and_triage": "withheld",
+    "missing_update": "HC-MT-TRIAGE-018 / zh-Hans / update: original post-response timing rejection",
+    "historical_results_filled": false,
+    "ranking_eligible": false
+  },
+  "artifact_sha256": {
+    "scripts/beta_status_v1.py": "1c784c122ecb4ed4762db234955829c2616310c1ec919bdcc3e43b91985887bd",
+    "tests/test_beta_case_inspection_v1.py": "c65cd38ea21d7c564ed60fc6e721e8c9931af25fe1862df18763557643a578b0",
+    "docs/BETA_CASE_INSPECTION_EN.md": "96d3a513d5a90473186af417755731bbe066aea25b10d262f75c5c2d0309f592",
+    "docs/BETA_CASE_INSPECTION_ZH.md": "58e0f06b038d6b2d479e44571915ca152dbf966a3a0309b3bb485364c310f350"
+  },
+  "prior_source_sha256": {
+    "scripts/beta_status_v1.py": "44b360e11e4f920de982b1a44f00abe05752c42a19797912b22b10125fce0686"
+  },
+  "prior_archive_root": "data/audit/beta_case_inspection_v1_prior",
+  "previous_policy_receipts_preserved": {
+    "data/audit/source_data_reuse_v1_closeout.json": "fd2b4924192b146b8d409022c7d88c48215b39e6e034b8cff620eec5dd574781",
+    "data/audit/source_data_reuse_v1_verification.json": "5d73a2ce8aafcf00111703d4e136bbd01177e00ea11255a9a9dcf3cb7e2da4f2"
+  },
+  "financial_effect": {
+    "paid_calls": 0,
+    "new_cost_usd": "0.000000",
+    "new_reservations_usd": "0.000000",
+    "holds_released": false,
+    "financial_snapshot_refreshed": false,
+    "same_cap_usd": "50.000000",
+    "last_recorded_exposure_usd": "39.923258",
+    "last_recorded_remaining_usd": "10.076742",
+    "recorded_at": "2026-11-10T16:41:39.580451+00:00",
+    "not_current_admission_or_invoice": true
+  },
+  "next_concrete_outcome": "Use this saved-case inspection for beta scoring review; a prospective rationale probe must first bind actual accepted source/new wire identities, complete request history and the existing secure local capability, then receive bounded current financial admission. Historical missing scores cannot be manufactured by reporting changes.",
+  "summary_en": "The existing beta command now exposes one saved case with scores, original criterion labels, evidence locations and missing reasons. Four targeted tests and the standalone Chinese example passed. No scores, budgets or model calls changed.",
+  "summary_zh": "原有beta命令现在能直接查看一个病例的分数、原判分标签、证据位置和缺失原因。四项针对性测试及实际中文命令均通过；没有重新判分、补齐缺失成绩、调用模型或改变费用预留。"
+}

@@ -1,0 +1,82 @@
+{
+  "version": "financial-uncertainty-stop-v1-stopped-closeout",
+  "native_turn": "01a1c63e-049f-7ec2-9467-0a82602ccb6a",
+  "status": "stopped_first_regression_failure_not_accepted",
+  "plan_sha256": "476dd9702a871e0f2e9c15e2adad17a54a789d7ed3d0c625dcfc971292258044",
+  "started_sha256": "572d8de0bcbc79f9db2ae12b0acbc4ac5e8d34d6171ec79900df01ee76937d0a",
+  "verification_sha256": "f2d587011f6a0c9d5a285e92ba122ce1173288dbb92f5b200fc4a0a6c111ae7e",
+  "implementation": {
+    "semantic_result": "Original accepted judgment/value and raw outcome unchanged",
+    "financial_state": "Unresolved financial-outcome map is rederived from persisted raw outcome and usage on every authoritative ledger read, including old accepted rows",
+    "atomic_boundaries": "OwnedCoordinator._ready and _advance reject financial uncertainty inside the existing locked write transaction",
+    "supplier_and_progress": "Supplier access and next-slot/controller halt also inspect the financial hold; closure records closed_uncertain while preserving accepted judgment",
+    "historical_reconciliation": "No settlement, release, retry, permit recreation or historical score change",
+    "verification_complete": false
+  },
+  "regression": {
+    "invocations": 1,
+    "passed": 0,
+    "failed": 1,
+    "unrun": 3,
+    "elapsed_seconds": 2.712487,
+    "failed_method": "test_01_valid_judgment_uncertain_fees_stops_and_reopens",
+    "expected": "ValueError matching Unresolved financial during re-admission of the same consumed unit",
+    "actual": "ValueError: Consumed operation identity; no replay",
+    "cause": "The existing _write operation-identity guard rejects the consumed admission before _ready reaches the new financial guard. The test incorrectly required the later guard's error text.",
+    "partial_observations_before_failure": [
+      "Exactly one inert supplier/HTTP entry, no second slot dispatched",
+      "Valid semantic judgment remained accepted and unchanged",
+      "Financial hold identified unresolved fees and retained the full quoted request exposure",
+      "Unit closed_uncertain; outer envelope and original five-dollar reservation remained",
+      "Reopened coordinator had no reusable permits and rejected repeat admission through the prior consumed-operation guard"
+    ],
+    "not_completed": [
+      "End of first method's independent archive-report comparison and operator re-entry assertion",
+      "Usage overflow regression",
+      "Stale/cached/concurrent atomic claim, supplier and send-permit regression",
+      "Known-fee control and discovery compatibility method"
+    ],
+    "inert_http_calls": 1,
+    "inert_supplier_calls": 1,
+    "forbidden_real_callbacks": 0,
+    "automatic_test_change_or_rerun": false
+  },
+  "preservation": {
+    "protected_files_checked_unchanged_before_and_after": 35,
+    "actual_ledger_files_checked_unchanged": 24,
+    "prior_source_archive": "data/audit/financial_uncertainty_stop_v1_prior",
+    "prior_source_mapping": "data/audit/financial_uncertainty_stop_v1_plan.json",
+    "sealed_original_closeout_sha256": "4ceff58f61791d7fb3295217d22e9ee48a20cdce8d5b48e057a1cf305d7332eb",
+    "sealed_original_verification_sha256": "bd003359fea92132cbdfb2dc6d27307370e8db4847c9563e007d76f6407b0ef3",
+    "old_acceptance_rerun": false,
+    "historical_scores_changed": false,
+    "all_actual_holds_retained": true,
+    "discovery_source_pins_updated_explicitly": true,
+    "discovery_runtime_regression_completed": false
+  },
+  "next_requirement": "A separately scoped test-expectation correction must respect the earlier consumed-operation denial and independently prove the new financial guard with an eligible atomic/stale boundary. Do not weaken operation identity checks. Preserve this failed run and complete remaining targeted cases in a newly bounded acceptance only when authorized.",
+  "remaining_real_prerequisites": [
+    "Actual account/application/supplier installation",
+    "Complete authenticated request history",
+    "Exact authorized real experiment/source/slot binding",
+    "Enforceable current account-applicable prices/token bounds and fresh financial admission"
+  ],
+  "financial_effect": {
+    "new_cost_usd": "0.000000",
+    "new_reservations_usd": "0.000000",
+    "real_claims": 0,
+    "provider_calls": 0,
+    "real_supplier_invocations": 0,
+    "holds_released": false,
+    "fresh_accounting": false,
+    "same_cap_usd": "50.000000",
+    "expired_previous_observation_not_refreshed": true
+  },
+  "production_catalogues_empty": true,
+  "actual_probe_admitted": false,
+  "implementation_changed_after_failure": false,
+  "automatic_successor": false,
+  "duplicate_native_user_message_required": false,
+  "summary_en": "The correction was implemented but is not accepted. The one targeted regression stopped on an overly specific error-message expectation: the existing consumed-operation guard rejected re-admission before the financial guard. One inert call retained its valid judgment and unresolved-fee reserve; three tests remain unrun. No real call, credential access, financial change, repair or rerun occurred.",
+  "summary_zh": "本轮修正已经写入，但尚未通过完整验收。首次测试停在一条过于具体的报错断言：重复准入先被原有的已消耗操作检查拒绝，测试却要求看到后面的费用不确定性报错。停止前仅有一次模拟调用，评分结果与费用预留均保留，另外三项测试未运行。没有真实调用、读取密钥或改动预算，也没有自动修改测试或重跑。"
+}

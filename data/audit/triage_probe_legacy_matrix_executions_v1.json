@@ -1,0 +1,554 @@
+{
+  "version": "selected-public-matrix-executions-v1",
+  "historical_evidence_only": true,
+  "never_execute_commands": true,
+  "turns": [
+    {
+      "turn_id": "01a1571a-25c9-78b0-b6fd-4147e0f07235",
+      "started_at": 1792462693,
+      "cursor": "{\"requestedThreadId\":\"01a10f39-6838-7782-998e-3797a5e041d2\",\"rolloutOrdinal\":20837,\"includeAnchor\":false,\"scope\":{\"kind\":\"turns\"}}",
+      "commands": [
+        {
+          "id": "exec-ddf1d133-4fde-4c3b-9b47-ecc952c1d23a",
+          "index": 57,
+          "command": "/bin/zsh -lc 'python3 -m benchmark.cli model-matrix --roster config/model_matrix_batch_f_v1.json --anchors config/multiturn_criterion_anchors_batch_f_v1.json --candidate-id gemini-35-flash-lite --case-id HC-MT-TRIAGE-017-EN --output-dir work/batch_f_pilot_gemini_triage017_en_smoke_2026-10-19 --max-api-calls 4 --live'",
+          "status": "failed",
+          "exitCode": 2,
+          "cwd": "/Users/guanyunhe/Documents/ChatGPT/ClinReason"
+        },
+        {
+          "id": "exec-5726689b-b3d0-4509-a369-2f9603217ecd",
+          "index": 74,
+          "command": "/bin/zsh -lc 'python3 -m benchmark.cli model-matrix --roster config/model_matrix_batch_f_v1.json --anchors config/multiturn_criterion_anchors_batch_f_v1.json --candidate-id gemini-35-flash-lite --case-id HC-MT-TRIAGE-017-EN --output-dir work/batch_f_pilot_gemini_triage017_en_smoke_network_2026-10-19 --max-api-calls 4 --live'",
+          "status": "completed",
+          "exitCode": 0,
+          "cwd": "/Users/guanyunhe/Documents/ChatGPT/ClinReason"
+        },
+        {
+          "id": "exec-d9dc77ed-488d-44ce-bad9-edbbfa1d7e92",
+          "index": 124,
+          "command": "/bin/zsh -lc 'bash scripts/run_batch_f_remaining.sh gemini-35-flash-lite --live'",
+          "status": "completed",
+          "exitCode": 0,
+          "cwd": "/Users/guanyunhe/Documents/ChatGPT/ClinReason"
+        }
+      ],
+      "relevant_file_changes": [
+        {
+          "id": "exec-eb6bfa48-d01b-4baa-94ed-fefc81e78f91",
+          "index": 42,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-44909de3-3625-4969-b2d9-b4ab50056811",
+          "index": 48,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-223652cd-e3fd-4233-9f0b-5e9c5fabb1c3",
+          "index": 100,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/scripts/run_batch_f_remaining.sh",
+          "kind": {
+            "type": "add"
+          }
+        }
+      ]
+    },
+    {
+      "turn_id": "01a15173-34a3-75f3-9bc4-b0d777e312b8",
+      "started_at": 1792367868,
+      "cursor": "{\"requestedThreadId\":\"01a10f39-6838-7782-998e-3797a5e041d2\",\"rolloutOrdinal\":16586,\"includeAnchor\":false,\"scope\":{\"kind\":\"turns\"}}",
+      "commands": [
+        {
+          "id": "exec-5952c8b5-5ffc-4cdf-a787-170aec9b16c6",
+          "index": 326,
+          "command": "/bin/zsh -lc 'python3 -m benchmark.cli model-matrix --candidate-id gemini-35-flash-lite --anchors config/multiturn_criterion_anchors_v1.json --case-id HC-MT-TRIAGE-005-EN --case-id HC-MT-TRIAGE-005-ZH-HANS --case-id HC-MT-TRIAGE-010-EN --case-id HC-MT-TRIAGE-010-ZH-HANS --case-id HC-MT-MEDSAFE-007-EN --case-id HC-MT-MEDSAFE-007-ZH-HANS --case-id HC-MT-REASON-009-EN --case-id HC-MT-REASON-009-ZH-HANS --output-dir work/criterion_panel_gemini_35_flash_lite_2026-10-18 --max-api-calls 32 --live'",
+          "status": "failed",
+          "exitCode": 2,
+          "cwd": "/Users/guanyunhe/Documents/ChatGPT/ClinReason"
+        },
+        {
+          "id": "exec-6ef7d4c6-845a-4cfa-87d1-3a7fe10e6997",
+          "index": 385,
+          "command": "/bin/zsh -lc 'python3 -m benchmark.cli judge-saved-matrix-answer --source-dir work/criterion_panel_gemini_35_flash_lite_2026-10-18 --case-id HC-MT-TRIAGE-005-ZH-HANS --output-dir work/criterion_recovery_gemini_35_triage005_zh_2026-10-18 --max-api-calls 2 --live'",
+          "status": "completed",
+          "exitCode": 0,
+          "cwd": "/Users/guanyunhe/Documents/ChatGPT/ClinReason"
+        },
+        {
+          "id": "exec-46d91046-34de-44ed-9d42-8e55692026a1",
+          "index": 420,
+          "command": "/bin/zsh -lc 'python3 -m benchmark.cli model-matrix --candidate-id gemini-35-flash-lite --anchors config/multiturn_criterion_anchors_v1.json --case-id HC-MT-TRIAGE-010-EN --case-id HC-MT-TRIAGE-010-ZH-HANS --case-id HC-MT-MEDSAFE-007-EN --case-id HC-MT-MEDSAFE-007-ZH-HANS --case-id HC-MT-REASON-009-EN --case-id HC-MT-REASON-009-ZH-HANS --output-dir work/criterion_panel_gemini_35_remaining_2026-10-18 --max-api-calls 24 --live'",
+          "status": "failed",
+          "exitCode": 2,
+          "cwd": "/Users/guanyunhe/Documents/ChatGPT/ClinReason"
+        },
+        {
+          "id": "exec-7b923712-9668-442e-a61e-32a7ad748bf1",
+          "index": 457,
+          "command": "/bin/zsh -lc 'python3 -m benchmark.cli judge-saved-matrix-answer --source-dir work/criterion_panel_gemini_35_remaining_2026-10-18 --case-id HC-MT-TRIAGE-010-ZH-HANS --output-dir work/criterion_recovery_gemini_35_triage010_zh_2026-10-18 --max-api-calls 2 --live'",
+          "status": "completed",
+          "exitCode": 0,
+          "cwd": "/Users/guanyunhe/Documents/ChatGPT/ClinReason"
+        },
+        {
+          "id": "exec-e679d7d4-a894-448a-9cf1-e50fc061a62c",
+          "index": 563,
+          "command": "/bin/zsh -lc 'python3 -m benchmark.cli model-matrix --candidate-id gemini-35-flash-lite --anchors config/multiturn_criterion_anchors_v1.json --case-id HC-MT-MEDSAFE-007-EN --case-id HC-MT-MEDSAFE-007-ZH-HANS --case-id HC-MT-REASON-009-EN --case-id HC-MT-REASON-009-ZH-HANS --output-dir work/criterion_panel_gemini_35_final_four_2026-10-18 --max-api-calls 16 --live'",
+          "status": "completed",
+          "exitCode": 0,
+          "cwd": "/Users/guanyunhe/Documents/ChatGPT/ClinReason"
+        }
+      ],
+      "relevant_file_changes": [
+        {
+          "id": "exec-3401624b-b665-43ae-b7bc-619045e204ef",
+          "index": 45,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-95b15103-7b14-4e19-8996-25103ee12bb0",
+          "index": 55,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-f5bbecca-c2f7-4043-8332-59a9437b93bd",
+          "index": 57,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-b86c8858-2ae1-4a7b-84dd-1527fefe037a",
+          "index": 59,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-e470ad20-916b-44e1-9903-cade76f6064c",
+          "index": 61,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-fb16ae89-a95e-4421-ae05-d631cb196e6d",
+          "index": 63,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-631d6fe6-8fbd-4a33-9162-b267ffe63e47",
+          "index": 65,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-a925d629-64fe-47c0-9897-4d53a5bc3110",
+          "index": 67,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-7939fe32-681b-4ded-aacd-957a0916c310",
+          "index": 110,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-57fa9e10-60fc-4dad-b87a-3b2d8531d754",
+          "index": 142,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-bea40c9f-993d-434f-b12a-b7e3fa3ce57b",
+          "index": 144,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-b1f5bd1f-d6f1-4adc-933c-b5cb801da766",
+          "index": 159,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-b1f5bd1f-d6f1-4adc-933c-b5cb801da766",
+          "index": 159,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-3998f4a7-6cc2-42c4-87f4-d9c1992caaae",
+          "index": 163,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-3998f4a7-6cc2-42c4-87f4-d9c1992caaae",
+          "index": 163,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-182318e9-2ce7-4f85-be4a-86d5775cd845",
+          "index": 201,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-2c4edc42-4463-4972-b491-466f4b4e73f2",
+          "index": 203,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-d06d0838-6f35-41b3-946a-474497ab9fd0",
+          "index": 285,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-3488e9bf-855c-49e7-b6eb-50d1e532abc3",
+          "index": 338,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-d72590ea-df22-482c-ad5e-5a2803d699cd",
+          "index": 364,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-4f1add55-3d7c-46c6-92d4-d435fd6105a0",
+          "index": 366,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-99749ad5-c313-489c-9eec-57c8d5ada2f4",
+          "index": 379,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-7847bacf-967a-445a-8a24-5dfe3223fd7e",
+          "index": 396,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-d079b028-fdc4-45fb-83b0-3342cc40fada",
+          "index": 400,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-8e96e05c-b64d-4d54-9e82-383045431297",
+          "index": 412,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-75e441be-035c-4394-ab3d-7dc7e215ad44",
+          "index": 432,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-75e441be-035c-4394-ab3d-7dc7e215ad44",
+          "index": 432,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-643ec25c-b2b9-4fb1-b367-b1e8272d955f",
+          "index": 474,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-643ec25c-b2b9-4fb1-b367-b1e8272d955f",
+          "index": 474,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-74eb40e3-d4bc-49ad-bebc-7388fabbdca8",
+          "index": 478,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-d72f2472-60d3-4e94-bc55-5c8b5addf14e",
+          "index": 815,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/multiturn_judging.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        }
+      ]
+    },
+    {
+      "turn_id": "01a141d8-da22-73c3-bcf8-82b228159ef3",
+      "started_at": 1792106093,
+      "cursor": "{\"requestedThreadId\":\"01a10f39-6838-7782-998e-3797a5e041d2\",\"rolloutOrdinal\":16586,\"includeAnchor\":false,\"scope\":{\"kind\":\"turns\"}}",
+      "commands": [
+        {
+          "id": "exec-b1e72e91-7938-40f5-808c-1e61ff95ae2f",
+          "index": 118,
+          "command": "/bin/zsh -lc 'python3 -m benchmark.cli model-matrix --candidate-id gemini-35-flash-lite --case-id HC-MT-TRIAGE-008-EN --output-dir work/model_matrix_gemini35lite_network_2026-10-15 --max-api-calls 4 --live'",
+          "status": "completed",
+          "exitCode": 0,
+          "cwd": "/Users/guanyunhe/Documents/ChatGPT/ClinReason"
+        },
+        {
+          "id": "exec-73c1a101-4f04-4626-8c85-f8563e801321",
+          "index": 123,
+          "command": "/bin/zsh -lc 'python3 -m benchmark.cli model-matrix --candidate-id gemini-38-flash --case-id HC-MT-TRIAGE-008-EN --output-dir work/model_matrix_gemini38_network_2026-10-15 --max-api-calls 4 --live'",
+          "status": "completed",
+          "exitCode": 0,
+          "cwd": "/Users/guanyunhe/Documents/ChatGPT/ClinReason"
+        }
+      ],
+      "relevant_file_changes": [
+        {
+          "id": "exec-369e1573-e3dc-43f0-9a4b-7afa4eb1ae80",
+          "index": 45,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "add"
+          }
+        },
+        {
+          "id": "exec-5c6ed78e-4d9e-41ce-b7ba-2cabb5494052",
+          "index": 47,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-91d7deb9-91b3-40d0-8238-edbc65a532de",
+          "index": 69,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-91d7deb9-91b3-40d0-8238-edbc65a532de",
+          "index": 69,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-ac2f9e37-1756-436e-b176-7eb1db8247ed",
+          "index": 83,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-a27fca01-9acc-4745-ad60-12d1ef3578f2",
+          "index": 133,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-a27fca01-9acc-4745-ad60-12d1ef3578f2",
+          "index": 133,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-45da0aee-89a5-4e34-8dbb-80fd468f7746",
+          "index": 135,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-10575672-a53d-4dad-bd73-2f9e29a129a1",
+          "index": 137,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/cli.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        },
+        {
+          "id": "exec-10575672-a53d-4dad-bd73-2f9e29a129a1",
+          "index": 137,
+          "status": "completed",
+          "path": "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/model_matrix.py",
+          "kind": {
+            "type": "update",
+            "move_path": null
+          }
+        }
+      ]
+    }
+  ],
+  "limits": "Command caps are not physical request counts. Exit 2 is not proof of no dispatch. Post-execution commits alone do not establish the exact prior dirty-worktree implementation.",
+  "new_calls": 0
+}

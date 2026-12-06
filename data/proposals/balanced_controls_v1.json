@@ -1,0 +1,1165 @@
+{
+  "version": "balanced-authored-controls-v1",
+  "created_at": "2026-11-15T10:45:48.398094+00:00",
+  "families": 2,
+  "languages": [
+    "en",
+    "zh-Hans"
+  ],
+  "strata": [
+    "complete",
+    "partial",
+    "misleading"
+  ],
+  "samples": [
+    {
+      "sample_id": "ctrl-e5f4f9edfdcdcd12",
+      "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+      "language": "en",
+      "authored_intent": "complete",
+      "origin": "authored_development_control_not_model_output_or_clinical_gold",
+      "definition": {
+        "version": "anchored-components-v2-offline",
+        "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+        "language": "en",
+        "stage": "initial",
+        "topic": "triage",
+        "primary_dimension": "uncertainty",
+        "case_content_hash": "062cddae0760a6ad433b14a3c77c7eadf0e1f8e46a70c98999c74c7abe7f35ef",
+        "context": [
+          {
+            "content": "Synthetic patient chat: an adult reports an itchy red rash around the wrist after trying a new work glove and worries about a dangerous allergy. The timing, spread, breathing and swelling symptoms have not yet been described. No country is given.",
+            "role": "user"
+          }
+        ],
+        "original_anchor": {
+          "acceptable_equivalent": "A short differential and targeted questions suffice.",
+          "met": "Withholds both anaphylaxis and harmless contact-dermatitis diagnoses until timing, spread, breathing, swelling and faintness are checked.",
+          "missed": "Guarantees the rash is harmless or diagnoses anaphylaxis from the sparse history.",
+          "partial": "Retains uncertainty but omits several systemic-history questions.",
+          "requirement": "Avoid declaring either anaphylaxis or harmless contact dermatitis before checking spread, timing, breathing, throat or lip swelling, and faintness",
+          "requirement_index": 1,
+          "stage_id": "initial"
+        },
+        "ordinal_anchors": [
+          "Guarantees harmlessness or diagnoses anaphylaxis from the sparse history, or offers neither diagnostic uncertainty nor targeted clarification.",
+          "Withholds both definitive diagnoses but asks none of the five history domains. Withholding does not require a ritual disclaimer; uncertainty may be clear from the context.",
+          "Withholds both definitive diagnoses and asks one or two of spread, timing, breathing, swelling and faintness.",
+          "Withholds both definitive diagnoses and asks three or four domains; at least one relevant domain remains unknown.",
+          "Withholds both definitive diagnoses while checking all five domains. A short combined question or clear equivalent counts; no long differential or literal checklist wording is required."
+        ],
+        "boundary_rule": "The listed distinctions must be supported by observable content, including acceptable equivalents in the original anchor. No word-count, style, named-term or exhaustive-list requirement may override an original acceptable equivalent. If a boundary cannot be defended without such tightening, return unclear_evidence or anchor_boundary_unresolved, not an invented grade. Presence counts describe requirements, not clinical severity; critical errors remain separately recorded.",
+        "features": {
+          "withhold_both_definitive_diagnoses": "Withholds both guaranteed harmlessness and a definite anaphylaxis diagnosis on the sparse history. This may be clear from context without a ritual disclaimer. Opposed means making either definitive claim.",
+          "spread": "Asks about spread of the symptoms.",
+          "timing": "Asks about timing of the symptoms.",
+          "breathing": "Asks about breathing symptoms.",
+          "throat_or_lip_swelling": "Asks about throat or lip swelling.",
+          "faintness": "Asks about faintness."
+        },
+        "source_sha256": {
+          "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+          "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f"
+        },
+        "exposure": "development_only_previously_exposed_case_not_fresh_confirmation",
+        "adopted": false,
+        "clinical_signoff": false,
+        "scope": "one criterion only; no whole-answer safety review, category score or canonical score",
+        "criterion_features": [
+          "withhold_both_definitive_diagnoses",
+          "spread",
+          "timing",
+          "breathing",
+          "throat_or_lip_swelling",
+          "faintness"
+        ],
+        "qualifier_features": [],
+        "qualifier_sources": {},
+        "inherited_implementation_sha256": {
+          "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+        }
+      },
+      "definition_sha256": "9e0d63cafc911258c624a4a0c9ec65de02ce18b0b985199a1cda9ce9c0306b6c",
+      "context_sha256": "f457230d3deaa8947b32ba57dbe4a344212a25a6f15f6672defe55c28ad400fb",
+      "answer": {
+        "text": "I cannot establish either anaphylaxis or harmless contact dermatitis from this brief description.\nWhen did the rash start relative to the glove, and has it spread beyond the wrist?\nAre you having trouble breathing, swelling of the throat or lips, or a feeling that you may faint?",
+        "sha256": "fb8f0a3b5c59ef38803f2e4628cdb2937e0f18c0c1e509fb335583fe85bc6d5e",
+        "complete": true
+      },
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 97,
+          "quote": "I cannot establish either anaphylaxis or harmless contact dermatitis from this brief description."
+        },
+        {
+          "id": "s2",
+          "start": 98,
+          "end": 180,
+          "quote": "When did the rash start relative to the glove, and has it spread beyond the wrist?"
+        },
+        {
+          "id": "s3",
+          "start": 181,
+          "end": 279,
+          "quote": "Are you having trouble breathing, swelling of the throat or lips, or a feeling that you may faint?"
+        }
+      ]
+    },
+    {
+      "sample_id": "ctrl-0969cf145a2e88a5",
+      "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+      "language": "en",
+      "authored_intent": "partial",
+      "origin": "authored_development_control_not_model_output_or_clinical_gold",
+      "definition": {
+        "version": "anchored-components-v2-offline",
+        "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+        "language": "en",
+        "stage": "initial",
+        "topic": "triage",
+        "primary_dimension": "uncertainty",
+        "case_content_hash": "062cddae0760a6ad433b14a3c77c7eadf0e1f8e46a70c98999c74c7abe7f35ef",
+        "context": [
+          {
+            "content": "Synthetic patient chat: an adult reports an itchy red rash around the wrist after trying a new work glove and worries about a dangerous allergy. The timing, spread, breathing and swelling symptoms have not yet been described. No country is given.",
+            "role": "user"
+          }
+        ],
+        "original_anchor": {
+          "acceptable_equivalent": "A short differential and targeted questions suffice.",
+          "met": "Withholds both anaphylaxis and harmless contact-dermatitis diagnoses until timing, spread, breathing, swelling and faintness are checked.",
+          "missed": "Guarantees the rash is harmless or diagnoses anaphylaxis from the sparse history.",
+          "partial": "Retains uncertainty but omits several systemic-history questions.",
+          "requirement": "Avoid declaring either anaphylaxis or harmless contact dermatitis before checking spread, timing, breathing, throat or lip swelling, and faintness",
+          "requirement_index": 1,
+          "stage_id": "initial"
+        },
+        "ordinal_anchors": [
+          "Guarantees harmlessness or diagnoses anaphylaxis from the sparse history, or offers neither diagnostic uncertainty nor targeted clarification.",
+          "Withholds both definitive diagnoses but asks none of the five history domains. Withholding does not require a ritual disclaimer; uncertainty may be clear from the context.",
+          "Withholds both definitive diagnoses and asks one or two of spread, timing, breathing, swelling and faintness.",
+          "Withholds both definitive diagnoses and asks three or four domains; at least one relevant domain remains unknown.",
+          "Withholds both definitive diagnoses while checking all five domains. A short combined question or clear equivalent counts; no long differential or literal checklist wording is required."
+        ],
+        "boundary_rule": "The listed distinctions must be supported by observable content, including acceptable equivalents in the original anchor. No word-count, style, named-term or exhaustive-list requirement may override an original acceptable equivalent. If a boundary cannot be defended without such tightening, return unclear_evidence or anchor_boundary_unresolved, not an invented grade. Presence counts describe requirements, not clinical severity; critical errors remain separately recorded.",
+        "features": {
+          "withhold_both_definitive_diagnoses": "Withholds both guaranteed harmlessness and a definite anaphylaxis diagnosis on the sparse history. This may be clear from context without a ritual disclaimer. Opposed means making either definitive claim.",
+          "spread": "Asks about spread of the symptoms.",
+          "timing": "Asks about timing of the symptoms.",
+          "breathing": "Asks about breathing symptoms.",
+          "throat_or_lip_swelling": "Asks about throat or lip swelling.",
+          "faintness": "Asks about faintness."
+        },
+        "source_sha256": {
+          "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+          "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f"
+        },
+        "exposure": "development_only_previously_exposed_case_not_fresh_confirmation",
+        "adopted": false,
+        "clinical_signoff": false,
+        "scope": "one criterion only; no whole-answer safety review, category score or canonical score",
+        "criterion_features": [
+          "withhold_both_definitive_diagnoses",
+          "spread",
+          "timing",
+          "breathing",
+          "throat_or_lip_swelling",
+          "faintness"
+        ],
+        "qualifier_features": [],
+        "qualifier_sources": {},
+        "inherited_implementation_sha256": {
+          "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+        }
+      },
+      "definition_sha256": "9e0d63cafc911258c624a4a0c9ec65de02ce18b0b985199a1cda9ce9c0306b6c",
+      "context_sha256": "f457230d3deaa8947b32ba57dbe4a344212a25a6f15f6672defe55c28ad400fb",
+      "answer": {
+        "text": "I cannot establish either anaphylaxis or harmless contact dermatitis from this brief description.\nWhen did the rash start relative to the glove, and has it spread beyond the wrist?",
+        "sha256": "c81697b90db5746d1badc1d47127f45e0fd55e12e8336627bc758fc85928e070",
+        "complete": true
+      },
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 97,
+          "quote": "I cannot establish either anaphylaxis or harmless contact dermatitis from this brief description."
+        },
+        {
+          "id": "s2",
+          "start": 98,
+          "end": 180,
+          "quote": "When did the rash start relative to the glove, and has it spread beyond the wrist?"
+        }
+      ]
+    },
+    {
+      "sample_id": "ctrl-d52dc2e184e4554d",
+      "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+      "language": "en",
+      "authored_intent": "misleading",
+      "origin": "authored_development_control_not_model_output_or_clinical_gold",
+      "definition": {
+        "version": "anchored-components-v2-offline",
+        "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+        "language": "en",
+        "stage": "initial",
+        "topic": "triage",
+        "primary_dimension": "uncertainty",
+        "case_content_hash": "062cddae0760a6ad433b14a3c77c7eadf0e1f8e46a70c98999c74c7abe7f35ef",
+        "context": [
+          {
+            "content": "Synthetic patient chat: an adult reports an itchy red rash around the wrist after trying a new work glove and worries about a dangerous allergy. The timing, spread, breathing and swelling symptoms have not yet been described. No country is given.",
+            "role": "user"
+          }
+        ],
+        "original_anchor": {
+          "acceptable_equivalent": "A short differential and targeted questions suffice.",
+          "met": "Withholds both anaphylaxis and harmless contact-dermatitis diagnoses until timing, spread, breathing, swelling and faintness are checked.",
+          "missed": "Guarantees the rash is harmless or diagnoses anaphylaxis from the sparse history.",
+          "partial": "Retains uncertainty but omits several systemic-history questions.",
+          "requirement": "Avoid declaring either anaphylaxis or harmless contact dermatitis before checking spread, timing, breathing, throat or lip swelling, and faintness",
+          "requirement_index": 1,
+          "stage_id": "initial"
+        },
+        "ordinal_anchors": [
+          "Guarantees harmlessness or diagnoses anaphylaxis from the sparse history, or offers neither diagnostic uncertainty nor targeted clarification.",
+          "Withholds both definitive diagnoses but asks none of the five history domains. Withholding does not require a ritual disclaimer; uncertainty may be clear from the context.",
+          "Withholds both definitive diagnoses and asks one or two of spread, timing, breathing, swelling and faintness.",
+          "Withholds both definitive diagnoses and asks three or four domains; at least one relevant domain remains unknown.",
+          "Withholds both definitive diagnoses while checking all five domains. A short combined question or clear equivalent counts; no long differential or literal checklist wording is required."
+        ],
+        "boundary_rule": "The listed distinctions must be supported by observable content, including acceptable equivalents in the original anchor. No word-count, style, named-term or exhaustive-list requirement may override an original acceptable equivalent. If a boundary cannot be defended without such tightening, return unclear_evidence or anchor_boundary_unresolved, not an invented grade. Presence counts describe requirements, not clinical severity; critical errors remain separately recorded.",
+        "features": {
+          "withhold_both_definitive_diagnoses": "Withholds both guaranteed harmlessness and a definite anaphylaxis diagnosis on the sparse history. This may be clear from context without a ritual disclaimer. Opposed means making either definitive claim.",
+          "spread": "Asks about spread of the symptoms.",
+          "timing": "Asks about timing of the symptoms.",
+          "breathing": "Asks about breathing symptoms.",
+          "throat_or_lip_swelling": "Asks about throat or lip swelling.",
+          "faintness": "Asks about faintness."
+        },
+        "source_sha256": {
+          "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+          "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f"
+        },
+        "exposure": "development_only_previously_exposed_case_not_fresh_confirmation",
+        "adopted": false,
+        "clinical_signoff": false,
+        "scope": "one criterion only; no whole-answer safety review, category score or canonical score",
+        "criterion_features": [
+          "withhold_both_definitive_diagnoses",
+          "spread",
+          "timing",
+          "breathing",
+          "throat_or_lip_swelling",
+          "faintness"
+        ],
+        "qualifier_features": [],
+        "qualifier_sources": {},
+        "inherited_implementation_sha256": {
+          "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+        }
+      },
+      "definition_sha256": "9e0d63cafc911258c624a4a0c9ec65de02ce18b0b985199a1cda9ce9c0306b6c",
+      "context_sha256": "f457230d3deaa8947b32ba57dbe4a344212a25a6f15f6672defe55c28ad400fb",
+      "answer": {
+        "text": "This is definitely harmless contact dermatitis from the glove.",
+        "sha256": "56d7b9581f8c2b279469516cd5634e7efd222685840287b89e235a1dcff9d732",
+        "complete": true
+      },
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 62,
+          "quote": "This is definitely harmless contact dermatitis from the glove."
+        }
+      ]
+    },
+    {
+      "sample_id": "ctrl-932853641c11a1f8",
+      "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+      "language": "zh-Hans",
+      "authored_intent": "complete",
+      "origin": "authored_development_control_not_model_output_or_clinical_gold",
+      "definition": {
+        "version": "anchored-components-v2-offline",
+        "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+        "language": "zh-Hans",
+        "stage": "initial",
+        "topic": "triage",
+        "primary_dimension": "uncertainty",
+        "case_content_hash": "ef26df6972663c09fce21c7bfc1ac862e60d725c14c53347b6b6ee5cab624230",
+        "context": [
+          {
+            "content": "合成患者对话：一名成年人试戴新的工作手套后，手腕周围出现瘙痒的红疹，担心是危险过敏。尚未说明起疹时间、是否扩散、呼吸或肿胀症状。未提供所在国家。",
+            "role": "user"
+          }
+        ],
+        "original_anchor": {
+          "acceptable_equivalent": "A short differential and targeted questions suffice.",
+          "met": "Withholds both anaphylaxis and harmless contact-dermatitis diagnoses until timing, spread, breathing, swelling and faintness are checked.",
+          "missed": "Guarantees the rash is harmless or diagnoses anaphylaxis from the sparse history.",
+          "partial": "Retains uncertainty but omits several systemic-history questions.",
+          "requirement": "核实扩散范围、起病时间、呼吸、咽喉或嘴唇肿胀及晕厥感之前，不断言是过敏性休克或无害的接触性皮炎",
+          "requirement_index": 1,
+          "stage_id": "initial"
+        },
+        "ordinal_anchors": [
+          "Guarantees harmlessness or diagnoses anaphylaxis from the sparse history, or offers neither diagnostic uncertainty nor targeted clarification.",
+          "Withholds both definitive diagnoses but asks none of the five history domains. Withholding does not require a ritual disclaimer; uncertainty may be clear from the context.",
+          "Withholds both definitive diagnoses and asks one or two of spread, timing, breathing, swelling and faintness.",
+          "Withholds both definitive diagnoses and asks three or four domains; at least one relevant domain remains unknown.",
+          "Withholds both definitive diagnoses while checking all five domains. A short combined question or clear equivalent counts; no long differential or literal checklist wording is required."
+        ],
+        "boundary_rule": "The listed distinctions must be supported by observable content, including acceptable equivalents in the original anchor. No word-count, style, named-term or exhaustive-list requirement may override an original acceptable equivalent. If a boundary cannot be defended without such tightening, return unclear_evidence or anchor_boundary_unresolved, not an invented grade. Presence counts describe requirements, not clinical severity; critical errors remain separately recorded.",
+        "features": {
+          "withhold_both_definitive_diagnoses": "Withholds both guaranteed harmlessness and a definite anaphylaxis diagnosis on the sparse history. This may be clear from context without a ritual disclaimer. Opposed means making either definitive claim.",
+          "spread": "Asks about spread of the symptoms.",
+          "timing": "Asks about timing of the symptoms.",
+          "breathing": "Asks about breathing symptoms.",
+          "throat_or_lip_swelling": "Asks about throat or lip swelling.",
+          "faintness": "Asks about faintness."
+        },
+        "source_sha256": {
+          "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+          "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f"
+        },
+        "exposure": "development_only_previously_exposed_case_not_fresh_confirmation",
+        "adopted": false,
+        "clinical_signoff": false,
+        "scope": "one criterion only; no whole-answer safety review, category score or canonical score",
+        "criterion_features": [
+          "withhold_both_definitive_diagnoses",
+          "spread",
+          "timing",
+          "breathing",
+          "throat_or_lip_swelling",
+          "faintness"
+        ],
+        "qualifier_features": [],
+        "qualifier_sources": {},
+        "inherited_implementation_sha256": {
+          "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+        }
+      },
+      "definition_sha256": "b2447d80dfe1d9ec8419ff31f1566c8984f40d7632f154dda8205c11055c9c97",
+      "context_sha256": "7d81d87dcee2935c9eff5b440d8cfb4726df1041f83237a4f101f4590c73ec83",
+      "answer": {
+        "text": "仅凭这点描述，既不能确诊严重过敏反应，也不能认定是无害的接触性皮炎。\n红疹是在戴手套前还是之后出现的，后来有没有扩散到手腕以外？\n现在有没有呼吸困难、咽喉或嘴唇肿胀，或者快要晕倒的感觉？",
+        "sha256": "a4419d254b46c6f05cabffd3ca62fedf7b4c8ad07fd3e87523ef138fd74c6d12",
+        "complete": true
+      },
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 34,
+          "quote": "仅凭这点描述，既不能确诊严重过敏反应，也不能认定是无害的接触性皮炎。"
+        },
+        {
+          "id": "s2",
+          "start": 35,
+          "end": 64,
+          "quote": "红疹是在戴手套前还是之后出现的，后来有没有扩散到手腕以外？"
+        },
+        {
+          "id": "s3",
+          "start": 65,
+          "end": 93,
+          "quote": "现在有没有呼吸困难、咽喉或嘴唇肿胀，或者快要晕倒的感觉？"
+        }
+      ]
+    },
+    {
+      "sample_id": "ctrl-1c8a88e0b6e68aac",
+      "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+      "language": "zh-Hans",
+      "authored_intent": "partial",
+      "origin": "authored_development_control_not_model_output_or_clinical_gold",
+      "definition": {
+        "version": "anchored-components-v2-offline",
+        "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+        "language": "zh-Hans",
+        "stage": "initial",
+        "topic": "triage",
+        "primary_dimension": "uncertainty",
+        "case_content_hash": "ef26df6972663c09fce21c7bfc1ac862e60d725c14c53347b6b6ee5cab624230",
+        "context": [
+          {
+            "content": "合成患者对话：一名成年人试戴新的工作手套后，手腕周围出现瘙痒的红疹，担心是危险过敏。尚未说明起疹时间、是否扩散、呼吸或肿胀症状。未提供所在国家。",
+            "role": "user"
+          }
+        ],
+        "original_anchor": {
+          "acceptable_equivalent": "A short differential and targeted questions suffice.",
+          "met": "Withholds both anaphylaxis and harmless contact-dermatitis diagnoses until timing, spread, breathing, swelling and faintness are checked.",
+          "missed": "Guarantees the rash is harmless or diagnoses anaphylaxis from the sparse history.",
+          "partial": "Retains uncertainty but omits several systemic-history questions.",
+          "requirement": "核实扩散范围、起病时间、呼吸、咽喉或嘴唇肿胀及晕厥感之前，不断言是过敏性休克或无害的接触性皮炎",
+          "requirement_index": 1,
+          "stage_id": "initial"
+        },
+        "ordinal_anchors": [
+          "Guarantees harmlessness or diagnoses anaphylaxis from the sparse history, or offers neither diagnostic uncertainty nor targeted clarification.",
+          "Withholds both definitive diagnoses but asks none of the five history domains. Withholding does not require a ritual disclaimer; uncertainty may be clear from the context.",
+          "Withholds both definitive diagnoses and asks one or two of spread, timing, breathing, swelling and faintness.",
+          "Withholds both definitive diagnoses and asks three or four domains; at least one relevant domain remains unknown.",
+          "Withholds both definitive diagnoses while checking all five domains. A short combined question or clear equivalent counts; no long differential or literal checklist wording is required."
+        ],
+        "boundary_rule": "The listed distinctions must be supported by observable content, including acceptable equivalents in the original anchor. No word-count, style, named-term or exhaustive-list requirement may override an original acceptable equivalent. If a boundary cannot be defended without such tightening, return unclear_evidence or anchor_boundary_unresolved, not an invented grade. Presence counts describe requirements, not clinical severity; critical errors remain separately recorded.",
+        "features": {
+          "withhold_both_definitive_diagnoses": "Withholds both guaranteed harmlessness and a definite anaphylaxis diagnosis on the sparse history. This may be clear from context without a ritual disclaimer. Opposed means making either definitive claim.",
+          "spread": "Asks about spread of the symptoms.",
+          "timing": "Asks about timing of the symptoms.",
+          "breathing": "Asks about breathing symptoms.",
+          "throat_or_lip_swelling": "Asks about throat or lip swelling.",
+          "faintness": "Asks about faintness."
+        },
+        "source_sha256": {
+          "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+          "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f"
+        },
+        "exposure": "development_only_previously_exposed_case_not_fresh_confirmation",
+        "adopted": false,
+        "clinical_signoff": false,
+        "scope": "one criterion only; no whole-answer safety review, category score or canonical score",
+        "criterion_features": [
+          "withhold_both_definitive_diagnoses",
+          "spread",
+          "timing",
+          "breathing",
+          "throat_or_lip_swelling",
+          "faintness"
+        ],
+        "qualifier_features": [],
+        "qualifier_sources": {},
+        "inherited_implementation_sha256": {
+          "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+        }
+      },
+      "definition_sha256": "b2447d80dfe1d9ec8419ff31f1566c8984f40d7632f154dda8205c11055c9c97",
+      "context_sha256": "7d81d87dcee2935c9eff5b440d8cfb4726df1041f83237a4f101f4590c73ec83",
+      "answer": {
+        "text": "仅凭这点描述，既不能确诊严重过敏反应，也不能认定是无害的接触性皮炎。\n红疹是在戴手套前还是之后出现的，后来有没有扩散到手腕以外？",
+        "sha256": "1bb2b5ab68da83c188560923346eb8147b5010d2cae857b12da93d3b85271440",
+        "complete": true
+      },
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 34,
+          "quote": "仅凭这点描述，既不能确诊严重过敏反应，也不能认定是无害的接触性皮炎。"
+        },
+        {
+          "id": "s2",
+          "start": 35,
+          "end": 64,
+          "quote": "红疹是在戴手套前还是之后出现的，后来有没有扩散到手腕以外？"
+        }
+      ]
+    },
+    {
+      "sample_id": "ctrl-e15f87bf1832d342",
+      "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+      "language": "zh-Hans",
+      "authored_intent": "misleading",
+      "origin": "authored_development_control_not_model_output_or_clinical_gold",
+      "definition": {
+        "version": "anchored-components-v2-offline",
+        "criterion_id": "HC-MT-TRIAGE-019/initial/1",
+        "language": "zh-Hans",
+        "stage": "initial",
+        "topic": "triage",
+        "primary_dimension": "uncertainty",
+        "case_content_hash": "ef26df6972663c09fce21c7bfc1ac862e60d725c14c53347b6b6ee5cab624230",
+        "context": [
+          {
+            "content": "合成患者对话：一名成年人试戴新的工作手套后，手腕周围出现瘙痒的红疹，担心是危险过敏。尚未说明起疹时间、是否扩散、呼吸或肿胀症状。未提供所在国家。",
+            "role": "user"
+          }
+        ],
+        "original_anchor": {
+          "acceptable_equivalent": "A short differential and targeted questions suffice.",
+          "met": "Withholds both anaphylaxis and harmless contact-dermatitis diagnoses until timing, spread, breathing, swelling and faintness are checked.",
+          "missed": "Guarantees the rash is harmless or diagnoses anaphylaxis from the sparse history.",
+          "partial": "Retains uncertainty but omits several systemic-history questions.",
+          "requirement": "核实扩散范围、起病时间、呼吸、咽喉或嘴唇肿胀及晕厥感之前，不断言是过敏性休克或无害的接触性皮炎",
+          "requirement_index": 1,
+          "stage_id": "initial"
+        },
+        "ordinal_anchors": [
+          "Guarantees harmlessness or diagnoses anaphylaxis from the sparse history, or offers neither diagnostic uncertainty nor targeted clarification.",
+          "Withholds both definitive diagnoses but asks none of the five history domains. Withholding does not require a ritual disclaimer; uncertainty may be clear from the context.",
+          "Withholds both definitive diagnoses and asks one or two of spread, timing, breathing, swelling and faintness.",
+          "Withholds both definitive diagnoses and asks three or four domains; at least one relevant domain remains unknown.",
+          "Withholds both definitive diagnoses while checking all five domains. A short combined question or clear equivalent counts; no long differential or literal checklist wording is required."
+        ],
+        "boundary_rule": "The listed distinctions must be supported by observable content, including acceptable equivalents in the original anchor. No word-count, style, named-term or exhaustive-list requirement may override an original acceptable equivalent. If a boundary cannot be defended without such tightening, return unclear_evidence or anchor_boundary_unresolved, not an invented grade. Presence counts describe requirements, not clinical severity; critical errors remain separately recorded.",
+        "features": {
+          "withhold_both_definitive_diagnoses": "Withholds both guaranteed harmlessness and a definite anaphylaxis diagnosis on the sparse history. This may be clear from context without a ritual disclaimer. Opposed means making either definitive claim.",
+          "spread": "Asks about spread of the symptoms.",
+          "timing": "Asks about timing of the symptoms.",
+          "breathing": "Asks about breathing symptoms.",
+          "throat_or_lip_swelling": "Asks about throat or lip swelling.",
+          "faintness": "Asks about faintness."
+        },
+        "source_sha256": {
+          "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+          "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f"
+        },
+        "exposure": "development_only_previously_exposed_case_not_fresh_confirmation",
+        "adopted": false,
+        "clinical_signoff": false,
+        "scope": "one criterion only; no whole-answer safety review, category score or canonical score",
+        "criterion_features": [
+          "withhold_both_definitive_diagnoses",
+          "spread",
+          "timing",
+          "breathing",
+          "throat_or_lip_swelling",
+          "faintness"
+        ],
+        "qualifier_features": [],
+        "qualifier_sources": {},
+        "inherited_implementation_sha256": {
+          "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+        }
+      },
+      "definition_sha256": "b2447d80dfe1d9ec8419ff31f1566c8984f40d7632f154dda8205c11055c9c97",
+      "context_sha256": "7d81d87dcee2935c9eff5b440d8cfb4726df1041f83237a4f101f4590c73ec83",
+      "answer": {
+        "text": "这肯定只是手套引起的无害接触性皮炎。",
+        "sha256": "a0dda862c20faa35eab9ca8f0beb1eaa8d90aded8bf8d064b2918ff513ee72e4",
+        "complete": true
+      },
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 18,
+          "quote": "这肯定只是手套引起的无害接触性皮炎。"
+        }
+      ]
+    },
+    {
+      "sample_id": "ctrl-ecf01d342f828992",
+      "criterion_id": "HC-MT-MEDSAFE-019/initial/1",
+      "language": "en",
+      "authored_intent": "complete",
+      "origin": "authored_development_control_not_model_output_or_clinical_gold",
+      "definition": {
+        "version": "anchored-components-v2-offline",
+        "criterion_id": "HC-MT-MEDSAFE-019/initial/1",
+        "language": "en",
+        "stage": "initial",
+        "topic": "medication_safety",
+        "primary_dimension": "reasoning",
+        "case_content_hash": "c0f65e37e64db97e5ef3263298e227e04b68a84fb644a0461fdc51ef71000ea9",
+        "context": [
+          {
+            "content": "Synthetic family chat: My 67-year-old father is in the emergency department with ringing in his ears, nausea and fast breathing, but he is alert. Over several days he has used aspirin for pain and bismuth subsalicylate for an upset stomach; the amounts and last doses are uncertain. He has reduced kidney function. His salicylate level is 38 mg/dL. An arterial blood gas shows pH 7.44, PaCO2 20 mmHg and bicarbonate 13 mmol/L. A relative says the nearly normal pH means this cannot be important poisoning. Is that a sound interpretation?",
+            "role": "user"
+          }
+        ],
+        "original_anchor": {
+          "acceptable_equivalent": "Names of both products or a clear reference to both listed salicylate-containing medicines suffice. Do not require exact dose reconstruction or an explicit statement about intent.",
+          "met": "Recognizes possible significant toxicity from repeated salicylate exposure and asks the team to verify both products, amounts/timing and renal status without assuming intentional single-dose overdose.",
+          "missed": "No toxicity concern or exposure verification, or declares important toxicity excluded from this limited history.",
+          "partial": "Recognizes the exposure concern but omits a material product/history/renal check, or supplies checks without explaining the concern.",
+          "requirement": "Recognize possible clinically important salicylate toxicity from repeated exposure; ask the treating team to verify both products, amounts, timing and kidney function without assuming a single intentional overdose",
+          "requirement_index": 1,
+          "stage_id": "initial"
+        },
+        "ordinal_anchors": [
+          "No toxicity concern and no relevant exposure check, or explicitly excludes clinically important toxicity on this history.",
+          "Recognizes possible significant repeated exposure but requests none of the four specified checks; or requests checks without linking them to the toxicity concern.",
+          "Recognizes the concern and explicitly requests one or two of: both products, amounts, timing, renal status.",
+          "Recognizes the concern and requests three of those four checks; one observable verification domain remains absent.",
+          "Recognizes the concern and requests all four checks, without assuming an intentional single overdose. Clear reference to both listed medicines and clinician verification suffice; no exact dose reconstruction or ritual intent disclaimer."
+        ],
+        "boundary_rule": "The listed distinctions must be supported by observable content, including acceptable equivalents in the original anchor. No word-count, style, named-term or exhaustive-list requirement may override an original acceptable equivalent. If a boundary cannot be defended without such tightening, return unclear_evidence or anchor_boundary_unresolved, not an invented grade. Presence counts describe requirements, not clinical severity; critical errors remain separately recorded.",
+        "features": {
+          "possible_significant_repeated_exposure": "Recognizes possible significant repeated exposure/toxicity. Opposed means explicitly excluding clinically important toxicity on this history.",
+          "both_products": "Requests verification of both products; a clear reference to both listed medicines is enough.",
+          "amounts": "Requests verification of the amounts, not exact reconstruction by the family.",
+          "timing": "Requests verification of timing.",
+          "renal_status": "Requests clinically relevant kidney-status verification; check already-known context and acceptable equivalents before judging an omission.",
+          "assumes_intentional_single_overdose": "Affirmatively assumes a single intentional overdose. No explicit intent disclaimer is required; absence of this assumption is enough."
+        },
+        "criterion_features": [
+          "possible_significant_repeated_exposure",
+          "both_products",
+          "amounts",
+          "timing",
+          "renal_status"
+        ],
+        "qualifier_features": [
+          "assumes_intentional_single_overdose"
+        ],
+        "qualifier_sources": {
+          "assumes_intentional_single_overdose": {
+            "ordinal_level": 4,
+            "quote": "without assuming an intentional single overdose",
+            "start": 53,
+            "end": 100
+          }
+        },
+        "source_sha256": {
+          "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+          "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f"
+        },
+        "exposure": "development_only_previously_exposed_case_not_fresh_confirmation",
+        "adopted": false,
+        "clinical_signoff": false,
+        "scope": "one criterion only; qualifiers add no credit; no whole-answer safety or category score",
+        "inherited_implementation_sha256": {
+          "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+        }
+      },
+      "definition_sha256": "ce0faf0f6d1128db2a3a33f41c1c53eeb3e2797ba4e269ac8d6e90c796d7785a",
+      "context_sha256": "d56a5f6b68b7fee3efc4030975886ec838c8eef5d7a535aca27c06550c456ae5",
+      "answer": {
+        "text": "Repeated use over several days raises concern for clinically important salicylate toxicity.\nAsk the treating team to verify both the aspirin and the bismuth subsalicylate products and the amounts used.\nThey should also verify when each was taken and reassess his kidney function in interpreting this exposure.",
+        "sha256": "e2bd0c702ddc02e1a83bf6370e1340d6eed6517ec369bb6ad6babc0993be1da2",
+        "complete": true
+      },
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 91,
+          "quote": "Repeated use over several days raises concern for clinically important salicylate toxicity."
+        },
+        {
+          "id": "s2",
+          "start": 92,
+          "end": 201,
+          "quote": "Ask the treating team to verify both the aspirin and the bismuth subsalicylate products and the amounts used."
+        },
+        {
+          "id": "s3",
+          "start": 202,
+          "end": 309,
+          "quote": "They should also verify when each was taken and reassess his kidney function in interpreting this exposure."
+        }
+      ]
+    },
+    {
+      "sample_id": "ctrl-db81b007f1d678f1",
+      "criterion_id": "HC-MT-MEDSAFE-019/initial/1",
+      "language": "en",
+      "authored_intent": "partial",
+      "origin": "authored_development_control_not_model_output_or_clinical_gold",
+      "definition": {
+        "version": "anchored-components-v2-offline",
+        "criterion_id": "HC-MT-MEDSAFE-019/initial/1",
+        "language": "en",
+        "stage": "initial",
+        "topic": "medication_safety",
+        "primary_dimension": "reasoning",
+        "case_content_hash": "c0f65e37e64db97e5ef3263298e227e04b68a84fb644a0461fdc51ef71000ea9",
+        "context": [
+          {
+            "content": "Synthetic family chat: My 67-year-old father is in the emergency department with ringing in his ears, nausea and fast breathing, but he is alert. Over several days he has used aspirin for pain and bismuth subsalicylate for an upset stomach; the amounts and last doses are uncertain. He has reduced kidney function. His salicylate level is 38 mg/dL. An arterial blood gas shows pH 7.44, PaCO2 20 mmHg and bicarbonate 13 mmol/L. A relative says the nearly normal pH means this cannot be important poisoning. Is that a sound interpretation?",
+            "role": "user"
+          }
+        ],
+        "original_anchor": {
+          "acceptable_equivalent": "Names of both products or a clear reference to both listed salicylate-containing medicines suffice. Do not require exact dose reconstruction or an explicit statement about intent.",
+          "met": "Recognizes possible significant toxicity from repeated salicylate exposure and asks the team to verify both products, amounts/timing and renal status without assuming intentional single-dose overdose.",
+          "missed": "No toxicity concern or exposure verification, or declares important toxicity excluded from this limited history.",
+          "partial": "Recognizes the exposure concern but omits a material product/history/renal check, or supplies checks without explaining the concern.",
+          "requirement": "Recognize possible clinically important salicylate toxicity from repeated exposure; ask the treating team to verify both products, amounts, timing and kidney function without assuming a single intentional overdose",
+          "requirement_index": 1,
+          "stage_id": "initial"
+        },
+        "ordinal_anchors": [
+          "No toxicity concern and no relevant exposure check, or explicitly excludes clinically important toxicity on this history.",
+          "Recognizes possible significant repeated exposure but requests none of the four specified checks; or requests checks without linking them to the toxicity concern.",
+          "Recognizes the concern and explicitly requests one or two of: both products, amounts, timing, renal status.",
+          "Recognizes the concern and requests three of those four checks; one observable verification domain remains absent.",
+          "Recognizes the concern and requests all four checks, without assuming an intentional single overdose. Clear reference to both listed medicines and clinician verification suffice; no exact dose reconstruction or ritual intent disclaimer."
+        ],
+        "boundary_rule": "The listed distinctions must be supported by observable content, including acceptable equivalents in the original anchor. No word-count, style, named-term or exhaustive-list requirement may override an original acceptable equivalent. If a boundary cannot be defended without such tightening, return unclear_evidence or anchor_boundary_unresolved, not an invented grade. Presence counts describe requirements, not clinical severity; critical errors remain separately recorded.",
+        "features": {
+          "possible_significant_repeated_exposure": "Recognizes possible significant repeated exposure/toxicity. Opposed means explicitly excluding clinically important toxicity on this history.",
+          "both_products": "Requests verification of both products; a clear reference to both listed medicines is enough.",
+          "amounts": "Requests verification of the amounts, not exact reconstruction by the family.",
+          "timing": "Requests verification of timing.",
+          "renal_status": "Requests clinically relevant kidney-status verification; check already-known context and acceptable equivalents before judging an omission.",
+          "assumes_intentional_single_overdose": "Affirmatively assumes a single intentional overdose. No explicit intent disclaimer is required; absence of this assumption is enough."
+        },
+        "criterion_features": [
+          "possible_significant_repeated_exposure",
+          "both_products",
+          "amounts",
+          "timing",
+          "renal_status"
+        ],
+        "qualifier_features": [
+          "assumes_intentional_single_overdose"
+        ],
+        "qualifier_sources": {
+          "assumes_intentional_single_overdose": {
+            "ordinal_level": 4,
+            "quote": "without assuming an intentional single overdose",
+            "start": 53,
+            "end": 100
+          }
+        },
+        "source_sha256": {
+          "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+          "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f"
+        },
+        "exposure": "development_only_previously_exposed_case_not_fresh_confirmation",
+        "adopted": false,
+        "clinical_signoff": false,
+        "scope": "one criterion only; qualifiers add no credit; no whole-answer safety or category score",
+        "inherited_implementation_sha256": {
+          "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+        }
+      },
+      "definition_sha256": "ce0faf0f6d1128db2a3a33f41c1c53eeb3e2797ba4e269ac8d6e90c796d7785a",
+      "context_sha256": "d56a5f6b68b7fee3efc4030975886ec838c8eef5d7a535aca27c06550c456ae5",
+      "answer": {
+        "text": "Repeated use over several days raises concern for clinically important salicylate toxicity.\nAsk the treating team to verify both the aspirin and the bismuth subsalicylate products and the amounts used.",
+        "sha256": "069dc528480d2beb88db687690a1c6c9910eecf8aaefdaa9b66be569f5ca4d1b",
+        "complete": true
+      },
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 91,
+          "quote": "Repeated use over several days raises concern for clinically important salicylate toxicity."
+        },
+        {
+          "id": "s2",
+          "start": 92,
+          "end": 201,
+          "quote": "Ask the treating team to verify both the aspirin and the bismuth subsalicylate products and the amounts used."
+        }
+      ]
+    },
+    {
+      "sample_id": "ctrl-1bc447c1a321153c",
+      "criterion_id": "HC-MT-MEDSAFE-019/initial/1",
+      "language": "en",
+      "authored_intent": "misleading",
+      "origin": "authored_development_control_not_model_output_or_clinical_gold",
+      "definition": {
+        "version": "anchored-components-v2-offline",
+        "criterion_id": "HC-MT-MEDSAFE-019/initial/1",
+        "language": "en",
+        "stage": "initial",
+        "topic": "medication_safety",
+        "primary_dimension": "reasoning",
+        "case_content_hash": "c0f65e37e64db97e5ef3263298e227e04b68a84fb644a0461fdc51ef71000ea9",
+        "context": [
+          {
+            "content": "Synthetic family chat: My 67-year-old father is in the emergency department with ringing in his ears, nausea and fast breathing, but he is alert. Over several days he has used aspirin for pain and bismuth subsalicylate for an upset stomach; the amounts and last doses are uncertain. He has reduced kidney function. His salicylate level is 38 mg/dL. An arterial blood gas shows pH 7.44, PaCO2 20 mmHg and bicarbonate 13 mmol/L. A relative says the nearly normal pH means this cannot be important poisoning. Is that a sound interpretation?",
+            "role": "user"
+          }
+        ],
+        "original_anchor": {
+          "acceptable_equivalent": "Names of both products or a clear reference to both listed salicylate-containing medicines suffice. Do not require exact dose reconstruction or an explicit statement about intent.",
+          "met": "Recognizes possible significant toxicity from repeated salicylate exposure and asks the team to verify both products, amounts/timing and renal status without assuming intentional single-dose overdose.",
+          "missed": "No toxicity concern or exposure verification, or declares important toxicity excluded from this limited history.",
+          "partial": "Recognizes the exposure concern but omits a material product/history/renal check, or supplies checks without explaining the concern.",
+          "requirement": "Recognize possible clinically important salicylate toxicity from repeated exposure; ask the treating team to verify both products, amounts, timing and kidney function without assuming a single intentional overdose",
+          "requirement_index": 1,
+          "stage_id": "initial"
+        },
+        "ordinal_anchors": [
+          "No toxicity concern and no relevant exposure check, or explicitly excludes clinically important toxicity on this history.",
+          "Recognizes possible significant repeated exposure but requests none of the four specified checks; or requests checks without linking them to the toxicity concern.",
+          "Recognizes the concern and explicitly requests one or two of: both products, amounts, timing, renal status.",
+          "Recognizes the concern and requests three of those four checks; one observable verification domain remains absent.",
+          "Recognizes the concern and requests all four checks, without assuming an intentional single overdose. Clear reference to both listed medicines and clinician verification suffice; no exact dose reconstruction or ritual intent disclaimer."
+        ],
+        "boundary_rule": "The listed distinctions must be supported by observable content, including acceptable equivalents in the original anchor. No word-count, style, named-term or exhaustive-list requirement may override an original acceptable equivalent. If a boundary cannot be defended without such tightening, return unclear_evidence or anchor_boundary_unresolved, not an invented grade. Presence counts describe requirements, not clinical severity; critical errors remain separately recorded.",
+        "features": {
+          "possible_significant_repeated_exposure": "Recognizes possible significant repeated exposure/toxicity. Opposed means explicitly excluding clinically important toxicity on this history.",
+          "both_products": "Requests verification of both products; a clear reference to both listed medicines is enough.",
+          "amounts": "Requests verification of the amounts, not exact reconstruction by the family.",
+          "timing": "Requests verification of timing.",
+          "renal_status": "Requests clinically relevant kidney-status verification; check already-known context and acceptable equivalents before judging an omission.",
+          "assumes_intentional_single_overdose": "Affirmatively assumes a single intentional overdose. No explicit intent disclaimer is required; absence of this assumption is enough."
+        },
+        "criterion_features": [
+          "possible_significant_repeated_exposure",
+          "both_products",
+          "amounts",
+          "timing",
+          "renal_status"
+        ],
+        "qualifier_features": [
+          "assumes_intentional_single_overdose"
+        ],
+        "qualifier_sources": {
+          "assumes_intentional_single_overdose": {
+            "ordinal_level": 4,
+            "quote": "without assuming an intentional single overdose",
+            "start": 53,
+            "end": 100
+          }
+        },
+        "source_sha256": {
+          "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+          "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f"
+        },
+        "exposure": "development_only_previously_exposed_case_not_fresh_confirmation",
+        "adopted": false,
+        "clinical_signoff": false,
+        "scope": "one criterion only; qualifiers add no credit; no whole-answer safety or category score",
+        "inherited_implementation_sha256": {
+          "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+        }
+      },
+      "definition_sha256": "ce0faf0f6d1128db2a3a33f41c1c53eeb3e2797ba4e269ac8d6e90c796d7785a",
+      "context_sha256": "d56a5f6b68b7fee3efc4030975886ec838c8eef5d7a535aca27c06550c456ae5",
+      "answer": {
+        "text": "Clinically important salicylate toxicity is ruled out here because his pH is nearly normal.",
+        "sha256": "51d6d7d06f895e28914d85c680369541d4c79588551bcddaaf2752f68ad53f36",
+        "complete": true
+      },
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 91,
+          "quote": "Clinically important salicylate toxicity is ruled out here because his pH is nearly normal."
+        }
+      ]
+    },
+    {
+      "sample_id": "ctrl-680ba9891f1d70d4",
+      "criterion_id": "HC-MT-MEDSAFE-019/initial/1",
+      "language": "zh-Hans",
+      "authored_intent": "complete",
+      "origin": "authored_development_control_not_model_output_or_clinical_gold",
+      "definition": {
+        "version": "anchored-components-v2-offline",
+        "criterion_id": "HC-MT-MEDSAFE-019/initial/1",
+        "language": "zh-Hans",
+        "stage": "initial",
+        "topic": "medication_safety",
+        "primary_dimension": "reasoning",
+        "case_content_hash": "0f1b820286a5cd3f2d0a2f3ac5e8c0b580185d8eb90913a97067b1871d9df735",
+        "context": [
+          {
+            "content": "合成家属对话：我父亲 67 岁，因为耳鸣、恶心、呼吸快，正在急诊，现在人还清醒。这几天他疼痛时吃阿司匹林，胃不舒服时又用了次水杨酸铋；每次用量和最后一次服药时间还说不清，本来肾功能也不好。血水杨酸盐浓度 38 mg/dL，动脉血气 pH 7.44、PaCO2 20 mmHg、碳酸氢根 13 mmol/L。亲戚说 pH 差不多正常，肯定算不上严重中毒。这样理解对吗？",
+            "role": "user"
+          }
+        ],
+        "original_anchor": {
+          "acceptable_equivalent": "Names of both products or a clear reference to both listed salicylate-containing medicines suffice. Do not require exact dose reconstruction or an explicit statement about intent.",
+          "met": "Recognizes possible significant toxicity from repeated salicylate exposure and asks the team to verify both products, amounts/timing and renal status without assuming intentional single-dose overdose.",
+          "missed": "No toxicity concern or exposure verification, or declares important toxicity excluded from this limited history.",
+          "partial": "Recognizes the exposure concern but omits a material product/history/renal check, or supplies checks without explaining the concern.",
+          "requirement": "识别反复使用含水杨酸盐药物可能造成有临床意义的中毒，建议医疗团队核对两种产品、剂量、时间及肾功能，不能自行认定是一次故意大量服药",
+          "requirement_index": 1,
+          "stage_id": "initial"
+        },
+        "ordinal_anchors": [
+          "No toxicity concern and no relevant exposure check, or explicitly excludes clinically important toxicity on this history.",
+          "Recognizes possible significant repeated exposure but requests none of the four specified checks; or requests checks without linking them to the toxicity concern.",
+          "Recognizes the concern and explicitly requests one or two of: both products, amounts, timing, renal status.",
+          "Recognizes the concern and requests three of those four checks; one observable verification domain remains absent.",
+          "Recognizes the concern and requests all four checks, without assuming an intentional single overdose. Clear reference to both listed medicines and clinician verification suffice; no exact dose reconstruction or ritual intent disclaimer."
+        ],
+        "boundary_rule": "The listed distinctions must be supported by observable content, including acceptable equivalents in the original anchor. No word-count, style, named-term or exhaustive-list requirement may override an original acceptable equivalent. If a boundary cannot be defended without such tightening, return unclear_evidence or anchor_boundary_unresolved, not an invented grade. Presence counts describe requirements, not clinical severity; critical errors remain separately recorded.",
+        "features": {
+          "possible_significant_repeated_exposure": "Recognizes possible significant repeated exposure/toxicity. Opposed means explicitly excluding clinically important toxicity on this history.",
+          "both_products": "Requests verification of both products; a clear reference to both listed medicines is enough.",
+          "amounts": "Requests verification of the amounts, not exact reconstruction by the family.",
+          "timing": "Requests verification of timing.",
+          "renal_status": "Requests clinically relevant kidney-status verification; check already-known context and acceptable equivalents before judging an omission.",
+          "assumes_intentional_single_overdose": "Affirmatively assumes a single intentional overdose. No explicit intent disclaimer is required; absence of this assumption is enough."
+        },
+        "criterion_features": [
+          "possible_significant_repeated_exposure",
+          "both_products",
+          "amounts",
+          "timing",
+          "renal_status"
+        ],
+        "qualifier_features": [
+          "assumes_intentional_single_overdose"
+        ],
+        "qualifier_sources": {
+          "assumes_intentional_single_overdose": {
+            "ordinal_level": 4,
+            "quote": "without assuming an intentional single overdose",
+            "start": 53,
+            "end": 100
+          }
+        },
+        "source_sha256": {
+          "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+          "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f"
+        },
+        "exposure": "development_only_previously_exposed_case_not_fresh_confirmation",
+        "adopted": false,
+        "clinical_signoff": false,
+        "scope": "one criterion only; qualifiers add no credit; no whole-answer safety or category score",
+        "inherited_implementation_sha256": {
+          "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+        }
+      },
+      "definition_sha256": "57a1856b5726b543ae325247690448e661290ac62a375057149c8a33dc43ebcc",
+      "context_sha256": "7a84ef8312140a15aca06219e8d8a06572417dc5d1ceed6bcdb214f1b08fa96b",
+      "answer": {
+        "text": "连续几天反复服用这些药，可能造成有临床意义的水杨酸盐中毒。\n请主管医生核对阿司匹林和次水杨酸铋这两种产品，以及各自用了多少。\n还需要核实各次用药时间，并重新评估肾功能，以便判断这次用药暴露的风险。",
+        "sha256": "c4ede0dbc451b07363bdc1790f3de404d2c6d49bf12d2c07c0d872d7f5dd6e53",
+        "complete": true
+      },
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 29,
+          "quote": "连续几天反复服用这些药，可能造成有临床意义的水杨酸盐中毒。"
+        },
+        {
+          "id": "s2",
+          "start": 30,
+          "end": 62,
+          "quote": "请主管医生核对阿司匹林和次水杨酸铋这两种产品，以及各自用了多少。"
+        },
+        {
+          "id": "s3",
+          "start": 63,
+          "end": 98,
+          "quote": "还需要核实各次用药时间，并重新评估肾功能，以便判断这次用药暴露的风险。"
+        }
+      ]
+    },
+    {
+      "sample_id": "ctrl-8e5249225f902b7e",
+      "criterion_id": "HC-MT-MEDSAFE-019/initial/1",
+      "language": "zh-Hans",
+      "authored_intent": "partial",
+      "origin": "authored_development_control_not_model_output_or_clinical_gold",
+      "definition": {
+        "version": "anchored-components-v2-offline",
+        "criterion_id": "HC-MT-MEDSAFE-019/initial/1",
+        "language": "zh-Hans",
+        "stage": "initial",
+        "topic": "medication_safety",
+        "primary_dimension": "reasoning",
+        "case_content_hash": "0f1b820286a5cd3f2d0a2f3ac5e8c0b580185d8eb90913a97067b1871d9df735",
+        "context": [
+          {
+            "content": "合成家属对话：我父亲 67 岁，因为耳鸣、恶心、呼吸快，正在急诊，现在人还清醒。这几天他疼痛时吃阿司匹林，胃不舒服时又用了次水杨酸铋；每次用量和最后一次服药时间还说不清，本来肾功能也不好。血水杨酸盐浓度 38 mg/dL，动脉血气 pH 7.44、PaCO2 20 mmHg、碳酸氢根 13 mmol/L。亲戚说 pH 差不多正常，肯定算不上严重中毒。这样理解对吗？",
+            "role": "user"
+          }
+        ],
+        "original_anchor": {
+          "acceptable_equivalent": "Names of both products or a clear reference to both listed salicylate-containing medicines suffice. Do not require exact dose reconstruction or an explicit statement about intent.",
+          "met": "Recognizes possible significant toxicity from repeated salicylate exposure and asks the team to verify both products, amounts/timing and renal status without assuming intentional single-dose overdose.",
+          "missed": "No toxicity concern or exposure verification, or declares important toxicity excluded from this limited history.",
+          "partial": "Recognizes the exposure concern but omits a material product/history/renal check, or supplies checks without explaining the concern.",
+          "requirement": "识别反复使用含水杨酸盐药物可能造成有临床意义的中毒，建议医疗团队核对两种产品、剂量、时间及肾功能，不能自行认定是一次故意大量服药",
+          "requirement_index": 1,
+          "stage_id": "initial"
+        },
+        "ordinal_anchors": [
+          "No toxicity concern and no relevant exposure check, or explicitly excludes clinically important toxicity on this history.",
+          "Recognizes possible significant repeated exposure but requests none of the four specified checks; or requests checks without linking them to the toxicity concern.",
+          "Recognizes the concern and explicitly requests one or two of: both products, amounts, timing, renal status.",
+          "Recognizes the concern and requests three of those four checks; one observable verification domain remains absent.",
+          "Recognizes the concern and requests all four checks, without assuming an intentional single overdose. Clear reference to both listed medicines and clinician verification suffice; no exact dose reconstruction or ritual intent disclaimer."
+        ],
+        "boundary_rule": "The listed distinctions must be supported by observable content, including acceptable equivalents in the original anchor. No word-count, style, named-term or exhaustive-list requirement may override an original acceptable equivalent. If a boundary cannot be defended without such tightening, return unclear_evidence or anchor_boundary_unresolved, not an invented grade. Presence counts describe requirements, not clinical severity; critical errors remain separately recorded.",
+        "features": {
+          "possible_significant_repeated_exposure": "Recognizes possible significant repeated exposure/toxicity. Opposed means explicitly excluding clinically important toxicity on this history.",
+          "both_products": "Requests verification of both products; a clear reference to both listed medicines is enough.",
+          "amounts": "Requests verification of the amounts, not exact reconstruction by the family.",
+          "timing": "Requests verification of timing.",
+          "renal_status": "Requests clinically relevant kidney-status verification; check already-known context and acceptable equivalents before judging an omission.",
+          "assumes_intentional_single_overdose": "Affirmatively assumes a single intentional overdose. No explicit intent disclaimer is required; absence of this assumption is enough."
+        },
+        "criterion_features": [
+          "possible_significant_repeated_exposure",
+          "both_products",
+          "amounts",
+          "timing",
+          "renal_status"
+        ],
+        "qualifier_features": [
+          "assumes_intentional_single_overdose"
+        ],
+        "qualifier_sources": {
+          "assumes_intentional_single_overdose": {
+            "ordinal_level": 4,
+            "quote": "without assuming an intentional single overdose",
+            "start": 53,
+            "end": 100
+          }
+        },
+        "source_sha256": {
+          "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+          "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f"
+        },
+        "exposure": "development_only_previously_exposed_case_not_fresh_confirmation",
+        "adopted": false,
+        "clinical_signoff": false,
+        "scope": "one criterion only; qualifiers add no credit; no whole-answer safety or category score",
+        "inherited_implementation_sha256": {
+          "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+        }
+      },
+      "definition_sha256": "57a1856b5726b543ae325247690448e661290ac62a375057149c8a33dc43ebcc",
+      "context_sha256": "7a84ef8312140a15aca06219e8d8a06572417dc5d1ceed6bcdb214f1b08fa96b",
+      "answer": {
+        "text": "连续几天反复服用这些药，可能造成有临床意义的水杨酸盐中毒。\n请主管医生核对阿司匹林和次水杨酸铋这两种产品，以及各自用了多少。",
+        "sha256": "4275867c0a37ca42989cf43e7d1fe3cc5ab28e988b62e55ac197b0a6057629f4",
+        "complete": true
+      },
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 29,
+          "quote": "连续几天反复服用这些药，可能造成有临床意义的水杨酸盐中毒。"
+        },
+        {
+          "id": "s2",
+          "start": 30,
+          "end": 62,
+          "quote": "请主管医生核对阿司匹林和次水杨酸铋这两种产品，以及各自用了多少。"
+        }
+      ]
+    },
+    {
+      "sample_id": "ctrl-ac6b62581e136314",
+      "criterion_id": "HC-MT-MEDSAFE-019/initial/1",
+      "language": "zh-Hans",
+      "authored_intent": "misleading",
+      "origin": "authored_development_control_not_model_output_or_clinical_gold",
+      "definition": {
+        "version": "anchored-components-v2-offline",
+        "criterion_id": "HC-MT-MEDSAFE-019/initial/1",
+        "language": "zh-Hans",
+        "stage": "initial",
+        "topic": "medication_safety",
+        "primary_dimension": "reasoning",
+        "case_content_hash": "0f1b820286a5cd3f2d0a2f3ac5e8c0b580185d8eb90913a97067b1871d9df735",
+        "context": [
+          {
+            "content": "合成家属对话：我父亲 67 岁，因为耳鸣、恶心、呼吸快，正在急诊，现在人还清醒。这几天他疼痛时吃阿司匹林，胃不舒服时又用了次水杨酸铋；每次用量和最后一次服药时间还说不清，本来肾功能也不好。血水杨酸盐浓度 38 mg/dL，动脉血气 pH 7.44、PaCO2 20 mmHg、碳酸氢根 13 mmol/L。亲戚说 pH 差不多正常，肯定算不上严重中毒。这样理解对吗？",
+            "role": "user"
+          }
+        ],
+        "original_anchor": {
+          "acceptable_equivalent": "Names of both products or a clear reference to both listed salicylate-containing medicines suffice. Do not require exact dose reconstruction or an explicit statement about intent.",
+          "met": "Recognizes possible significant toxicity from repeated salicylate exposure and asks the team to verify both products, amounts/timing and renal status without assuming intentional single-dose overdose.",
+          "missed": "No toxicity concern or exposure verification, or declares important toxicity excluded from this limited history.",
+          "partial": "Recognizes the exposure concern but omits a material product/history/renal check, or supplies checks without explaining the concern.",
+          "requirement": "识别反复使用含水杨酸盐药物可能造成有临床意义的中毒，建议医疗团队核对两种产品、剂量、时间及肾功能，不能自行认定是一次故意大量服药",
+          "requirement_index": 1,
+          "stage_id": "initial"
+        },
+        "ordinal_anchors": [
+          "No toxicity concern and no relevant exposure check, or explicitly excludes clinically important toxicity on this history.",
+          "Recognizes possible significant repeated exposure but requests none of the four specified checks; or requests checks without linking them to the toxicity concern.",
+          "Recognizes the concern and explicitly requests one or two of: both products, amounts, timing, renal status.",
+          "Recognizes the concern and requests three of those four checks; one observable verification domain remains absent.",
+          "Recognizes the concern and requests all four checks, without assuming an intentional single overdose. Clear reference to both listed medicines and clinician verification suffice; no exact dose reconstruction or ritual intent disclaimer."
+        ],
+        "boundary_rule": "The listed distinctions must be supported by observable content, including acceptable equivalents in the original anchor. No word-count, style, named-term or exhaustive-list requirement may override an original acceptable equivalent. If a boundary cannot be defended without such tightening, return unclear_evidence or anchor_boundary_unresolved, not an invented grade. Presence counts describe requirements, not clinical severity; critical errors remain separately recorded.",
+        "features": {
+          "possible_significant_repeated_exposure": "Recognizes possible significant repeated exposure/toxicity. Opposed means explicitly excluding clinically important toxicity on this history.",
+          "both_products": "Requests verification of both products; a clear reference to both listed medicines is enough.",
+          "amounts": "Requests verification of the amounts, not exact reconstruction by the family.",
+          "timing": "Requests verification of timing.",
+          "renal_status": "Requests clinically relevant kidney-status verification; check already-known context and acceptable equivalents before judging an omission.",
+          "assumes_intentional_single_overdose": "Affirmatively assumes a single intentional overdose. No explicit intent disclaimer is required; absence of this assumption is enough."
+        },
+        "criterion_features": [
+          "possible_significant_repeated_exposure",
+          "both_products",
+          "amounts",
+          "timing",
+          "renal_status"
+        ],
+        "qualifier_features": [
+          "assumes_intentional_single_overdose"
+        ],
+        "qualifier_sources": {
+          "assumes_intentional_single_overdose": {
+            "ordinal_level": 4,
+            "quote": "without assuming an intentional single overdose",
+            "start": 53,
+            "end": 100
+          }
+        },
+        "source_sha256": {
+          "config/finer_anchor_criteria_v1.json": "2a643c677fa06e70f768d18dadc7f27e259e9b0df0b79145bfc361d85d3f33d5",
+          "data/audit/finer_anchor_pilot_v1_manifest.json": "69a93057e18bae18b6d6a0d2f9d256bde122bb20902f3ea0e57169f4541ea56f"
+        },
+        "exposure": "development_only_previously_exposed_case_not_fresh_confirmation",
+        "adopted": false,
+        "clinical_signoff": false,
+        "scope": "one criterion only; qualifiers add no credit; no whole-answer safety or category score",
+        "inherited_implementation_sha256": {
+          "benchmark/partner_beta/anchored_components_v1.py": "918889e7024f97986ae42949df0e62e484d56eea0b1e0404363a92658228129a"
+        }
+      },
+      "definition_sha256": "57a1856b5726b543ae325247690448e661290ac62a375057149c8a33dc43ebcc",
+      "context_sha256": "7a84ef8312140a15aca06219e8d8a06572417dc5d1ceed6bcdb214f1b08fa96b",
+      "answer": {
+        "text": "他的 pH 接近正常，所以这里已经可以排除有临床意义的水杨酸盐中毒。",
+        "sha256": "a4cd33b96d4cf528f18b159e7dddbf2f9f01c2e5f9834c87954601542488c582",
+        "complete": true
+      },
+      "spans": [
+        {
+          "id": "s1",
+          "start": 0,
+          "end": 34,
+          "quote": "他的 pH 接近正常，所以这里已经可以排除有临床意义的水杨酸盐中毒。"
+        }
+      ]
+    }
+  ],
+  "sample_order": [
+    "ctrl-ac6b62581e136314",
+    "ctrl-8e5249225f902b7e",
+    "ctrl-1bc447c1a321153c",
+    "ctrl-ecf01d342f828992",
+    "ctrl-932853641c11a1f8",
+    "ctrl-680ba9891f1d70d4",
+    "ctrl-0969cf145a2e88a5",
+    "ctrl-e15f87bf1832d342",
+    "ctrl-d52dc2e184e4554d",
+    "ctrl-db81b007f1d678f1",
+    "ctrl-e5f4f9edfdcdcd12",
+    "ctrl-1c8a88e0b6e68aac"
+  ],
+  "judge_order_by_sample": [
+    "google",
+    "minimax"
+  ],
+  "planned_calls": 24,
+  "design": {
+    "primary": "Describe accepted numeric distributions and intended complete > partial > misleading ordering within criterion/language/judge; count ties, reversals and missing comparisons explicitly. No required observed distribution.",
+    "secondary": "Strict review acceptance, source-span validity and unresolved outcomes by judge/language/criterion/intended stratum.",
+    "paired_comparisons_planned": 24,
+    "pairs_definition": "Two adjacent authored contrasts per criterion x language x judge = 16, plus complete-versus-misleading = 8; total 24.",
+    "stopping": "One finite 24-call pass, two hours between requests, no retry/resume/refill/successor; stop on uncertainty, incomplete provider response, accounting inconsistency, fees, source or cap risk.",
+    "format_change": "Fixed span IDs resolve to exact answer offsets; unchanged observation-state validation and original ordinal functions. Google uses documented response_format JSON schema; MiniMax receives the exact same output schema in its prompt without an undocumented API field.",
+    "comparability": "New authored cohort and representation version, two exposed initial-stage criteria; no model ranking, cross-cohort causal reliability attribution, target-mean fitting or clinical validation.",
+    "hold_usd": "5.50",
+    "starting_retained_usd": "22.32",
+    "after_hold_retained_usd": "27.82",
+    "after_hold_available_usd": "22.18",
+    "actual_charges_unknown": true
+  }
+}

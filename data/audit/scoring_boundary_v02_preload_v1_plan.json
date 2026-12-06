@@ -1,0 +1,33 @@
+{
+  "version": "scoring-boundary-v02-final-stdlib-preparation-correction",
+  "native_turn": "01a1c46c-8026-7a42-883b-8ad3852e6d8f",
+  "scope": "Preload only declared standard-library dependencies before the unchanged acceptance guard. No scoring/checker/test/docs/input edit and no broad cache allowance.",
+  "failed_verifier": {"path": "scripts/verify_scoring_boundary_v02.py", "sha256": "0e8a8d1c518db886e19b80face34534726ee1d05c02bde79f3d0aeb778ee93d9", "retained_copy": "data/audit/scoring_boundary_v02_preload_v1_failed_verifier.py"},
+  "prior_completion": {"path": "data/audit/scoring_boundary_v02_completion.json", "sha256": "845193786d216a8fed438f5827d21fd242858b272cbb3bd926fde7355121360e"},
+  "prior_markers": {
+    "data/audit/scoring_boundary_v02_started.json": "50f0a8c2661e9f39fee7598a702d8ab20ac8a72e35af2006a767afdae43003e3",
+    "data/audit/scoring_boundary_v02_test_log.txt": "73b52837266c56a39eab5509ae725c22a34f332894d50b4e316ea05e119ddcc0"
+  },
+  "source_mapping": {
+    "checker": "benchmark/partner_beta/scoring_boundary_v02.py",
+    "checker_sha256": "31eb411fafcbd65ac54a401073486de2ac64026ce333da9f9d02218124d90e04",
+    "tests": "tests/test_scoring_boundary_v02.py",
+    "tests_sha256": "8e76725a7bd5662e2d12bf9135b008fc48a001bab1db8c78533964baf4a0ceff",
+    "new_harness": "scripts/verify_scoring_boundary_v02_preload_v1.py"
+  },
+  "preload": ["collections", "copy", "hashlib", "json", "pathlib", "re", "unittest", "unittest.mock"],
+  "origin_check": "Resolve each declared module to its exact expected source under this interpreter's standard-library directory before import; hash sources before and after, record actual preload file reads against the same finite bounds, and verify loaded module identity/origin. No cache directory is admitted to the active guard.",
+  "static_checks": "Parse exact unchanged checker/test imports and interfaces; compare the complete Guard class AST with the retained verifier. Do not import the old verifier or old suite.",
+  "outputs": {
+    "started": "data/audit/scoring_boundary_v02_preload_v1_started.json",
+    "log": "data/audit/scoring_boundary_v02_preload_v1_test_log.txt",
+    "readout": "data/audit/scoring_boundary_v02_readout.json",
+    "completion": "data/audit/scoring_boundary_v02_preload_v1_completion.json"
+  },
+  "readout_identity": "The original readout target was never created. Reuse only that unconsumed target so frozen documentation links remain valid; all consumed markers and receipts keep their original bytes.",
+  "bounds": {"unique_files": 240, "single_file_bytes": 33554432, "total_file_size_bytes": 134217728, "elapsed_seconds": 120, "focused_test_methods": 14, "acceptance_passes": 1},
+  "invocation": "PYTHONDONTWRITEBYTECODE=1 python3 -m scripts.verify_scoring_boundary_v02_preload_v1",
+  "failure_policy": "One invocation only. Stop and seal any unrelated failure or material risk; no further guard-repair cycle, repeated suite or automatic successor.",
+  "semantics": "C24 and all frozen limitations remain unresolved. Internal62agreement is not scoring validity; four lifecycle checks are not language grading. No new numeric scores, interpretation, adoption or holdout-label inspection.",
+  "financial": {"new_calls": 0, "new_cost_usd": "0.000000", "new_reservations_usd": "0.000000", "holds_released": false, "recorded_same_cap_usd": "50.000000", "recorded_estimated_reserved_usd": "39.923258", "recorded_headroom_usd": "10.076742", "fresh_accounting_or_authority": false}
+}

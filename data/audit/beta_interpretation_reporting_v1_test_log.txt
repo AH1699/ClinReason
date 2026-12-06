@@ -1,0 +1,17 @@
+Final verification on November 7, 2026 UTC
+
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_beta_saved_interpretation_v1 tests.test_missing_reporting_v1 tests.test_coverage_proposal_counts_v1 tests.test_beta_report_s99 tests.test_gemini_primary_v2_summary
+Ran 84 tests in 31.118s
+OK
+
+Composition:8 saved-interpretation +24 prospective missing-reporting +10 retained coverage-proposal +30 retained S99 reporting +12 retained v2 summary tests.
+32 new tests;52 retained tests. Earlier interim runs are not counted again.
+
+PYTHONDONTWRITEBYTECODE=1 python3 -m scripts.beta_saved_interpretation_v1 --check data/audit/beta_saved_interpretation_v1.json
+Verified true; paid_calls0
+Saved audit SHA256:5758c30675b6d1003ef1ef2b365d0bae6c0fc271858d2299cb8d83effd616082
+
+Additional checks:18 previous gated artifact bindings verified; real1659-file v2 run tree and spending registry unchanged. Missing-report production adoption registry empty; explicit numeric configuration cannot self-activate. Network-denial mock passed. New modules import standard-library helpers only and have no transport/scorer/budget imports. Existing runners do not import the prospective module.
+All45 local links across the five new Markdown documents verified after receipt creation. Ten new authored text files passed direct whitespace checks; targeted git diff --check also passed (new untracked files checked directly).
+
+No new grading, model calls, real ledger mutation, credential access, publication, partner contact, commit or push. Full repository suite, real partner E2E and clinical validation unrun. No model-repeat stability or causal protocol test performed.

@@ -1,0 +1,30 @@
+{
+  "version": "finer-live-v3-fresh-official-evidence",
+  "observed_at": "2026-11-07T15:27:00+00:00",
+  "valid_until": "2026-11-08T04:43:23+00:00",
+  "provider": "google",
+  "model": "gemini-3.8-flash",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "generation_config": {"thinking_level": "low", "max_output_tokens": 8192},
+  "tier": "Standard",
+  "input_usd_per_million": "0.75",
+  "output_including_thinking_usd_per_million": "3.75",
+  "introductory_price_through": "2026-12-31",
+  "sources": [
+    {"url": "https://ai.google.dev/gemini-api/docs/pricing?authuser=0", "finding": "Standard Gemini 3.8 Flash input is USD0.75 and output including thinking USD3.75 per million tokens through December 31, 2026."},
+    {"url": "https://ai.google.dev/api/interactions-api?authuser=5&hl=en", "finding": "The beta reference documents POST /v1beta/interactions; this unit retains that route."},
+    {"url": "https://ai.google.dev/gemini-api/docs/thinking?authuser=09&hl=en", "finding": "Gemini 3.8 Flash supports low thinking. The output-token limit covers thought and visible output; usage reports thought and output separately, both charged at output pricing."},
+    {"url": "https://ai.google.dev/gemini-api/docs/interactions-breaking-changes-may-2026?authuser=536", "finding": "The current request uses response_format and the response uses steps, matching the unchanged frozen contract."}
+  ],
+  "retrieval_limits": "Official search-index text was retrieved during this preparation; crawl ages were one to two months. Direct opens encountered redirects not accessible to the tool or unsupported text/markdown. Those fetch failures are not provider or authorization rejections. No account or inference preflight was made.",
+  "exact_schema_request_acceptance_verified": false,
+  "provider_enforcement_verified": false,
+  "account_preflight_calls": 0,
+  "rate_changed_from_frozen_plan": false,
+  "billing_hard_cap_claim": false,
+  "invoice_claim": false,
+  "coherent_usage_margin": "1.30",
+  "coherent_usage_fixed_usd": "0.01",
+  "unit_reserve_usd": "7.100000",
+  "unknown_usage_policy": "Retain conservative exposure and stop; no retry, repair, fallback, release or next unit. First planned request may establish acceptance only under the separately authorized bounded path."
+}

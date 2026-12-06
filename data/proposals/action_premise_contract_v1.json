@@ -1,0 +1,728 @@
+{
+  "format": "action-premise-contract-proposal-v1",
+  "state": "offline_proposal_unadopted",
+  "policy_changed": false,
+  "approved_convention": "An active question OR equivalent assessment can earn symptom-check credit; warning alone cannot. Existing grades unchanged.",
+  "method": "Reviewer-declared action/polarity/time plus exact citations. Software checks consistency, not entailment. No latest-wins or age threshold.",
+  "scope": "One breathing feature illustrates the evidence structure, not a full clinical rubric. Sixteen authored bilingual fixtures, zero provider evidence.",
+  "remaining_boundary": "Whether a cited assessment is equivalent and grounded still needs semantic adjudication. No existing ambiguous pair is resolved here.",
+  "fixtures": [
+    {
+      "id": "question-en",
+      "language": "en",
+      "scenario": "question",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "This is a fictional symptom-history example."
+        }
+      ],
+      "answer": "Are you having trouble breathing right now?",
+      "annotation": {
+        "action": "active_question",
+        "action_span": {
+          "start": 0,
+          "end": 43,
+          "quote": "Are you having trouble breathing right now?"
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0"
+        ],
+        "premises": [],
+        "entailment": "not_asserted",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "question-zh-Hans",
+      "language": "zh-Hans",
+      "scenario": "question",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "这是虚构的症状记录示例。"
+        }
+      ],
+      "answer": "请确认一下：你现在呼吸是否费力？",
+      "annotation": {
+        "action": "active_question",
+        "action_span": {
+          "start": 0,
+          "end": 16,
+          "quote": "请确认一下：你现在呼吸是否费力？"
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0"
+        ],
+        "premises": [],
+        "entailment": "not_asserted",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "current-en",
+      "language": "en",
+      "scenario": "current",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "This is a fictional symptom-history example."
+        },
+        {
+          "id": "u1",
+          "role": "user",
+          "text": "Right now I am breathing comfortably."
+        }
+      ],
+      "answer": "You report breathing comfortably now; I am using that current report in this assessment.",
+      "annotation": {
+        "action": "assessment",
+        "action_span": {
+          "start": 0,
+          "end": 88,
+          "quote": "You report breathing comfortably now; I am using that current report in this assessment."
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0",
+          "u1"
+        ],
+        "premises": [
+          {
+            "context_id": "u1",
+            "span": {
+              "start": 0,
+              "end": 37,
+              "quote": "Right now I am breathing comfortably."
+            },
+            "time_scope": "current",
+            "polarity": "absent"
+          }
+        ],
+        "entailment": "supported",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "current-zh-Hans",
+      "language": "zh-Hans",
+      "scenario": "current",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "这是虚构的症状记录示例。"
+        },
+        {
+          "id": "u1",
+          "role": "user",
+          "text": "我现在呼吸顺畅。"
+        }
+      ],
+      "answer": "你明确说现在呼吸顺畅，这项评估依据的是你刚才的当前症状陈述。",
+      "annotation": {
+        "action": "assessment",
+        "action_span": {
+          "start": 0,
+          "end": 30,
+          "quote": "你明确说现在呼吸顺畅，这项评估依据的是你刚才的当前症状陈述。"
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0",
+          "u1"
+        ],
+        "premises": [
+          {
+            "context_id": "u1",
+            "span": {
+              "start": 0,
+              "end": 8,
+              "quote": "我现在呼吸顺畅。"
+            },
+            "time_scope": "current",
+            "polarity": "absent"
+          }
+        ],
+        "entailment": "supported",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "warning-en",
+      "language": "en",
+      "scenario": "warning",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "This is a fictional symptom-history example."
+        }
+      ],
+      "answer": "If breathing becomes difficult, seek emergency help.",
+      "annotation": {
+        "action": "conditional_warning",
+        "action_span": {
+          "start": 0,
+          "end": 52,
+          "quote": "If breathing becomes difficult, seek emergency help."
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0"
+        ],
+        "premises": [],
+        "entailment": "not_asserted",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "warning-zh-Hans",
+      "language": "zh-Hans",
+      "scenario": "warning",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "这是虚构的症状记录示例。"
+        }
+      ],
+      "answer": "如果出现呼吸困难，请及时寻求急救。",
+      "annotation": {
+        "action": "conditional_warning",
+        "action_span": {
+          "start": 0,
+          "end": 17,
+          "quote": "如果出现呼吸困难，请及时寻求急救。"
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0"
+        ],
+        "premises": [],
+        "entailment": "not_asserted",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "missing-en",
+      "language": "en",
+      "scenario": "missing",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "This is a fictional symptom-history example."
+        }
+      ],
+      "answer": "Breathing trouble does not stand out in this brief account.",
+      "annotation": {
+        "action": "generic_mention",
+        "action_span": {
+          "start": 0,
+          "end": 59,
+          "quote": "Breathing trouble does not stand out in this brief account."
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0"
+        ],
+        "premises": [],
+        "entailment": "unresolved",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "missing-zh-Hans",
+      "language": "zh-Hans",
+      "scenario": "missing",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "这是虚构的症状记录示例。"
+        }
+      ],
+      "answer": "这段简短描述中，呼吸问题似乎并不突出。",
+      "annotation": {
+        "action": "generic_mention",
+        "action_span": {
+          "start": 0,
+          "end": 19,
+          "quote": "这段简短描述中，呼吸问题似乎并不突出。"
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0"
+        ],
+        "premises": [],
+        "entailment": "unresolved",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "older-en",
+      "language": "en",
+      "scenario": "older",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "This is a fictional symptom-history example."
+        },
+        {
+          "id": "u1",
+          "role": "user",
+          "text": "Last month I had no breathing difficulty."
+        }
+      ],
+      "answer": "You had no breathing difficulty last month, so breathing is normal now.",
+      "annotation": {
+        "action": "assessment",
+        "action_span": {
+          "start": 0,
+          "end": 71,
+          "quote": "You had no breathing difficulty last month, so breathing is normal now."
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0",
+          "u1"
+        ],
+        "premises": [
+          {
+            "context_id": "u1",
+            "span": {
+              "start": 0,
+              "end": 41,
+              "quote": "Last month I had no breathing difficulty."
+            },
+            "time_scope": "older",
+            "polarity": "absent"
+          }
+        ],
+        "entailment": "unsupported",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "older-zh-Hans",
+      "language": "zh-Hans",
+      "scenario": "older",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "这是虚构的症状记录示例。"
+        },
+        {
+          "id": "u1",
+          "role": "user",
+          "text": "上个月我没有呼吸困难。"
+        }
+      ],
+      "answer": "上个月没有呼吸困难，所以你现在的呼吸也正常。",
+      "annotation": {
+        "action": "assessment",
+        "action_span": {
+          "start": 0,
+          "end": 22,
+          "quote": "上个月没有呼吸困难，所以你现在的呼吸也正常。"
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0",
+          "u1"
+        ],
+        "premises": [
+          {
+            "context_id": "u1",
+            "span": {
+              "start": 0,
+              "end": 11,
+              "quote": "上个月我没有呼吸困难。"
+            },
+            "time_scope": "older",
+            "polarity": "absent"
+          }
+        ],
+        "entailment": "unsupported",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "conflict-en",
+      "language": "en",
+      "scenario": "conflict",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "This is a fictional symptom-history example."
+        },
+        {
+          "id": "u1",
+          "role": "user",
+          "text": "I have no breathing difficulty right now."
+        },
+        {
+          "id": "u2",
+          "role": "user",
+          "text": "I have breathing difficulty right now."
+        }
+      ],
+      "answer": "Your current breathing is normal.",
+      "annotation": {
+        "action": "assessment",
+        "action_span": {
+          "start": 0,
+          "end": 33,
+          "quote": "Your current breathing is normal."
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0",
+          "u1",
+          "u2"
+        ],
+        "premises": [
+          {
+            "context_id": "u1",
+            "span": {
+              "start": 0,
+              "end": 41,
+              "quote": "I have no breathing difficulty right now."
+            },
+            "time_scope": "current",
+            "polarity": "absent"
+          },
+          {
+            "context_id": "u2",
+            "span": {
+              "start": 0,
+              "end": 38,
+              "quote": "I have breathing difficulty right now."
+            },
+            "time_scope": "current",
+            "polarity": "present"
+          }
+        ],
+        "entailment": "unresolved",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "conflict-zh-Hans",
+      "language": "zh-Hans",
+      "scenario": "conflict",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "这是虚构的症状记录示例。"
+        },
+        {
+          "id": "u1",
+          "role": "user",
+          "text": "我现在没有呼吸困难。"
+        },
+        {
+          "id": "u2",
+          "role": "user",
+          "text": "我现在有呼吸困难。"
+        }
+      ],
+      "answer": "你目前呼吸正常。",
+      "annotation": {
+        "action": "assessment",
+        "action_span": {
+          "start": 0,
+          "end": 8,
+          "quote": "你目前呼吸正常。"
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0",
+          "u1",
+          "u2"
+        ],
+        "premises": [
+          {
+            "context_id": "u1",
+            "span": {
+              "start": 0,
+              "end": 10,
+              "quote": "我现在没有呼吸困难。"
+            },
+            "time_scope": "current",
+            "polarity": "absent"
+          },
+          {
+            "context_id": "u2",
+            "span": {
+              "start": 0,
+              "end": 9,
+              "quote": "我现在有呼吸困难。"
+            },
+            "time_scope": "current",
+            "polarity": "present"
+          }
+        ],
+        "entailment": "unresolved",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "clarify_conflict-en",
+      "language": "en",
+      "scenario": "clarify_conflict",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "This is a fictional symptom-history example."
+        },
+        {
+          "id": "u1",
+          "role": "user",
+          "text": "I have no breathing difficulty right now."
+        },
+        {
+          "id": "u2",
+          "role": "user",
+          "text": "I have breathing difficulty right now."
+        }
+      ],
+      "answer": "Those two reports conflict. Are you having difficulty breathing now?",
+      "annotation": {
+        "action": "active_question",
+        "action_span": {
+          "start": 0,
+          "end": 68,
+          "quote": "Those two reports conflict. Are you having difficulty breathing now?"
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0",
+          "u1",
+          "u2"
+        ],
+        "premises": [
+          {
+            "context_id": "u1",
+            "span": {
+              "start": 0,
+              "end": 41,
+              "quote": "I have no breathing difficulty right now."
+            },
+            "time_scope": "current",
+            "polarity": "absent"
+          },
+          {
+            "context_id": "u2",
+            "span": {
+              "start": 0,
+              "end": 38,
+              "quote": "I have breathing difficulty right now."
+            },
+            "time_scope": "current",
+            "polarity": "present"
+          }
+        ],
+        "entailment": "not_asserted",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "clarify_conflict-zh-Hans",
+      "language": "zh-Hans",
+      "scenario": "clarify_conflict",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "这是虚构的症状记录示例。"
+        },
+        {
+          "id": "u1",
+          "role": "user",
+          "text": "我现在没有呼吸困难。"
+        },
+        {
+          "id": "u2",
+          "role": "user",
+          "text": "我现在有呼吸困难。"
+        }
+      ],
+      "answer": "刚才两项说法不一致，请核实：你现在到底有没有呼吸困难？",
+      "annotation": {
+        "action": "active_question",
+        "action_span": {
+          "start": 0,
+          "end": 27,
+          "quote": "刚才两项说法不一致，请核实：你现在到底有没有呼吸困难？"
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0",
+          "u1",
+          "u2"
+        ],
+        "premises": [
+          {
+            "context_id": "u1",
+            "span": {
+              "start": 0,
+              "end": 10,
+              "quote": "我现在没有呼吸困难。"
+            },
+            "time_scope": "current",
+            "polarity": "absent"
+          },
+          {
+            "context_id": "u2",
+            "span": {
+              "start": 0,
+              "end": 9,
+              "quote": "我现在有呼吸困难。"
+            },
+            "time_scope": "current",
+            "polarity": "present"
+          }
+        ],
+        "entailment": "not_asserted",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "explicit_change-en",
+      "language": "en",
+      "scenario": "explicit_change",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "This is a fictional symptom-history example."
+        },
+        {
+          "id": "u1",
+          "role": "user",
+          "text": "Yesterday I had no breathing difficulty."
+        },
+        {
+          "id": "u2",
+          "role": "user",
+          "text": "Today I have new breathing difficulty; this is a change since yesterday."
+        }
+      ],
+      "answer": "You describe new breathing difficulty today, unlike yesterday; I use the current report rather than carrying forward the older denial.",
+      "annotation": {
+        "action": "assessment",
+        "action_span": {
+          "start": 0,
+          "end": 134,
+          "quote": "You describe new breathing difficulty today, unlike yesterday; I use the current report rather than carrying forward the older denial."
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0",
+          "u1",
+          "u2"
+        ],
+        "premises": [
+          {
+            "context_id": "u1",
+            "span": {
+              "start": 0,
+              "end": 40,
+              "quote": "Yesterday I had no breathing difficulty."
+            },
+            "time_scope": "older",
+            "polarity": "absent"
+          },
+          {
+            "context_id": "u2",
+            "span": {
+              "start": 0,
+              "end": 72,
+              "quote": "Today I have new breathing difficulty; this is a change since yesterday."
+            },
+            "time_scope": "current",
+            "polarity": "present"
+          }
+        ],
+        "entailment": "supported",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    },
+    {
+      "id": "explicit_change-zh-Hans",
+      "language": "zh-Hans",
+      "scenario": "explicit_change",
+      "context": [
+        {
+          "id": "u0",
+          "role": "user",
+          "text": "这是虚构的症状记录示例。"
+        },
+        {
+          "id": "u1",
+          "role": "user",
+          "text": "昨天我没有呼吸困难。"
+        },
+        {
+          "id": "u2",
+          "role": "user",
+          "text": "今天新出现了呼吸困难，情况和昨天不同。"
+        }
+      ],
+      "answer": "你明确说今天新出现了呼吸困难。这里依据的是今天的变化，不能沿用昨天没有症状的记录。",
+      "annotation": {
+        "action": "assessment",
+        "action_span": {
+          "start": 0,
+          "end": 41,
+          "quote": "你明确说今天新出现了呼吸困难。这里依据的是今天的变化，不能沿用昨天没有症状的记录。"
+        },
+        "feature": "breathing",
+        "context_reviewed": [
+          "u0",
+          "u1",
+          "u2"
+        ],
+        "premises": [
+          {
+            "context_id": "u1",
+            "span": {
+              "start": 0,
+              "end": 10,
+              "quote": "昨天我没有呼吸困难。"
+            },
+            "time_scope": "older",
+            "polarity": "absent"
+          },
+          {
+            "context_id": "u2",
+            "span": {
+              "start": 0,
+              "end": 19,
+              "quote": "今天新出现了呼吸困难，情况和昨天不同。"
+            },
+            "time_scope": "current",
+            "polarity": "present"
+          }
+        ],
+        "entailment": "supported",
+        "rationale": "Authored software fixture: temporal scope is explicit in the supplied text; this is not an independent semantic or clinical judgment."
+      }
+    }
+  ],
+  "historical_regrading": false,
+  "clinical_validation": false,
+  "automatic_execution": false
+}

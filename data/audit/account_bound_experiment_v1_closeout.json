@@ -1,0 +1,86 @@
+{
+  "version": "account-bound-experiment-v1-closed-offline-milestone",
+  "native_turn": "01a1c62b-9e8a-7f91-b2c1-671fb5ab9244",
+  "status": "focused_tests_passed_but_post_acceptance_static_blocker",
+  "implementation_complete_for_activation": false,
+  "acceptance_receipt": "data/audit/account_bound_experiment_v1_verification.json",
+  "acceptance_receipt_sha256": "bd003359fea92132cbdfb2dc6d27307370e8db4847c9563e007d76f6407b0ef3",
+  "plan_sha256": "a84b2cedcc6432b3deba5dbd725f9c5f59872b6501eb99c444e2ea8fbbd44cc2",
+  "started_sha256": "d667a22be9b43b242225cf11f1c798f9588a6d31f9b4e68355d1f58ac9ce19b2",
+  "tests": {
+    "invocations": 1,
+    "passed": 8,
+    "failed": 0,
+    "unrun": 0,
+    "elapsed_seconds": 19.542868,
+    "inert_http_calls": 9,
+    "inert_supplier_calls": 9,
+    "provider_calls": 0,
+    "old_test_suites_rerun": false,
+    "full_panel_lifecycle": false
+  },
+  "completed": [
+    "Maintained shared_operator Runtime/Registry -> OwnedCoordinator atomic claim -> unchanged gated_http_v1.HTTPAttempt -> account-bound connection and supplier -> shared archive path",
+    "Isolated Google key and MiniMax bearer profiles each completed four exact A1/B1/B2/A2 slots; no actual account or supplier installed",
+    "Finite installed grant binds source packet/answer, derived original semantic and logical/payload identities, canonical aliases, account/supplier, prompt/wire/settings hashes, time and spend ceiling",
+    "Only within-grant intentional replicas may share payload; historical exclusions and cross-grant duplicate blocks remain",
+    "Concurrent duplicate claim prevention, lost acknowledgement and unknown delivery retention, no permit reconstruction or resume",
+    "Durable closure and read-only reopening for stage-only judgments without invented overall/category scores",
+    "Existing beta discovery works with explicit new source pins and receipt-bound archived prior sources; no old receipt/start-page/score changes"
+  ],
+  "blocking_static_finding": {
+    "id": "uncertain-fee-accepted-result-does-not-halt",
+    "discovered_after_acceptance": true,
+    "reproduced_with_extra_test": false,
+    "evidence": [
+      "experimental_slots_v1.evaluate line 182 marks fees_uncertain or usage overflow as billing.unexpected, but can still return a valid judgment value",
+      "owned_coordinator_v1.record_outcome lines 500-501 retains max(quote, estimated exposure), but selects accepted state from the judgment value alone",
+      "shared_operator_v1.projection_snapshot line 344 halts only for unknown/rejected request states; next_slot accepts accepted prior rows"
+    ],
+    "consequence": "A structurally valid judged reply with uncertain fees can retain reserve but permit a later experimental slot. Retained reserve alone is not the required uncertainty stop.",
+    "required_next_change": "Separately scoped correction must durably distinguish a usable judgment from settled financial admission, block subsequent slots on unresolved fees/usage-bound uncertainty, preserve the result and all liability, and never retry the consumed attempt.",
+    "repair_attempted": false,
+    "acceptance_rerun": false
+  },
+  "preservation": {
+    "prior_source_mapping": "data/audit/account_bound_experiment_v1_plan.json",
+    "prior_source_archive": "data/audit/account_bound_experiment_v1_prior",
+    "protected_saved_files_checked_unchanged": 29,
+    "actual_ledger_files_checked_unchanged": 24,
+    "original_five_dollar_hold_retained": true,
+    "all_existing_holds_retained": true,
+    "historical_scores_changed": false,
+    "gated_http_v1_bytes_unchanged": true,
+    "s36_bytes_unchanged": true,
+    "old_failures_and_receipts_not_rewritten": true
+  },
+  "unresolved_actual_installation": [
+    "Verified actual account/project and opaque secure supplier binding",
+    "Resolved model/version/alias and exact endpoint/codec/settings applicability",
+    "Complete independently authenticated actual request-exclusion history",
+    "Account-applicable current prices, enforced billed-token bounds and fresh current-liability admission",
+    "An exact future finite study grant that does not reuse excluded historical work"
+  ],
+  "financial_effect": {
+    "new_cost_usd": "0.000000",
+    "new_reservations_usd": "0.000000",
+    "real_claims": 0,
+    "real_supplier_invocations": 0,
+    "holds_released": false,
+    "fresh_accounting": false,
+    "previous_observation_only": {
+      "at": "2026-11-10T12:34:24.229971+00:00",
+      "estimated_reserved_usd": "39.923258",
+      "remaining_usd": "10.076742",
+      "same_cap_usd": "50.000000",
+      "expired": true,
+      "not_current_admission_or_invoice": true
+    }
+  },
+  "production_catalogues_empty": true,
+  "actual_probe_admitted": false,
+  "user_must_repeat_approval_in_native_chat": false,
+  "automatic_successor": false,
+  "summary_en": "The concrete integration passed its eight focused offline tests. A later static review identified a financial-uncertainty stopping gap, so this milestone is not activation-ready. Work stopped without repair or rerun. No real calls, credentials, claims, reservations or releases occurred. The forwarded approval was accepted; no duplicate user message is needed.",
+  "summary_zh": "本轮已把有限实验接到现有执行、账务和归档链路，八项离线测试一次通过。随后检查代码时发现：回复虽然可评分，但费用存在不确定性时，程序仍可能放行下一条请求。因此目前不能启用真实运行。本轮已停在此处，未修补、未重跑，也没有真实调用、读取密钥或变动预算预留。转达的用户授权已被接受，无需在本聊天重复发送。"
+}

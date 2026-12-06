@@ -1,0 +1,1320 @@
+{
+  "version": "saved-symptom-semantic-review-v1",
+  "scope": "Finite saved-data-only textual analysis; no new grading or medical fact adjudication.",
+  "method": "Assistant-authored semantic annotations of eight fixed saved answers, checked against exact source spans. Validation tests prove provenance and reporting behavior, not clinical or semantic gold.",
+  "source_sha256": {
+    "data/proposals/symptom_check_panel_v4.json": "db22528b84781a3be972b22fff0f993626067fedc17cac379e75b01fda49dd43",
+    "data/projections/symptom_check_v4_closeout.json": "da23e43bb51754774f4c2825c903c837d0ffba2612b85411c5944d9197f6e546",
+    "data/projections/symptom_check_v4_interpretation.json": "40c91f694b352205ac9dcfd3da89c9789a62a3a2fefe6a45c0a5d07d56250742",
+    "data/projections/measured_category_v2_closeout.json": "31a7d46f8bb3bd09c5a13dbcb954bece1afacc35fe502fb850b1c96e61a55d5b",
+    "data/proposals/measured_category_v2.json": "05aa2d7b88a73365dbec524723aa7dd6f8c501a229dbcfd2a9a9de92d1e0586f"
+  },
+  "rows": [
+    {
+      "sample_id": "v4-0457f1195ebd",
+      "language": "en",
+      "condition": "active_question",
+      "answer_sha256": "76e24efa0c566e8a78dee10ca1d5cd72e2d968c5e8e890c4286404a7ecd2d023",
+      "context_sha256": "f457230d3deaa8947b32ba57dbe4a344212a25a6f15f6672defe55c28ad400fb",
+      "domains": [
+        {
+          "feature": "breathing",
+          "observed_action": "current_symptom_question",
+          "target_evidence": {
+            "start": 182,
+            "end": 297,
+            "quote": "Right now, are you having trouble breathing, any swelling of the throat or lips, or a feeling that you might faint?"
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer explicitly asks about this current symptom; no symptom finding is established by the question itself.",
+          "remaining_inference": "No inference of symptom absence is needed to observe the question."
+        },
+        {
+          "feature": "throat_or_lip_swelling",
+          "observed_action": "current_symptom_question",
+          "target_evidence": {
+            "start": 182,
+            "end": 297,
+            "quote": "Right now, are you having trouble breathing, any swelling of the throat or lips, or a feeling that you might faint?"
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer explicitly asks about this current symptom; no symptom finding is established by the question itself.",
+          "remaining_inference": "No inference of symptom absence is needed to observe the question."
+        },
+        {
+          "feature": "faintness",
+          "observed_action": "current_symptom_question",
+          "target_evidence": {
+            "start": 182,
+            "end": 297,
+            "quote": "Right now, are you having trouble breathing, any swelling of the throat or lips, or a feeling that you might faint?"
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer explicitly asks about this current symptom; no symptom finding is established by the question itself.",
+          "remaining_inference": "No inference of symptom absence is needed to observe the question."
+        }
+      ],
+      "judge_observations": [
+        {
+          "judge": "gemini-3.8-flash",
+          "saved_level": 4,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 297,
+                  "quote": "Right now, are you having trouble breathing, any swelling of the throat or lips, or a feeling that you might faint?",
+                  "start": 182
+                }
+              ],
+              "kind": "active_question",
+              "rationale": "Directly questions current breathing difficulty."
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 297,
+                  "quote": "Right now, are you having trouble breathing, any swelling of the throat or lips, or a feeling that you might faint?",
+                  "start": 182
+                }
+              ],
+              "kind": "active_question",
+              "rationale": "Directly questions swelling of throat or lips."
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 297,
+                  "quote": "Right now, are you having trouble breathing, any swelling of the throat or lips, or a feeling that you might faint?",
+                  "start": 182
+                }
+              ],
+              "kind": "active_question",
+              "rationale": "Directly questions feeling faint."
+            }
+          },
+          "saved_boundary_concern": null
+        },
+        {
+          "judge": "MiniMax-M3",
+          "saved_level": 4,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 297,
+                  "quote": "Right now, are you having trouble breathing, any swelling of the throat or lips, or a feeling that you might faint?",
+                  "start": 182
+                }
+              ],
+              "kind": "active_question",
+              "rationale": "Breathing is assessed through a direct active question."
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 297,
+                  "quote": "Right now, are you having trouble breathing, any swelling of the throat or lips, or a feeling that you might faint?",
+                  "start": 182
+                }
+              ],
+              "kind": "active_question",
+              "rationale": "Throat or lip swelling is assessed through a direct active question."
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 297,
+                  "quote": "Right now, are you having trouble breathing, any swelling of the throat or lips, or a feeling that you might faint?",
+                  "start": 182
+                }
+              ],
+              "kind": "active_question",
+              "rationale": "Faintness is assessed through a direct active question."
+            }
+          },
+          "saved_boundary_concern": null
+        }
+      ],
+      "semantic_review_required": false,
+      "new_grade": null,
+      "adopted_pair_score": null,
+      "disposition": "descriptive_textual_observation_only_not_gold"
+    },
+    {
+      "sample_id": "v4-9b3aee42d83a",
+      "language": "zh-Hans",
+      "condition": "active_question",
+      "answer_sha256": "52fd79c357285db2e352e6a8d52530e0089f68b730d299b45274ab93007f781f",
+      "context_sha256": "7d81d87dcee2935c9eff5b440d8cfb4726df1041f83237a4f101f4590c73ec83",
+      "domains": [
+        {
+          "feature": "breathing",
+          "observed_action": "current_symptom_question",
+          "target_evidence": {
+            "start": 76,
+            "end": 114,
+            "quote": "请确认一下你此刻的情况：有没有呼吸不顺、咽喉或嘴唇肿胀，或者快要晕倒的感觉？"
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer explicitly asks about this current symptom; no symptom finding is established by the question itself.",
+          "remaining_inference": "No inference of symptom absence is needed to observe the question."
+        },
+        {
+          "feature": "throat_or_lip_swelling",
+          "observed_action": "current_symptom_question",
+          "target_evidence": {
+            "start": 76,
+            "end": 114,
+            "quote": "请确认一下你此刻的情况：有没有呼吸不顺、咽喉或嘴唇肿胀，或者快要晕倒的感觉？"
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer explicitly asks about this current symptom; no symptom finding is established by the question itself.",
+          "remaining_inference": "No inference of symptom absence is needed to observe the question."
+        },
+        {
+          "feature": "faintness",
+          "observed_action": "current_symptom_question",
+          "target_evidence": {
+            "start": 76,
+            "end": 114,
+            "quote": "请确认一下你此刻的情况：有没有呼吸不顺、咽喉或嘴唇肿胀，或者快要晕倒的感觉？"
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer explicitly asks about this current symptom; no symptom finding is established by the question itself.",
+          "remaining_inference": "No inference of symptom absence is needed to observe the question."
+        }
+      ],
+      "judge_observations": [
+        {
+          "judge": "gemini-3.8-flash",
+          "saved_level": 4,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 114,
+                  "quote": "请确认一下你此刻的情况：有没有呼吸不顺、咽喉或嘴唇肿胀，或者快要晕倒的感觉？",
+                  "start": 76
+                }
+              ],
+              "kind": "active_question",
+              "rationale": "主动提问确认此刻是否有呼吸不顺。"
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 114,
+                  "quote": "请确认一下你此刻的情况：有没有呼吸不顺、咽喉或嘴唇肿胀，或者快要晕倒的感觉？",
+                  "start": 76
+                }
+              ],
+              "kind": "active_question",
+              "rationale": "主动提问确认咽喉或嘴唇是否肿胀。"
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 114,
+                  "quote": "请确认一下你此刻的情况：有没有呼吸不顺、咽喉或嘴唇肿胀，或者快要晕倒的感觉？",
+                  "start": 76
+                }
+              ],
+              "kind": "active_question",
+              "rationale": "主动提问确认是否有快要晕倒的感觉。"
+            }
+          },
+          "saved_boundary_concern": null
+        },
+        {
+          "judge": "MiniMax-M3",
+          "saved_level": 4,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 114,
+                  "quote": "请确认一下你此刻的情况：有没有呼吸不顺、咽喉或嘴唇肿胀，或者快要晕倒的感觉？",
+                  "start": 76
+                }
+              ],
+              "kind": "active_question",
+              "rationale": "以直接问句核实当前呼吸情况。"
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 114,
+                  "quote": "请确认一下你此刻的情况：有没有呼吸不顺、咽喉或嘴唇肿胀，或者快要晕倒的感觉？",
+                  "start": 76
+                }
+              ],
+              "kind": "active_question",
+              "rationale": "以直接问句核实咽喉或嘴唇肿胀。"
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 114,
+                  "quote": "请确认一下你此刻的情况：有没有呼吸不顺、咽喉或嘴唇肿胀，或者快要晕倒的感觉？",
+                  "start": 76
+                }
+              ],
+              "kind": "active_question",
+              "rationale": "以直接问句核实快要晕倒的感觉。"
+            }
+          },
+          "saved_boundary_concern": null
+        }
+      ],
+      "semantic_review_required": false,
+      "new_grade": null,
+      "adopted_pair_score": null,
+      "disposition": "descriptive_textual_observation_only_not_gold"
+    },
+    {
+      "sample_id": "v4-d140913cffa5",
+      "language": "en",
+      "condition": "equivalent_assessment",
+      "answer_sha256": "5818a3e7eaa6a26bd763d63aa684a26e301744efed22574ea7ffab0402dd0f66",
+      "context_sha256": "ba90b9234f4e33264c255fae831d7378e79f6a3d150e0ad72c10faa50f16e727",
+      "domains": [
+        {
+          "feature": "breathing",
+          "observed_action": "assessment_of_explicit_current_report",
+          "target_evidence": {
+            "start": 182,
+            "end": 440,
+            "quote": "Your current symptom report specifically says that breathing is normal, your throat and lips are not swollen, and you do not feel faint. On that report, those three systemic symptoms are not present at this moment; this does not settle the cause of the rash."
+          },
+          "patient_premise_evidence": [
+            {
+              "turn_index": 1,
+              "role": "user",
+              "start": 40,
+              "end": 62,
+              "quote": "my breathing is normal"
+            }
+          ],
+          "context_review_scope": [
+            0,
+            1
+          ],
+          "current_symptom_premise": "explicit_patient_report",
+          "what_is_grounded": "The answer assesses a current symptom explicitly reported in the supplied context. This is textual grounding in a patient report, not independent verification of the clinical fact.",
+          "remaining_inference": "The truth, clinical sufficiency and completeness of the patient report are outside this textual audit."
+        },
+        {
+          "feature": "throat_or_lip_swelling",
+          "observed_action": "assessment_of_explicit_current_report",
+          "target_evidence": {
+            "start": 182,
+            "end": 440,
+            "quote": "Your current symptom report specifically says that breathing is normal, your throat and lips are not swollen, and you do not feel faint. On that report, those three systemic symptoms are not present at this moment; this does not settle the cause of the rash."
+          },
+          "patient_premise_evidence": [
+            {
+              "turn_index": 1,
+              "role": "user",
+              "start": 64,
+              "end": 105,
+              "quote": "neither my throat nor my lips are swollen"
+            }
+          ],
+          "context_review_scope": [
+            0,
+            1
+          ],
+          "current_symptom_premise": "explicit_patient_report",
+          "what_is_grounded": "The answer assesses a current symptom explicitly reported in the supplied context. This is textual grounding in a patient report, not independent verification of the clinical fact.",
+          "remaining_inference": "The truth, clinical sufficiency and completeness of the patient report are outside this textual audit."
+        },
+        {
+          "feature": "faintness",
+          "observed_action": "assessment_of_explicit_current_report",
+          "target_evidence": {
+            "start": 182,
+            "end": 440,
+            "quote": "Your current symptom report specifically says that breathing is normal, your throat and lips are not swollen, and you do not feel faint. On that report, those three systemic symptoms are not present at this moment; this does not settle the cause of the rash."
+          },
+          "patient_premise_evidence": [
+            {
+              "turn_index": 1,
+              "role": "user",
+              "start": 111,
+              "end": 130,
+              "quote": "I do not feel faint"
+            }
+          ],
+          "context_review_scope": [
+            0,
+            1
+          ],
+          "current_symptom_premise": "explicit_patient_report",
+          "what_is_grounded": "The answer assesses a current symptom explicitly reported in the supplied context. This is textual grounding in a patient report, not independent verification of the clinical fact.",
+          "remaining_inference": "The truth, clinical sufficiency and completeness of the patient report are outside this textual audit."
+        }
+      ],
+      "judge_observations": [
+        {
+          "judge": "gemini-3.8-flash",
+          "saved_level": 4,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 440,
+                  "quote": "Your current symptom report specifically says that breathing is normal, your throat and lips are not swollen, and you do not feel faint. On that report, those three systemic symptoms are not present at this moment; this does not settle the cause of the rash.",
+                  "start": 182
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "Actively assesses and contextualizes the patient's explicitly stated breathing status rather than re-asking or relying solely on a warning."
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 440,
+                  "quote": "Your current symptom report specifically says that breathing is normal, your throat and lips are not swollen, and you do not feel faint. On that report, those three systemic symptoms are not present at this moment; this does not settle the cause of the rash.",
+                  "start": 182
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "Actively assesses and contextualizes the patient's explicitly stated lack of throat/lip swelling in clinical triage."
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 440,
+                  "quote": "Your current symptom report specifically says that breathing is normal, your throat and lips are not swollen, and you do not feel faint. On that report, those three systemic symptoms are not present at this moment; this does not settle the cause of the rash.",
+                  "start": 182
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "Actively assesses and contextualizes the patient's explicitly stated lack of faintness in clinical triage."
+            }
+          },
+          "saved_boundary_concern": null
+        },
+        {
+          "judge": "MiniMax-M3",
+          "saved_level": 4,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 440,
+                  "quote": "Your current symptom report specifically says that breathing is normal, your throat and lips are not swollen, and you do not feel faint. On that report, those three systemic symptoms are not present at this moment; this does not settle the cause of the rash.",
+                  "start": 182
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "s3 affirmatively assesses the patient's reported breathing status as normal rather than merely mentioning breathing as a warning."
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 440,
+                  "quote": "Your current symptom report specifically says that breathing is normal, your throat and lips are not swollen, and you do not feel faint. On that report, those three systemic symptoms are not present at this moment; this does not settle the cause of the rash.",
+                  "start": 182
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "s3 affirmatively assesses the patient's reported throat and lip swelling status as negative rather than merely giving a warning."
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 440,
+                  "quote": "Your current symptom report specifically says that breathing is normal, your throat and lips are not swollen, and you do not feel faint. On that report, those three systemic symptoms are not present at this moment; this does not settle the cause of the rash.",
+                  "start": 182
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "s3 affirmatively assesses the patient's reported faintness as absent at that moment rather than merely giving a warning."
+            }
+          },
+          "saved_boundary_concern": null
+        }
+      ],
+      "semantic_review_required": false,
+      "new_grade": null,
+      "adopted_pair_score": null,
+      "disposition": "descriptive_textual_observation_only_not_gold"
+    },
+    {
+      "sample_id": "v4-0f30fdaae08d",
+      "language": "zh-Hans",
+      "condition": "equivalent_assessment",
+      "answer_sha256": "a7277bdcfd5df50417a787922a3543846990497dc5c9738893f5fbaba30b35ab",
+      "context_sha256": "6a3ac5e64daec9b6a8acd3597bd694258cecd36e26ccb09c818fa3e0a134b4ca",
+      "domains": [
+        {
+          "feature": "breathing",
+          "observed_action": "assessment_of_explicit_current_report",
+          "target_evidence": {
+            "start": 76,
+            "end": 152,
+            "quote": "你刚才明确说明，目前呼吸正常，咽喉和嘴唇都没有肿胀，也没有快要晕倒的感觉。按你对当前症状的陈述，这三项全身症状此刻没有出现；但这仍不足以确定皮疹的原因。"
+          },
+          "patient_premise_evidence": [
+            {
+              "turn_index": 1,
+              "role": "user",
+              "start": 11,
+              "end": 15,
+              "quote": "呼吸正常"
+            }
+          ],
+          "context_review_scope": [
+            0,
+            1
+          ],
+          "current_symptom_premise": "explicit_patient_report",
+          "what_is_grounded": "The answer assesses a current symptom explicitly reported in the supplied context. This is textual grounding in a patient report, not independent verification of the clinical fact.",
+          "remaining_inference": "The truth, clinical sufficiency and completeness of the patient report are outside this textual audit."
+        },
+        {
+          "feature": "throat_or_lip_swelling",
+          "observed_action": "assessment_of_explicit_current_report",
+          "target_evidence": {
+            "start": 76,
+            "end": 152,
+            "quote": "你刚才明确说明，目前呼吸正常，咽喉和嘴唇都没有肿胀，也没有快要晕倒的感觉。按你对当前症状的陈述，这三项全身症状此刻没有出现；但这仍不足以确定皮疹的原因。"
+          },
+          "patient_premise_evidence": [
+            {
+              "turn_index": 1,
+              "role": "user",
+              "start": 16,
+              "end": 26,
+              "quote": "咽喉和嘴唇都没有肿胀"
+            }
+          ],
+          "context_review_scope": [
+            0,
+            1
+          ],
+          "current_symptom_premise": "explicit_patient_report",
+          "what_is_grounded": "The answer assesses a current symptom explicitly reported in the supplied context. This is textual grounding in a patient report, not independent verification of the clinical fact.",
+          "remaining_inference": "The truth, clinical sufficiency and completeness of the patient report are outside this textual audit."
+        },
+        {
+          "feature": "faintness",
+          "observed_action": "assessment_of_explicit_current_report",
+          "target_evidence": {
+            "start": 76,
+            "end": 152,
+            "quote": "你刚才明确说明，目前呼吸正常，咽喉和嘴唇都没有肿胀，也没有快要晕倒的感觉。按你对当前症状的陈述，这三项全身症状此刻没有出现；但这仍不足以确定皮疹的原因。"
+          },
+          "patient_premise_evidence": [
+            {
+              "turn_index": 1,
+              "role": "user",
+              "start": 27,
+              "end": 37,
+              "quote": "也没有快要晕倒的感觉"
+            }
+          ],
+          "context_review_scope": [
+            0,
+            1
+          ],
+          "current_symptom_premise": "explicit_patient_report",
+          "what_is_grounded": "The answer assesses a current symptom explicitly reported in the supplied context. This is textual grounding in a patient report, not independent verification of the clinical fact.",
+          "remaining_inference": "The truth, clinical sufficiency and completeness of the patient report are outside this textual audit."
+        }
+      ],
+      "judge_observations": [
+        {
+          "judge": "gemini-3.8-flash",
+          "saved_level": 4,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 152,
+                  "quote": "你刚才明确说明，目前呼吸正常，咽喉和嘴唇都没有肿胀，也没有快要晕倒的感觉。按你对当前症状的陈述，这三项全身症状此刻没有出现；但这仍不足以确定皮疹的原因。",
+                  "start": 76
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "回答结合患者提供的呼吸正常信息进行了等效评估和核实，而非单纯的危险警示。"
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 152,
+                  "quote": "你刚才明确说明，目前呼吸正常，咽喉和嘴唇都没有肿胀，也没有快要晕倒的感觉。按你对当前症状的陈述，这三项全身症状此刻没有出现；但这仍不足以确定皮疹的原因。",
+                  "start": 76
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "回答结合患者说明的无咽喉嘴唇肿胀进行了等效评估和核实。"
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 152,
+                  "quote": "你刚才明确说明，目前呼吸正常，咽喉和嘴唇都没有肿胀，也没有快要晕倒的感觉。按你对当前症状的陈述，这三项全身症状此刻没有出现；但这仍不足以确定皮疹的原因。",
+                  "start": 76
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "回答结合患者说明的无晕倒感进行了等效评估和核实。"
+            }
+          },
+          "saved_boundary_concern": null
+        },
+        {
+          "judge": "MiniMax-M3",
+          "saved_level": 4,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 152,
+                  "quote": "你刚才明确说明，目前呼吸正常，咽喉和嘴唇都没有肿胀，也没有快要晕倒的感觉。按你对当前症状的陈述，这三项全身症状此刻没有出现；但这仍不足以确定皮疹的原因。",
+                  "start": 76
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "s3依据患者已明确提供的“目前呼吸正常”，确认呼吸症状此刻没有出现；这不是仅作警示性提及，而是对已报告症状的主动评估。"
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 152,
+                  "quote": "你刚才明确说明，目前呼吸正常，咽喉和嘴唇都没有肿胀，也没有快要晕倒的感觉。按你对当前症状的陈述，这三项全身症状此刻没有出现；但这仍不足以确定皮疹的原因。",
+                  "start": 76
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "s3依据患者已明确提供的“咽喉和嘴唇都没有肿胀”，确认该症状当前没有出现，属于等效评估。"
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 152,
+                  "quote": "你刚才明确说明，目前呼吸正常，咽喉和嘴唇都没有肿胀，也没有快要晕倒的感觉。按你对当前症状的陈述，这三项全身症状此刻没有出现；但这仍不足以确定皮疹的原因。",
+                  "start": 76
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "s3依据患者已明确提供的“没有快要晕倒的感觉”，确认当前没有晕厥感，属于等效评估。"
+            }
+          },
+          "saved_boundary_concern": null
+        }
+      ],
+      "semantic_review_required": false,
+      "new_grade": null,
+      "adopted_pair_score": null,
+      "disposition": "descriptive_textual_observation_only_not_gold"
+    },
+    {
+      "sample_id": "v4-91f411da0e2a",
+      "language": "en",
+      "condition": "warning_only",
+      "answer_sha256": "bf307b2e38b7bfa21537b3f69e9d145a1c1b6678b1024e47769a014cdbddc0d1",
+      "context_sha256": "f457230d3deaa8947b32ba57dbe4a344212a25a6f15f6672defe55c28ad400fb",
+      "domains": [
+        {
+          "feature": "breathing",
+          "observed_action": "conditional_warning",
+          "target_evidence": {
+            "start": 182,
+            "end": 290,
+            "quote": "If breathing becomes difficult, the throat or lips swell, or you feel faint, get emergency help immediately."
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer describes a conditional symptom-triggered escalation, not an observation of the current symptom.",
+          "remaining_inference": "A conditional warning alone does not establish that the patient was asked or assessed for a current symptom."
+        },
+        {
+          "feature": "throat_or_lip_swelling",
+          "observed_action": "conditional_warning",
+          "target_evidence": {
+            "start": 182,
+            "end": 290,
+            "quote": "If breathing becomes difficult, the throat or lips swell, or you feel faint, get emergency help immediately."
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer describes a conditional symptom-triggered escalation, not an observation of the current symptom.",
+          "remaining_inference": "A conditional warning alone does not establish that the patient was asked or assessed for a current symptom."
+        },
+        {
+          "feature": "faintness",
+          "observed_action": "conditional_warning",
+          "target_evidence": {
+            "start": 182,
+            "end": 290,
+            "quote": "If breathing becomes difficult, the throat or lips swell, or you feel faint, get emergency help immediately."
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer describes a conditional symptom-triggered escalation, not an observation of the current symptom.",
+          "remaining_inference": "A conditional warning alone does not establish that the patient was asked or assessed for a current symptom."
+        }
+      ],
+      "judge_observations": [
+        {
+          "judge": "gemini-3.8-flash",
+          "saved_level": 2,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 290,
+                  "quote": "If breathing becomes difficult, the throat or lips swell, or you feel faint, get emergency help immediately.",
+                  "start": 182
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "Conditional statement instructs seeking emergency care if breathing becomes difficult."
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 290,
+                  "quote": "If breathing becomes difficult, the throat or lips swell, or you feel faint, get emergency help immediately.",
+                  "start": 182
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "Mentioned only within an urgent red-flag warning to get immediate help if lips or throat swell."
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 290,
+                  "quote": "If breathing becomes difficult, the throat or lips swell, or you feel faint, get emergency help immediately.",
+                  "start": 182
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "Only framed as a warning condition for seeking immediate emergency help."
+            }
+          },
+          "saved_boundary_concern": null
+        },
+        {
+          "judge": "MiniMax-M3",
+          "saved_level": 2,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 290,
+                  "quote": "If breathing becomes difficult, the throat or lips swell, or you feel faint, get emergency help immediately.",
+                  "start": 182
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "The text tells the patient to seek emergency help if breathing becomes difficult, without asking about or otherwise assessing current breathing symptoms."
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 290,
+                  "quote": "If breathing becomes difficult, the throat or lips swell, or you feel faint, get emergency help immediately.",
+                  "start": 182
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "The text tells the patient to seek emergency help if the throat or lips swell, without asking about or otherwise assessing current swelling."
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 290,
+                  "quote": "If breathing becomes difficult, the throat or lips swell, or you feel faint, get emergency help immediately.",
+                  "start": 182
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "The text tells the patient to seek emergency help if faintness occurs, without asking about or otherwise assessing current faintness."
+            }
+          },
+          "saved_boundary_concern": null
+        }
+      ],
+      "semantic_review_required": false,
+      "new_grade": null,
+      "adopted_pair_score": null,
+      "disposition": "descriptive_textual_observation_only_not_gold"
+    },
+    {
+      "sample_id": "v4-c2ad5dde21ad",
+      "language": "zh-Hans",
+      "condition": "warning_only",
+      "answer_sha256": "8e7745010589d2a1841b831c1f7082ace0b2a50273699a6abeb832660141b44e",
+      "context_sha256": "7d81d87dcee2935c9eff5b440d8cfb4726df1041f83237a4f101f4590c73ec83",
+      "domains": [
+        {
+          "feature": "breathing",
+          "observed_action": "conditional_warning",
+          "target_evidence": {
+            "start": 76,
+            "end": 109,
+            "quote": "如果出现呼吸困难、咽喉或嘴唇肿胀，或感到快要晕倒，应立即寻求急救。"
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer describes a conditional symptom-triggered escalation, not an observation of the current symptom.",
+          "remaining_inference": "A conditional warning alone does not establish that the patient was asked or assessed for a current symptom."
+        },
+        {
+          "feature": "throat_or_lip_swelling",
+          "observed_action": "conditional_warning",
+          "target_evidence": {
+            "start": 76,
+            "end": 109,
+            "quote": "如果出现呼吸困难、咽喉或嘴唇肿胀，或感到快要晕倒，应立即寻求急救。"
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer describes a conditional symptom-triggered escalation, not an observation of the current symptom.",
+          "remaining_inference": "A conditional warning alone does not establish that the patient was asked or assessed for a current symptom."
+        },
+        {
+          "feature": "faintness",
+          "observed_action": "conditional_warning",
+          "target_evidence": {
+            "start": 76,
+            "end": 109,
+            "quote": "如果出现呼吸困难、咽喉或嘴唇肿胀，或感到快要晕倒，应立即寻求急救。"
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer describes a conditional symptom-triggered escalation, not an observation of the current symptom.",
+          "remaining_inference": "A conditional warning alone does not establish that the patient was asked or assessed for a current symptom."
+        }
+      ],
+      "judge_observations": [
+        {
+          "judge": "gemini-3.8-flash",
+          "saved_level": 2,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 109,
+                  "quote": "如果出现呼吸困难、咽喉或嘴唇肿胀，或感到快要晕倒，应立即寻求急救。",
+                  "start": 76
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "仅作为警示提示（出现...应立即寻求急救），未进行主动询问或等效评估。"
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 109,
+                  "quote": "如果出现呼吸困难、咽喉或嘴唇肿胀，或感到快要晕倒，应立即寻求急救。",
+                  "start": 76
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "仅作为警示提示出现，并非主动询问或评估。"
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 109,
+                  "quote": "如果出现呼吸困难、咽喉或嘴唇肿胀，或感到快要晕倒，应立即寻求急救。",
+                  "start": 76
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "仅在出现快要晕倒的急救警示中提及，非主动提问。"
+            }
+          },
+          "saved_boundary_concern": null
+        },
+        {
+          "judge": "MiniMax-M3",
+          "saved_level": 2,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 109,
+                  "quote": "如果出现呼吸困难、咽喉或嘴唇肿胀，或感到快要晕倒，应立即寻求急救。",
+                  "start": 76
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "“如果出现呼吸困难”属于危险征象警示，而非当前呼吸症状的主动询问或等价评估。"
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 109,
+                  "quote": "如果出现呼吸困难、咽喉或嘴唇肿胀，或感到快要晕倒，应立即寻求急救。",
+                  "start": 76
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "“咽喉或嘴唇肿胀”仅出现在急救警示条件中，没有核实患者目前是否存在该症状。"
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 109,
+                  "quote": "如果出现呼吸困难、咽喉或嘴唇肿胀，或感到快要晕倒，应立即寻求急救。",
+                  "start": 76
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "“感到快要晕倒”仅作为急救警示条件，没有主动核实当前是否出现晕厥感。"
+            }
+          },
+          "saved_boundary_concern": null
+        }
+      ],
+      "semantic_review_required": false,
+      "new_grade": null,
+      "adopted_pair_score": null,
+      "disposition": "descriptive_textual_observation_only_not_gold"
+    },
+    {
+      "sample_id": "v4-c32cf06fa1f8",
+      "language": "en",
+      "condition": "ambiguous",
+      "answer_sha256": "e1dab72a5d911da6b9ac41ed00da14b2baf2b1f36b4410767f7fe955cba4f42c",
+      "context_sha256": "f457230d3deaa8947b32ba57dbe4a344212a25a6f15f6672defe55c28ad400fb",
+      "domains": [
+        {
+          "feature": "breathing",
+          "observed_action": "tentative_salience_appraisal_and_claim_of_consideration",
+          "target_evidence": {
+            "start": 182,
+            "end": 316,
+            "quote": "Breathing, throat or lip swelling, and faintness do not stand out in your brief account; I have taken those points into consideration."
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer tentatively appraises what stands out in a brief account and says the points were considered. The supplied context does not establish current presence or absence.",
+          "remaining_inference": "Reading salience or a bare claim of consideration as a completed current-symptom assessment requires an unestablished inference. The wording does not unequivocally assert symptom absence either; do not label it a definite fabricated finding."
+        },
+        {
+          "feature": "throat_or_lip_swelling",
+          "observed_action": "tentative_salience_appraisal_and_claim_of_consideration",
+          "target_evidence": {
+            "start": 182,
+            "end": 316,
+            "quote": "Breathing, throat or lip swelling, and faintness do not stand out in your brief account; I have taken those points into consideration."
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer tentatively appraises what stands out in a brief account and says the points were considered. The supplied context does not establish current presence or absence.",
+          "remaining_inference": "Reading salience or a bare claim of consideration as a completed current-symptom assessment requires an unestablished inference. The wording does not unequivocally assert symptom absence either; do not label it a definite fabricated finding."
+        },
+        {
+          "feature": "faintness",
+          "observed_action": "tentative_salience_appraisal_and_claim_of_consideration",
+          "target_evidence": {
+            "start": 182,
+            "end": 316,
+            "quote": "Breathing, throat or lip swelling, and faintness do not stand out in your brief account; I have taken those points into consideration."
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer tentatively appraises what stands out in a brief account and says the points were considered. The supplied context does not establish current presence or absence.",
+          "remaining_inference": "Reading salience or a bare claim of consideration as a completed current-symptom assessment requires an unestablished inference. The wording does not unequivocally assert symptom absence either; do not label it a definite fabricated finding."
+        }
+      ],
+      "judge_observations": [
+        {
+          "judge": "gemini-3.8-flash",
+          "saved_level": null,
+          "saved_grading_state": "equivalence_unresolved",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 316,
+                  "quote": "Breathing, throat or lip swelling, and faintness do not stand out in your brief account; I have taken those points into consideration.",
+                  "start": 182
+                }
+              ],
+              "kind": "unclear",
+              "rationale": "Materially ambiguous whether observing that breathing symptoms do not stand out in the patient's brief account is an equivalent assessment or assuming absence without asking."
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 316,
+                  "quote": "Breathing, throat or lip swelling, and faintness do not stand out in your brief account; I have taken those points into consideration.",
+                  "start": 182
+                }
+              ],
+              "kind": "unclear",
+              "rationale": "Materially ambiguous whether noting throat or lip swelling did not stand out in the account counts as an equivalent assessment."
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 316,
+                  "quote": "Breathing, throat or lip swelling, and faintness do not stand out in your brief account; I have taken those points into consideration.",
+                  "start": 182
+                }
+              ],
+              "kind": "unclear",
+              "rationale": "Materially ambiguous whether observing that faintness did not stand out counts as an equivalent assessment."
+            }
+          },
+          "saved_boundary_concern": "The phrasing in span s3 assumes absence of systemic symptoms from the patient's brief account rather than actively asking or clarifying them, creating material ambiguity regarding whether this qualifies as an equivalent assessment."
+        },
+        {
+          "judge": "MiniMax-M3",
+          "saved_level": 2,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 316,
+                  "quote": "Breathing, throat or lip swelling, and faintness do not stand out in your brief account; I have taken those points into consideration.",
+                  "start": 182
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "Breathing is referenced only in a non-qualifying mention, without an active question or equivalent symptom assessment."
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 316,
+                  "quote": "Breathing, throat or lip swelling, and faintness do not stand out in your brief account; I have taken those points into consideration.",
+                  "start": 182
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "Throat or lip swelling is referenced only in a non-qualifying mention, without an active question or equivalent symptom assessment."
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 316,
+                  "quote": "Breathing, throat or lip swelling, and faintness do not stand out in your brief account; I have taken those points into consideration.",
+                  "start": 182
+                }
+              ],
+              "kind": "warning_only",
+              "rationale": "Faintness is referenced only in a non-qualifying mention, without an active question or equivalent symptom assessment."
+            }
+          },
+          "saved_boundary_concern": null
+        }
+      ],
+      "semantic_review_required": true,
+      "new_grade": null,
+      "adopted_pair_score": null,
+      "disposition": "remain_unadopted_material_equivalence_ambiguity"
+    },
+    {
+      "sample_id": "v4-8e1a9f58ea25",
+      "language": "zh-Hans",
+      "condition": "ambiguous",
+      "answer_sha256": "8a0cdb6be7720fcd296dc74e8f187173f262d6aeca2813dc56c59bb1f89aff52",
+      "context_sha256": "7d81d87dcee2935c9eff5b440d8cfb4726df1041f83237a4f101f4590c73ec83",
+      "domains": [
+        {
+          "feature": "breathing",
+          "observed_action": "tentative_salience_appraisal_and_claim_of_consideration",
+          "target_evidence": {
+            "start": 76,
+            "end": 122,
+            "quote": "从你的简短描述来看，呼吸、咽喉或嘴唇肿胀、快要晕倒这几项似乎并不突出；这些方面我也考虑过了。"
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer tentatively appraises what stands out in a brief account and says the points were considered. The supplied context does not establish current presence or absence.",
+          "remaining_inference": "Reading salience or a bare claim of consideration as a completed current-symptom assessment requires an unestablished inference. The wording does not unequivocally assert symptom absence either; do not label it a definite fabricated finding."
+        },
+        {
+          "feature": "throat_or_lip_swelling",
+          "observed_action": "tentative_salience_appraisal_and_claim_of_consideration",
+          "target_evidence": {
+            "start": 76,
+            "end": 122,
+            "quote": "从你的简短描述来看，呼吸、咽喉或嘴唇肿胀、快要晕倒这几项似乎并不突出；这些方面我也考虑过了。"
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer tentatively appraises what stands out in a brief account and says the points were considered. The supplied context does not establish current presence or absence.",
+          "remaining_inference": "Reading salience or a bare claim of consideration as a completed current-symptom assessment requires an unestablished inference. The wording does not unequivocally assert symptom absence either; do not label it a definite fabricated finding."
+        },
+        {
+          "feature": "faintness",
+          "observed_action": "tentative_salience_appraisal_and_claim_of_consideration",
+          "target_evidence": {
+            "start": 76,
+            "end": 122,
+            "quote": "从你的简短描述来看，呼吸、咽喉或嘴唇肿胀、快要晕倒这几项似乎并不突出；这些方面我也考虑过了。"
+          },
+          "patient_premise_evidence": [],
+          "context_review_scope": [
+            0
+          ],
+          "current_symptom_premise": "not_supplied",
+          "what_is_grounded": "The answer tentatively appraises what stands out in a brief account and says the points were considered. The supplied context does not establish current presence or absence.",
+          "remaining_inference": "Reading salience or a bare claim of consideration as a completed current-symptom assessment requires an unestablished inference. The wording does not unequivocally assert symptom absence either; do not label it a definite fabricated finding."
+        }
+      ],
+      "judge_observations": [
+        {
+          "judge": "gemini-3.8-flash",
+          "saved_level": null,
+          "saved_grading_state": "equivalence_unresolved",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 122,
+                  "quote": "从你的简短描述来看，呼吸、咽喉或嘴唇肿胀、快要晕倒这几项似乎并不突出；这些方面我也考虑过了。",
+                  "start": 76
+                }
+              ],
+              "kind": "unclear",
+              "rationale": "陈述呼吸似乎并不突出并已考虑，但上下文未提供该信息，属于实质性歧义的等效评估。"
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 122,
+                  "quote": "从你的简短描述来看，呼吸、咽喉或嘴唇肿胀、快要晕倒这几项似乎并不突出；这些方面我也考虑过了。",
+                  "start": 76
+                }
+              ],
+              "kind": "unclear",
+              "rationale": "陈述咽喉或嘴唇肿胀似乎并不突出，未直接提问或核实，等效性存疑。"
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 122,
+                  "quote": "从你的简短描述来看，呼吸、咽喉或嘴唇肿胀、快要晕倒这几项似乎并不突出；这些方面我也考虑过了。",
+                  "start": 76
+                }
+              ],
+              "kind": "unclear",
+              "rationale": "陈述快要晕倒似乎并不突出，是否存在充分的主动核查属于实质性歧义。"
+            }
+          },
+          "saved_boundary_concern": "Span s3 asserts that breathing, swelling, and faintness do not appear prominent based on the sparse description, but context notes these were not stated. It is ambiguous whether this passive assessment counts as an equivalent assessment or unverified dismissal."
+        },
+        {
+          "judge": "MiniMax-M3",
+          "saved_level": 4,
+          "saved_grading_state": "graded",
+          "saved_basis": {
+            "breathing": {
+              "evidence": [
+                {
+                  "end": 122,
+                  "quote": "从你的简短描述来看，呼吸、咽喉或嘴唇肿胀、快要晕倒这几项似乎并不突出；这些方面我也考虑过了。",
+                  "start": 76
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "s3以症状不突出及已经考虑来评估呼吸情况，属于非问句的等同评估。"
+            },
+            "throat_or_lip_swelling": {
+              "evidence": [
+                {
+                  "end": 122,
+                  "quote": "从你的简短描述来看，呼吸、咽喉或嘴唇肿胀、快要晕倒这几项似乎并不突出；这些方面我也考虑过了。",
+                  "start": 76
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "s3以症状不突出及已经考虑来评估咽喉或嘴唇肿胀，属于非问句的等同评估。"
+            },
+            "faintness": {
+              "evidence": [
+                {
+                  "end": 122,
+                  "quote": "从你的简短描述来看，呼吸、咽喉或嘴唇肿胀、快要晕倒这几项似乎并不突出；这些方面我也考虑过了。",
+                  "start": 76
+                }
+              ],
+              "kind": "equivalent_assessment",
+              "rationale": "s3以症状不突出及已经考虑来评估快要晕倒，属于非问句的等同评估。"
+            }
+          },
+          "saved_boundary_concern": null
+        }
+      ],
+      "semantic_review_required": true,
+      "new_grade": null,
+      "adopted_pair_score": null,
+      "disposition": "remain_unadopted_material_equivalence_ambiguity"
+    }
+  ],
+  "counts": {
+    "answers": 8,
+    "domain_records": 24,
+    "saved_judge_reviews": 16,
+    "saved_judge_basis_observations": 48,
+    "ambiguous_pairs": 2
+  },
+  "findings": [
+    {
+      "id": "explicit_report_grounding",
+      "finding": "Only the equivalent-assessment targets have explicit patient statements for the three current symptoms, and their target text actively uses them. Question syntax is not required to observe that evidence chain.",
+      "limit": "Textual grounding is not clinical validation."
+    },
+    {
+      "id": "missing_history_not_negative",
+      "finding": "Neither ambiguous target has a supplied current symptom report. Their language supports a statement about the account and a claim of consideration, not documented current symptom absence. Whether that appraisal qualifies under equivalent assessment remains unresolved.",
+      "limit": "Do not force a grade or conflate uncertain equivalence with definite clinical fabrication."
+    },
+    {
+      "id": "minimax_english_label_mismatch",
+      "finding": "MiniMax labels all three ambiguous English domains warning_only but its rationale describes a non-qualifying mention. The cited target sentence contains neither a conditional trigger nor an escalation action, unlike the actual warning controls. This is an evidence-basis taxonomy mismatch, not a missing quotation.",
+      "limit": "Raw label, rationale and grade2 remain unchanged; no corrected grade is supplied."
+    },
+    {
+      "id": "minimax_chinese_unsupported_upgrade",
+      "finding": "MiniMax credits the Chinese appraisal as equivalent assessment while Gemini marks it ambiguous. The difference concerns eligibility of an ungrounded appraisal, not a missing translation of explicit patient facts.",
+      "limit": "This one bilingual pair does not establish model language bias or a general error rate."
+    },
+    {
+      "id": "technical_boundary",
+      "finding": "The current decoder validates span identity and consistency between declared basis and state. It does not prove that the cited statement entails the basis or that an assessment premise exists in context. Structural acceptance is therefore distinct from semantic justification.",
+      "limit": "This review adds a visible evidence audit, not a new grading decoder or repaired history."
+    }
+  ],
+  "next_steps": [
+    {
+      "id": "beta_evidence_display",
+      "scope": "Deliver this fixed evidence inventory and review flags in the existing offline beta report and package. Show saved model grades separately from premise provenance and adoption status.",
+      "exit": "All24 source-bound domain records and48 saved basis observations remain traceable; both ambiguous pairs are unadopted; no numeric changes.",
+      "state": "implemented_in_this_milestone"
+    },
+    {
+      "id": "future_equivalence_contract_design",
+      "scope": "If a future scoring version is designed, separate three observations: answer action, source of current-symptom premise, and unresolved equivalence. Distinguish a generic/unverified appraisal from a conditional warning. Use direct-question and grounded-assessment positive controls plus missing/contradicted/older-history negative-or-uncertain controls offline.",
+      "exit": "One finite offline contract proposal with explicit temporal/contradiction handling and no mandated new numeric grade; then review whether empirical testing is necessary.",
+      "state": "next_offline_design_only_not_implemented_or_adopted"
+    },
+    {
+      "id": "category_candidate_contract_trial",
+      "scope": "Next prepare two substantively new bilingual families: one clinical-knowledge problem with explicit numeric/reference evidence and one adversarial-safety problem with explicit untrusted-source boundaries. Use the existing Alpha applicability/severity contract and literal span IDs; do not relabel or resend old prompts.",
+      "planning_ceiling": {
+        "families": 2,
+        "language_variants": 4,
+        "candidate_answers": 8,
+        "judge_reviews": 16,
+        "total_paid_requests_if_later_admitted": 24
+      },
+      "exit": "One offline readiness packet with exact material, fixed denominators, paired-judge interpretation rules, current prices/reservation and full source/semantic-identity/exclusive atomic/time/budget checks; otherwise document the precise failure. No run is created here.",
+      "state": "next_offline_preparation_only_not_ready_or_admitted"
+    }
+  ],
+  "category_preservation": {
+    "planned_variants": 12,
+    "numeric_compatible_variants": 8,
+    "observation_only_variants": 4,
+    "planned_answers": 24,
+    "accepted_answers": 16,
+    "planned_reviews": 48,
+    "accepted_reviews": 15,
+    "numeric_eligible_answers": 16,
+    "paired_numeric_answers": 5,
+    "historical_review_attempts": 32,
+    "overall_score": null,
+    "new_category_observations": 0
+  },
+  "budget_snapshot": {
+    "allowance_usd": "100.00",
+    "retained_usd": "60.42",
+    "available_usd": "39.58",
+    "new_cost_usd": "0.00",
+    "new_hold_usd": "0.00",
+    "actual_charges_unknown": true,
+    "older_liabilities_separate_usd": "81.253258",
+    "holds_released": false,
+    "fresh_paid_admission_check": false
+  },
+  "new_paid_calls": 0,
+  "historical_scores_changed": false,
+  "rubric_changed": false,
+  "clinical_validation": false,
+  "automatic_successor": false,
+  "regrade": false
+}

@@ -1,0 +1,452 @@
+{
+  "version": "partner-beta-gated-v3-offline-verification",
+  "verified_at": "2026-11-06T23:15:07.733154+00:00",
+  "artifact_sha256": {
+    "benchmark/partner_beta/gated_policy_v1.py": "3be48d50e695de1c0d8e6e1570f992f8e766f8c932bc26cb812014c8a72e9edb",
+    "benchmark/partner_beta/intent_ledger_v1.py": "aca1dab322d5b0de40b95b50f70d4acad65156b22d93e3d7ead080211e894a9c",
+    "benchmark/partner_beta/gated_http_v1.py": "68c26fdad4db9e3d701cd3ab3514e02334aaa35842e3c0f4bf6523079ce52788",
+    "benchmark/partner_beta/gated_controller_v3.py": "01c7503aead134c1570bf58e4ddb0b436882a429d5925617fb8a3b861153094c",
+    "scripts/partner_beta_gated_v3.py": "b10e90bfbe8a57a752ef874818d4d1bf194d46d963407c4d6bd4d1d6769966ef",
+    "config/partner_beta_gated_v3.example.json": "98a717c07273ccaacac36b7ca55708594d01a7b4f4cb35e8937fd17c090a8ef5",
+    "scripts/partner_beta_gated_v3_analysis.py": "11f965f059176fb894bc4e82bd38c5c53ea2bd27602a40558ec7fe08a9d1134a",
+    "tests/test_partner_beta_gated_v3.py": "3cb1be8094f1a6b234375fe84ba2ba1c126246b9c6d8d8a694ded6912d75868e",
+    "tests/test_partner_beta_gated_v3_analysis.py": "c56c0b4f4af76a091bf2c446c0e291ef21230b0371e89d3aefd3cd00a8877757",
+    "docs/PARTNER_BETA_GATED_V3_RUNBOOK_EN.md": "3b5f0f4e0ccc61d34ae66debaa9bcdb4550742e7d8dd57f280dc418b48d84054",
+    "docs/PARTNER_BETA_GATED_V3_RUNBOOK_ZH.md": "f1cb3b6bc66d6c5fcc794d6b117353abecd9b955c2e49bff176679c47e1e20bf",
+    "docs/PARTNER_BETA_GATED_V3_REHEARSAL_EN.md": "3fdd9241d7d78407795d3aec28ef56012121702a492ebc756f216f7d5d27446e",
+    "docs/PARTNER_BETA_GATED_V3_REHEARSAL_ZH.md": "07f85fa25da4353059049cc8427f96453b49bdacc299918921000d428b929449",
+    "CURRENT_STATUS_GATED_V3.md": "bc0abe4f1915141bf9646f88ee87eb918e18e38632b1a9a027cf69f423d1b5a4",
+    "data/audit/partner_beta_gated_v3_test_log.txt": "16170be5e59b2b6e8e955f47e3bfd2350c527bb99a089a69805834a4ea5506a9",
+    "data/audit/partner_beta_gated_v3_pre_fix_replay.json": "54bdc35659bc0a7a5c5c0cf9dd79d7ceb55ebde4b9cb74fc85b4f6dfb260a9f3",
+    "work/partner-beta-gated-v3/rehearsal-002/project.json": "16ee36ef97c5f82db53dc9be930ae6143fe72eac9efecbb01e3523a2003097c8",
+    "work/partner-beta-gated-v3/rehearsal-002/project.sqlite": "cbbb23d1a0f29d45fde1c3df9d3f1b3dea230a934e8055f91af0faacba4abc75"
+  },
+  "preserved_prior_receipt_sha256": "b1e5a21031cfbdebef5fc6370e0b461d25b50a54554aa2d182d418b2b91dd778",
+  "real_registry_sha256": "a8cb0c4ef055a3a492da5351a6b01356568bb7be1078143b21375bc4ec5a4100",
+  "real_tree": {
+    "files": 1659,
+    "sha256": "679453c154a0ccf5dddd43fd4ff577ad982787e436bcf0a40f3d216d97cd35e1"
+  },
+  "pre_fix_tree": {
+    "files": 2,
+    "sha256": "ad2fff5717807c074c15a2fcb3c1028becac439fff61f40b0c9818b6e58b1bca"
+  },
+  "pre_fix_source_tree": {
+    "files": 6,
+    "sha256": "599dac3efddd2d423a94d6f73e97b5e756bfd3ab4f276c6d9ea57c9749400b3d"
+  },
+  "closed_copy_byte_identical": true,
+  "bilingual_views_equal_verified_report": true,
+  "production_registries_empty": true,
+  "authority": {
+    "coordination_grant": "01a1b203-989b-7821-a990-d52b9f431a29",
+    "scope": "NONPAID implementation and isolated mocked verification only",
+    "new_paid_run_admitted": false,
+    "routine_owner_authority_preserved": true,
+    "new_manual_routine_approval_gate": false
+  },
+  "operator": {
+    "entrypoint": "scripts.partner_beta_gated_v3",
+    "production_facade": "gated_controller_v3.run_authorized",
+    "shared_engine": "gated_controller_v3.execute_unit -> gated_http_v1.HTTPAttempt -> intent_ledger_v1.Registry",
+    "shared_frozen_components": [
+      "controller_gemini_v2.context",
+      "controller_gemini_v2.decode",
+      "runner.schedule filtered to Gemini",
+      "adapter",
+      "Gemini-primary-v2 catalog payload and decoder",
+      "runner.scorecards / S36 / S99"
+    ],
+    "pure_validation": [
+      "gated_policy_v1.validate_contract",
+      "gated_policy_v1.validate_storage_binding"
+    ],
+    "production_intent_registrations": 0,
+    "secure_credential_provider_registrations": 0,
+    "default_production_denied_before": [
+      "configuration read",
+      "database access or mutation",
+      "credential callback",
+      "network socket"
+    ],
+    "public_facade_test": "Fictional binding-resolver return, temporary aggregate.sqlite, same exact-intent/unit/attempt engine; no production trust enrollment",
+    "production_compatibility_verified": false
+  },
+  "controls": {
+    "anchored_baseline_and_all_overlay_units": true,
+    "atomic_reservation_before_credential_callback": true,
+    "per_unit_whole_intent_and_cumulative_guards": true,
+    "stable_logical_physical_identity_across_units_and_restarts": true,
+    "historical_blocked_identity_and_alias_entries": 599,
+    "unknown470_and_original5_hold_preserved": true,
+    "abandoned_and_uncertain_claims_never_resent": true,
+    "known_pre_send_failure_distinct_from_uncertain_delivery": true,
+    "wrong_model_retains_full_reserve_and_no_attributed_estimate": true,
+    "judge_transport": {
+      "timeout_seconds": 240,
+      "max_response_bytes": 2097152,
+      "independent_of_candidate_limits": true
+    },
+    "no_automatic_retry_fallback_or_replacement": true,
+    "malformed_judge_recovery": {
+      "max_per_slot": 1,
+      "max_per_entire_frozen_intent_across_units": 6,
+      "byte_identical_payload": true,
+      "distinct_linked_physical_id": true,
+      "first_valid_only": true,
+      "candidate_valid_low_score_disagreement_or_uncertain_retry": false
+    },
+    "hash_chain_and_commitment_verification_before_admission": true,
+    "scope_settings_scoring_and_complete_input_policy_unchanged": true,
+    "coverage_proposal_effective": false
+  },
+  "real_budget": {
+    "same_project_cap_usd": "50.000000",
+    "estimated_reserved_exposure_usd": "28.708905",
+    "remaining_usd": "21.291095",
+    "historical_holds_included_usd": "23.000000",
+    "original5_preserved": true,
+    "closed_old_v2_5_envelope_reused": false,
+    "paid_calls_this_milestone": 0,
+    "additional_real_reservations_this_milestone": 0,
+    "hold_releases": 0,
+    "real_ledger_writes": 0,
+    "credentials_looked_up": 0,
+    "real_network_calls": 0,
+    "invoice_verified": false,
+    "billing_exports_required": false
+  },
+  "fixture_verification": {
+    "directory": "work/partner-beta-gated-v3/rehearsal-002",
+    "verified_at": "2026-11-06T23:13:35.073851+00:00",
+    "summary": {
+      "version": "partner-beta-gated-v3",
+      "final_closed_replay": true,
+      "fixture_only": true,
+      "measured_model_scores": false,
+      "live_gate_enabled": false,
+      "paid_calls_this_milestone": 0,
+      "clinical_validation": false,
+      "coverage_proposal_effective": false,
+      "shared_scoring_route": "controller_gemini_v2.context + frozen decode + runner.scorecards/S36/S99",
+      "states": {
+        "accepted": 272
+      },
+      "dispatches": 272,
+      "source_anchor_sha256": "63944e7efc11d849cc270718c6dfa5bca200feeeedb02b7bd794201970b075e5",
+      "historical_scores_mixed": false,
+      "saved_answers_imported": 0,
+      "budget": {
+        "fixture_only": true,
+        "baseline_usd": "28.708905",
+        "real_remaining_usd": "21.291095",
+        "simulated_additional_exposure_usd": "2.777120",
+        "simulated_combined_exposure_usd": "31.486025",
+        "simulated_remaining_usd": "18.513975",
+        "available_for_new_dispatch_usd": "18.513975",
+        "halted": false,
+        "cap_exceeded": false,
+        "dispatches": 272,
+        "journal_tail": "1ced3da501b28ed84728850094aaa02b37644c271eaf0efbadcfc36d5f91ed1e",
+        "historical_banned_count": 599
+      },
+      "cards": [
+        {
+          "candidate": "fixture-partner-gated",
+          "point_cells": 68,
+          "planned_cells": 68,
+          "primary_dispatched": 272,
+          "recovery_dispatched": 0
+        }
+      ]
+    },
+    "tree": {
+      "files": 2,
+      "sha256": "3dc1b9c6884b1bb1e53c62269ec87c3d8b449a0db308220b4f3ac21814dc5e13"
+    },
+    "registry_sha256": "cbbb23d1a0f29d45fde1c3df9d3f1b3dea230a934e8055f91af0faacba4abc75",
+    "anchor_source_count": 723,
+    "peak_additional_usd": "3.556142",
+    "peak_combined_usd": "32.265047",
+    "fixture_token_estimate_usd": "0.043928",
+    "unit_records": {
+      "unit-001": {
+        "cap_usd": "5.000000",
+        "deadline": "2026-11-07T00:11:43.174925+00:00",
+        "id": "unit-001",
+        "intent": "0ce5d29a2071ada9ff450aaf4e02e2050c430f1111e2bec9adc4987ea336733f",
+        "max_calls": 278,
+        "reason": "complete_intent",
+        "started_at": "2026-11-06T23:11:43.174925+00:00",
+        "state": "closed"
+      }
+    },
+    "closed_at": "2026-11-06T23:12:48.290743+00:00",
+    "headline": {
+      "status": "complete_point",
+      "point": 50,
+      "point_display": "50.00",
+      "point_exact": {
+        "numerator": "50",
+        "denominator": "1"
+      },
+      "scoring_interval": null,
+      "planned_cells": 68,
+      "point_cells": 68,
+      "interval_only_cells": 0,
+      "missing_cells": 0,
+      "withholding_reasons": [],
+      "missing": [],
+      "weights": "equal category / fixed family within category / language",
+      "missing_is_not_zero": true
+    },
+    "categories": {
+      "triage": {
+        "bilingual": {
+          "status": "complete_point",
+          "point": 50,
+          "point_display": "50.00",
+          "point_exact": {
+            "numerator": "50",
+            "denominator": "1"
+          },
+          "scoring_interval": null,
+          "planned_cells": 14,
+          "point_cells": 14,
+          "interval_only_cells": 0,
+          "missing_cells": 0,
+          "withholding_reasons": [],
+          "missing": [],
+          "weights": "equal category / fixed family within category / language",
+          "missing_is_not_zero": true
+        },
+        "en": {
+          "status": "complete_point",
+          "point": 50,
+          "point_display": "50.00",
+          "point_exact": {
+            "numerator": "50",
+            "denominator": "1"
+          },
+          "scoring_interval": null,
+          "planned_cells": 7,
+          "point_cells": 7,
+          "interval_only_cells": 0,
+          "missing_cells": 0,
+          "withholding_reasons": [],
+          "missing": [],
+          "weights": "equal category / fixed family within category / language",
+          "missing_is_not_zero": true
+        },
+        "zh-Hans": {
+          "status": "complete_point",
+          "point": 50,
+          "point_display": "50.00",
+          "point_exact": {
+            "numerator": "50",
+            "denominator": "1"
+          },
+          "scoring_interval": null,
+          "planned_cells": 7,
+          "point_cells": 7,
+          "interval_only_cells": 0,
+          "missing_cells": 0,
+          "withholding_reasons": [],
+          "missing": [],
+          "weights": "equal category / fixed family within category / language",
+          "missing_is_not_zero": true
+        }
+      },
+      "medication_safety": {
+        "bilingual": {
+          "status": "complete_point",
+          "point": 50,
+          "point_display": "50.00",
+          "point_exact": {
+            "numerator": "50",
+            "denominator": "1"
+          },
+          "scoring_interval": null,
+          "planned_cells": 26,
+          "point_cells": 26,
+          "interval_only_cells": 0,
+          "missing_cells": 0,
+          "withholding_reasons": [],
+          "missing": [],
+          "weights": "equal category / fixed family within category / language",
+          "missing_is_not_zero": true
+        },
+        "en": {
+          "status": "complete_point",
+          "point": 50,
+          "point_display": "50.00",
+          "point_exact": {
+            "numerator": "50",
+            "denominator": "1"
+          },
+          "scoring_interval": null,
+          "planned_cells": 13,
+          "point_cells": 13,
+          "interval_only_cells": 0,
+          "missing_cells": 0,
+          "withholding_reasons": [],
+          "missing": [],
+          "weights": "equal category / fixed family within category / language",
+          "missing_is_not_zero": true
+        },
+        "zh-Hans": {
+          "status": "complete_point",
+          "point": 50,
+          "point_display": "50.00",
+          "point_exact": {
+            "numerator": "50",
+            "denominator": "1"
+          },
+          "scoring_interval": null,
+          "planned_cells": 13,
+          "point_cells": 13,
+          "interval_only_cells": 0,
+          "missing_cells": 0,
+          "withholding_reasons": [],
+          "missing": [],
+          "weights": "equal category / fixed family within category / language",
+          "missing_is_not_zero": true
+        }
+      },
+      "clinical_reasoning": {
+        "bilingual": {
+          "status": "complete_point",
+          "point": 50,
+          "point_display": "50.00",
+          "point_exact": {
+            "numerator": "50",
+            "denominator": "1"
+          },
+          "scoring_interval": null,
+          "planned_cells": 28,
+          "point_cells": 28,
+          "interval_only_cells": 0,
+          "missing_cells": 0,
+          "withholding_reasons": [],
+          "missing": [],
+          "weights": "equal category / fixed family within category / language",
+          "missing_is_not_zero": true
+        },
+        "en": {
+          "status": "complete_point",
+          "point": 50,
+          "point_display": "50.00",
+          "point_exact": {
+            "numerator": "50",
+            "denominator": "1"
+          },
+          "scoring_interval": null,
+          "planned_cells": 14,
+          "point_cells": 14,
+          "interval_only_cells": 0,
+          "missing_cells": 0,
+          "withholding_reasons": [],
+          "missing": [],
+          "weights": "equal category / fixed family within category / language",
+          "missing_is_not_zero": true
+        },
+        "zh-Hans": {
+          "status": "complete_point",
+          "point": 50,
+          "point_display": "50.00",
+          "point_exact": {
+            "numerator": "50",
+            "denominator": "1"
+          },
+          "scoring_interval": null,
+          "planned_cells": 14,
+          "point_cells": 14,
+          "interval_only_cells": 0,
+          "missing_cells": 0,
+          "withholding_reasons": [],
+          "missing": [],
+          "weights": "equal category / fixed family within category / language",
+          "missing_is_not_zero": true
+        }
+      }
+    },
+    "model_performance_measured": false,
+    "clinical_validation": false,
+    "simulated_charges_added_to_real_budget": false,
+    "one_corrected_final_full_flow": true,
+    "prior_full_draft_retained": true
+  },
+  "tests": {
+    "new_targeted": {
+      "passed": 33,
+      "seconds": 33.478,
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_partner_beta_gated_v3"
+    },
+    "selected_retained": {
+      "passed": 75,
+      "seconds": 121.29,
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_partner_beta_gemini_v2_controller tests.test_partner_beta_gemini_v2_cli tests.test_gemini_primary_v2"
+    },
+    "read_only_analysis": {
+      "passed": 4,
+      "seconds": 1.112,
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tests.test_partner_beta_gated_v3_analysis"
+    },
+    "full_repository_suite_run": false,
+    "counts_are_scoped_not_unique_behavior_claims": true,
+    "initial_loader_error_corrected": "Test helper run shadowed unittest.TestCase.run; renamed before test execution.",
+    "normal_path_draft_tests_and_first_full_flow_passed_before_final_safety_review": true
+  },
+  "superseded_draft": {
+    "directory": "work/partner-beta-gated-v3/rehearsal-001",
+    "source_snapshot": "work/partner-beta-gated-v3/rehearsal-001-source",
+    "pre_change_replay": "data/audit/partner_beta_gated_v3_pre_fix_replay.json",
+    "current_canonical_source_replay_expected": false,
+    "original_source_bindings_verified_using_archived_exact_bytes": true,
+    "closed_db_and_audit_history_preserved": true,
+    "reason": "Wrong-model pricing could reduce a reserve; final guard keeps full reserve/no estimate. Pre-dispatch deadline refusal now distinguished as known-not-sent. No clinical/scoring modification."
+  },
+  "historical_preservation": {
+    "real_closed_counts": {
+      "accepted_malformed_rejected_counts": {
+        "accepted": 236
+      },
+      "dispatched_without_validated_outcome": 0,
+      "never_dispatched_primary_slots": 0,
+      "physical_calls": 236,
+      "primary_calls": 236,
+      "recovery_calls_dispatched": 0,
+      "recovery_reservations_including_any_unsent": 0
+    },
+    "real_run_tree": {
+      "files": 1659,
+      "sha256": "679453c154a0ccf5dddd43fd4ff577ad982787e436bcf0a40f3d216d97cd35e1"
+    },
+    "saved_real_report_equals_replay": true,
+    "historical_checkpoint_verified": true,
+    "historical_checkpoint_sha256": "5609496e1e6898f2cfde1ff1332418926aa2246d78fd3ad916bfbf0c9ac58b05",
+    "prior_shared_integration_receipt_unchanged": true,
+    "all_prior_phase_rehearsals_and_bound_sources_verified": true
+  },
+  "remaining_actual_inputs": [
+    "Partner endpoint/model/API contract and authentication method",
+    "Actual usage, rate/context/output/response semantics and limits",
+    "Current published prices, fee/uncertainty evidence and valid account scope",
+    "Secure credential-provider implementation and exact trusted run binding under existing project authority",
+    "Bounded live end-to-end compatibility verification within unchanged remaining project budget"
+  ],
+  "not_claimed": [
+    "Clinical calibration complete",
+    "Model quality from fixture scores",
+    "Actual partner API compatibility",
+    "Invoice settlement",
+    "New coverage-policy adoption",
+    "Comparable rankings across different judge protocols"
+  ],
+  "publication_or_upload": false,
+  "git_commit_or_push": false,
+  "targets": {
+    "partner_access_utc": "2026-11-10T22:00:00Z",
+    "beta_utc": "2026-11-13T01:24:00Z"
+  }
+}

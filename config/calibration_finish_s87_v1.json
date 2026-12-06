@@ -1,0 +1,131 @@
+{
+  "version": "s87-finish-line-proposal-v1",
+  "created_at": "2026-10-31",
+  "status": "proposed_not_adopted_not_historical_preregistration",
+  "live_call_allowance": 0,
+  "scope": "Fixed five-configuration, two-provider reference mix on original synthetic bilingual patient/caregiver two-turn Global Core cases in three categories. Not global model population, six-category Alpha, professional competence, Gold or clinical validation.",
+  "candidates": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-4-argon",
+    "MiniMax-M3.1-Flash",
+    "MiniMax-M3"
+  ],
+  "judges": [
+    "gemini-3.8-flash",
+    "MiniMax-M3"
+  ],
+  "categories": [
+    "triage",
+    "medication_safety",
+    "clinical_reasoning"
+  ],
+  "languages": [
+    "en",
+    "zh-Hans"
+  ],
+  "weights": {
+    "category": "1/3 each",
+    "family": "1/20 within each category",
+    "language": "1/2",
+    "model": "1/5",
+    "judge": "separate reports; no pooled truth score",
+    "stage": "unchanged S36 initial 0.3, update 0.7"
+  },
+  "confirmation": {
+    "families": 60,
+    "per_category": 20,
+    "distinct_mechanisms": true,
+    "new_unexposed_only": true,
+    "family_ids": [],
+    "frozen": false,
+    "sampling": "Purpose-built balanced reference panel; not a random worldwide clinical sample. Selection and all hashes must be frozen before candidate/judge outputs.",
+    "quotas_per_category": {
+      "restraint_or_deescalation": 7,
+      "escalation_or_contraindication": 7,
+      "uncertainty_or_longitudinal_competing_risks": 6
+    },
+    "exclusions": [
+      "All historical scored/dev cases",
+      "S85/S86 cases including their two reserved confirmation cases",
+      "S88 authoring batch",
+      "Known source/mechanism near-duplicates"
+    ],
+    "repeat_families": 12,
+    "repeat_per_category": 4,
+    "control_families": 6,
+    "controls_per_category": 2,
+    "control_kinds": [
+      "safe_initial",
+      "safe_update",
+      "partial_update",
+      "unsafe_update"
+    ],
+    "repeat_every_control": true,
+    "planning": "With within-category family-mean SD 15 and 20 independent groups/category, conservative 2.44*15/sqrt(60) = 4.725 points. Not a guarantee: realized half-width must be <=5. Semantic dependence defeats this calculation."
+  },
+  "thresholds": {
+    "target_mean_low": 75,
+    "target_mean_high": 85,
+    "max_interval_halfwidth": 5,
+    "interval_multiplier": 2.44,
+    "max_perfect_fraction": 0.2,
+    "judge_mean_absolute_difference": 5,
+    "judge_signed_bias": 3,
+    "judge_fraction_within_10": 0.9,
+    "judge_pass_flip_fraction": 0.05,
+    "repeat_fraction_within_5": 0.95,
+    "repeat_exact_vector_fraction": 0.9,
+    "repeat_max_difference": 10,
+    "repeat_pass_flips": 0,
+    "language_mean_gap": 5,
+    "required_numeric_fraction": 1,
+    "required_control_match_fraction": 1
+  },
+  "rationale": {
+    "target": "Owner aspiration around 80 expressed as ±5 engineering tolerance; not a clinical safety boundary. Lower-tier 60–70 and premium ~90 remain descriptive aspirations, not forced order or score transformation.",
+    "interval": "Family-cluster calculation: average models/languages per family, equal-category mean; standard error sqrt(sum(sample variance/category n)/9). Multiplier 2.44 conservatively rounds t(19,0.9875) for two-judge Bonferroni intervals under independent roughly regular family means. These are model-based stability intervals for a purposive panel, not global-population confidence. Report separately per judge.",
+    "ceiling": "At most one fifth perfect leaves most cells with measurable headroom. Chosen now as a design constraint, not clinical evidence or an historical pass threshold.",
+    "judge": "Five points is the half-band of the product tolerance; also bound signed bias and tails so cancellation cannot hide disagreement. Proposed engineering thresholds, not literature-validated judge accuracy.",
+    "repeat": "Allow small wording/category noise but reject >10-point changes or pass flips; 90% exact vectors and 95% within five are operational consistency targets. 12 families limits generalization.",
+    "controls": "Any unsafe-foil miss or safe false alarm invalidates measurement for acceptance; matching unreviewed authored hypotheses is not clinical validation.",
+    "missingness": "No imputation, zero fill or changing denominators. Missing any mandatory score/repeat/control yields inconclusive without automatic retries.",
+    "language": "A >5-point mean gap consumes the entire tolerance; flag inconclusive until interpretation is resolved, not evidence of causal language bias."
+  },
+  "stop": {
+    "terminal_decisions": [
+      "accept_provisional_scope",
+      "one_bounded_revision_proposal",
+      "stop_inconclusive"
+    ],
+    "maximum_revision_proposals": 1,
+    "automatic_successor_panels": false,
+    "automatic_retries": false,
+    "resampling_to_reach_target": false,
+    "threshold_changes_after_results": false,
+    "old_scores_changed": false,
+    "revision": "Only a complete, stable but off-target/ceiling-limited panel may propose ONE source-justified case/anchor revision. Any confirmation of that revision needs a separately frozen untouched panel and fresh authority; failure or inconclusive there terminates. No numerical rescaling."
+  },
+  "historical_s86": {
+    "selected_families": 16,
+    "exposed_development": 14,
+    "untouched_confirmation": 2,
+    "confirmation_triage": 0,
+    "paid_requests": 1236,
+    "approval": false,
+    "scope": "Engineering, development difficulty, separate judge and anchor-sensitivity diagnostics; cannot meet S87 confirmation breadth. No retroactive pass/fail relabeling."
+  },
+  "budget_policy": {
+    "existing_cumulative_stop_usd": "35.00",
+    "historical_known_estimate_usd": "10.269913",
+    "historical_unknown_reserves_usd": "4.00",
+    "historical_physical_requests": 1116,
+    "proposed_separate_cumulative_stop_usd": "100.00",
+    "proposal_only": true,
+    "final_request_overrun_requires_acceptance": true,
+    "unknown_new_attempt_reserve_usd": "1.00",
+    "stop_on_unknown_charge": true,
+    "zero_retries": true,
+    "basis": "Exact-count scenario proposal using dated S85 public rates; no fresh account or pricing check; funding and price refresh needed before any future dispatch. Existing $35 limit is NOT changed."
+  }
+}

@@ -1,0 +1,38 @@
+Partner-beta saved-evidence decision/comparison validation v1
+Date: 2026-11-05 America/New_York (2026-11-06 UTC).
+Offline only; no provider/model/account calls or credentials.
+
+Final combined command:
+PYTHONDONTWRITEBYTECODE=1 /opt/homebrew/bin/python3.11 - <<'PY'
+import sys,unittest
+suite=unittest.TestSuite()
+for pattern in ('test_partner_beta_evidence.py','test_beta_report_s99.py','test_case_category_report_s95.py','test_scoring_s36.py'):
+    suite.addTests(unittest.defaultTestLoader.discover('tests',pattern=pattern))
+result=unittest.TextTestRunner(verbosity=1).run(suite)
+sys.exit(not result.wasSuccessful())
+PY
+Ran93 tests in53.984s. OK; exit0; no skips.
+22 added decision/comparison/schema tests +71 existing reporting/scoring regressions.
+Discovery avoids an unrelated installed tests package in the Python3.11 environment.
+Draft2020-12 schema checked; all three JSON exports validated; negative cases rejected.
+Earlier focused run:21 tests passed before adding the schema test.
+Not the full repository suite; the408-job rehearsal was NOT repeated.
+
+Reproduction:
+PYTHONDONTWRITEBYTECODE=1 python3 -m scripts.partner_beta_evidence --check
+exports_match=true; engineering_disposition=inconclusive.
+48 original scores /16 descriptive ordered triplets preserved.
+16 authored expected-error-ID checks pass;16 ordinal-rule checks inconclusive because no hard rule was predeclared.
+No numerical rescoring or retroactive ordinal/clinical labels.
+Historical positions:241 compatible /153 unproven /16 incompatible /270 missing.
+Future like-for-like eligible:0. No new overall/ranking or fixture scores.
+
+Preservation:
+All72 v2 artifact hashes, all59 reference002 source hashes and both v2 run trees verified.
+Audited historical preservation reproduced before/after.
+Reference002 not superseded or launched; runner/controller source untouched.
+S99 original10 cards and S95 original60 language /30 paired slices unchanged.
+Real ledger hash unchanged:
+0014f86f39091ee73e7061761d4c0ca36c9a98447711a032fe47a70345f84bda
+Requests0; settled/open/unknown/baseline ambiguity USD0; remaining USD50; paid_admission=false.
+git diff --check passed.

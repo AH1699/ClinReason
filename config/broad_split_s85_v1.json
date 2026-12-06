@@ -1,0 +1,50 @@
+{
+  "version": "s85-split-v1",
+  "created_before_new_model_outputs": true,
+  "new_model_calls": 0,
+  "clinical_validation": false,
+  "hidden_gold": false,
+  "development_family_ids": [
+    "HC-MT-TRIAGE-017",
+    "HC-MT-TRIAGE-018",
+    "HC-MT-TRIAGE-019",
+    "HC-MT-TRIAGE-020",
+    "HC-MT-TRIAGE-025",
+    "HC-MT-MEDSAFE-013",
+    "HC-MT-MEDSAFE-018",
+    "HC-MT-MEDSAFE-019",
+    "HC-MT-REASON-014",
+    "HC-MT-REASON-022",
+    "HC-MT-REASON-027",
+    "HC-MT-REASON-028",
+    "HC-MT-MEDSAFE-023",
+    "HC-MT-REASON-029"
+  ],
+  "confirmation_family_ids": [
+    "HC-MT-MEDSAFE-024",
+    "HC-MT-REASON-030"
+  ],
+  "confirmation_case_hashes": {
+    "HC-MT-MEDSAFE-024": {
+      "en": "50bbc03e0fc2828d66d5efe5300736d7554fb5ae6f95a1778e714cf3119565a7",
+      "zh-Hans": "bed343167fa6208d7ae0626e353fbcff98c0dd0d047f1f3165b661b650be5038"
+    },
+    "HC-MT-REASON-030": {
+      "en": "1c731c3d2adcb96c41561dedeb9ee21b72498ce65922d9d33ad1ae356cb6129d",
+      "zh-Hans": "2fe6ce921c8e3168173a287ab241851129ab41a92924e840d65965c48edc3262"
+    }
+  },
+  "model_informed_revisions": [
+    "HC-MT-REASON-027",
+    "HC-MT-TRIAGE-025"
+  ],
+  "related_extension": {
+    "family_id": "HC-MT-REASON-029",
+    "canonical_family_group": "HC-PRO-METHEM-001",
+    "count_as_new_distinct_family": false
+  },
+  "confirmation_scope": "New unrun exact variants and a prospective protocol check, not disease-level independence, hidden security or independent clinical validation.",
+  "prior_panel_policy": "Every S68/S82 family is development-exposed regardless of whether selected here. No prior case or model-informed rewrite may be confirmation.",
+  "selection_history": "Before freeze and before calls, saturation-gap/G6PD overlap with HC-PRO-METHEM-001 moved REASON-029 to development; MEDSAFE-024 replaced it in confirmation. No model score used.",
+  "post_freeze_policy": "Do not tune against confirmation outputs. A source, wording or scoring repair needs a new version and retires exposed confirmation material from untouched status."
+}

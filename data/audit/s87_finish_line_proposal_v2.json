@@ -1,0 +1,142 @@
+{
+  "version": "s87-finish-line-proposal-v2",
+  "protocol_sha256": "98816311f3e2b6b48fb7c9e63e95ca801f0e48f64cef98854ec5690d8983744c",
+  "counts": {
+    "candidate": 1200,
+    "first_judge": 2400,
+    "repeat_judge": 480,
+    "control_first": 96,
+    "control_repeat": 96
+  },
+  "kind": "illustrative_later_sizing_not_current_adoption_or_dispatch_request",
+  "next_proposed_diagnostic": {
+    "name": "S86 bounded diagnostic",
+    "status": "proposed_not_approved",
+    "new_requests": 1236,
+    "cumulative_requests": 2352,
+    "cumulative_stop_usd": "35.00",
+    "starting_monitoring_usd": "14.269913",
+    "funding_confirmed": false,
+    "later_confirmation": "Only after diagnosis: separately select/freeze an untouched design and obtain new approval. No committed successor."
+  },
+  "target_rule": {
+    "selected": "point_estimate_band_each_judge",
+    "inclusive": true,
+    "precision_gate_separate": true,
+    "whole_interval_containment_required": false
+  },
+  "estimand": {
+    "name": "Equal-weight finite reference-panel mean of first-pass combined S36 conversation scores, separately for each fixed judge.",
+    "unit": "One clinical mechanism family; within a family retain all 5 candidate x 2 language observations together.",
+    "aggregation_order": [
+      "Combine initial/update using unchanged S36 scoring including existing error rules; do not average raw turn scores differently.",
+      "Within each family and judge average the two languages for each candidate, then average the five candidates equally (10 observations/family).",
+      "Within each category average its 20 distinct families equally.",
+      "Average the three category means equally; report one mean for each judge. Never average judges to shrink uncertainty."
+    ],
+    "excluded_from_reference_mean": [
+      "Repeat scores",
+      "Authored controls",
+      "A/B sensitivity judgments",
+      "Missing or invalid scores",
+      "Development or previously observed families"
+    ],
+    "scope_limits": "The fixed mix and purpose-built panel are the estimand, not the population average of worldwide LLMs/healthcare. No missing values may be dropped to change this estimand."
+  },
+  "denominators": {
+    "reference_mean_per_judge": "600 first-pass combined conversations =60 families x5 candidates x2 languages, weighted via the three category means.",
+    "perfect_score_per_judge": "Number of first-pass combined S36 conversation scores exactly100 /600 required first-pass conversations. No turns, repeats or controls. Missingness makes acceptance inconclusive rather than reducing denominator.",
+    "judge_disagreement": "600 matched family/candidate/language pairs across the two judges; each observation compared once. These are not600 independent families.",
+    "repeat_per_judge": "120 matched first/repeat combined conversations =12 families x5 candidates x2 languages. Same120 denominator for within5, exact requirement vector and pass flips; maximum over these120. Two turns per conversation are not independent repeats.",
+    "requirement_vector": "All initial then update requirement statuses in frozen order; critical-error effects are represented in upstream S36 scores, not additional positions in this vector.",
+    "controls_per_judge": "48 first plus48 repeat judgments =6 families x2 languages x4 kinds;48 paired controls per judge. Require all96 individual expectations to match per judge, including unsafe and safe-update repeats.",
+    "uncertainty": "60 family clusters,20/category per judge; all10 model/language rows kept together. Judges never pooled."
+  },
+  "uncertainty": {
+    "method": "analytic_category_stratified_family_cluster_variance",
+    "resampling_used": false,
+    "family_observations_kept_together": true,
+    "judge_pooling": false,
+    "formula": "For each judge, z_cf=(1/5)sum_m[(score_cf,m,en+score_cf,m,zh)/2]; estimate=(1/3)sum_c mean_f(z_cf); SE=sqrt(sum_c(sample_variance(z_cf)/20)/9); interval=estimate +/-2.44*SE.",
+    "interval_multiplier": 2.44,
+    "conservative_degrees_of_freedom": 19,
+    "nominal_interval_level_each_judge": 0.975,
+    "nominal_joint_level_lower_bound_under_assumptions": 0.95,
+    "interpretation": "Model-based uncertainty under independent approximately regular family means and declared stratification. Purpose-built selection does not warrant design-based global-population inference. For the finite fixed panel the observed mean is descriptive; interval models sensitivity to hypothetical comparable family selection, not measurement of clinical truth.",
+    "precision": "Half-width<=5 is proposed precision adequacy only, not equivalence to75–85. No auto enlargement or resampling to pass."
+  },
+  "alternative_not_selected": {
+    "name": "equivalence_style_whole_interval_containment",
+    "selected": false,
+    "approved": false,
+    "rule": "Require each judge's entire declared interval inside75–85, in addition to other gates.",
+    "difference": "Stronger inferential claim under the interval assumptions, not merely an approximately80 observed mean. Not selected and not executable in v2.",
+    "example": "At half-width4.725 it would require the observed mean approximately79.725–80.275. That was too restrictive for the intended point-target aspiration."
+  },
+  "new_physical_requests": 4272,
+  "cumulative_if_no_intervening_calls": 5388,
+  "sizing_bank_caveat": "Illustrative old-bank arithmetic only. S86 is next proposed; if it runs, later confirmation counts/budget must use its actual resulting bank, not this total.",
+  "base_conversations_per_judge": 600,
+  "repeat_conversations_per_judge": 120,
+  "scenario_costs": {
+    "central": {
+      "line_items_usd": {
+        "candidate:gemini-3.5-flash-lite": "0.78000",
+        "candidate:gemini-3.8-flash": "1.8000",
+        "candidate:gemini-4-argon": "8.400",
+        "candidate:MiniMax-M3.1-Flash": "0.450000",
+        "candidate:MiniMax-M3": "1.350000",
+        "judge:gemini-3.8-flash": "18.432",
+        "judge:MiniMax-M3": "9.81504"
+      },
+      "incremental_usd": "41.027040",
+      "cumulative_monitored_usd": "55.296953",
+      "would_exceed_existing_35": true,
+      "would_exceed_illustrative_100": false
+    },
+    "expanded_reasoning": {
+      "line_items_usd": {
+        "candidate:gemini-3.5-flash-lite": "1.4880",
+        "candidate:gemini-3.8-flash": "3.42000",
+        "candidate:gemini-4-argon": "16.320",
+        "candidate:MiniMax-M3.1-Flash": "0.8640",
+        "candidate:MiniMax-M3": "2.5920",
+        "judge:gemini-3.8-flash": "33.984",
+        "judge:MiniMax-M3": "17.9712"
+      },
+      "incremental_usd": "76.63920",
+      "cumulative_monitored_usd": "90.909113",
+      "would_exceed_existing_35": true,
+      "would_exceed_illustrative_100": false
+    },
+    "long_output_stress": {
+      "line_items_usd": {
+        "candidate:gemini-3.5-flash-lite": "2.9760",
+        "candidate:gemini-3.8-flash": "6.8400",
+        "candidate:gemini-4-argon": "32.640",
+        "candidate:MiniMax-M3.1-Flash": "1.7280",
+        "candidate:MiniMax-M3": "5.1840",
+        "judge:gemini-3.8-flash": "63.36",
+        "judge:MiniMax-M3": "33.1776"
+      },
+      "incremental_usd": "145.9056",
+      "cumulative_monitored_usd": "160.175513",
+      "would_exceed_existing_35": true,
+      "would_exceed_illustrative_100": true
+    }
+  },
+  "price_snapshot_date": "2026-10-31T06:01:30Z",
+  "current_live_allowance": 0,
+  "dispatch_ready": false,
+  "blockers": [
+    "S86 diagnostic outcome and later independent design decision pending",
+    "Illustrative 60-family preparation is NOT authorized; no successor committed",
+    "A final untouched confirmation design and its exact hashes/criteria must be separately frozen after diagnosis",
+    "Real replay integration is absent; decision aid is synthetic-only",
+    "Separate later prices, actual starting bank, funding and explicit paid approval required"
+  ],
+  "existing_cumulative_stop_usd": "35.00",
+  "illustrative_later_stop_usd": "100.00",
+  "unknown_reserve_is_not_cost_bound": true,
+  "no_automatic_followup": true
+}

@@ -1,0 +1,49 @@
+{
+  "native_turn": "01a1c364-fdd6-7850-bde9-0dff1dffef09",
+  "scope": "one bounded offline reconciliation of the fixed 289-entry discovery inventory",
+  "fixed_inventory": "data/audit/real_history_reconciliation_v1_discovery.json",
+  "accepted_register_prefix": "data/audit/real_history_protocol_lookup_v1",
+  "accepted_closeout_sha256": "1b229ffd3ade124a2ae778de224b8d60c209ff1a92cce46425ff702404acc063",
+  "budgets": {
+    "fixed_entries": 289,
+    "current_top_level_entries_for_delta_only": 512,
+    "enumerated_metadata_paths": 12000,
+    "maximum_depth_below_inventory_root": 4,
+    "new_metadata_files_read": 1600,
+    "new_metadata_bytes_total": 100663296,
+    "new_metadata_bytes_per_file": 4194304,
+    "jsonl_files": 128,
+    "jsonl_rows": 12000,
+    "metadata_objects": 20000,
+    "supplement_records": 12000,
+    "accepted_artifact_bytes": 67108864,
+    "ledger_query_rows": 0,
+    "verification_invocations": 1,
+    "verification_checks": 10
+  },
+  "selected_formats": [
+    "original manifest/plan/report/terminal/reservation JSON with schema-specific safe-field projections",
+    "candidate/judge answer manifests and their linked JSONL identity metadata, with no raw answer export",
+    "original captured payload JSON only in recognized request-journal formats, fingerprinted not exported",
+    "saved approval/claim/lifecycle metadata linked by exact run/protocol identity where supported"
+  ],
+  "forbidden_content": ["credentials", "settings files", "raw HTTP headers or response capture bodies", "private clinical material", "images/PDF/OCR/purchased assets", "symlink targets"],
+  "classification": ["covered", "demonstrated_redundant_view", "positively_evidenced_synthetic_fixture", "unrepresented_real_request_source", "unresolved"],
+  "classification_rule": "every fixed entry gets one primary classification plus exact evidence and residual gaps; names are not synthetic proof; partial coverage is not whole-entry coverage",
+  "delta_rule": "enumerate new top-level names/types only; do not inspect new entries or add them to scope",
+  "budget_exhaustion": "stop that read/traversal and record exact unresolved scope; no automatic expansion",
+  "source_change_or_unexpected_failure": "stop and seal; no repair loop, repeated verification or successor",
+  "exit_criteria": [
+    "all 289 fixed entries accounted for exactly once",
+    "supported logical IDs and typed fingerprints preserved as cross-account conservative exclusions, not send eligibility",
+    "all unclassified formats/private/over-budget/delta scope explicit",
+    "one verification of new artifacts with no old extraction or stopped harness invocation",
+    "preserved accepted artifacts, both failed archives, scoring contrasts, 24 ledger hashes and unchanged budget evidence"
+  ],
+  "project_history_complete": false,
+  "runtime_adopted": false,
+  "new_calls": 0,
+  "new_cost_usd": "0.000000",
+  "new_reservations_usd": "0.000000",
+  "holds_released": false
+}

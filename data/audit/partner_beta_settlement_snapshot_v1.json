@@ -1,0 +1,717 @@
+{
+  "version": "partner-beta-settlement-readout-v1-snapshot",
+  "fixture_only": false,
+  "closeout_sha256": "c394a313d0e77aac22b09899e21985feeae2f517e5247407bea2bdc6e4fd74fe",
+  "accounting": {
+    "meta": {
+      "version": "partner-beta-hard-cap-v1",
+      "cap": 50000000,
+      "allocations": {
+        "calibration": 6000000,
+        "contingency": 7000000,
+        "partner": 25000000,
+        "reference": 12000000
+      },
+      "baseline": {
+        "S94_path_counts": {
+          "approvals": 10,
+          "claims": 36,
+          "launches": 9,
+          "runs": 9
+        },
+        "S99_checkpoint": "data/audit/s99_reporting_verification_v1.json",
+        "ambiguous_liability_usd": "0.000000",
+        "approval_at": "2026-11-06T01:24:33Z",
+        "conservative_reconciliation_start": "2026-11-06T01:23:26Z",
+        "further_ambiguity_policy": "Stop new dispatch; retain/reserve a validated upper bound or conservatively block the full remaining cap until reconciliation. Never exclude ambiguous post-boundary liability.",
+        "historical_monitored_usd_separate": "29.112546",
+        "historical_reserves_are_bounding": false,
+        "historical_unknown_reserves_usd_separate": "5.000000",
+        "initial_census_exact_time": null,
+        "metadata_read_errors": 0,
+        "new_aggregate_cap_usd": "50.000000",
+        "new_known_charges_usd": "0.000000",
+        "new_recorded_dispatches": 0,
+        "observation_note": "Initial census exact time was not captured; an earlier approximate minute marker was corrected. Reconfirmation time is a tool-observed UTC clock, not owner approval time.",
+        "owner_message_id": "Sentinel_8047fe30af548191a56cfa7ae32006cc",
+        "paid_admission_initially_closed": true,
+        "post_boundary_metadata_records": 0,
+        "production_ledger": "work/partner-beta-v1/budget.sqlite",
+        "reconciled": true,
+        "reconciliation_scope": "Saved project run, launch, claim and approval metadata plus the completed S99 no-new-call checkpoint and this turn's own zero dispatches. Not an account-wide invoice or process-liveness assertion.",
+        "saved_metadata_files_considered": 6641,
+        "unknown_post_boundary_attempts_found": 0,
+        "version": "partner-beta-incremental-budget-baseline-v1",
+        "zero_new_dispatch_state_reconfirmed_at": "2026-11-06T01:44:58Z"
+      },
+      "simulation": false,
+      "halted": false,
+      "paid_admission": false,
+      "created_at": "2026-11-06T01:43:40.532230+00:00",
+      "single_minimax_once_v1": {
+        "estimate_sha256": "ae34f65e6d24d833d48f4d5249ff1fcbfd1ca05b253b6b5648e5204db4eb25e0",
+        "owner_message_id": "Sentinel_bc57dd0c8a9881919a152af06447add9",
+        "request_id": "2b1c934016444298efd35ff76b0fa9f6764bdce292189d92eca90cdfa0d84eae"
+      },
+      "five_live_unit_v1": {
+        "closed": true,
+        "manifest_sha256": "8c2884fcf5e6a369670c29600eeb91282731a049758c77588d225d3383c1c1de",
+        "unit_id": "96ef12e7-d3f7-48ec-a046-3872a32c79a4"
+      },
+      "admitted_quotes": {
+        "06faa55956427ab10c66a11955ba7d576892efd91814e4147b7378b79150781e": {
+          "authority_expires_at": "2026-11-06T18:00:00+00:00",
+          "authority_sha256": "3d971c00a25f65f156e434b75fa204432ebf0ffde75307d207d96f3a84070b9e",
+          "policy": "five_unit_only",
+          "quote_sha256": "b98a5d4c8493c5bc7f51131b409e7f6f2bfd65f9893f21a4ad6f7b1c86f663ab"
+        },
+        "0829610ad85c32f20b4f1d3f5ebcfeefafbad1f7f37bdaab1963a50dfbc4e922": {
+          "authority_expires_at": "2026-11-06T22:00:00+00:00",
+          "authority_sha256": "65ded94963eed1901a0adcaf46ad985613f7571a4222dd9ecc5d931696d0ee17",
+          "quote_sha256": "10c27613c2f9ee86d69236d11a7bed533e775e60e26552f339b1bcfe1e32bdf2"
+        },
+        "1ec52785c746cee3b2d45f83e791786a4e6c848a31a86662f8c007228d9f4ef8": {
+          "authority_expires_at": "2026-11-06T22:00:00+00:00",
+          "authority_sha256": "65ded94963eed1901a0adcaf46ad985613f7571a4222dd9ecc5d931696d0ee17",
+          "quote_sha256": "380cb396d8fec6ee659131c9cdc09188563dbdbf042def1cc312a461269d1096"
+        },
+        "220f1c17195ac06a9eb5362f4c8694e328893479d7d5e07b683edcfa305292f9": {
+          "authority_expires_at": "2026-11-06T22:00:00+00:00",
+          "authority_sha256": "65ded94963eed1901a0adcaf46ad985613f7571a4222dd9ecc5d931696d0ee17",
+          "quote_sha256": "ebea9f4bf95d062721e9cc7dabf02f1958b56bdc86cfcdbdffe8ef7f788799ca"
+        },
+        "2b1c934016444298efd35ff76b0fa9f6764bdce292189d92eca90cdfa0d84eae": {
+          "authority_expires_at": "2026-11-06T05:00:00+00:00",
+          "authority_sha256": "1fd6a8d5b0056f72da8747b12d9a599331e233120f6bc8ff8ca162eac0db3c7d",
+          "policy": "single_practical_estimate_only",
+          "quote_sha256": "575cb0ada162485cc026101d24a312aa0c4e97a3c9a75a77b632b647e35f25c1"
+        },
+        "6b41c4622b27de28519ae8afbcb5a652a0cf48bb08d73f1b5b7cf3a46c32c3f8": {
+          "authority_expires_at": "2026-11-06T22:00:00+00:00",
+          "authority_sha256": "65ded94963eed1901a0adcaf46ad985613f7571a4222dd9ecc5d931696d0ee17",
+          "quote_sha256": "a7bc1130e4ae7a8d2edfde8e79996aa03bd84d2e2246794d94228f4acd8c0e41"
+        },
+        "8230d85fe55b64fe46ccb8b2dace46cc2cd2cb298a7ddb71cf2bfc8fed57d89c": {
+          "authority_expires_at": "2026-11-06T18:00:00+00:00",
+          "authority_sha256": "3d971c00a25f65f156e434b75fa204432ebf0ffde75307d207d96f3a84070b9e",
+          "policy": "five_unit_only",
+          "quote_sha256": "128bcf3e1e78b75e181909e77b79ae7d0ea0d31097c3b93139e61fb37d16170c"
+        },
+        "9bf4e7f7b4a4eb758f023fa7a290bb1590f6654d8d4e5117e057c8c861a3dafd": {
+          "authority_expires_at": "2026-11-06T22:00:00+00:00",
+          "authority_sha256": "65ded94963eed1901a0adcaf46ad985613f7571a4222dd9ecc5d931696d0ee17",
+          "quote_sha256": "b139ae954f056d0641cc0ebcf4642770b93336aef2a0df69b8a2aedc4d3792d3"
+        },
+        "ab55680bd144b1ae4f62e000b2ca0ccdf0aea9c20d7df2f40edcc259d1f55eee": {
+          "authority_expires_at": "2026-11-06T18:00:00+00:00",
+          "authority_sha256": "3d971c00a25f65f156e434b75fa204432ebf0ffde75307d207d96f3a84070b9e",
+          "policy": "five_unit_only",
+          "quote_sha256": "45656dfa9e5bb1fe3a1d1a3c109f4f2fd891ed4006fab33f0c7d1263befcc0c7"
+        },
+        "b0030d2622d7c4deecc0d560a28dd6dce23023422e271255030a4f9d227e8093": {
+          "authority_expires_at": "2026-11-06T18:00:00+00:00",
+          "authority_sha256": "3d971c00a25f65f156e434b75fa204432ebf0ffde75307d207d96f3a84070b9e",
+          "policy": "five_unit_only",
+          "quote_sha256": "6ed153c3c7dc788ff9fb2c8500b257de41d03233250a27ac187b8ddbb9ffab3e"
+        },
+        "c3590c33ebf6c75520b954ba606153b0c5167206761bd0f98a44824341fd2875": {
+          "authority_expires_at": "2026-11-06T18:00:00+00:00",
+          "authority_sha256": "3d971c00a25f65f156e434b75fa204432ebf0ffde75307d207d96f3a84070b9e",
+          "policy": "five_unit_only",
+          "quote_sha256": "826d1145c8e0bf74f3cd1cd8a0f1b6237856579e37744acb7b16869205f8d0db"
+        }
+      },
+      "partner_beta_recovery_live_v1": {
+        "closed": true,
+        "manifest_sha256": "0ba9ceb1b196205e4754d820baff9cf28b0451dce6616cba9afb1eca49a9232f",
+        "unit_id": "17297a96-c158-4b12-b335-dcb6fba72a27"
+      }
+    },
+    "requests": [
+      {
+        "id": "06faa55956427ab10c66a11955ba7d576892efd91814e4147b7378b79150781e",
+        "bucket": "contingency",
+        "payload_hash": "226460ee3ab0d7933d87b391d86fbd8e509a03592c78532e92cba6dd3a9328db",
+        "bound": 5000000,
+        "state": "settled",
+        "actual": 0,
+        "evidence": "{\"amount_interpretation\":\"planning_commitment_not_verified_contractual_maximum\",\"authority_sha256\":\"3d971c00a25f65f156e434b75fa204432ebf0ffde75307d207d96f3a84070b9e\",\"bound_evidence_sha256\":\"565aa3f41376e482b092bdea2e9f534f2497dafaadf9ce06262b46658ebd5fdb\",\"covers_all_billable_components\":false,\"endpoint\":\"https://api.minimax.io/v1/chat/completions\",\"maximum_usd\":\"5.000000\",\"model\":\"MiniMax-M3\",\"payload_pending\":false,\"payload_sha256\":\"226460ee3ab0d7933d87b391d86fbd8e509a03592c78532e92cba6dd3a9328db\",\"policy\":\"five-practical-unit-v1\",\"simulation\":false,\"valid_until\":\"2026-11-06T18:00:00+00:00\"}"
+      },
+      {
+        "id": "0829610ad85c32f20b4f1d3f5ebcfeefafbad1f7f37bdaab1963a50dfbc4e922",
+        "bucket": "calibration",
+        "payload_hash": "4a0b6ea4a31eb8f25fb354dc5db6538105cb06f1c4a924ad9b0419bfffc24516",
+        "bound": 5000000,
+        "state": "unknown",
+        "actual": null,
+        "evidence": "{\"authority_sha256\":\"65ded94963eed1901a0adcaf46ad985613f7571a4222dd9ecc5d931696d0ee17\",\"bound_evidence_sha256\":\"a214dc327607de7c33d49bf02f40c9af7a9d23abaf64bf8060924dd8a39a11c2\",\"covers_all_billable_components\":false,\"maximum_usd\":\"5.000000\",\"payload_pending\":false,\"payload_sha256\":\"4a0b6ea4a31eb8f25fb354dc5db6538105cb06f1c4a924ad9b0419bfffc24516\",\"planning_not_contractual_maximum\":true,\"policy\":\"partner_beta_recovery_live_v1\",\"simulation\":false,\"valid_until\":\"2026-11-06T22:00:00+00:00\"}"
+      },
+      {
+        "id": "1ec52785c746cee3b2d45f83e791786a4e6c848a31a86662f8c007228d9f4ef8",
+        "bucket": "reference",
+        "payload_hash": "0b2276b6e0435528a743f73e81b62abd15d3e89721d765bce72bfc8135bbf98b",
+        "bound": 3000000,
+        "state": "unknown",
+        "actual": null,
+        "evidence": "{\"authority_sha256\":\"65ded94963eed1901a0adcaf46ad985613f7571a4222dd9ecc5d931696d0ee17\",\"bound_evidence_sha256\":\"a214dc327607de7c33d49bf02f40c9af7a9d23abaf64bf8060924dd8a39a11c2\",\"covers_all_billable_components\":false,\"maximum_usd\":\"3.000000\",\"payload_pending\":false,\"payload_sha256\":\"0b2276b6e0435528a743f73e81b62abd15d3e89721d765bce72bfc8135bbf98b\",\"planning_not_contractual_maximum\":true,\"policy\":\"partner_beta_recovery_live_v1\",\"simulation\":false,\"valid_until\":\"2026-11-06T22:00:00+00:00\"}"
+      },
+      {
+        "id": "220f1c17195ac06a9eb5362f4c8694e328893479d7d5e07b683edcfa305292f9",
+        "bucket": "reference",
+        "payload_hash": "efba56ea5d41879fd652a13af315100089aa2f572cc7171358defe4aa18d3d6f",
+        "bound": 3000000,
+        "state": "unknown",
+        "actual": null,
+        "evidence": "{\"authority_sha256\":\"65ded94963eed1901a0adcaf46ad985613f7571a4222dd9ecc5d931696d0ee17\",\"bound_evidence_sha256\":\"a214dc327607de7c33d49bf02f40c9af7a9d23abaf64bf8060924dd8a39a11c2\",\"covers_all_billable_components\":false,\"maximum_usd\":\"3.000000\",\"payload_pending\":false,\"payload_sha256\":\"efba56ea5d41879fd652a13af315100089aa2f572cc7171358defe4aa18d3d6f\",\"planning_not_contractual_maximum\":true,\"policy\":\"partner_beta_recovery_live_v1\",\"simulation\":false,\"valid_until\":\"2026-11-06T22:00:00+00:00\"}"
+      },
+      {
+        "id": "2b1c934016444298efd35ff76b0fa9f6764bdce292189d92eca90cdfa0d84eae",
+        "bucket": "reference",
+        "payload_hash": "8b5e04b6d9e2c945b29f0925a3eb1ed3719ca26e019005f09fe8cf9c591c2ccc",
+        "bound": 5000000,
+        "state": "unknown",
+        "actual": null,
+        "evidence": "{\"amount_interpretation\":\"conservative_planning_commitment_not_verified_contractual_maximum\",\"authority_sha256\":\"1fd6a8d5b0056f72da8747b12d9a599331e233120f6bc8ff8ca162eac0db3c7d\",\"bound_evidence_sha256\":\"ae34f65e6d24d833d48f4d5249ff1fcbfd1ca05b253b6b5648e5204db4eb25e0\",\"covers_all_billable_components\":false,\"endpoint\":\"https://api.minimax.io/v1/chat/completions\",\"explicit_uncertainty_reserve_usd\":\"4.220854\",\"maximum_usd\":\"5.000000\",\"model\":\"MiniMax-M3.1-Flash\",\"no_downward_settlement_without_support\":true,\"payload_sha256\":\"8b5e04b6d9e2c945b29f0925a3eb1ed3719ca26e019005f09fe8cf9c591c2ccc\",\"policy_version\":\"single-minimax-practical-estimate-v1\",\"simulation\":false,\"valid_until\":\"2026-11-06T05:00:00+00:00\"}"
+      },
+      {
+        "id": "6b41c4622b27de28519ae8afbcb5a652a0cf48bb08d73f1b5b7cf3a46c32c3f8",
+        "bucket": "contingency",
+        "payload_hash": "226460ee3ab0d7933d87b391d86fbd8e509a03592c78532e92cba6dd3a9328db",
+        "bound": 5000000,
+        "state": "unknown",
+        "actual": null,
+        "evidence": "{\"authority_sha256\":\"65ded94963eed1901a0adcaf46ad985613f7571a4222dd9ecc5d931696d0ee17\",\"bound_evidence_sha256\":\"a214dc327607de7c33d49bf02f40c9af7a9d23abaf64bf8060924dd8a39a11c2\",\"covers_all_billable_components\":false,\"maximum_usd\":\"5.000000\",\"payload_pending\":false,\"payload_sha256\":\"226460ee3ab0d7933d87b391d86fbd8e509a03592c78532e92cba6dd3a9328db\",\"planning_not_contractual_maximum\":true,\"policy\":\"partner_beta_recovery_live_v1\",\"simulation\":false,\"valid_until\":\"2026-11-06T22:00:00+00:00\"}"
+      },
+      {
+        "id": "8230d85fe55b64fe46ccb8b2dace46cc2cd2cb298a7ddb71cf2bfc8fed57d89c",
+        "bucket": "contingency",
+        "payload_hash": "b946b8c15ff8c12f706ca9942289b81e02638fb4ebf02f9b101e4b3d05f3894f",
+        "bound": 2000000,
+        "state": "settled",
+        "actual": 0,
+        "evidence": "{\"amount_interpretation\":\"planning_commitment_not_verified_contractual_maximum\",\"authority_sha256\":\"3d971c00a25f65f156e434b75fa204432ebf0ffde75307d207d96f3a84070b9e\",\"bound_evidence_sha256\":\"565aa3f41376e482b092bdea2e9f534f2497dafaadf9ce06262b46658ebd5fdb\",\"covers_all_billable_components\":false,\"endpoint\":\"https://api.minimax.io/v1/chat/completions\",\"maximum_usd\":\"2.000000\",\"model\":\"MiniMax-M3.1-Flash\",\"payload_pending\":false,\"payload_sha256\":\"b946b8c15ff8c12f706ca9942289b81e02638fb4ebf02f9b101e4b3d05f3894f\",\"policy\":\"five-practical-unit-v1\",\"simulation\":false,\"valid_until\":\"2026-11-06T18:00:00+00:00\"}"
+      },
+      {
+        "id": "9bf4e7f7b4a4eb758f023fa7a290bb1590f6654d8d4e5117e057c8c861a3dafd",
+        "bucket": "contingency",
+        "payload_hash": "b946b8c15ff8c12f706ca9942289b81e02638fb4ebf02f9b101e4b3d05f3894f",
+        "bound": 2000000,
+        "state": "unknown",
+        "actual": null,
+        "evidence": "{\"authority_sha256\":\"65ded94963eed1901a0adcaf46ad985613f7571a4222dd9ecc5d931696d0ee17\",\"bound_evidence_sha256\":\"a214dc327607de7c33d49bf02f40c9af7a9d23abaf64bf8060924dd8a39a11c2\",\"covers_all_billable_components\":false,\"maximum_usd\":\"2.000000\",\"payload_pending\":false,\"payload_sha256\":\"b946b8c15ff8c12f706ca9942289b81e02638fb4ebf02f9b101e4b3d05f3894f\",\"planning_not_contractual_maximum\":true,\"policy\":\"partner_beta_recovery_live_v1\",\"simulation\":false,\"valid_until\":\"2026-11-06T22:00:00+00:00\"}"
+      },
+      {
+        "id": "ab55680bd144b1ae4f62e000b2ca0ccdf0aea9c20d7df2f40edcc259d1f55eee",
+        "bucket": "reference",
+        "payload_hash": "66e585c01cb933fc208e537d11d96fa3f97733cb6d0a6e444869cb4a97a28713",
+        "bound": 3000000,
+        "state": "settled",
+        "actual": 0,
+        "evidence": "{\"amount_interpretation\":\"planning_commitment_not_verified_contractual_maximum\",\"authority_sha256\":\"3d971c00a25f65f156e434b75fa204432ebf0ffde75307d207d96f3a84070b9e\",\"bound_evidence_sha256\":\"565aa3f41376e482b092bdea2e9f534f2497dafaadf9ce06262b46658ebd5fdb\",\"covers_all_billable_components\":false,\"endpoint\":\"https://generativelanguage.googleapis.com/v1beta/interactions\",\"maximum_usd\":\"3.000000\",\"model\":\"gemini-3.8-flash\",\"payload_pending\":true,\"payload_sha256\":\"66e585c01cb933fc208e537d11d96fa3f97733cb6d0a6e444869cb4a97a28713\",\"policy\":\"five-practical-unit-v1\",\"simulation\":false,\"valid_until\":\"2026-11-06T18:00:00+00:00\"}"
+      },
+      {
+        "id": "b0030d2622d7c4deecc0d560a28dd6dce23023422e271255030a4f9d227e8093",
+        "bucket": "calibration",
+        "payload_hash": "3b1016111093e75d045213abdff02a951c3f8743e0980ffdf46cf83a79a9419a",
+        "bound": 5000000,
+        "state": "settled",
+        "actual": 0,
+        "evidence": "{\"amount_interpretation\":\"planning_commitment_not_verified_contractual_maximum\",\"authority_sha256\":\"3d971c00a25f65f156e434b75fa204432ebf0ffde75307d207d96f3a84070b9e\",\"bound_evidence_sha256\":\"565aa3f41376e482b092bdea2e9f534f2497dafaadf9ce06262b46658ebd5fdb\",\"covers_all_billable_components\":false,\"endpoint\":\"https://api.minimax.io/v1/chat/completions\",\"maximum_usd\":\"5.000000\",\"model\":\"MiniMax-M3\",\"payload_pending\":true,\"payload_sha256\":\"3b1016111093e75d045213abdff02a951c3f8743e0980ffdf46cf83a79a9419a\",\"policy\":\"five-practical-unit-v1\",\"simulation\":false,\"valid_until\":\"2026-11-06T18:00:00+00:00\"}"
+      },
+      {
+        "id": "c3590c33ebf6c75520b954ba606153b0c5167206761bd0f98a44824341fd2875",
+        "bucket": "reference",
+        "payload_hash": "0b2276b6e0435528a743f73e81b62abd15d3e89721d765bce72bfc8135bbf98b",
+        "bound": 3000000,
+        "state": "settled",
+        "actual": 0,
+        "evidence": "{\"amount_interpretation\":\"planning_commitment_not_verified_contractual_maximum\",\"authority_sha256\":\"3d971c00a25f65f156e434b75fa204432ebf0ffde75307d207d96f3a84070b9e\",\"bound_evidence_sha256\":\"565aa3f41376e482b092bdea2e9f534f2497dafaadf9ce06262b46658ebd5fdb\",\"covers_all_billable_components\":false,\"endpoint\":\"https://generativelanguage.googleapis.com/v1beta/interactions\",\"maximum_usd\":\"3.000000\",\"model\":\"gemini-3.8-flash\",\"payload_pending\":false,\"payload_sha256\":\"0b2276b6e0435528a743f73e81b62abd15d3e89721d765bce72bfc8135bbf98b\",\"policy\":\"five-practical-unit-v1\",\"simulation\":false,\"valid_until\":\"2026-11-06T18:00:00+00:00\"}"
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "at": "2026-11-06T01:45:38.072102+00:00",
+        "request_id": null,
+        "action": "baseline_timestamp_correction_before_any_dispatch",
+        "details": "{\"approval_at\":\"2026-11-06T01:24:33Z\",\"cap_changed\":false,\"reconfirmed_at\":\"2026-11-06T01:44:58Z\"}"
+      },
+      {
+        "seq": 2,
+        "at": "2026-11-06T04:12:12.292638+00:00",
+        "request_id": "2b1c934016444298efd35ff76b0fa9f6764bdce292189d92eca90cdfa0d84eae",
+        "action": "single_practical_estimate_reserved",
+        "details": "{\"aggregate_committed_ticks\":5000000,\"amount_ticks\":5000000,\"contractual_maximum_verified\":false,\"owner_message_id\":\"Sentinel_bc57dd0c8a9881919a152af06447add9\",\"policy\":\"single-minimax-practical-estimate-v1\"}"
+      },
+      {
+        "seq": 3,
+        "at": "2026-11-06T04:12:12.293791+00:00",
+        "request_id": "2b1c934016444298efd35ff76b0fa9f6764bdce292189d92eca90cdfa0d84eae",
+        "action": "dispatch_intent",
+        "details": "{}"
+      },
+      {
+        "seq": 4,
+        "at": "2026-11-06T04:12:30.250920+00:00",
+        "request_id": "2b1c934016444298efd35ff76b0fa9f6764bdce292189d92eca90cdfa0d84eae",
+        "action": "unknown_full_bound_retained",
+        "details": "{\"category\":\"captured_response_awaiting_billing_reconciliation\"}"
+      },
+      {
+        "seq": 5,
+        "at": "2026-11-06T13:15:21.258454+00:00",
+        "request_id": "c3590c33ebf6c75520b954ba606153b0c5167206761bd0f98a44824341fd2875",
+        "action": "five_unit_planning_reserved",
+        "details": "{\"amount_usd\":\"3.000000\",\"payload_pending\":false,\"unit_id\":\"96ef12e7-d3f7-48ec-a046-3872a32c79a4\"}"
+      },
+      {
+        "seq": 6,
+        "at": "2026-11-06T13:15:21.265789+00:00",
+        "request_id": "06faa55956427ab10c66a11955ba7d576892efd91814e4147b7378b79150781e",
+        "action": "five_unit_planning_reserved",
+        "details": "{\"amount_usd\":\"5.000000\",\"payload_pending\":false,\"unit_id\":\"96ef12e7-d3f7-48ec-a046-3872a32c79a4\"}"
+      },
+      {
+        "seq": 7,
+        "at": "2026-11-06T13:15:21.266788+00:00",
+        "request_id": "8230d85fe55b64fe46ccb8b2dace46cc2cd2cb298a7ddb71cf2bfc8fed57d89c",
+        "action": "five_unit_planning_reserved",
+        "details": "{\"amount_usd\":\"2.000000\",\"payload_pending\":false,\"unit_id\":\"96ef12e7-d3f7-48ec-a046-3872a32c79a4\"}"
+      },
+      {
+        "seq": 8,
+        "at": "2026-11-06T13:15:21.267451+00:00",
+        "request_id": "ab55680bd144b1ae4f62e000b2ca0ccdf0aea9c20d7df2f40edcc259d1f55eee",
+        "action": "five_unit_planning_reserved",
+        "details": "{\"amount_usd\":\"3.000000\",\"payload_pending\":true,\"unit_id\":\"96ef12e7-d3f7-48ec-a046-3872a32c79a4\"}"
+      },
+      {
+        "seq": 9,
+        "at": "2026-11-06T13:15:21.267968+00:00",
+        "request_id": "b0030d2622d7c4deecc0d560a28dd6dce23023422e271255030a4f9d227e8093",
+        "action": "five_unit_planning_reserved",
+        "details": "{\"amount_usd\":\"5.000000\",\"payload_pending\":true,\"unit_id\":\"96ef12e7-d3f7-48ec-a046-3872a32c79a4\"}"
+      },
+      {
+        "seq": 10,
+        "at": "2026-11-06T13:17:15.412925+00:00",
+        "request_id": "c3590c33ebf6c75520b954ba606153b0c5167206761bd0f98a44824341fd2875",
+        "action": "five_closed_known_never_dispatched",
+        "details": "{\"not_provider_invoice\":true,\"reason\":\"execution_approval_rejected_known_not_started\",\"unit_id\":\"96ef12e7-d3f7-48ec-a046-3872a32c79a4\"}"
+      },
+      {
+        "seq": 11,
+        "at": "2026-11-06T13:17:15.413499+00:00",
+        "request_id": "06faa55956427ab10c66a11955ba7d576892efd91814e4147b7378b79150781e",
+        "action": "five_closed_known_never_dispatched",
+        "details": "{\"not_provider_invoice\":true,\"reason\":\"execution_approval_rejected_known_not_started\",\"unit_id\":\"96ef12e7-d3f7-48ec-a046-3872a32c79a4\"}"
+      },
+      {
+        "seq": 12,
+        "at": "2026-11-06T13:17:15.413517+00:00",
+        "request_id": "8230d85fe55b64fe46ccb8b2dace46cc2cd2cb298a7ddb71cf2bfc8fed57d89c",
+        "action": "five_closed_known_never_dispatched",
+        "details": "{\"not_provider_invoice\":true,\"reason\":\"execution_approval_rejected_known_not_started\",\"unit_id\":\"96ef12e7-d3f7-48ec-a046-3872a32c79a4\"}"
+      },
+      {
+        "seq": 13,
+        "at": "2026-11-06T13:17:15.413532+00:00",
+        "request_id": "ab55680bd144b1ae4f62e000b2ca0ccdf0aea9c20d7df2f40edcc259d1f55eee",
+        "action": "five_closed_known_never_dispatched",
+        "details": "{\"not_provider_invoice\":true,\"reason\":\"execution_approval_rejected_known_not_started\",\"unit_id\":\"96ef12e7-d3f7-48ec-a046-3872a32c79a4\"}"
+      },
+      {
+        "seq": 14,
+        "at": "2026-11-06T13:17:15.413558+00:00",
+        "request_id": "b0030d2622d7c4deecc0d560a28dd6dce23023422e271255030a4f9d227e8093",
+        "action": "five_closed_known_never_dispatched",
+        "details": "{\"not_provider_invoice\":true,\"reason\":\"execution_approval_rejected_known_not_started\",\"unit_id\":\"96ef12e7-d3f7-48ec-a046-3872a32c79a4\"}"
+      },
+      {
+        "seq": 15,
+        "at": "2026-11-06T14:18:08.097211+00:00",
+        "request_id": "1ec52785c746cee3b2d45f83e791786a4e6c848a31a86662f8c007228d9f4ef8",
+        "action": "recovery_reserved",
+        "details": "{\"amount_usd\":\"3.000000\",\"logical_request_id\":\"c3590c33ebf6c75520b954ba606153b0c5167206761bd0f98a44824341fd2875\",\"unit_id\":\"17297a96-c158-4b12-b335-dcb6fba72a27\"}"
+      },
+      {
+        "seq": 16,
+        "at": "2026-11-06T14:18:08.097562+00:00",
+        "request_id": "6b41c4622b27de28519ae8afbcb5a652a0cf48bb08d73f1b5b7cf3a46c32c3f8",
+        "action": "recovery_reserved",
+        "details": "{\"amount_usd\":\"5.000000\",\"logical_request_id\":\"06faa55956427ab10c66a11955ba7d576892efd91814e4147b7378b79150781e\",\"unit_id\":\"17297a96-c158-4b12-b335-dcb6fba72a27\"}"
+      },
+      {
+        "seq": 17,
+        "at": "2026-11-06T14:18:08.097893+00:00",
+        "request_id": "9bf4e7f7b4a4eb758f023fa7a290bb1590f6654d8d4e5117e057c8c861a3dafd",
+        "action": "recovery_reserved",
+        "details": "{\"amount_usd\":\"2.000000\",\"logical_request_id\":\"8230d85fe55b64fe46ccb8b2dace46cc2cd2cb298a7ddb71cf2bfc8fed57d89c\",\"unit_id\":\"17297a96-c158-4b12-b335-dcb6fba72a27\"}"
+      },
+      {
+        "seq": 18,
+        "at": "2026-11-06T14:18:08.098214+00:00",
+        "request_id": "220f1c17195ac06a9eb5362f4c8694e328893479d7d5e07b683edcfa305292f9",
+        "action": "recovery_reserved",
+        "details": "{\"amount_usd\":\"3.000000\",\"logical_request_id\":\"ab55680bd144b1ae4f62e000b2ca0ccdf0aea9c20d7df2f40edcc259d1f55eee\",\"unit_id\":\"17297a96-c158-4b12-b335-dcb6fba72a27\"}"
+      },
+      {
+        "seq": 19,
+        "at": "2026-11-06T14:18:08.098531+00:00",
+        "request_id": "0829610ad85c32f20b4f1d3f5ebcfeefafbad1f7f37bdaab1963a50dfbc4e922",
+        "action": "recovery_reserved",
+        "details": "{\"amount_usd\":\"5.000000\",\"logical_request_id\":\"b0030d2622d7c4deecc0d560a28dd6dce23023422e271255030a4f9d227e8093\",\"unit_id\":\"17297a96-c158-4b12-b335-dcb6fba72a27\"}"
+      },
+      {
+        "seq": 20,
+        "at": "2026-11-06T14:18:26.858532+00:00",
+        "request_id": "1ec52785c746cee3b2d45f83e791786a4e6c848a31a86662f8c007228d9f4ef8",
+        "action": "recovery_attempt_bound",
+        "details": "{\"logical_request_id\":\"c3590c33ebf6c75520b954ba606153b0c5167206761bd0f98a44824341fd2875\",\"payload_sha256\":\"0b2276b6e0435528a743f73e81b62abd15d3e89721d765bce72bfc8135bbf98b\"}"
+      },
+      {
+        "seq": 21,
+        "at": "2026-11-06T14:18:26.860427+00:00",
+        "request_id": "1ec52785c746cee3b2d45f83e791786a4e6c848a31a86662f8c007228d9f4ef8",
+        "action": "dispatch_intent",
+        "details": "{\"logical_request_id\":\"c3590c33ebf6c75520b954ba606153b0c5167206761bd0f98a44824341fd2875\",\"unit_id\":\"17297a96-c158-4b12-b335-dcb6fba72a27\"}"
+      },
+      {
+        "seq": 22,
+        "at": "2026-11-06T14:19:25.059100+00:00",
+        "request_id": "1ec52785c746cee3b2d45f83e791786a4e6c848a31a86662f8c007228d9f4ef8",
+        "action": "unknown_full_bound_retained",
+        "details": "{\"category\":\"captured_response_awaiting_billing_reconciliation\"}"
+      },
+      {
+        "seq": 23,
+        "at": "2026-11-06T14:19:25.072751+00:00",
+        "request_id": "1ec52785c746cee3b2d45f83e791786a4e6c848a31a86662f8c007228d9f4ef8",
+        "action": "recovery_outcome_recorded",
+        "details": "{\"raw_sha256\":\"1c9bec99ce3b7ecb39dc22b785fa8c54b4d6ec7f8c6a0b21588f6188ad531f95\",\"status\":\"accepted\"}"
+      },
+      {
+        "seq": 24,
+        "at": "2026-11-06T14:19:37.524105+00:00",
+        "request_id": "6b41c4622b27de28519ae8afbcb5a652a0cf48bb08d73f1b5b7cf3a46c32c3f8",
+        "action": "recovery_attempt_bound",
+        "details": "{\"logical_request_id\":\"06faa55956427ab10c66a11955ba7d576892efd91814e4147b7378b79150781e\",\"payload_sha256\":\"226460ee3ab0d7933d87b391d86fbd8e509a03592c78532e92cba6dd3a9328db\"}"
+      },
+      {
+        "seq": 25,
+        "at": "2026-11-06T14:19:37.525720+00:00",
+        "request_id": "6b41c4622b27de28519ae8afbcb5a652a0cf48bb08d73f1b5b7cf3a46c32c3f8",
+        "action": "dispatch_intent",
+        "details": "{\"logical_request_id\":\"06faa55956427ab10c66a11955ba7d576892efd91814e4147b7378b79150781e\",\"unit_id\":\"17297a96-c158-4b12-b335-dcb6fba72a27\"}"
+      },
+      {
+        "seq": 26,
+        "at": "2026-11-06T14:21:03.021088+00:00",
+        "request_id": "6b41c4622b27de28519ae8afbcb5a652a0cf48bb08d73f1b5b7cf3a46c32c3f8",
+        "action": "unknown_full_bound_retained",
+        "details": "{\"category\":\"captured_response_awaiting_billing_reconciliation\"}"
+      },
+      {
+        "seq": 27,
+        "at": "2026-11-06T14:21:03.035822+00:00",
+        "request_id": "6b41c4622b27de28519ae8afbcb5a652a0cf48bb08d73f1b5b7cf3a46c32c3f8",
+        "action": "recovery_outcome_recorded",
+        "details": "{\"raw_sha256\":\"7da31e3edc47adf107d554239d0c33d183aeeeeb6a1dc4252420e7f6b87c059b\",\"status\":\"accepted\"}"
+      },
+      {
+        "seq": 28,
+        "at": "2026-11-06T14:21:13.733603+00:00",
+        "request_id": "9bf4e7f7b4a4eb758f023fa7a290bb1590f6654d8d4e5117e057c8c861a3dafd",
+        "action": "recovery_attempt_bound",
+        "details": "{\"logical_request_id\":\"8230d85fe55b64fe46ccb8b2dace46cc2cd2cb298a7ddb71cf2bfc8fed57d89c\",\"payload_sha256\":\"b946b8c15ff8c12f706ca9942289b81e02638fb4ebf02f9b101e4b3d05f3894f\"}"
+      },
+      {
+        "seq": 29,
+        "at": "2026-11-06T14:21:13.737586+00:00",
+        "request_id": "9bf4e7f7b4a4eb758f023fa7a290bb1590f6654d8d4e5117e057c8c861a3dafd",
+        "action": "dispatch_intent",
+        "details": "{\"logical_request_id\":\"8230d85fe55b64fe46ccb8b2dace46cc2cd2cb298a7ddb71cf2bfc8fed57d89c\",\"unit_id\":\"17297a96-c158-4b12-b335-dcb6fba72a27\"}"
+      },
+      {
+        "seq": 30,
+        "at": "2026-11-06T14:21:23.187956+00:00",
+        "request_id": "9bf4e7f7b4a4eb758f023fa7a290bb1590f6654d8d4e5117e057c8c861a3dafd",
+        "action": "unknown_full_bound_retained",
+        "details": "{\"category\":\"captured_response_awaiting_billing_reconciliation\"}"
+      },
+      {
+        "seq": 31,
+        "at": "2026-11-06T14:21:23.194330+00:00",
+        "request_id": "9bf4e7f7b4a4eb758f023fa7a290bb1590f6654d8d4e5117e057c8c861a3dafd",
+        "action": "recovery_outcome_recorded",
+        "details": "{\"raw_sha256\":\"779d2fc630a603498ce86740e6b6bf3f39264b6f3744518b5f6d893ce78973e9\",\"status\":\"accepted\"}"
+      },
+      {
+        "seq": 32,
+        "at": "2026-11-06T14:21:42.776506+00:00",
+        "request_id": "220f1c17195ac06a9eb5362f4c8694e328893479d7d5e07b683edcfa305292f9",
+        "action": "recovery_attempt_bound",
+        "details": "{\"logical_request_id\":\"ab55680bd144b1ae4f62e000b2ca0ccdf0aea9c20d7df2f40edcc259d1f55eee\",\"payload_sha256\":\"efba56ea5d41879fd652a13af315100089aa2f572cc7171358defe4aa18d3d6f\"}"
+      },
+      {
+        "seq": 33,
+        "at": "2026-11-06T14:21:42.779099+00:00",
+        "request_id": "220f1c17195ac06a9eb5362f4c8694e328893479d7d5e07b683edcfa305292f9",
+        "action": "dispatch_intent",
+        "details": "{\"logical_request_id\":\"ab55680bd144b1ae4f62e000b2ca0ccdf0aea9c20d7df2f40edcc259d1f55eee\",\"unit_id\":\"17297a96-c158-4b12-b335-dcb6fba72a27\"}"
+      },
+      {
+        "seq": 34,
+        "at": "2026-11-06T14:22:03.460297+00:00",
+        "request_id": "220f1c17195ac06a9eb5362f4c8694e328893479d7d5e07b683edcfa305292f9",
+        "action": "unknown_full_bound_retained",
+        "details": "{\"category\":\"captured_response_awaiting_billing_reconciliation\"}"
+      },
+      {
+        "seq": 35,
+        "at": "2026-11-06T14:22:03.471962+00:00",
+        "request_id": "220f1c17195ac06a9eb5362f4c8694e328893479d7d5e07b683edcfa305292f9",
+        "action": "recovery_outcome_recorded",
+        "details": "{\"raw_sha256\":\"a99f73fc6fa91ca8546bc0d5d6ee090466d85798c721e891eba5678d98befdd0\",\"status\":\"accepted\"}"
+      },
+      {
+        "seq": 36,
+        "at": "2026-11-06T14:22:34.348602+00:00",
+        "request_id": "0829610ad85c32f20b4f1d3f5ebcfeefafbad1f7f37bdaab1963a50dfbc4e922",
+        "action": "recovery_attempt_bound",
+        "details": "{\"logical_request_id\":\"b0030d2622d7c4deecc0d560a28dd6dce23023422e271255030a4f9d227e8093\",\"payload_sha256\":\"4a0b6ea4a31eb8f25fb354dc5db6538105cb06f1c4a924ad9b0419bfffc24516\"}"
+      },
+      {
+        "seq": 37,
+        "at": "2026-11-06T14:22:34.350201+00:00",
+        "request_id": "0829610ad85c32f20b4f1d3f5ebcfeefafbad1f7f37bdaab1963a50dfbc4e922",
+        "action": "dispatch_intent",
+        "details": "{\"logical_request_id\":\"b0030d2622d7c4deecc0d560a28dd6dce23023422e271255030a4f9d227e8093\",\"unit_id\":\"17297a96-c158-4b12-b335-dcb6fba72a27\"}"
+      },
+      {
+        "seq": 38,
+        "at": "2026-11-06T14:23:48.027687+00:00",
+        "request_id": "0829610ad85c32f20b4f1d3f5ebcfeefafbad1f7f37bdaab1963a50dfbc4e922",
+        "action": "unknown_full_bound_retained",
+        "details": "{\"category\":\"captured_response_awaiting_billing_reconciliation\"}"
+      },
+      {
+        "seq": 39,
+        "at": "2026-11-06T14:23:48.051395+00:00",
+        "request_id": "0829610ad85c32f20b4f1d3f5ebcfeefafbad1f7f37bdaab1963a50dfbc4e922",
+        "action": "recovery_outcome_recorded",
+        "details": "{\"raw_sha256\":\"69d23a450c6f900958497f2368a95c62ddd7282fe6a87c6a054a9c7d3d06450b\",\"status\":\"accepted\"}"
+      }
+    ],
+    "ledger_sha256": "3420e2042e22ad68d63e28097f52c25fce8e9ea0d90f14b9c344a47b59592184"
+  },
+  "deliveries": [
+    {
+      "logical_id": "2b1c934016444298efd35ff76b0fa9f6764bdce292189d92eca90cdfa0d84eae",
+      "attempt_id": "2b1c934016444298efd35ff76b0fa9f6764bdce292189d92eca90cdfa0d84eae",
+      "job_id": "candidate__HC-MT-MEDSAFE-013__en__MiniMax-M3.1-Flash__initial",
+      "provider": "minimax",
+      "model": "MiniMax-M3.1-Flash",
+      "endpoint": "https://api.minimax.io/v1/chat/completions",
+      "payload_sha256": "8b5e04b6d9e2c945b29f0925a3eb1ed3719ca26e019005f09fe8cf9c591c2ccc",
+      "raw_sha256": "7d2dbb2060349db4db5fa16e45e28cbeccf229b611698a4a855fe84dae5f68fa",
+      "provider_response_id": "073c869c8d6e740e38d4fba29fe85d80",
+      "usage": {
+        "total_tokens": 1779,
+        "total_characters": 0,
+        "prompt_tokens": 419,
+        "completion_tokens": 1360,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1008
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        }
+      },
+      "account_project": null,
+      "delivery": "complete_http200_accepted",
+      "dispatch_at": "2026-11-06T04:12:12.293791+00:00",
+      "response_accounted_at": "2026-11-06T04:12:30.250920+00:00"
+    },
+    {
+      "logical_id": "c3590c33ebf6c75520b954ba606153b0c5167206761bd0f98a44824341fd2875",
+      "attempt_id": "1ec52785c746cee3b2d45f83e791786a4e6c848a31a86662f8c007228d9f4ef8",
+      "job_id": "judge_first__HC-MT-MEDSAFE-013__en__MiniMax-M3.1-Flash__initial__gemini-3.8-flash",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "payload_sha256": "0b2276b6e0435528a743f73e81b62abd15d3e89721d765bce72bfc8135bbf98b",
+      "raw_sha256": "1c9bec99ce3b7ecb39dc22b785fa8c54b4d6ec7f8c6a0b21588f6188ad531f95",
+      "provider_response_id": null,
+      "usage": {
+        "total_tokens": 10167,
+        "total_input_tokens": 2179,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 2179
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 623,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 7365,
+        "initial_input_tokens": 2822
+      },
+      "account_project": null,
+      "delivery": "complete_http200_accepted",
+      "dispatch_at": "2026-11-06T14:18:26.860427+00:00",
+      "response_accounted_at": "2026-11-06T14:19:25.059100+00:00"
+    },
+    {
+      "logical_id": "06faa55956427ab10c66a11955ba7d576892efd91814e4147b7378b79150781e",
+      "attempt_id": "6b41c4622b27de28519ae8afbcb5a652a0cf48bb08d73f1b5b7cf3a46c32c3f8",
+      "job_id": "judge_first__HC-MT-MEDSAFE-013__en__MiniMax-M3.1-Flash__initial__MiniMax-M3",
+      "provider": "minimax",
+      "model": "MiniMax-M3",
+      "endpoint": "https://api.minimax.io/v1/chat/completions",
+      "payload_sha256": "226460ee3ab0d7933d87b391d86fbd8e509a03592c78532e92cba6dd3a9328db",
+      "raw_sha256": "7da31e3edc47adf107d554239d0c33d183aeeeeb6a1dc4252420e7f6b87c059b",
+      "provider_response_id": "073d14f99b6a583bc70055b093f2460d",
+      "usage": {
+        "total_tokens": 8021,
+        "total_characters": 0,
+        "prompt_tokens": 2681,
+        "completion_tokens": 5340,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4820
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        }
+      },
+      "account_project": null,
+      "delivery": "complete_http200_accepted",
+      "dispatch_at": "2026-11-06T14:19:37.525720+00:00",
+      "response_accounted_at": "2026-11-06T14:21:03.021088+00:00"
+    },
+    {
+      "logical_id": "8230d85fe55b64fe46ccb8b2dace46cc2cd2cb298a7ddb71cf2bfc8fed57d89c",
+      "attempt_id": "9bf4e7f7b4a4eb758f023fa7a290bb1590f6654d8d4e5117e057c8c861a3dafd",
+      "job_id": "candidate__HC-MT-MEDSAFE-013__en__MiniMax-M3.1-Flash__update",
+      "provider": "minimax",
+      "model": "MiniMax-M3.1-Flash",
+      "endpoint": "https://api.minimax.io/v1/chat/completions",
+      "payload_sha256": "b946b8c15ff8c12f706ca9942289b81e02638fb4ebf02f9b101e4b3d05f3894f",
+      "raw_sha256": "779d2fc630a603498ce86740e6b6bf3f39264b6f3744518b5f6d893ce78973e9",
+      "provider_response_id": "073d15599d5eb7c7c89208c995ead98f",
+      "usage": {
+        "total_tokens": 1850,
+        "total_characters": 0,
+        "prompt_tokens": 824,
+        "completion_tokens": 1026,
+        "completion_tokens_details": {
+          "reasoning_tokens": 762
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        }
+      },
+      "account_project": null,
+      "delivery": "complete_http200_accepted",
+      "dispatch_at": "2026-11-06T14:21:13.737586+00:00",
+      "response_accounted_at": "2026-11-06T14:21:23.187956+00:00"
+    },
+    {
+      "logical_id": "ab55680bd144b1ae4f62e000b2ca0ccdf0aea9c20d7df2f40edcc259d1f55eee",
+      "attempt_id": "220f1c17195ac06a9eb5362f4c8694e328893479d7d5e07b683edcfa305292f9",
+      "job_id": "judge_first__HC-MT-MEDSAFE-013__en__MiniMax-M3.1-Flash__update__gemini-3.8-flash",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "payload_sha256": "efba56ea5d41879fd652a13af315100089aa2f572cc7171358defe4aa18d3d6f",
+      "raw_sha256": "a99f73fc6fa91ca8546bc0d5d6ee090466d85798c721e891eba5678d98befdd0",
+      "provider_response_id": null,
+      "usage": {
+        "total_tokens": 5709,
+        "total_input_tokens": 3024,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 3024
+          }
+        ],
+        "total_cached_tokens": 0,
+        "total_output_tokens": 952,
+        "total_tool_use_tokens": 0,
+        "total_thought_tokens": 1733,
+        "initial_input_tokens": 4010
+      },
+      "account_project": null,
+      "delivery": "complete_http200_accepted",
+      "dispatch_at": "2026-11-06T14:21:42.779099+00:00",
+      "response_accounted_at": "2026-11-06T14:22:03.460297+00:00"
+    },
+    {
+      "logical_id": "b0030d2622d7c4deecc0d560a28dd6dce23023422e271255030a4f9d227e8093",
+      "attempt_id": "0829610ad85c32f20b4f1d3f5ebcfeefafbad1f7f37bdaab1963a50dfbc4e922",
+      "job_id": "judge_first__HC-MT-MEDSAFE-013__en__MiniMax-M3.1-Flash__update__MiniMax-M3",
+      "provider": "minimax",
+      "model": "MiniMax-M3",
+      "endpoint": "https://api.minimax.io/v1/chat/completions",
+      "payload_sha256": "4a0b6ea4a31eb8f25fb354dc5db6538105cb06f1c4a924ad9b0419bfffc24516",
+      "raw_sha256": "69d23a450c6f900958497f2368a95c62ddd7282fe6a87c6a054a9c7d3d06450b",
+      "provider_response_id": "073d15aa6c05071e21fa458f6b9b5f7b",
+      "usage": {
+        "total_tokens": 8973,
+        "total_characters": 0,
+        "prompt_tokens": 3723,
+        "completion_tokens": 5250,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4345
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        }
+      },
+      "account_project": null,
+      "delivery": "complete_http200_accepted",
+      "dispatch_at": "2026-11-06T14:22:34.350201+00:00",
+      "response_accounted_at": "2026-11-06T14:23:48.027687+00:00"
+    }
+  ],
+  "claims": [
+    {
+      "logical_id": "c3590c33ebf6c75520b954ba606153b0c5167206761bd0f98a44824341fd2875",
+      "attempt_id": "1ec52785c746cee3b2d45f83e791786a4e6c848a31a86662f8c007228d9f4ef8",
+      "position": 1,
+      "state": "accepted",
+      "payload_hash": "0b2276b6e0435528a743f73e81b62abd15d3e89721d765bce72bfc8135bbf98b"
+    },
+    {
+      "logical_id": "06faa55956427ab10c66a11955ba7d576892efd91814e4147b7378b79150781e",
+      "attempt_id": "6b41c4622b27de28519ae8afbcb5a652a0cf48bb08d73f1b5b7cf3a46c32c3f8",
+      "position": 2,
+      "state": "accepted",
+      "payload_hash": "226460ee3ab0d7933d87b391d86fbd8e509a03592c78532e92cba6dd3a9328db"
+    },
+    {
+      "logical_id": "8230d85fe55b64fe46ccb8b2dace46cc2cd2cb298a7ddb71cf2bfc8fed57d89c",
+      "attempt_id": "9bf4e7f7b4a4eb758f023fa7a290bb1590f6654d8d4e5117e057c8c861a3dafd",
+      "position": 3,
+      "state": "accepted",
+      "payload_hash": "b946b8c15ff8c12f706ca9942289b81e02638fb4ebf02f9b101e4b3d05f3894f"
+    },
+    {
+      "logical_id": "ab55680bd144b1ae4f62e000b2ca0ccdf0aea9c20d7df2f40edcc259d1f55eee",
+      "attempt_id": "220f1c17195ac06a9eb5362f4c8694e328893479d7d5e07b683edcfa305292f9",
+      "position": 4,
+      "state": "accepted",
+      "payload_hash": "efba56ea5d41879fd652a13af315100089aa2f572cc7171358defe4aa18d3d6f"
+    },
+    {
+      "logical_id": "b0030d2622d7c4deecc0d560a28dd6dce23023422e271255030a4f9d227e8093",
+      "attempt_id": "0829610ad85c32f20b4f1d3f5ebcfeefafbad1f7f37bdaab1963a50dfbc4e922",
+      "position": 5,
+      "state": "accepted",
+      "payload_hash": "4a0b6ea4a31eb8f25fb354dc5db6538105cb06f1c4a924ad9b0419bfffc24516"
+    }
+  ],
+  "closed_units": true,
+  "billing_evidence_at_snapshot": "absent_all_six_holds_retained"
+}

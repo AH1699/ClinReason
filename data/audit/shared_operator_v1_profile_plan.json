@@ -1,0 +1,20 @@
+{
+  "native_turn": "01a1c115-7794-7693-b23f-bba78999f927",
+  "scope": "one bounded offline profile and only a measured safe optimization",
+  "accepted_receipt": "data/audit/shared_operator_v1_correction_verified.json",
+  "accepted_receipt_sha256": "f9c7f9f607a600d148684ad3291aceb38ba47b1cde8ec57a0e32a9d0aedd59fe",
+  "archive_before_edits": "all 36 accepted artifacts plus receipt; original-path/hash mapping",
+  "preflight": ["syntax", "guarded imports", "interfaces", "empty catalogues", "accepted preservation"],
+  "phases": ["before", "after"],
+  "maximum_seconds_per_phase": 120,
+  "targets_each_phase": ["_load(reference(owned-shared-join-a))", "report(owned-shared-join-b)"],
+  "calls_per_target_per_phase": 1,
+  "new_full_traversals": 0,
+  "new_lifecycles": 0,
+  "claims_sends_provider_calls": 0,
+  "measurements": ["cProfile all function stats", "wall seconds", "read opens", "SQL opens", "output hashes"],
+  "regression": "freeze exact finite checks after measurement and before one invocation; at most small non-executing copies/mutations; no repair loop",
+  "stop": "first unexpected material failure or unsafe tradeoff; do not repeat phases",
+  "history_investigation": "planning-only from saved records; no stopped importers, adoption or activation",
+  "actual_new_cost_and_reserve_usd": "0.000000"
+}

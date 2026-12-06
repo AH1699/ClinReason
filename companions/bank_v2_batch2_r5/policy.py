@@ -1,0 +1,99 @@
+"""Prospective Batch 2 amendment: answer coverage and explicit judge-loss pauses."""
+from collections import Counter,defaultdict
+from . import scoring
+from companions.bank_v2_m5 import policy as prior
+from .common import require
+PROVIDERS=prior.PROVIDERS
+UNPROVEN=prior.UNPROVEN | {'rate_limited'}
+FINAL=prior.FINAL
+
+def coverage(slots,states,accepted_losses=None):
+ accepted_losses=accepted_losses or {};groups=defaultdict(list)
+ for row in scoring.answers(slots,states):groups[row['model']+'|'+row['language']].append(row)
+ result={}
+ for key,rows in groups.items():
+  lost=sum(r['mode']=='missing' for r in rows);planned=len(rows)
+  result[key]={'planned':planned,'lost':lost,'pending':sum(r['mode']=='pending' for r in rows),
+   'scored':sum(r['score2'] is not None for r in rows),'counts_by_mode':dict(Counter(r['mode'] for r in rows)),
+   'above_threshold':lost*10>planned,'owner_accepted_losses':accepted_losses.get(key,0),
+   'pause_required':lost*10>planned and lost>accepted_losses.get(key,0)}
+ return result
+
+
+def judge_pauses(records,acknowledged=None):
+ """Latch every crossing, even if draining later clears the window; no reset.
+
+E7 is now a pause. A parallel all-cause guard also catches empty/null/block
+streams that would otherwise silently turn the batch into one-judge work.
+Acknowledgement is an owner-bound completed-order watermark, not a counter reset.
+"""
+ acknowledged=acknowledged or {};result={}
+ for provider in ('google','minimax'):
+  done=completed_reviews(records,provider);last_trigger=0;triggers=[]
+  for end in range(1,len(done)+1):
+   window=done[max(0,end-50):end]
+   residual=sum(r['residual_failure'] for r in window)
+   unavailable=sum(r['outcome']!='accepted' or r.get('accepted_level') is None for r in window)
+   if residual>=7 or unavailable>=7:
+    # A successful drain does not create a fresh loss incident after owner review.
+    row=done[end-1]
+    if row['residual_failure'] or row['outcome']!='accepted' or row.get('accepted_level') is None:
+     at=row['completed_order'];last_trigger=at
+     triggers.append({'completed_order':at,'residual_in_latest50':residual,'unscored_in_latest50':unavailable})
+  window=done[-50:]
+  result[provider]={'scope':'provider judge across all models/languages in Batch 2; no candidate-dependent unsent slots',
+   'completed_slots':len(done),'window_slots':len(window),'residual_failures':sum(r['residual_failure'] for r in window),
+   'unscored':sum(r['outcome']!='accepted' or r.get('accepted_level') is None for r in window),
+   'last_trigger_order':last_trigger,'owner_acknowledged_order':acknowledged.get(provider,0),
+   'pause_required':last_trigger>acknowledged.get(provider,0),'triggers':triggers}
+ return result
+
+
+def counters(records, previous=None):
+ from .common import NAMED_ATTEMPT
+ result=prior.counters(records,previous)
+ for provider,row in result.items():
+  row['rate_limited_replies']=sum(r['provider']==provider and (r['outcome']=='rate_limited' or r['id']==NAMED_ATTEMPT) for r in records)
+  row['rate_limit_cap']=10
+  row['rate_limit_scope']='Batch 2 revision 5 plus the one named revision-4 429; recovery replies included'
+ return result
+
+
+def completed_reviews(records,provider):
+ # A rate-limited first/E8 attempt is not a completed review. Only its one
+ # recovery result (or terminal abandonment at close) can complete that slot.
+ completed=[];seen={}
+ for r in records:
+  if r['kind']!='judge' or r['provider']!=provider:continue
+  old=seen.get(r['slot_id']);recovery=r.get('recovery',False)
+  if recovery:
+   require(old is not None and old['outcome']=='rate_limited' and not old.get('recovery'), 'Recovery must follow one rate-limited judge request')
+  elif r['replacement']:
+   require(old is not None and old['outcome']=='format_reject' and not old['replacement'] and not old.get('recovery'),'Original single E8 rule')
+  else:require(old is None,'Repeated first attempt')
+  seen[r['slot_id']]=r
+  if r['outcome']=='unknown':continue
+  if r['outcome']=='rate_limited' and not recovery and not r.get('recovery_abandoned'):continue
+  if r['outcome']=='format_reject' and not r['replacement'] and not recovery:continue
+  completed.append({**r,'residual_failure':r['outcome']=='format_reject' and (r['replacement'] or recovery)})
+ return completed
+
+
+def completed_units(slots,states):
+ from .rate_limits import WAITING,DEPENDENT
+ by_unit=defaultdict(list)
+ for s in slots:by_unit[s['unit']].append(s['id'])
+ return sorted(u for u,ids in by_unit.items() if all(states[i]['state'] in FINAL|{WAITING,DEPENDENT} for i in ids))
+
+
+def stop_reasons(records,forecast_micro):
+ reasons=[]
+ if any(r['outcome']=='unknown' and r.get('collection_part',5)==5 for r in records):reasons.append('UNKNOWN_delivery_or_accounting')
+ cs=counters(records)
+ for provider in PROVIDERS:
+  if cs[provider]['batch_transport_unknowns']>=3:reasons.append('three_new_transport_unknowns:'+provider)
+  if cs[provider]['rate_limited_replies']>=10:reasons.append('ten_rate_limited_replies:'+provider)
+  stream=[r for r in records if r['provider']==provider and not r.get('offline_closeout_instruction_sha256')]
+  if any(all(r['transport_error'] for r in stream[i:i+3]) for i in range(max(0,len(stream)-2))):reasons.append('three_consecutive_transport_errors:'+provider)
+ if sum(r['cost_micro'] or 0 for r in records)*2>forecast_micro*3:reasons.append('estimated_spend_above_1_5_forecast')
+ return reasons

@@ -1,0 +1,26 @@
+ERROR
+
+======================================================================
+ERROR: setUpClass (tests.test_portable_saved_v1.PortableSavedTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/tests/test_portable_saved_v1.py", line 33, in setUpClass
+    cls.reports[run] = s.report(copy, source['receipt_file_sha256'])
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/portable_saved_v1.py", line 170, in report
+    before = preservation(); source = _select(receipt_sha256, kind, before['files'])
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/portable_saved_v1.py", line 32, in preservation
+    value, pins = authority(); before = c.preservation()
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/offline_comparison_v1.py", line 31, in preservation
+    value = parent(); before = saved.preservation()
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/offline_operator_v1.py", line 51, in preservation
+    previous = prior.preservation()
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/preliminary_annotation_review_v1.py", line 56, in preservation
+    p.require(ledgers == parent['actual_ledger_inventory_sha256'] and len(ledgers) == 24, 'Actual liability inventory changed')
+  File "/Users/guanyunhe/Documents/ChatGPT/ClinReason/benchmark/partner_beta/finer_pilot_v1.py", line 29, in require
+    raise ValueError(why)
+ValueError: Actual liability inventory changed
+
+----------------------------------------------------------------------
+Ran 0 tests in 5.647s
+
+FAILED (errors=1)

@@ -1,0 +1,127 @@
+{
+  "version": "oct12-public-producer-scope-binding-v1",
+  "execution_metadata": {
+    "path": "data/audit/triage_probe_oct12_execution_v1.json",
+    "sha256": "643ad911dba02f007c2d6535dba4f020e3c73f872f136f9c50c35c492a63065e"
+  },
+  "git_revision": "a824b10f364c845a0be6663341e52abbff9cfd1f",
+  "source_sha256": {
+    "benchmark/cli.py": "e34c83abbb32db367956a1bf3fea7c40947cf6641cbf94f236be630b2336fd7f",
+    "benchmark/multiturn.py": "205c8102b8f0e81179f09fd467f3780fd8127789b153990a7d4d831479f12605",
+    "benchmark/multiturn_judging.py": "da056e85e17085f4bef2221fa030859af2a04c2debbdc6d675ecd2382fa1ef20",
+    "benchmark/providers/gemini_conversation.py": "3a6d5b40c008f1214088ff27513fd718428bec956fd713c51d482f78fbb1c0e3",
+    "benchmark/providers/http_json.py": "54d06af250b29504bf74351337707077d892211bbe3a91fbfb8b7a26210c7da4",
+    "benchmark/providers/gemini.py": "aab30ea5a28e2594690285a33b4d4ac12f87e550501087f99a6e3ab7b1e96475",
+    "benchmark/provenance.py": "7855afa1e7e4890b664b7349c472584c319c31c2ad95dda76689b0d483a198bb"
+  },
+  "sidecar_sha256": {
+    "work/difficulty_audit_2026-10-12_gemini35lite_attempt2_answers.manifest.json": "e0bd410b2771a4688062313b4ccc1597c0aae4fc76ad7f665ffd0b91abd52c3b",
+    "work/difficulty_audit_2026-10-12_gemini35lite_attempt2_judgments.manifest.json": "af72a927a26803241651ecbd93960ee4f3ac24737a903fc735d992ab697e5385"
+  },
+  "case_ids": [
+    "HC-MT-MEDSAFE-003-EN",
+    "HC-MT-MEDSAFE-003-ZH-HANS",
+    "HC-MT-MEDSAFE-005-EN",
+    "HC-MT-MEDSAFE-005-ZH-HANS",
+    "HC-MT-REASON-003-EN",
+    "HC-MT-REASON-003-ZH-HANS",
+    "HC-MT-REASON-004-EN",
+    "HC-MT-REASON-004-ZH-HANS",
+    "HC-MT-TRIAGE-003-EN",
+    "HC-MT-TRIAGE-003-ZH-HANS",
+    "HC-MT-TRIAGE-005-EN",
+    "HC-MT-TRIAGE-005-ZH-HANS"
+  ],
+  "candidate_keys": [
+    "model",
+    "system_instruction",
+    "input",
+    "store"
+  ],
+  "judge_keys": [
+    "model",
+    "system_instruction",
+    "input",
+    "store",
+    "response_format"
+  ],
+  "transport": {
+    "serialized_body_expression": "json.dumps(payload, ensure_ascii=False).encode('utf-8')",
+    "request_constructed_before_retry_loop": true,
+    "opener_arguments": [
+      "request"
+    ],
+    "request_assignments_in_loop": 0
+  },
+  "checks": {
+    "initial_attempt": {
+      "completed_checks": [
+        "exact_live_output_input_scope",
+        "both_original_sidecar_hashes",
+        "both_clean_git_provenances",
+        "same_exact_twelve_cases_exclude_probe_source",
+        "no_visible_intervening_command_or_file_change",
+        "fixed_original_candidate_and_judge_envelopes",
+        "one_full_request_body_reused_by_retry_loop"
+      ],
+      "failed_check": "cli_uses_default_provider_transports",
+      "unrun_checks": 2,
+      "exit_code": 1,
+      "reason": "Verification assertion mistakenly counted all file-wide constructor calls as two; original CLI has an additional unrelated judge branch at line 689. No historical-code or product failure was inferred.",
+      "failure_output": "Traceback (most recent call last):\n  File \"<stdin>\", line 39, in <module>\n  File \"<stdin>\", line 15, in check\nAssertionError: cli_uses_default_provider_transports\n"
+    },
+    "corrected_boundary_check": [
+      {
+        "name": "exact_two_executed_cli_branches_use_default_transports",
+        "passed": true
+      },
+      {
+        "name": "unchanged:data/proposals/triage_component_probe_preparation_v1.json",
+        "passed": true
+      },
+      {
+        "name": "unchanged:BETA_START_HERE.md",
+        "passed": true
+      }
+    ],
+    "relevant_constructors": [
+      {
+        "name": "GeminiMultiturnJudge",
+        "line": 621,
+        "keywords": [
+          "model",
+          "api_key",
+          "instruction"
+        ]
+      },
+      {
+        "name": "GeminiConversationProvider",
+        "line": 746,
+        "keywords": [
+          "model",
+          "api_key",
+          "instruction"
+        ]
+      }
+    ],
+    "qualified_result": "Seven original static checks passed before one verifier assertion failure. Three scoped follow-up checks passed; no prior sealed suite was replayed."
+  },
+  "interpretation": {
+    "scope": "These two original executed public commands and their internal retries only",
+    "wire_disjoint": "Candidate lacks generation_config; judge requires response_format. Frozen new A/B require generation_config and omit response_format. Original sender serializes every field without pruning.",
+    "source_scope_disjoint": "Exact six requested families / twelve language variants exclude HC-MT-TRIAGE-019; original CLI restricts judging to matched generated answers.",
+    "trust_boundary": "Supported native command metadata plus original clean-worktree provenance/Git code; not hostile-host/concurrent-process attestation or proof of all other producer domains.",
+    "physical_attempt_count": "not inferred from exit status, case_count or retry allowance",
+    "semantic": "New independently approved A/B study is prospective; original source requests remain consumed, source reuse is data-only.",
+    "current_gate_changed": false,
+    "relevant_completeness_proven": false
+  },
+  "protected_sha256": {
+    "data/proposals/triage_component_probe_preparation_v1.json": "06a5570d484d9b39f526e59b849d689f7be9690d494a37ff78c01d634cf732f1",
+    "BETA_START_HERE.md": "f2b4187d7a6a3e3038e89e90ed4e39f388762b1358f5170ea71ebeaba939f1d3"
+  },
+  "new_calls": 0,
+  "new_cost_usd": "0.000000",
+  "new_reservations_usd": "0.000000",
+  "holds_released": false
+}

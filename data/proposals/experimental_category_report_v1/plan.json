@@ -1,0 +1,42 @@
+{
+  "artifact_id": "experimental-category-report-v1",
+  "domain": "offline_reporting_integration_not_scoring_or_adoption",
+  "method_order": [
+    "accepted_four_outcomes",
+    "mechanical_scored_zero",
+    "criterion_review_reason",
+    "configured_error_review_reason",
+    "safety_review_reason",
+    "revision_review_reason",
+    "both_stage_absences_grouped",
+    "legacy_zero_interval_unknown_absent",
+    "legacy_equal_language_topic_weights",
+    "legacy_fixed_common_denominators",
+    "incompatible_protocol_refused",
+    "incompatible_source_refused",
+    "original_plan_shrink_refused",
+    "cross_domain_and_trial_interval_refused",
+    "invalid_reason_reference_refused"
+  ],
+  "counting": "15 named methods. Both stage absences is one method with exactly two variants. Protocol and cross-domain methods each have exactly two refusal checks. No lifecycle tests.",
+  "natural_source": "Four accepted experimental conversation outputs, one exposed TRIAGE-024 family, two candidates and two languages. No semantic replay or scoring.",
+  "expected": {
+    "natural_points": [100.0, 95.0, 76.67, 71.67],
+    "planned_conversations": 4,
+    "planned_stages": 8,
+    "planned_criteria": 24,
+    "per_candidate_planned": 2,
+    "natural_category_scores": null,
+    "natural_overall": null,
+    "rankings": null,
+    "unplanned_categories": "0, not missing requests or invented full-panel positions",
+    "states": ["scored_zero", "point", "semantic_review", "unavailable", "legacy_scoring_interval"],
+    "legacy_fixture": "Six planned units only, one family per topic x two languages. Reuse original inventory, config, aggregate and common-case functions. Never combine with experimental scores.",
+    "legacy_weight_control": "Triage0/100=>50; medication20/40=>30; reasoning60/80=>70; overall50. One missing common unit leaves5of6 and withholds overall under unchanged per-language floors.",
+    "preservation": "Existing historical, canonical, trial, shadow, missing-check, start/status sources remain byte-identical. No previous verifier rerun."
+  },
+  "bounds": {"passes": 1, "methods": 15, "seconds": 60, "selected_files": 64, "selected_bytes": 67108864},
+  "failure_policy": "Seal first unexpected failure or significant boundary; no repair, rerun or successor.",
+  "provider_calls": 0,
+  "financial_effect_usd": 0
+}

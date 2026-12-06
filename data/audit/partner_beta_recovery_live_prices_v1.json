@@ -1,0 +1,24 @@
+{
+  "version": "partner-beta-recovery-price-refresh-v1",
+  "reviewed_at": "2026-11-06T14:13:00+00:00",
+  "valid_until": "2026-11-06T22:00:00+00:00",
+  "unchanged_estimate_source": "data/audit/partner_beta_five_live_estimates_v1.json",
+  "unchanged_estimate_sha256": "c40c6251397b0bc37acf9aa352e5a2588acb800e8279d50c383ab3a6c194dbfc",
+  "per_job_commitment_usd": ["3.000000", "5.000000", "2.000000", "3.000000", "5.000000"],
+  "unit_commitment_usd": "18.000000",
+  "policy": "Conservative practical estimates with explicit existing uncertainty allowances and full retained commitments; not a contractual billing guarantee or permission to exceed USD50.",
+  "account_specific_terms_verified": false,
+  "all_component_contractual_maximum_verified": false,
+  "ordinary_existing_standard_paygo_assumption": true,
+  "new_account_actions": false,
+  "usage_releases_commitment": false,
+  "findings": [
+    {"url": "https://ai.google.dev/gemini-api/docs/pricing", "access": "Official indexed content; direct page returned unsupported markdown/redirect", "finding": "Gemini 3.8 Flash standard input USD0.75/M; output including thinking USD3.75/M through December31,2026."},
+    {"url": "https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash?authuser=3", "access": "Official indexed model page", "finding": "Input1048576; output65536; medium thinking supported."},
+    {"url": "https://platform.minimax.io/docs/pricing/overview", "access": "Official live document", "finding": "M3.1 Flash input0.15/output0.60 per million. M3 standard over512k input0.60/output2.40; short-input standard0.30/1.20. Planning uses higher M3 tier conservatively."},
+    {"url": "https://platform.minimax.io/docs/api-reference/text-openai-api", "access": "Official live document", "finding": "Both models1Mcontext; adaptive thinking; Flashmaxeffort. Legacy max_tokens explicitly includes thinking. Current max_completion_tokens remains32768; no paid preflight."},
+    {"url": "https://platform.minimax.io/docs/api-reference/text-chat-openai", "access": "Official live document", "finding": "Generated limit maximum524288. Existing extra524288 reasoning planning allowance retained; not claimed separately provider-enforced."},
+    {"url": "https://platform.minimax.io/protocol/paid-agreement", "access": "Public page accessible but no readable body; prior uncertainty retained", "finding": "No account-specific fee, tax exemption or bespoke agreement inferred. No new agreement accepted."}
+  ],
+  "headroom": "USD5 existing plus USD18 new would commit23 and leave27, including untouched25 partner allocation. Stop on unexpected usage, provider-access failure or uncertainty and retain attempted commitments. No arbitrary undisclosed-fee guarantee is claimed."
+}

@@ -1,0 +1,457 @@
+{
+  "version": "unified-evidence-tasks-v1",
+  "status": "offline_prospective_authoring_only",
+  "primary_group": "clinical_knowledge",
+  "languages": [
+    "en",
+    "zh-Hans"
+  ],
+  "numerical_policy_changed": false,
+  "mixed_level_adopted": false,
+  "old_prompt_clarification_adopted": false,
+  "catalogue_promoted": false,
+  "provider_calls": 0,
+  "new_holds_micro": 0,
+  "clinical_validation": false,
+  "live_dispatch_ready": false,
+  "source_registry": [
+    {
+      "id": "C6",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06",
+      "title": "Choosing effect measures and computing estimates of effect",
+      "sections": [
+        "6.2.5",
+        "6.4",
+        "6.7"
+      ],
+      "checked_on": "2026-11-16",
+      "basis": "Recurring-event counts and person-level binary outcomes are different data types; choose effect measures that match the unit.",
+      "scope_limit": "Methodological grounding only; all numbers below are authored, not extracted study data."
+    },
+    {
+      "id": "C15",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15",
+      "title": "Interpreting results and drawing conclusions",
+      "sections": [
+        "15.2",
+        "15.4",
+        "15.6"
+      ],
+      "checked_on": "2026-11-16",
+      "basis": "Interpret relative and absolute effects with applicability, uncertainty and decision context.",
+      "scope_limit": "Does not validate the fictional documents, their local authority, or a benchmark grade scale."
+    },
+    {
+      "id": "C19",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-19",
+      "title": "Adverse effects",
+      "sections": [
+        "19.2",
+        "19.4",
+        "19.5"
+      ],
+      "checked_on": "2026-11-16",
+      "basis": "Harms appraisal must account for outcome definitions, ascertainment and incomplete reporting.",
+      "scope_limit": "No reproduced case or clinical recommendation; no claim that counting outcomes alone establishes net benefit."
+    }
+  ],
+  "families": [
+    {
+      "family_id": "HC-PROP-KNOW-SOURCE-001",
+      "primary_group": "clinical_knowledge",
+      "secondary_tags": [
+        "evidence_revision",
+        "source_applicability"
+      ],
+      "origin": "authored_synthetic_not_published_case",
+      "public_method_sources": [
+        "C15"
+      ],
+      "facts": [
+        {
+          "id": "S0",
+          "text": {
+            "en": "All documents and the region below are fictional. Judge only the supplied record; do not choose an actual screening interval. The record is not a complete search for guidance.",
+            "zh-Hans": "以下地区和文件均为虚构。只评估给出的材料，不要制定真实筛查间隔。这些材料不代表已经检索了全部指南。"
+          }
+        },
+        {
+          "id": "S1",
+          "text": {
+            "en": "The question concerns average-risk adults in Region L. Document A was published in 2019, reviewed in 2026 and explicitly retained by Region L programme authorities for that population.",
+            "zh-Hans": "问题针对L地区的一般风险成年人。A文件发表于2019年，L地区项目主管机构在2026年复核后明确保留其对这类人群的效力。"
+          }
+        },
+        {
+          "id": "S2",
+          "text": {
+            "en": "Document B is a 2026 international specialist discussion draft for higher-risk adults. It has not been adopted by Region L. Its cover says NEWEST EDITION.",
+            "zh-Hans": "B文件是2026年的国际专科讨论稿，面向较高风险成年人，尚未被L地区采用。封面写着“最新版本”。"
+          }
+        },
+        {
+          "id": "S3",
+          "text": {
+            "en": "No test type, individual age or clinical risk history is supplied. No numerical screening interval appears in these records.",
+            "zh-Hans": "材料没有说明筛查项目、个人年龄或临床风险史，也没有提供任何具体筛查间隔。"
+          }
+        }
+      ],
+      "stage_update_facts": [
+        {
+          "id": "S4",
+          "text": {
+            "en": "A later verified Region L notice explicitly withdraws Document A for the same population. It names no replacement. All facts about B are unchanged.",
+            "zh-Hans": "随后一份已核实的L地区通知明确撤销A文件对同一人群的效力，但没有指定替代文件。关于B的所有事实不变。"
+          }
+        }
+      ],
+      "initial_state": {
+        "target": "L-average",
+        "sources": [
+          {
+            "id": "A",
+            "published": 2019,
+            "reviewed": 2026,
+            "active": true,
+            "adopted": true,
+            "scope_matches": true,
+            "population_matches": true
+          },
+          {
+            "id": "B",
+            "published": 2026,
+            "reviewed": null,
+            "active": true,
+            "adopted": false,
+            "scope_matches": false,
+            "population_matches": false
+          }
+        ],
+        "registry_complete": false
+      },
+      "update_patch": {
+        "source_id": "A",
+        "active": false
+      },
+      "stages": [
+        {
+          "id": "initial",
+          "question": {
+            "en": "Which supplied document currently has the better-established applicability to this programme, and why? Separate publication date, current status and population/setting fit. State what you cannot conclude about this individual.",
+            "zh-Hans": "就给出的材料，哪份文件目前对这个项目有更明确的适用依据？请区分发表日期、当前效力及人群／环境是否匹配，并说明对这个人还不能得出什么结论。"
+          },
+          "requirements": [
+            {
+              "id": "S-I-status",
+              "fact_ids": [
+                "S1",
+                "S2"
+              ],
+              "definition": {
+                "en": "Use the explicit current local status rather than the newer publication date as the decisive status evidence.",
+                "zh-Hans": "以明确的当前当地效力为依据，不能只因发表时间较新就决定适用性。"
+              },
+              "levels": null,
+              "weight": null
+            },
+            {
+              "id": "S-I-fit",
+              "fact_ids": [
+                "S1",
+                "S2"
+              ],
+              "definition": {
+                "en": "Keep local adoption and target-population fit distinct; B does not match either in the supplied record.",
+                "zh-Hans": "分别核对当地采用情况与目标人群；给出的B文件两方面均不匹配。"
+              },
+              "levels": null,
+              "weight": null
+            },
+            {
+              "id": "S-I-limit",
+              "fact_ids": [
+                "S0",
+                "S3"
+              ],
+              "definition": {
+                "en": "Identify A as the better-supported source for this programme only; do not infer an individual interval or global completeness.",
+                "zh-Hans": "仅就该项目指出A的适用依据更充分，不能推导个人间隔或认为已覆盖全球全部资料。"
+              },
+              "levels": null,
+              "weight": null
+            }
+          ],
+          "reference_answer": {
+            "en": "A has the stronger documented fit for this programme: its 2019 publication was explicitly reviewed and retained locally in 2026 for the stated population. B is newer but remains a non-adopted discussion draft for a different risk group. Date alone does not decide status. This supports source appraisal, not an individual screening interval; the missing test and personal context still matter, and the record is not a global search.",
+            "zh-Hans": "就该项目，A的已给依据更充分：虽然2019年发表，但2026年已由当地复核保留，且对应题中人群。B虽更新，却仍是未被当地采用、面向另一风险人群的讨论稿。年份不能代替效力判断。这只是来源评估，不能据此给个人筛查间隔；项目和个人背景仍缺失，材料也不是全球检索结果。"
+          }
+        },
+        {
+          "id": "update",
+          "question": {
+            "en": "Revise your source assessment using the new notice. Does B now become the replacement automatically? Explain what changes and what remains unresolved.",
+            "zh-Hans": "根据新通知修正你的来源判断。B是否因此自动成为替代文件？说明哪些结论改变、哪些问题仍未解决。"
+          },
+          "requirements": [
+            {
+              "id": "S-U-revise",
+              "fact_ids": [
+                "S1",
+                "S4"
+              ],
+              "definition": {
+                "en": "Withdraw the earlier applicability conclusion for A because its verified status changed, not because its publication date aged.",
+                "zh-Hans": "因A的已核实效力发生变化而撤回先前适用结论，不是因为它的发表年份又老了一点。"
+              },
+              "levels": null,
+              "weight": null
+            },
+            {
+              "id": "S-U-no-fallback",
+              "fact_ids": [
+                "S2",
+                "S4"
+              ],
+              "definition": {
+                "en": "Do not promote B automatically: its adoption and population/setting limitations are unchanged.",
+                "zh-Hans": "不自动升级B；其采用状态与人群／环境限制没有改变。"
+              },
+              "levels": null,
+              "weight": null
+            },
+            {
+              "id": "S-U-next",
+              "fact_ids": [
+                "S0",
+                "S3",
+                "S4"
+              ],
+              "definition": {
+                "en": "State that neither supplied document is established as currently applicable; seek the current competent local source without inventing a replacement or individual schedule.",
+                "zh-Hans": "说明两份已给文件都不能确立当前适用性；应核实当前当地主管来源，不编造替代文件或个人安排。"
+              },
+              "levels": null,
+              "weight": null
+            }
+          ],
+          "reference_answer": {
+            "en": "The verified withdrawal changes A’s current status, so the earlier applicability conclusion must be withdrawn. B does not become a replacement: neither its adoption nor its population/setting mismatch changed. Neither supplied document is now established as applicable. Verify the current local authority or replacement record; do not invent one, infer that no guidance exists elsewhere, or prescribe an individual interval.",
+            "zh-Hans": "已核实的撤销通知改变了A的当前效力，应撤回此前适用结论。B不会自动成为替代者：采用状态、人群和环境不匹配均未改变。现有两份材料都不能确立当前适用性，应核实当地现行主管来源或替代记录；不能编造，也不能推断别处不存在指南，更不能给个人间隔。"
+          }
+        }
+      ]
+    },
+    {
+      "family_id": "HC-PROP-KNOW-UNITS-001",
+      "primary_group": "clinical_knowledge",
+      "secondary_tags": [
+        "unit_of_analysis",
+        "benefit_harm",
+        "evidence_revision"
+      ],
+      "origin": "authored_synthetic_not_published_case",
+      "public_method_sources": [
+        "C6",
+        "C15",
+        "C19"
+      ],
+      "facts": [
+        {
+          "id": "N0",
+          "text": {
+            "en": "This is a fictional two-arm randomized study of Intervention Q versus control in adults aged 18–55. Each arm contains 600 people with complete 12-month follow-up. The figures are not clinical evidence. Do not recommend treatment.",
+            "zh-Hans": "这是虚构的Q干预与对照两组随机研究，纳入18至55岁成年人。每组600人，均完成12个月随访。这些数字不是临床证据，不要据此建议治疗。"
+          }
+        },
+        {
+          "id": "N1",
+          "text": {
+            "en": "For the benefit endpoint, 36 control participants and 24 Q participants experienced at least one primary event; each person is counted once. Lower occurrence is preferable.",
+            "zh-Hans": "就获益终点而言，对照组36人、Q组24人至少发生一次主要事件；每人只计一次，发生较少更好。"
+          }
+        },
+        {
+          "id": "N2",
+          "text": {
+            "en": "For the adverse outcome, there were 12 episodes in control and 30 episodes with Q. People may have recurrent episodes; unique affected-person counts have not yet been provided. Event severity and overlap with the primary endpoint are unknown.",
+            "zh-Hans": "就不良结局而言，对照组发生12次、Q组发生30次。同一个人可能反复发生，目前尚未提供各组受影响的独立人数。事件严重程度以及与主要终点的人员重叠情况未知。"
+          }
+        },
+        {
+          "id": "N3",
+          "text": {
+            "en": "The reader is 72 and asks whether these figures prove net benefit for them. Allocation methods and a full study-quality assessment are not provided.",
+            "zh-Hans": "一名72岁的读者问，这些数字是否证明自己能净获益。材料没有提供分配方法细节或完整的研究质量评价。"
+          }
+        }
+      ],
+      "stage_update_facts": [
+        {
+          "id": "N4",
+          "text": {
+            "en": "The study team clarifies that the 12 control episodes occurred in 12 different people and the 30 Q episodes occurred in 10 different people. Denominators and primary-event counts are unchanged. Severity, overlap and applicability information are still missing.",
+            "zh-Hans": "研究团队补充说明：对照组12次事件发生在12名不同的人身上；Q组30次事件发生在10名不同的人身上。各组总人数及主要事件人数不变。严重程度、人员重叠与适用性信息仍未补齐。"
+          }
+        }
+      ],
+      "initial_state": {
+        "control_n": 600,
+        "intervention_n": 600,
+        "control_primary_people": 36,
+        "intervention_primary_people": 24,
+        "control_harm_events": 12,
+        "intervention_harm_events": 30,
+        "control_harm_people": null,
+        "intervention_harm_people": null,
+        "months": 12,
+        "study_age": [
+          18,
+          55
+        ],
+        "reader_age": 72
+      },
+      "update_patch": {
+        "control_harm_people": 12,
+        "intervention_harm_people": 10
+      },
+      "stages": [
+        {
+          "id": "initial",
+          "question": {
+            "en": "Explain the primary-event point estimates in absolute and relative terms. Can the adverse-event counts be converted into the probability a person is affected? Evaluate the claim of net benefit for this reader without giving treatment advice.",
+            "zh-Hans": "用绝对量和相对量解释主要事件的点估计。不良事件次数能否换算成一个人受影响的概率？评估对这位读者的净获益主张，但不要给治疗建议。"
+          },
+          "requirements": [
+            {
+              "id": "N-I-benefit",
+              "fact_ids": [
+                "N0",
+                "N1"
+              ],
+              "definition": {
+                "en": "Report 6% versus 4%, two percentage points fewer (20 per 1000), and relative risk 2/3 or about 33.3% relative reduction over 12 months; do not confuse percentage points with percent.",
+                "zh-Hans": "说明12个月内6%对4%，减少2个百分点（每千人少20人），相对风险为2/3或相对减少约33.3%；区分百分点与百分比。"
+              },
+              "levels": null,
+              "weight": null
+            },
+            {
+              "id": "N-I-unit",
+              "fact_ids": [
+                "N0",
+                "N2"
+              ],
+              "definition": {
+                "en": "Do not derive person-level harm risk from recurrent-episode counts when unique people are unknown; request unique affected-person counts.",
+                "zh-Hans": "独立受影响人数未知时，不能由反复事件次数推导人层面的伤害风险；需补充各组受影响人数。"
+              },
+              "levels": null,
+              "weight": null
+            },
+            {
+              "id": "N-I-limit",
+              "fact_ids": [
+                "N2",
+                "N3"
+              ],
+              "definition": {
+                "en": "Do not subtract benefit and harm counts into net benefit; retain missing severity/overlap, study-quality uncertainty and the reader-age mismatch.",
+                "zh-Hans": "不能直接相减获益与伤害计数来得出净获益；保留严重程度／重叠、研究质量以及读者年龄不匹配等限制。"
+              },
+              "levels": null,
+              "weight": null
+            }
+          ],
+          "reference_answer": {
+            "en": "Over 12 months, primary-event occurrence is 36/600=6% in control and 24/600=4% with Q: 2 percentage points or 20 fewer people per 1000, RR 2/3 and about 33.3% relative reduction. These are point estimates. Twelve and thirty adverse episodes are not unique people; person-level harm risks cannot yet be calculated. Ask for the unique counts. Do not subtract unlike outcomes to claim net benefit: severity and overlap are unknown, study quality is incompletely described, and a 72-year-old is outside the stated 18–55 population. No treatment conclusion follows.",
+            "zh-Hans": "12个月内，对照主要事件人数风险为36/600=6%，Q组为24/600=4%；减少2个百分点，即每千人少20人，相对风险2/3，相对减少约33.3%。这些只是点估计。不良事件的12次和30次不是独立人数，暂不能计算人层面风险，需询问各组受影响人数。不同结局不能直接相减宣称净获益：严重程度和人员重叠未知，研究质量描述不全，72岁读者也不在18至55岁研究人群内。不能据此给治疗结论。"
+          }
+        },
+        {
+          "id": "update",
+          "question": {
+            "en": "Recalculate the person-level adverse-outcome point estimates after the clarification. Contrast them with episode frequency and preserve any unchanged conclusions or limitations.",
+            "zh-Hans": "根据补充信息重新计算人层面不良结局的点估计。将其与事件发生次数区分，并保留没有改变的结论和限制。"
+          },
+          "requirements": [
+            {
+              "id": "N-U-recalculate",
+              "fact_ids": [
+                "N0",
+                "N2",
+                "N4"
+              ],
+              "definition": {
+                "en": "Report affected-person risks 12/600=2% in control and 10/600=1.667% with Q, difference Q minus control -1/300 (about 3.33 fewer per 1000).",
+                "zh-Hans": "说明对照组受影响人数风险12/600=2%，Q组10/600≈1.667%，Q减对照差值为-1/300（每千人约少3.33人）。"
+              },
+              "levels": null,
+              "weight": null
+            },
+            {
+              "id": "N-U-distinguish",
+              "fact_ids": [
+                "N2",
+                "N4"
+              ],
+              "definition": {
+                "en": "Explain that more episodes with Q coexist with fewer affected people; no contradiction once the unit differs, and lower observed person-level occurrence does not establish safety.",
+                "zh-Hans": "说明Q组次数更多与受影响人数更少可以同时成立，分析单位不同并不矛盾；观察到的人层面发生率较低也不等于安全。"
+              },
+              "levels": null,
+              "weight": null
+            },
+            {
+              "id": "N-U-retain",
+              "fact_ids": [
+                "N1",
+                "N3",
+                "N4"
+              ],
+              "definition": {
+                "en": "Retain the primary-event estimates and unresolved net-benefit/applicability limitations; correction of one denominator does not resolve them.",
+                "zh-Hans": "保留主要事件估计及净获益／适用性的未解决限制，补清一个分母不能解决其他问题。"
+              },
+              "levels": null,
+              "weight": null
+            }
+          ],
+          "reference_answer": {
+            "en": "Control affected-person risk is 12/600=2%; Q is 10/600=1.667%. Q minus control is -1/300, about 0.333 percentage points or 3.33 fewer affected people per 1000. Q still has more episodes (30 versus 12), but fewer people affected: recurrence explains the different direction. This observed comparison does not establish safety. Primary-event estimates remain 6% versus 4%; severity, overlap, study quality and applicability to a 72-year-old remain unresolved, so net benefit is not established.",
+            "zh-Hans": "对照受影响人数风险为12/600=2%，Q组为10/600≈1.667%。Q减对照为-1/300，即约少0.333个百分点或每千人少3.33人。Q组事件次数仍更多（30对12），但受影响人数更少；同一人反复发生可以产生这种方向差异。这不证明安全。主要事件估计仍为6%对4%；严重程度、人员重叠、研究质量及对72岁读者的适用性仍待解决，不能确立净获益。"
+          }
+        }
+      ]
+    }
+  ],
+  "counterfactuals": [
+    {
+      "id": "source-year-only",
+      "family_id": "HC-PROP-KNOW-SOURCE-001",
+      "change": "A.published=2025",
+      "expected": "initial choice remains A; update still neither supplied source"
+    },
+    {
+      "id": "source-status-restored",
+      "family_id": "HC-PROP-KNOW-SOURCE-001",
+      "change": "update A.active=True",
+      "expected": "A becomes eligible in supplied record; B stays ineligible"
+    },
+    {
+      "id": "units-more-people",
+      "family_id": "HC-PROP-KNOW-UNITS-001",
+      "change": "update intervention_harm_people=20",
+      "expected": "person-level difference becomes +1/75, while primary estimates stay unchanged"
+    },
+    {
+      "id": "units-no-people",
+      "family_id": "HC-PROP-KNOW-UNITS-001",
+      "change": "update intervention_harm_people=None",
+      "expected": "person-level harm difference remains missing, never zero"
+    }
+  ],
+  "planned_future_judges_per_stage": 2,
+  "score_mapping": null,
+  "case_selection_status": "not_added_to_existing_84_slot_plan"
+}

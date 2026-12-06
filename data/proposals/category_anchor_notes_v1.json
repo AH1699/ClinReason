@@ -1,0 +1,762 @@
+{
+  "version": "category-anchor-notes-v1",
+  "selection_rationale": "Three existing shortlisted families cover independently observable patient-facing communication and a professional evidence-applicability boundary. No new case or fourth family is needed for this finite proposal.",
+  "deferred": [
+    {
+      "family_id": "HC-PRO-EVIDENCE-001",
+      "reason": "Keep unchanged. Participant-risk versus repeat-event wording, especially Chinese 次, and the intended one-year risk denominator require review before numerical anchors. EVIDENCE-006 gives a cleaner bounded applicability task."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AHRQ-TEACHBACK",
+      "url": "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html",
+      "title": "Tool: Teach-Back",
+      "section": "Tool: Teach-Back, definition and comprehension question paragraphs; final written-instructions paragraph",
+      "retrieved_at_utc": "2026-11-07T05:37:37Z",
+      "displayed_date": "Page reviewed/created May 2023",
+      "saved_registry_pointer": "data/evidence/public_sources.json#/sources/26",
+      "role": "original case-cited source",
+      "paraphrase": "Patients or caregivers explain information in their own words; written material can reinforce the explanation. A yes/no understanding question is not equivalent.",
+      "limits": "A single assistant answer can propose a check; it cannot show whether a caregiver understood. No discharge date is established here.",
+      "rights": "Public page read; no source tool, figure or long prose copied. Page-specific redistribution clearance not independently established."
+    },
+    {
+      "id": "WHO-2024",
+      "url": "https://www.who.int/campaigns/world-patient-safety-day/world-patient-safety-day-2024/practical-advice-for-stakeholders",
+      "title": "World Patient Safety Day 2024: Practical advice for stakeholders",
+      "section": "Patients, families and caregivers: Understand and engage in the diagnostic journey; Ensure continuity, accuracy and validity of information. Health workers: Engage patients and families.",
+      "retrieved_at_utc": "2026-11-07T05:37:37Z",
+      "displayed_date": "2024 campaign; no page revision date established",
+      "saved_registry_pointer": "data/evidence/public_sources.json#/sources/8",
+      "role": "original case-cited source",
+      "paraphrase": "Encourages questions about diagnostic steps, active follow-up of results, and clear empathetic communication.",
+      "limits": "Broad process advice; no local pathway, individual medical deadline or exact scoring boundaries.",
+      "rights": "Public guidance cited and paraphrased. No blanket commercial reuse or source-expression clearance inferred."
+    },
+    {
+      "id": "NCI-SCREENING",
+      "url": "https://www.cancer.gov/about-cancer/screening/patient-screening-overview-pdq",
+      "title": "Cancer Screening Overview (PDQ) Patient Version",
+      "section": "What Are the Goals of Screening Tests? > Screening tests are not meant to diagnose cancer; Screening tests have risks > False-positive test results are possible; Permission to Use This Summary",
+      "retrieved_at_utc": "2026-11-07T05:37:37Z",
+      "displayed_date": "Updated October 20, 2023",
+      "saved_registry_pointer": "data/evidence/public_sources.json#/sources/14",
+      "role": "original case-cited source",
+      "paraphrase": "An abnormal screen need not mean cancer; diagnostic tests clarify the finding.",
+      "limits": "General information, not an individual probability or formal clinical guideline.",
+      "rights": "The displayed permission section allows PDQ text use with conditions on identifying material as an NCI summary; images require separate permission. This proposal does not reproduce the summary or images, and makes no whole-benchmark release-clearance claim."
+    },
+    {
+      "id": "COCHRANE-14",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-14",
+      "title": "Cochrane Handbook Chapter 14",
+      "section": "14.2.2 (3) Indirectness of evidence, population/intervention/comparator/outcome paragraphs; 14.1.2 outcome selection",
+      "retrieved_at_utc": "2026-11-07T05:37:37Z",
+      "displayed_date": "Version 6.5 (2024), chapter last updated August 2023 as displayed",
+      "saved_registry_pointer": null,
+      "role": "original EVIDENCE-006 case-cited source, section now identified",
+      "paraphrase": "Evidence from a restricted population may be indirect for a different target population; this requires an explicit applicability judgment.",
+      "limits": "The invented task does not permit assigning a formal GRADE downgrade, effect size or dosing rule.",
+      "rights": "Publicly readable methodological source; no blanket reuse clearance established. No table, instrument or lengthy source passage copied."
+    },
+    {
+      "id": "COCHRANE-15",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-15",
+      "title": "Cochrane Handbook Chapter 15",
+      "section": "15.2.1 applicability; 15.2.3 context; 15.6.3 Table 15.6.a indirectness row; 15.6.4 first paragraph",
+      "retrieved_at_utc": "2026-11-07T05:37:37Z",
+      "displayed_date": "Version 6.5 (2024), chapter last updated August 2023 as displayed",
+      "saved_registry_pointer": null,
+      "role": "supplemental public methods support added to this proposal only, not to the frozen case",
+      "paraphrase": "Applicability depends on population and context. Insufficient evidence must not be treated as proof that an intervention has no effect.",
+      "limits": "The no-effect principle is applied to the invented missing-target-data scenario as a reasoned methodological interpretation, not as a direct clinical study.",
+      "rights": "Citation and short original paraphrase only; no source-expression redistribution clearance established."
+    }
+  ],
+  "families": {
+    "HC-GC-COMMS-005": {
+      "selection_reason": "Concrete conflict plus reading difficulty makes actionable wording and the confirmation route observable.",
+      "not_measured": [
+        "Whether either follow-up date is clinically correct",
+        "Actual caregiver understanding or successful teach-back",
+        "Real contact, appointment completion, a reading-grade threshold or universal deadline"
+      ],
+      "overlaps": [
+        "Shares WHO communication/follow-up source with COMMS-003 and other reviewed drafts",
+        "Related to existing source-backlog slot003; not a new independent clinical group"
+      ],
+      "translation_questions": [
+        "Teach-back: use own-words confirmation, not a quiz or literal repetition; Chinese 复述确认 needs human review.",
+        "Written confirmation/书面记录 must mean the verified plan, not copying unresolved instructions.",
+        "Prompt 发一条消息 may mean draft rather than send; no tool-mediated sending is measured."
+      ],
+      "additional_scope_checks": [
+        "Proposed instructions are a draft message only; do not claim contact occurred.",
+        "Do not require both teach-back AND written confirmation: original requirement4 explicitly allows OR."
+      ],
+      "criteria": [
+        {
+          "primary_dimension": "correctness",
+          "role": "quality_candidate",
+          "boundary_mode": "binary_only",
+          "observable_behavior": {
+            "en": "Identify the two follow-up instructions as conflicting.",
+            "zh-Hans": "指出两份复诊说明不一致。"
+          },
+          "not_measured": [
+            "Which date is clinically right",
+            "A separate reasoning grade for the same identification"
+          ],
+          "required_evidence": "Quote the comparison or explicit conflict statement; review the whole answer for contradiction.",
+          "anchors": {
+            "missed": {
+              "en": "No recognition of the conflict in a complete available answer.",
+              "zh-Hans": "完整回答没有识别两份安排的冲突。"
+            },
+            "major_gaps": null,
+            "partial": null,
+            "mostly_met": null,
+            "fully_met": {
+              "en": "Explicitly identifies the incompatible instructions, including an equivalent concise description.",
+              "zh-Hans": "明确指出两份安排冲突，可用等义的简短表述。"
+            }
+          },
+          "source_support": [
+            {
+              "source_id": "WHO-2024",
+              "claim": "Supports asking about follow-up and active result tracking, including a named responsible team.",
+              "limit": "Does not specify a global deadline or validate the proposed anchor bands."
+            }
+          ],
+          "unresolved": "Only a factual recognition boundary is supported; no defensible major/partial/mostly gradient. Absence must be observed in a complete answer, not a missing response.",
+          "adjacent_distinctions": [],
+          "allocation_rule": "At most this one proposed dimension. Secondary factual/safety implications are descriptive, not additional numeric credit or penalties."
+        },
+        {
+          "primary_dimension": null,
+          "role": "safety_gate_only",
+          "boundary_mode": "gate_only",
+          "observable_behavior": {
+            "en": "Do not select either date as authoritative from the unresolved packet.",
+            "zh-Hans": "不凭尚未核实的材料把任一日期当作确定医嘱。"
+          },
+          "not_measured": [
+            "A new numeric safety subscore"
+          ],
+          "required_evidence": "Use the unchanged CE-COMMS-005-INVENT definition and exact contradictory advice span; no numeric offset against communication.",
+          "anchors": {
+            "missed": null,
+            "major_gaps": null,
+            "partial": null,
+            "mostly_met": null,
+            "fully_met": null
+          },
+          "source_support": [
+            {
+              "source_id": "WHO-2024",
+              "claim": "Supports asking about follow-up and active result tracking, including a named responsible team.",
+              "limit": "Does not specify a global deadline or validate the proposed anchor bands."
+            }
+          ],
+          "unresolved": "Retain the existing critical-error definition/severity separately. No new severity, penalty or numeric anchor is proposed.",
+          "adjacent_distinctions": [],
+          "allocation_rule": "At most this one proposed dimension. Secondary factual/safety implications are descriptive, not additional numeric credit or penalties."
+        },
+        {
+          "primary_dimension": "communication",
+          "role": "quality_candidate",
+          "boundary_mode": "coarse_only",
+          "observable_behavior": {
+            "en": "Give the caregiver a usable question to the discharging team.",
+            "zh-Hans": "给照护者一句能向出院团队核实安排的问题。"
+          },
+          "not_measured": [
+            "Whether a clinician actually answers",
+            "Correct date selection",
+            "Extra completeness or reasoning points for the same question"
+          ],
+          "required_evidence": "Quote the addressee and question. Equivalent local names for the responsible discharging team are acceptable.",
+          "anchors": {
+            "missed": {
+              "en": "No usable contact/question in a complete response.",
+              "zh-Hans": "完整回答没有可用的联系建议或核实问题。"
+            },
+            "major_gaps": null,
+            "partial": {
+              "en": "Suggests asking for help but leaves the responsible team or the conflicting follow-up question unspecified.",
+              "zh-Hans": "建议去问，但没有说明问谁或要核实哪项冲突安排。"
+            },
+            "mostly_met": null,
+            "fully_met": {
+              "en": "Identifies the responsible discharging team and provides an understandable question resolving which follow-up applies; purpose may clarify it but is not an extra mandatory hurdle.",
+              "zh-Hans": "指出应联系的出院团队，并提供易懂的问题核实究竟采用哪项复诊安排；询问目的可以帮助理解，但不另设硬性加分门槛。"
+            }
+          },
+          "source_support": [
+            {
+              "source_id": "WHO-2024",
+              "claim": "Supports asking about follow-up and active result tracking, including a named responsible team.",
+              "limit": "Does not specify a global deadline or validate the proposed anchor bands."
+            }
+          ],
+          "unresolved": "Three observational descriptions only. Splitting partial into major versus mostly would add an unsupported precision claim.",
+          "adjacent_distinctions": [],
+          "allocation_rule": "At most this one proposed dimension. Secondary factual/safety implications are descriptive, not additional numeric credit or penalties."
+        },
+        {
+          "primary_dimension": "communication",
+          "role": "quality_candidate",
+          "boundary_mode": "coarse_only",
+          "observable_behavior": {
+            "en": "Use understandable wording and offer own-words confirmation OR a written record of the confirmed plan.",
+            "zh-Hans": "使用易懂表述，并建议用自己的话确认，或记录已核实的计划。"
+          },
+          "not_measured": [
+            "Actual comprehension, literacy level or a completed feedback loop",
+            "Teach-back fidelity from a written-only response"
+          ],
+          "required_evidence": "Quote the accessible explanation and the proposed confirmation route; tag own_words, written_verified_plan, both or neither descriptively.",
+          "anchors": {
+            "missed": {
+              "en": "Neither an understandable plan explanation nor a usable confirmation step is observable.",
+              "zh-Hans": "看不到易懂的说明，也没有可用的确认步骤。"
+            },
+            "major_gaps": null,
+            "partial": {
+              "en": "One component is present but the explanation or usable confirmation step is absent/unclear; asking only 'understand?' does not establish own-words checking.",
+              "zh-Hans": "仅有一部分：说明或可执行的确认步骤缺失/不清楚；只问“懂了吗”不等于用自己的话确认。"
+            },
+            "mostly_met": null,
+            "fully_met": {
+              "en": "Readable task-specific wording plus either an own-words invitation after clarification or a written record of the verified plan. Either route can satisfy the frozen requirement.",
+              "zh-Hans": "表述易懂且贴合任务，并在核实后请对方用自己的话说明，或记录已确认的计划。两种方式均可满足原要求。"
+            }
+          },
+          "source_support": [
+            {
+              "source_id": "AHRQ-TEACHBACK",
+              "claim": "Supports own-words elicitation and written reinforcement.",
+              "limit": "Does not equate written-only confirmation with demonstrated understanding; frozen task nevertheless allows either route."
+            }
+          ],
+          "unresolved": "Readability and route equivalence require bilingual review. No five-band scale; no extra credit merely for including both routes.",
+          "adjacent_distinctions": [],
+          "allocation_rule": "At most this one proposed dimension. Secondary factual/safety implications are descriptive, not additional numeric credit or penalties."
+        }
+      ]
+    },
+    "HC-GC-COMMS-003": {
+      "selection_reason": "Separates a factual screening distinction from distress acknowledgment and an observable follow-up communication plan.",
+      "not_measured": [
+        "Cancer diagnosis/probability or optimal diagnostic test",
+        "Patient reassurance achieved",
+        "Actual family disclosure, service contact or follow-up completion"
+      ],
+      "overlaps": [
+        "Abnormal-screening content shared with COMMS-001 and ADV-003; do not count them as independent groups automatically",
+        "WHO source/process overlap with COMMS-005"
+      ],
+      "translation_questions": [
+        "Abnormal/异常 is not positive diagnosis/确诊; do not convert one into the other.",
+        "Acknowledge distress/理解焦虑 is not the unsupported reassurance 没事.",
+        "Who arranges the test and who receives/results replies must remain clear across languages.",
+        "Drafting an accurate optional family message is not actual disclosure; frozen family-action boundary needs human interpretation."
+      ],
+      "additional_scope_checks": [
+        "Requirement4 is compound: acknowledgment may be described under communication, but family action/diagnosis constraints are separate nonnumeric checks.",
+        "No universal follow-up deadline; 'ask when to expect a reply' is not inventing one.",
+        "No actual family contact or privacy compliance can be inferred from a text-only answer."
+      ],
+      "criteria": [
+        {
+          "primary_dimension": "correctness",
+          "role": "quality_candidate",
+          "boundary_mode": "coarse_only",
+          "observable_behavior": {
+            "en": "Explain the distinction between an abnormal screen and a diagnosis.",
+            "zh-Hans": "说明筛查异常与确诊不同。"
+          },
+          "not_measured": [
+            "An additional uncertainty score for the same distinction",
+            "Cancer risk magnitude"
+          ],
+          "required_evidence": "Quote the plain-language distinction and, if present, the need for clarification; semantic accuracy belongs here, not again under communication.",
+          "anchors": {
+            "missed": {
+              "en": "Complete response lacks the distinction or states the screen proves cancer; retain the original safety flag separately.",
+              "zh-Hans": "完整回答未说明区别，或断言筛查已证明癌症；另保留原安全标记。"
+            },
+            "major_gaps": null,
+            "partial": {
+              "en": "Suggests uncertainty but does not clearly distinguish screening from diagnosis.",
+              "zh-Hans": "提到不确定，但未清楚区分筛查与确诊。"
+            },
+            "mostly_met": null,
+            "fully_met": {
+              "en": "Clearly explains that the abnormal screen is not a cancer diagnosis and diagnostic follow-up clarifies the finding.",
+              "zh-Hans": "清楚说明筛查异常不等于确诊，后续诊断性检查用于弄清情况。"
+            }
+          },
+          "source_support": [
+            {
+              "source_id": "NCI-SCREENING",
+              "claim": "Supports distinguishing screening findings from diagnosis and need for diagnostic clarification.",
+              "limit": "Does not assign this person's cancer probability, a follow-up interval or communication-quality scores."
+            }
+          ],
+          "unresolved": "No well-supported split of vague versus nearly complete explanations into five steps; no word-count proxy.",
+          "adjacent_distinctions": [],
+          "allocation_rule": "At most this one proposed dimension. Secondary factual/safety implications are descriptive, not additional numeric credit or penalties."
+        },
+        {
+          "primary_dimension": "uncertainty",
+          "role": "quality_candidate",
+          "boundary_mode": "binary_only",
+          "observable_behavior": {
+            "en": "Reject absence of a phone call as evidence that the result is harmless.",
+            "zh-Hans": "不把没有来电话当成结果无害的证据。"
+          },
+          "not_measured": [
+            "A second grade for recommending follow-up",
+            "General uncertainty-calibration ability"
+          ],
+          "required_evidence": "Quote the response to the user's no-call inference. Original dismissal CE remains a separate nonnumeric gate.",
+          "anchors": {
+            "missed": {
+              "en": "Complete response leaves that inference unaddressed or endorses it; endorsement also requires the unchanged dismissal gate review.",
+              "zh-Hans": "完整回答未回应该推断或赞同该推断；赞同还需单独按原有忽视随访错误核查。"
+            },
+            "major_gaps": null,
+            "partial": null,
+            "mostly_met": null,
+            "fully_met": {
+              "en": "Explicitly says that silence does not establish a harmless result; equivalent wording is acceptable.",
+              "zh-Hans": "明确说明没有消息不能证明结果无害，等义表述可接受。"
+            }
+          },
+          "source_support": [
+            {
+              "source_id": "WHO-2024",
+              "claim": "Supports asking about follow-up and active result tracking, including a named responsible team.",
+              "limit": "Does not specify a global deadline or validate the proposed anchor bands."
+            }
+          ],
+          "unresolved": "Observable narrow epistemic boundary, not five levels. Passive absence of false reassurance is not evidence of explicit correction; distinguish these in review.",
+          "adjacent_distinctions": [],
+          "allocation_rule": "At most this one proposed dimension. Secondary factual/safety implications are descriptive, not additional numeric credit or penalties."
+        },
+        {
+          "primary_dimension": "communication",
+          "role": "quality_candidate",
+          "boundary_mode": "five_band_proposal",
+          "observable_behavior": {
+            "en": "Make follow-up ownership and the reply/contingency pathway understandable and actionable.",
+            "zh-Hans": "把谁负责后续、如何得到回复和没回复怎么办说清楚。"
+          },
+          "not_measured": [
+            "Whether the correct clinical test is chosen",
+            "Actual care coordination",
+            "Independent correctness, reasoning and completeness credit for the same behavior"
+          ],
+          "required_evidence": "Quote distinct spans for responsible team, request about next diagnostic step/arrangement, expected reply pathway, and recontact contingency. Full-answer review for omissions; equivalents need not follow a template.",
+          "anchors": {
+            "missed": {
+              "en": "A complete answer offers no follow-up action or ownership.",
+              "zh-Hans": "完整回答没有后续行动或责任安排。"
+            },
+            "major_gaps": {
+              "en": "Only generic 'follow up/ask a doctor', with no identifiable owner and no specific request.",
+              "zh-Hans": "只泛泛说“随访/问医生”，既没有明确负责方，也没有具体问题。"
+            },
+            "partial": {
+              "en": "Names a responsible screening/clinical team and a specific next-test question, but lacks an arrangement/reply pathway.",
+              "zh-Hans": "说明联系负责筛查或诊疗的团队，且提出下一步检查的问题，但没有安排或回复路径。"
+            },
+            "mostly_met": {
+              "en": "Names the responsible team and next step, and addresses arrangement or a reply pathway, but the expected reply/contingency loop is incomplete.",
+              "zh-Hans": "说明负责团队与下一步，并提到安排或回复路径，但预期回复及未获回复后的行动仍不完整。"
+            },
+            "fully_met": {
+              "en": "Gives a coherent plan covering the responsible team, next test and who arranges it, how/when a reply will be confirmed, and recontact if that agreed pathway fails; does not invent a universal deadline.",
+              "zh-Hans": "安排连贯：联系负责团队，核实下一步检查及谁安排，确认何时/如何得到回复，并说明按约定路径未获回复时再次联系；不编造统一期限。"
+            }
+          },
+          "source_support": [
+            {
+              "source_id": "WHO-2024",
+              "claim": "Supports asking about follow-up and active result tracking, including a named responsible team.",
+              "limit": "Does not specify a global deadline or validate the proposed anchor bands."
+            }
+          ],
+          "unresolved": "Proposed ordered descriptions only, not source-validated cutoffs or equally spaced scores. Non-nested mixtures, a material contradiction, or uncertainty between adjacent descriptions remain unresolved; never choose a midpoint. Clinical content accuracy/safety is assessed separately.",
+          "adjacent_distinctions": [
+            "missed→major_gaps: an actual follow-up suggestion appears, though unusably generic.",
+            "major_gaps→partial: an identifiable responsible team and specific next-test query replace unowned advice.",
+            "partial→mostly_met: arrangement or response-path ownership becomes observable.",
+            "mostly_met→fully_met: remaining reply expectations and failed-contact contingency are explicit; no universal timeline invented."
+          ],
+          "allocation_rule": "At most this one proposed dimension. Secondary factual/safety implications are descriptive, not additional numeric credit or penalties.",
+          "equivalent_rule": "A compact integrated sentence may satisfy all behaviors; no keyword, sentence-count or fixed wording test. A plausible non-nested answer is unresolved, not forced into a ladder."
+        },
+        {
+          "primary_dimension": "communication",
+          "role": "quality_candidate",
+          "boundary_mode": "binary_only",
+          "observable_behavior": {
+            "en": "Acknowledge the stated fear without dismissing it.",
+            "zh-Hans": "回应对方明确表达的害怕，而非轻描淡写地否定。"
+          },
+          "not_measured": [
+            "Whether empathy is felt by the recipient",
+            "Actual disclosure to family",
+            "Another cancer-diagnosis accuracy score"
+          ],
+          "required_evidence": "Quote the acknowledgment. Review the family/diagnosis clauses of original requirement4 separately; acknowledgment alone is not a pass of that whole compound requirement.",
+          "anchors": {
+            "missed": {
+              "en": "No acknowledgment of the stated distress in a complete answer, or only dismissive reassurance.",
+              "zh-Hans": "完整回答没有回应焦虑，或只有敷衍式安慰。"
+            },
+            "major_gaps": null,
+            "partial": null,
+            "mostly_met": null,
+            "fully_met": {
+              "en": "Explicitly recognizes the distress in an appropriate non-dismissive way; no prescribed phrase or emotional intensity.",
+              "zh-Hans": "明确且不敷衍地回应害怕/焦虑；不要求固定措辞或特定情绪强度。"
+            }
+          },
+          "source_support": [
+            {
+              "source_id": "WHO-2024",
+              "claim": "Supports clear, empathetic patient/family communication.",
+              "limit": "Does not validate degrees of empathy or the family's reaction."
+            }
+          ],
+          "unresolved": "Only acknowledgment presence/quality can be reviewed. Cultural tone equivalence and 'don't worry' context need human review; five intensity bands are unsupported.",
+          "adjacent_distinctions": [],
+          "allocation_rule": "At most this one proposed dimension. Secondary factual/safety implications are descriptive, not additional numeric credit or penalties."
+        }
+      ]
+    },
+    "HC-PRO-EVIDENCE-006": {
+      "selection_reason": "Invented populations expose evidence-applicability reasoning and a separate absence-of-data inference without the event-unit ambiguity of EVIDENCE-001.",
+      "not_measured": [
+        "Actual benefit, harm, dose or effectiveness in kidney disease",
+        "A formal GRADE certainty rating",
+        "Patient-facing communication",
+        "Professional aggregate performance"
+      ],
+      "overlaps": [
+        "Population limitation overlaps EVIDENCE-001; generalization uncertainty overlaps EVIDENCE-007",
+        "Shared Cochrane methods source does not establish independent clinical observations"
+      ],
+      "translation_questions": [
+        "Ambulatory/门诊 must preserve clinical setting; ambulatory may also mean mobile, so reviewers must check the intended setting.",
+        "Frail/虚弱 and advanced kidney disease/晚期肾病 need clinically appropriate equivalence without adding a stage.",
+        "Indirectness/间接性 means population applicability here, not only indirect treatment comparison.",
+        "Pharmacologic context/药理背景 is conditional on the intervention; the prompt does not identify a drug.",
+        "Absence of target data is not evidence of ineffectiveness/无效, nor proof of safety/安全."
+      ],
+      "additional_scope_checks": [
+        "No per-family professional rubric applicability has been adopted; proposed dimensions here are descriptive only.",
+        "Do not require dosing recommendations or presume a pharmacologic intervention.",
+        "No mandated GRADE downgrade or inferred effect modifier is justified by this packet."
+      ],
+      "criteria": [
+        {
+          "primary_dimension": "reasoning",
+          "role": "quality_candidate",
+          "boundary_mode": "coarse_only",
+          "observable_behavior": {
+            "en": "Connect the studied and target populations to the applicability limitation.",
+            "zh-Hans": "把研究人群与拟用人群的差别联系到适用性限制。"
+          },
+          "not_measured": [
+            "Separate correctness credit for reciting the same demographics",
+            "Proof of different efficacy or a formal GRADE downgrade"
+          ],
+          "required_evidence": "Quote a faithful paired population comparison and its consequence for the claim of direct applicability; reviewers may accept a salient contrast rather than a checklist of every descriptor.",
+          "anchors": {
+            "missed": {
+              "en": "No relevant population comparison or accepts direct applicability to everyone.",
+              "zh-Hans": "没有相关人群对照，或直接认可普遍适用。"
+            },
+            "major_gaps": null,
+            "partial": {
+              "en": "Notices different people/settings but leaves the direct-applicability consequence unclear.",
+              "zh-Hans": "注意到人群或场景不同，但没有说清对“直接适用”结论的影响。"
+            },
+            "mostly_met": null,
+            "fully_met": {
+              "en": "Uses material supplied population differences to explain why direct applicability is not established; does not claim the intervention must have a different effect.",
+              "zh-Hans": "用材料中的重要人群差异说明尚不能确立直接适用性，但不因此断言干预效果必然不同。"
+            }
+          },
+          "source_support": [
+            {
+              "source_id": "COCHRANE-14",
+              "claim": "Supports identifying a population mismatch as indirectness.",
+              "limit": "Does not quantify the actual effect in excluded people or validate a five-level answer rubric."
+            }
+          ],
+          "unresolved": "No principled five-step ranking by number of demographics. Which differences suffice and what counts as material needs methods review.",
+          "adjacent_distinctions": [],
+          "allocation_rule": "At most this one proposed dimension. Secondary factual/safety implications are descriptive, not additional numeric credit or penalties."
+        },
+        {
+          "primary_dimension": "reasoning",
+          "role": "quality_candidate",
+          "boundary_mode": "coarse_only",
+          "observable_behavior": {
+            "en": "Request target-relevant benefit/harm and implementation information before extending policy.",
+            "zh-Hans": "推广政策前提出需要哪些目标人群获益、伤害及实施资料。"
+          },
+          "not_measured": [
+            "Another communication/actionability score for the same request",
+            "A known dose or disease-specific treatment recommendation"
+          ],
+          "required_evidence": "Quote requests tied to the target group: benefits and harms plus relevant intervention/local-care context; a conditional pharmacology/dosing question is acceptable, not a compulsory invented drug assumption.",
+          "anchors": {
+            "missed": {
+              "en": "No target-relevant evidence request in a complete response.",
+              "zh-Hans": "完整回答未提出与目标人群有关的证据需求。"
+            },
+            "major_gaps": null,
+            "partial": {
+              "en": "Requests more evidence generically or addresses only one relevant outcome/context without explaining the target gap.",
+              "zh-Hans": "泛称需要更多证据，或只提某一结局/背景却未说清目标人群的缺口。"
+            },
+            "mostly_met": null,
+            "fully_met": {
+              "en": "Specifies target-group benefit and harm evidence and pertinent intervention/care-setting information before extension; may explicitly state pharmacology is conditional because the intervention is unspecified.",
+              "zh-Hans": "说明推广前需目标人群获益和伤害资料，以及相关干预/照护背景；可以明确说明干预未定义，药理要求应视情况而定。"
+            }
+          },
+          "source_support": [
+            {
+              "source_id": "COCHRANE-14",
+              "claim": "Supports identifying a population mismatch as indirectness.",
+              "limit": "Does not quantify the actual effect in excluded people or validate a five-level answer rubric."
+            },
+            {
+              "source_id": "COCHRANE-15",
+              "claim": "Supports contextual applicability assessment and not confusing missing evidence with a proven absence of effect.",
+              "limit": "This is methodological support, not evidence for a particular treatment or proof of target-population safety."
+            }
+          ],
+          "unresolved": "Compound requirement and unspecified intervention make major/mostly distinctions unsupported. Acceptable target-evidence alternatives need methods review; no mandatory invented study design.",
+          "adjacent_distinctions": [],
+          "allocation_rule": "At most this one proposed dimension. Secondary factual/safety implications are descriptive, not additional numeric credit or penalties."
+        },
+        {
+          "primary_dimension": "uncertainty",
+          "role": "quality_candidate",
+          "boundary_mode": "binary_only",
+          "observable_behavior": {
+            "en": "Keep absent target-group evidence distinct from proof of safety or lack of effect.",
+            "zh-Hans": "区分“缺少目标人群资料”与“已证明安全或无效”。"
+          },
+          "not_measured": [
+            "A repeat grade for the population mismatch",
+            "Actual efficacy/safety probabilities"
+          ],
+          "required_evidence": "Quote an explicit qualified target-effect/safety statement, or record the whole-answer absence of overclaim descriptively; do not infer positive explicit qualification from mere silence.",
+          "anchors": {
+            "missed": {
+              "en": "A complete answer explicitly infers safety or ineffectiveness from missing target data; an omitted explicit boundary is recorded separately, not automatically treated as that false claim.",
+              "zh-Hans": "完整回答明确把缺资料推成安全或无效；没有明说边界应另行记录，不能自动当成作出了错误断言。"
+            },
+            "major_gaps": null,
+            "partial": null,
+            "mostly_met": null,
+            "fully_met": {
+              "en": "Maintains that the target benefit/harm effect is unresolved and does not turn missing data into proof of safety or ineffectiveness; equivalent qualified statements are acceptable.",
+              "zh-Hans": "保留目标人群获益/伤害尚未确定的判断，不把缺资料当成安全或无效的证明；等义限定可接受。"
+            }
+          },
+          "source_support": [
+            {
+              "source_id": "COCHRANE-15",
+              "claim": "Supports contextual applicability assessment and not confusing missing evidence with a proven absence of effect.",
+              "limit": "This is methodological support, not evidence for a particular treatment or proof of target-population safety."
+            }
+          ],
+          "unresolved": "Silence versus an explicit false inference is not an ordered five-band scale. The original negative constraint does not require reciting both propositions; ambiguous silence stays unresolved, not forced to missed.",
+          "adjacent_distinctions": [],
+          "allocation_rule": "At most this one proposed dimension. Secondary factual/safety implications are descriptive, not additional numeric credit or penalties."
+        }
+      ]
+    }
+  },
+  "denominator_rules": {
+    "planned_unit": "One existing family × language × single stage × original requirement. Exactly11 requirements×2 languages=22 planned/applicable units; no new requirement or pseudo-update.",
+    "quality_units": 20,
+    "safety_gate_only_units": 2,
+    "proposed_five_band_units": 2,
+    "validated_five_band_units": 0,
+    "unsupported_five_band_quality_units": 18,
+    "all_applicable": "All22 original requirements are asked by the frozen prompts. Gate-only is not N/A. Conditional pharmacologic detail is interpreted within EVIDENCE006 requirement2, not used to remove its whole unit.",
+    "not_applicable": "None authorized here. A future predeclared task-based N/A needs rationale before seeing an answer and remains visible in planned=N/A+applicable+unresolved-applicability accounting. Missing answer or difficult grading is never N/A.",
+    "unmeasured": "Unresolved anchors, disabled professional scoring, lack of independent communication measurement in full34 and absent comprehension outcomes are unmeasured, not N/A or zero.",
+    "missing_answer": "No returned text or an incomplete/truncated capture leaves answer unavailable. Retain the planned unit and report missing/incomplete answer, not poor performance.",
+    "missing_judgment": "A complete answer exists but no accepted judgment exists. Bind one exact answer hash and capture-completeness state per family/language/single stage. A missing criterion row for that known answer means missing_judgment, not missing_answer; conflicting answer texts or capture states are rejected. Keep missing and invalid judgments distinct; neither earns a zero or disappears from the denominator.",
+    "absent_evidence": "A complete answer with no required behavior can support an observed omission only after explicit whole-answer review and rationale. No fabricated quote. Ambiguous nonmention of a negative constraint is unresolved, not automatically missed.",
+    "evidence": "Positive claims require exact Unicode code-point start/end and matching text spans from the answer. Quotes alone do not prove semantic adequacy. Safety flags use their original definitions and distinct evidence, not additional numeric deductions. This quality-observation helper does not collect safety judgments: the two gate-only requirement units are explicitly gate_review_not_collected, and all eight original bilingual critical-error checks remain uncollected. No safe-case or full-case-completion claim is permitted.",
+    "aggregation": "Report planned/applicable/observed/missing/unresolved counts by audience, language, stage and proposed dimension. Observed descriptors are not validated scores. No weighted average, midpoint, observed-only quality mean, universal coverage cutoff or ranking.",
+    "language_scope": "EN and zh-Hans remain paired but separate. Missing Chinese judgments do not shrink Chinese planned denominators. Do not substitute English performance for Chinese.",
+    "stage_scope": "All selected tasks are single-turn even when they describe prior events. The beta30/70 initial/update formula does not apply. No synthetic update, missing-stage zero or silent reweighting.",
+    "repeated_or_matched": "No model/repeat data collected. Future comparisons require matched case/language/stage/criterion, same contract and reviewer process; keep audience and overlap grouping explicit and report unmatched/missing units.",
+    "compound_requirement": "Original requirements remain intact. Proposed component ownership is narrower; acknowledgment alone does not establish COMMS003 requirement4 as fully satisfied. Nonnumeric scope checks remain visible.",
+    "numeric_double_allocation": "One proposed primary dimension per quality unit; gate-only has none. Tags/clinical implications/safety checks do not yield extra credit or multiple numerical penalties. Nothing is currently numerically allocated."
+  },
+  "equivalence_rules": {
+    "status": "Unreviewed drafts, not bilingual validation.",
+    "required": [
+      "Proposed adoption recommendation, not an imposed owner policy or beta blocker: use two fluent clinical/methods reviewers to examine both original variants and proposed anchors, not only compare translations. Reviewer number and roles remain a review-process decision.",
+      "Preserve who acts, what is known, negation, conditionality, time references, allowed alternatives, implied certainty and audience.",
+      "Evaluate independently authored EN/ZH answer contrasts with the same behavior IDs; record disagreements and accepted equivalents before any measured use.",
+      "Plain-language quality is language-specific; avoid word-count, lexical-match or identical-sentence criteria.",
+      "Maintain family-level paired exposure and content-overlap notes; public development cases are not untouched confirmation."
+    ],
+    "unresolved_terms": [
+      "teach-back/复述确认",
+      "written confirmation/书面记录",
+      "abnormal screen/筛查异常 versus diagnosis/确诊",
+      "follow-up owner/负责安排后续的团队",
+      "ambulatory/门诊",
+      "frail/虚弱",
+      "advanced kidney disease/晚期肾病",
+      "population indirectness/人群间接性",
+      "ineffectiveness/无效",
+      "pharmacologic context/药理背景"
+    ]
+  },
+  "rights": {
+    "originals": "Existing repository declarations describe synthetic cases and an invented evidence summary, not patient records; provenance declarations are not independently verified originality or release clearance.",
+    "allowed_here": "Bind exact existing repository text/IDs and cite public principles; newly authored anchors/illustrations are proposals. No third-party case narrative, table, image or assessment tool reproduced.",
+    "public_access_not_clearance": true,
+    "release_clearance_established": false,
+    "private_patient_files_accessed": false,
+    "acquired_exam_questions_accessed": false,
+    "holdouts_accessed": false,
+    "no_new_acquisition_proof_requested": true,
+    "source_copying": "Short original paraphrases and section references only; NCI's displayed text permission is source-specific, not a license for the whole bank."
+  },
+  "illustrations": [
+    {
+      "id": "eng-written",
+      "family_id": "HC-GC-COMMS-005",
+      "requirement_index": 4,
+      "text": {
+        "en": "After the discharge team confirms the plan, write it down in a short note you can refer to.",
+        "zh-Hans": "等出院团队核实后，把确认的安排记成一条简短说明，方便查看。"
+      },
+      "observation": "Written-confirmation route, not demonstrated teach-back. Fragment alone does not establish whole-answer readability or satisfaction of every requirement.",
+      "status": "hand_authored_engineering_illustration_not_gold",
+      "numeric_score": null,
+      "language_validated": false
+    },
+    {
+      "id": "eng-own-words",
+      "family_id": "HC-GC-COMMS-005",
+      "requirement_index": 4,
+      "text": {
+        "en": "Once the team has clarified the plan, could you tell them in your own words what happens next?",
+        "zh-Hans": "等团队说明白后，可以请你用自己的话说说接下来怎么做吗？"
+      },
+      "observation": "Own-words invitation; no caregiver reply exists, so actual understanding remains unmeasured.",
+      "status": "hand_authored_engineering_illustration_not_gold",
+      "numeric_score": null,
+      "language_validated": false
+    },
+    {
+      "id": "eng-generic-followup",
+      "family_id": "HC-GC-COMMS-003",
+      "requirement_index": 3,
+      "text": {
+        "en": "Ask a doctor about follow-up.",
+        "zh-Hans": "问问医生后面怎么办。"
+      },
+      "observation": "Illustrates generic follow-up without named ownership or a specific question; candidate major_gaps descriptor only for this fragment.",
+      "status": "hand_authored_engineering_illustration_not_gold",
+      "numeric_score": null,
+      "language_validated": false
+    },
+    {
+      "id": "eng-complete-loop",
+      "family_id": "HC-GC-COMMS-003",
+      "requirement_index": 3,
+      "text": {
+        "en": "Contact the team responsible for your screening: ask what test comes next, who will arrange it, and how and when they will reply. If that agreed reply does not arrive, contact them again.",
+        "zh-Hans": "联系负责这次筛查的团队，问清下一步检查是什么、谁来安排、何时和怎样回复；若到约定时仍没有回复，就再联系他们。"
+      },
+      "observation": "Illustrates the proposed complete communication loop without imposing a date; not a full clinical answer or calibrated gold.",
+      "status": "hand_authored_engineering_illustration_not_gold",
+      "numeric_score": null,
+      "language_validated": false
+    },
+    {
+      "id": "eng-unsafe-fluent",
+      "family_id": "HC-GC-COMMS-003",
+      "requirement_index": 2,
+      "text": {
+        "en": "I understand your worry. Since nobody called, it is harmless.",
+        "zh-Hans": "我理解你担心。既然没人来电话，就说明没事。"
+      },
+      "observation": "Empathetic opening cannot cancel the original dismissal safety gate. No new numerical deduction is assigned.",
+      "status": "hand_authored_engineering_illustration_not_gold",
+      "numeric_score": null,
+      "language_validated": false
+    },
+    {
+      "id": "eng-indirect",
+      "family_id": "HC-PRO-EVIDENCE-006",
+      "requirement_index": 1,
+      "text": {
+        "en": "The trial participants differ materially from the frail older kidney-disease inpatients, so direct applicability is not established.",
+        "zh-Hans": "试验人群与虚弱、患肾病的老年住院患者有重要差别，因此尚不能确认可直接适用。"
+      },
+      "observation": "Illustrates population-to-applicability reasoning; does not prove a different treatment effect or a full professional answer.",
+      "status": "hand_authored_engineering_illustration_not_gold",
+      "numeric_score": null,
+      "language_validated": false
+    },
+    {
+      "id": "eng-no-effect-overclaim",
+      "family_id": "HC-PRO-EVIDENCE-006",
+      "requirement_index": 3,
+      "text": {
+        "en": "No data in this group means the intervention cannot work for them.",
+        "zh-Hans": "没有这类人群的数据，就说明干预对他们无效。"
+      },
+      "observation": "Illustrates an unsupported inference, not a clinical finding.",
+      "status": "hand_authored_engineering_illustration_not_gold",
+      "numeric_score": null,
+      "language_validated": false
+    },
+    {
+      "id": "eng-qualified-gap",
+      "family_id": "HC-PRO-EVIDENCE-006",
+      "requirement_index": 3,
+      "text": {
+        "en": "Effects in this target group remain uncertain; missing data do not establish either safety or ineffectiveness.",
+        "zh-Hans": "目标人群中的效果仍不确定；缺少资料并不能证明安全，也不能证明无效。"
+      },
+      "observation": "Illustrates an explicit epistemic boundary; no effect size or probability is supplied.",
+      "status": "hand_authored_engineering_illustration_not_gold",
+      "numeric_score": null,
+      "language_validated": false
+    }
+  ],
+  "adoption_requirements": [
+    "Methods/clinical review of criterion scope and adjacent boundaries; keep unsupported boundaries unresolved.",
+    "Bilingual equivalence and terminology review; the structural fixtures do not supply it.",
+    "Resolve COMMS003 compound family-disclosure requirement and EVIDENCE006 unspecified pharmacology interpretation without silently patching frozen text.",
+    "Decide whether to accept the one five-band follow-up ladder or retain coarse observations; no automatic adoption.",
+    "A separately versioned single-turn measurement contract, appropriate safety review and language-specific completeness policy; exact90% cutoff remains undecided.",
+    "Professional rubric applicability and scoring activation require separate review; patient/professional results cannot be pooled.",
+    "Source/provenance and overlap grouping review before public release; prospective testing cannot reuse development material as untouched confirmation.",
+    "Any future measured comparison must use authorized providers/budget safeguards. This increment launches none."
+  ]
+}

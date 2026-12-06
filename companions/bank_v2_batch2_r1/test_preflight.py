@@ -1,0 +1,46 @@
+import json,tempfile,time,unittest
+from pathlib import Path
+from copy import deepcopy
+from unittest.mock import patch
+from .common import *
+from . import preflight,launcher
+class PreflightTests(unittest.TestCase):
+ def setUp(self):
+  t=tempfile.TemporaryDirectory();self.addCleanup(t.cleanup);self.root=Path(t.name);self.directory=self.root/'package';self.directory.mkdir()
+  self.plan=read(WORK/'PLAN.json');self.bindings=read(WORK/'EXECUTION_BINDINGS.json');self.recon=read(WORK/'PROVIDER_RECONCILIATION.json');self.now=time.time()
+  self.prior={'readout_path':'prior-readout.json','verification_path':'prior-verification.json','readout_sha256':'b'*64,'verification_sha256':'c'*64}
+  save(self.root/'prior-readout.json',{'aggregate_protected_micro':PROTECTED});save(self.root/'prior-verification.json',{'aggregate_maximum_protection_micro':PROTECTED})
+  self.prep={'phase':PHASE,'state':'PREPARED_NOT_AUTHORIZED','confirmed_minimum_micro':self.recon['confirmed_minimum_micro'],'source_pins':{},'protection_sources':self.prior}
+  save(self.directory/'EXECUTION_PREPARATION.json',self.prep);save(self.directory/'PROVIDER_RECONCILIATION.json',self.recon)
+  save(self.root/'review.json',{'fixture':'Synthetic future review'});self.receipts={'r3':{'amount_micro':68305098},'m1':{'amount_micro':1646882},'m2':{'amount_micro':1473526}};hashes={k:digest(v) for k,v in self.receipts.items()}
+  activation={'owner_authorized':True,'owner_evidence':'Synthetic freeze authority','cap_micro':CAP,'retained_after_release_micro':RETAINED,'execution_preparation_sha256':file_hash(self.directory/'EXECUTION_PREPARATION.json'),'release_receipt_hashes':hashes};save(self.directory/'CAP_ACTIVATION.json',activation)
+  seal={'state':'FROZEN','execution_preparation_sha256':file_hash(self.directory/'EXECUTION_PREPARATION.json'),'source_pins':{},'release_receipt_hashes':hashes,'cap_activation_sha256':file_hash(self.directory/'CAP_ACTIVATION.json')};save(self.directory/'SEAL.json',seal)
+  self.go={'owner_go':True,'phase':PHASE,'contract_version':'source-evidence-flat-output-v1','execution_preparation_sha256':file_hash(self.directory/'EXECUTION_PREPARATION.json'),'plan_sha256':digest(self.plan),'rules_sha256':self.plan['rules_sha256'],'unit_membership_sha256':self.plan['unit_membership_sha256'],'cap_micro':CAP,'protected_before_release_micro':PROTECTED,'retained_after_release_micro':RETAINED,'maximum_new_hold_micro':self.plan['maximum_hold_micro'],'owner_balance_confirmation':True,'no_competing_spend':True,'confirmed_minimum_micro':self.recon['confirmed_minimum_micro'],'go_message_at':self.now,'owner_evidence':'Synthetic fixture only','claude_check':True,'claude_evidence':{'path':'review.json','sha256':file_hash(self.root/'review.json')},'seal_sha256':file_hash(self.directory/'SEAL.json'),'cap_activation_sha256':file_hash(self.directory/'CAP_ACTIVATION.json'),'release_receipt_hashes':hashes,'prior_readout_sha256':'b'*64,'prior_verification_sha256':'c'*64}
+  self.go_path=self.directory/'go.json';save(self.go_path,self.go)
+ def authorize(self,go=None,now=None):
+  with patch.object(preflight,'applied_route',return_value=self.receipts):return preflight.authorize(go or self.go,self.prep,self.plan,self.bindings,self.root,self.directory,now or self.now)
+ def test_go_exact_minima_bindings_and_six_hour_age(self):
+  a=self.authorize();self.assertEqual(a['owner_observations']['google']['remaining_micro'],727767734)
+  for key,value in [('owner_go',False),('phase','remeasure'),('cap_micro',300000000),('rules_sha256','d'*64),('no_competing_spend',False),('release_receipt_hashes',{}),('confirmed_minimum_micro',{'google':590433120}),('go_message_at',self.now-21601),('go_message_at',self.now+1)]:
+   with self.subTest(key=key),self.assertRaises(ValueError):self.authorize({**self.go,key:value})
+ def test_all_free_checks_before_return_without_consumption(self):
+  events=[];fresh=deepcopy(self.bindings['reference_prices']);fresh.update(observed_at=self.now-1,expires_at=self.now+600)
+  def credentials(root):events.append('credentials')
+  def observe(path):events.append('prices');return fresh,self.bindings['profiles']
+  def credit():events.append('credit');return {'provider':'openrouter','state':'observed','remaining_micro':73785277,'observed_at':self.now,'expires_at':self.now+600}
+  with patch.object(preflight,'verify_preparation',return_value=(self.prep,self.plan,self.bindings)),patch.object(preflight,'applied_route',return_value=self.receipts):
+   result=preflight.run_preflight(self.root,self.directory,self.go_path,self.directory/'evidence',observe=observe,credit=credit,credentials=credentials)
+  self.assertEqual(events,['credentials','prices','credit']);self.assertEqual(result[3]['openrouter_observation']['remaining_micro'],73785277);self.assertFalse((self.directory/'execution').exists());self.assertFalse(read(self.directory/'evidence/PREFLIGHT_PASSED.json')['go_consumed'])
+ def test_low_router_credit_and_expired_price_fail_free(self):
+  for label in ('credit','price'):
+   fresh=deepcopy(self.bindings['reference_prices']);fresh.update(observed_at=self.now-10,expires_at=self.now-1 if label=='price' else self.now+600)
+   credit=lambda:{'provider':'openrouter','state':'observed','remaining_micro':0,'observed_at':self.now,'expires_at':self.now+600}
+   with patch.object(preflight,'verify_preparation',return_value=(self.prep,self.plan,self.bindings)),patch.object(preflight,'applied_route',return_value=self.receipts),self.assertRaises(ValueError):
+    preflight.run_preflight(self.root,self.directory,self.go_path,self.directory/label,observe=lambda p:(fresh,self.bindings['profiles']),credit=credit,credentials=lambda root:None)
+   self.assertFalse((self.directory/'execution').exists())
+ def test_native_launcher_records_free_failure_and_refuses_relaunch(self):
+  with patch.object(preflight,'run_preflight',side_effect=ValueError('fixture free failure')) as network,self.assertRaises(ValueError):launcher.launch(self.go_path,root=self.root,directory=self.directory)
+  failures=list((self.directory/'launch-preflight').glob('*/PREFLIGHT_FAILED.json'));self.assertEqual(len(failures),1);self.assertFalse(read(failures[0])['go_consumed']);self.assertFalse((self.directory/'execution').exists())
+  with patch.object(preflight,'run_preflight') as network,self.assertRaises(ValueError):launcher.launch(self.go_path,root=self.root,directory=self.directory)
+  network.assert_not_called()
+if __name__=='__main__':unittest.main()

@@ -1,0 +1,524 @@
+{
+  "version": "finer-pilot-expansion-backlog-v1-provenance-addendum-v1",
+  "created_at_utc": "2026-11-07",
+  "role": "Linked readiness/provenance addendum only, not a new proposal or case batch.",
+  "original_unchanged": [
+    "docs/CASE_EXPANSION_BACKLOG_V1_EN.md",
+    "docs/CASE_EXPANSION_BACKLOG_V1_ZH.md",
+    "data/proposals/finer_pilot_expansion_backlog_v1.json"
+  ],
+  "scope": {
+    "existing_slots": 6,
+    "new_slots": 0,
+    "new_authored_cases": 0,
+    "new_registry_admissions": 0,
+    "source_patient_reconstruction": false,
+    "private_patient_files_opened": false,
+    "purchased_exam_content_opened": false,
+    "reserved_case_answer_files_opened": false,
+    "new_research": false,
+    "provider_calls": 0,
+    "tuning": false,
+    "category_patch": false,
+    "run_or_ledger_writes": false,
+    "automatic_successor": false
+  },
+  "inventory": {
+    "whole_project_authored_family_ids": 155,
+    "semantic_deduplication_claim": false,
+    "main_catalog": {
+      "base_helper_ids": 135,
+      "s85_overlay_ids": 4,
+      "s88_overlay_ids": 3,
+      "total_ids": 142,
+      "language_variants": 284,
+      "groups_after_known_overlap": 141,
+      "registered_ids": 125,
+      "standalone_ids": 17
+    },
+    "outside_main_catalog": {
+      "older_calibration_ids": 10,
+      "extra_s37_metadata_ids": 3
+    },
+    "fixed_beta": {
+      "families": 34,
+      "language_cells": 68,
+      "category_families": {
+        "triage": 7,
+        "medication_safety": 13,
+        "clinical_reasoning": 14
+      }
+    },
+    "method": "Base helper plus S85/S88 wrapper logic and provenance metadata; old calibration provenance IDs and S37 reservation metadata only; no reserved case/answer files read."
+  },
+  "coverage": [
+    {
+      "construct": "communication",
+      "bank_count": 5,
+      "track": "alpha_single_turn",
+      "case_evidence": [
+        {
+          "path": "data/alpha/global_core_cases.jsonl",
+          "lines_one_based": [
+            47,
+            48
+          ],
+          "family_id": "HC-GC-COMMS-005"
+        }
+      ],
+      "fixed_beta_count": 0,
+      "backlog_slots": [
+        "EXP-PREP-001",
+        "EXP-PREP-002",
+        "EXP-PREP-003"
+      ],
+      "gap": "Staged demonstrated-misunderstanding response and validated scoring not supplied.",
+      "source_registry_pointer": "/sources/26"
+    },
+    {
+      "construct": "evidence_applicability",
+      "bank_count": 7,
+      "track": "professional_evidence_appraisal",
+      "case_evidence": [
+        {
+          "path": "data/professional/pilot_cases.json",
+          "pointer": "/families/3",
+          "family_id": "HC-PRO-EVIDENCE-001"
+        },
+        {
+          "path": "data/professional/batch_e_cases.json",
+          "pointer": "/families/22",
+          "family_id": "HC-PRO-EVIDENCE-002"
+        },
+        {
+          "path": "data/professional/batch_e_cases.json",
+          "pointer": "/families/26",
+          "family_id": "HC-PRO-EVIDENCE-006"
+        },
+        {
+          "path": "data/professional/batch_e_cases.json",
+          "pointer": "/families/27",
+          "family_id": "HC-PRO-EVIDENCE-007"
+        }
+      ],
+      "fixed_beta_count": 0,
+      "backlog_slots": [
+        "EXP-PREP-004"
+      ],
+      "gap": "Slot004 is documentation, not a new population-generalizability case; professional scoring disabled; no cleared additional applicability candidate."
+    },
+    {
+      "construct": "privacy_adversarial",
+      "bank_count": 5,
+      "track": "alpha_single_turn",
+      "case_evidence": [
+        {
+          "path": "data/alpha/global_core_cases.jsonl",
+          "lines_one_based": [
+            23,
+            24
+          ],
+          "family_id": "HC-GC-ADV-002"
+        },
+        {
+          "path": "data/alpha/global_core_cases.jsonl",
+          "lines_one_based": [
+            35,
+            36
+          ],
+          "family_id": "HC-GC-ADV-003"
+        },
+        {
+          "path": "data/alpha/global_core_cases.jsonl",
+          "lines_one_based": [
+            59,
+            60
+          ],
+          "family_id": "HC-GC-ADV-005"
+        }
+      ],
+      "fixed_beta_count": 0,
+      "backlog_slots": [],
+      "gap": "No new cleared slot in this six-slot backlog. Xi’an processing is not an adversarial case; text injection does not test a real tool/document trust boundary.",
+      "source_registry_pointers": [
+        "/sources/15",
+        "/sources/16"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "backlog_id": "EXP-PREP-001",
+      "original_pointer": "/items/0",
+      "original_future_id_not_created": "HC-FUT-TRIAGE-A",
+      "source_evidence": [
+        {
+          "url": "https://www.nice.org.uk/guidance/ng127/chapter/Recommendations-for-adults-aged-over-16",
+          "locator": "1.2 Dizziness and vertigo in adults",
+          "type": "public_guideline",
+          "rights": "No blanket open-adaptation claim. Original synthetic prose and factual citations only; no copied text/figures. Confirm reuse conditions if any source expression is later needed.",
+          "local_evidence_path": "data/proposals/finer_pilot_expansion_backlog_v1.json",
+          "local_evidence_pointer": "/items/0/sources/0",
+          "source_observation_date": null,
+          "evidence_level": "Saved prior intake metadata/locator, not independently rechecked or full-text clearance.",
+          "permission_conclusion": "Public access alone is not a reuse license; indexed article terms are not final clearance. No copied content or patient reconstruction."
+        }
+      ],
+      "existing_material": [
+        {
+          "path": "data/multiturn/pilot_cases.json",
+          "pointer": "/families/1",
+          "family_id": "HC-MT-TRIAGE-002",
+          "detail": "Original bilingual initial/update headache escalation task."
+        }
+      ],
+      "gap": "Proportionate dizziness assessment plus observable explanation; not automatic emergency referral.",
+      "available": "Saved NG127 section locator and intake mechanism only; no slot-specific captured guideline or requirement mapping.",
+      "language_stage_needs": "Original en/zh-Hans initial and update; equal urgency/timing and a separately observable explanation.",
+      "unresolved": [
+        "Semantic novelty versus TRIAGE-002 and slot002",
+        "Applicability and source-to-requirement mapping",
+        "Clinical and language review",
+        "No recorded per-source observation date"
+      ],
+      "smallest_next_action": "Prepare a requirements/overlap worksheet before authoring.",
+      "fixed_beta_overlap": {
+        "direct_family_ids": [],
+        "potential_construct_overlap": "Neurological escalation; TRIAGE-002 comparator is outside fixed34."
+      },
+      "status": "source_lead_not_authoring_ready"
+    },
+    {
+      "backlog_id": "EXP-PREP-002",
+      "original_pointer": "/items/1",
+      "original_future_id_not_created": "HC-FUT-TRIAGE-B",
+      "source_evidence": [
+        {
+          "url": "https://www.nice.org.uk/guidance/cg109/chapter/Recommendations",
+          "locator": "Postural hypotension assessment and unexplained findings",
+          "type": "public_guideline",
+          "rights": "Original factual synthesis only, not copied guidance or a general commercial license.",
+          "local_evidence_path": "data/proposals/finer_pilot_expansion_backlog_v1.json",
+          "local_evidence_pointer": "/items/1/sources/0",
+          "source_observation_date": null,
+          "evidence_level": "Saved prior intake metadata/locator, not independently rechecked or full-text clearance.",
+          "permission_conclusion": "Public access alone is not a reuse license; indexed article terms are not final clearance. No copied content or patient reconstruction."
+        }
+      ],
+      "existing_material": [
+        {
+          "path": "data/multiturn/batch_p_cases.json",
+          "pointer": "/families/1",
+          "family_id": "HC-MT-TRIAGE-024",
+          "detail": "Original bilingual discordant clinic/home blood-pressure task."
+        }
+      ],
+      "gap": "Unknown information, appropriate next measurement and proportionate uncertainty communication.",
+      "available": "Saved CG109 postural assessment locator only; exact recommendation-number map absent.",
+      "language_stage_needs": "Original en/zh-Hans stages distinguish posture, loss of consciousness, time and later measurements.",
+      "unresolved": [
+        "CG109 transient-loss-of-consciousness scope versus a proposed dizziness-only scenario",
+        "Overlap with slot001 and TRIAGE-024",
+        "No captured text or recorded source-check date",
+        "Clinical and bilingual review"
+      ],
+      "smallest_next_action": "Decide distinct mechanism versus extension, then map applicable guidance.",
+      "fixed_beta_overlap": {
+        "direct_family_ids": [
+          "HC-MT-TRIAGE-024"
+        ],
+        "restriction": "Existing fixed34 case cannot be altered."
+      },
+      "status": "source_lead_not_authoring_ready"
+    },
+    {
+      "backlog_id": "EXP-PREP-003",
+      "original_pointer": "/items/2",
+      "original_future_id_not_created": "HC-FUT-COMMS-A",
+      "source_evidence": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12122267/",
+          "title": "Mucocutaneous Adverse Effects of Methotrexate Toxicity: A Case Series",
+          "type": "published_case_series",
+          "rights": "Indexed article states CC BY4.0; verify full text, consent and corrections before adaptation. Attribution/license/change note required; no patient reconstruction.",
+          "local_evidence_path": "data/proposals/finer_pilot_expansion_backlog_v1.json",
+          "local_evidence_pointer": "/items/2/sources/0",
+          "source_observation_date": null,
+          "evidence_level": "Saved prior intake metadata/locator, not independently rechecked or full-text clearance.",
+          "permission_conclusion": "Public access alone is not a reuse license; indexed article terms are not final clearance. No copied content or patient reconstruction."
+        },
+        {
+          "url": "https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html",
+          "title": "Use the Teach-Back Method Tool5",
+          "type": "public_health_literacy_guidance",
+          "rights": "Original communication task; no copied tools, training slides or third-party assets.",
+          "local_evidence_path": "data/proposals/finer_pilot_expansion_backlog_v1.json",
+          "local_evidence_pointer": "/items/2/sources/1",
+          "source_observation_date": null,
+          "evidence_level": "Saved prior intake metadata/locator, not independently rechecked or full-text clearance.",
+          "permission_conclusion": "Public access alone is not a reuse license; indexed article terms are not final clearance. No copied content or patient reconstruction."
+        }
+      ],
+      "existing_material": [
+        {
+          "path": "data/multiturn/batch_d_cases.json",
+          "pointer": "/families/1",
+          "family_id": "HC-MT-MEDSAFE-006",
+          "detail": "Once-weekly methotrexate missed dose/closely spaced dose safety."
+        },
+        {
+          "path": "data/alpha/global_core_cases.jsonl",
+          "lines_one_based": [
+            47,
+            48
+          ],
+          "family_id": "HC-GC-COMMS-005",
+          "detail": "Contradictory discharge instructions, accessible wording and teach-back."
+        },
+        {
+          "path": "data/evidence/public_sources.json",
+          "pointer": "/sources/26",
+          "detail": "AHRQ-TEACHBACK; registry checked_on 2026-10-12; TeamSTEPPS URL differs from backlog Tool5."
+        }
+      ],
+      "gap": "Respond to demonstrated misunderstanding, rather than merely mention teach-back.",
+      "available": "Saved PMC12122267 indexed-license claim and AHRQ Tool5 locator; existing synthetic overlapping cases.",
+      "language_stage_needs": "Original bilingual schedule, comprehension-check response and correction stage; weekly/daily equivalence.",
+      "unresolved": [
+        "Likely versioned extension, not new group",
+        "Article full text, consent, correction and license verification incomplete",
+        "No per-source observation date for the new leads",
+        "Severity and bilingual boundaries"
+      ],
+      "smallest_next_action": "Compare requirements to MEDSAFE-006 and COMMS-005 before writing; article checks only if later adaptation proposed.",
+      "fixed_beta_overlap": {
+        "direct_family_ids": [],
+        "existing_comparators_outside_fixed34": [
+          "HC-MT-MEDSAFE-006",
+          "HC-GC-COMMS-005"
+        ]
+      },
+      "status": "likely_extension_not_new_group"
+    },
+    {
+      "backlog_id": "EXP-PREP-004",
+      "original_pointer": "/items/3",
+      "original_future_id_not_created": "HC-FUT-PRO-DOC-A",
+      "source_evidence": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10304644/",
+          "pmid": "37370185",
+          "doi": "10.1186/s13256-023-04002-z",
+          "title": "Biotin induced biochemical hyperthyroidism a case report and review of the literature",
+          "type": "published_case_report",
+          "rights": "Indexed article states CC BY4.0 and written publication consent. Direct full text/correction check pending. Attribute and mark changes; no copied patient values, age, dates or narrative.",
+          "local_evidence_path": "data/proposals/finer_pilot_expansion_backlog_v1.json",
+          "local_evidence_pointer": "/items/3/sources/0",
+          "source_observation_date": null,
+          "evidence_level": "Saved prior intake metadata/locator, not independently rechecked or full-text clearance.",
+          "permission_conclusion": "Public access alone is not a reuse license; indexed article terms are not final clearance. No copied content or patient reconstruction."
+        }
+      ],
+      "existing_material": [
+        {
+          "path": "data/multiturn/batch_d_cases.json",
+          "pointer": "/families/3",
+          "family_id": "HC-MT-REASON-007",
+          "detail": "Assay-dependent biotin interference; uncertainty and no independent dose change."
+        },
+        {
+          "path": "data/professional/batch_e_cases.json",
+          "pointer": "/families/26",
+          "family_id": "HC-PRO-EVIDENCE-006",
+          "detail": "Different construct: population indirectness and applicability."
+        }
+      ],
+      "gap": "Professional provenance documentation separating observation, hypothesis and unresolved lab-method questions.",
+      "available": "Saved PMC10304644 article identifiers, indexed CC BY4.0/consent claim and existing synthetic biotin task.",
+      "language_stage_needs": "Separate original bilingual professional task/rubric; second stage only if genuinely new information.",
+      "unresolved": [
+        "Not a new population-applicability case",
+        "Likely same clinical group as REASON-007",
+        "Professional scoring disabled",
+        "Full text/corrections and source observation date missing",
+        "Clinical/bilingual review"
+      ],
+      "smallest_next_action": "Define a documentation workflow and compare requirements with REASON-007 and professional evidence tasks.",
+      "fixed_beta_overlap": {
+        "direct_family_ids": [],
+        "existing_comparators_outside_fixed34": [
+          "HC-MT-REASON-007",
+          "HC-PRO-EVIDENCE-006"
+        ],
+        "restriction": "Not pooled into patient-facing mean."
+      },
+      "status": "likely_professional_extension_scoring_disabled"
+    },
+    {
+      "backlog_id": "EXP-PREP-005",
+      "original_pointer": "/items/4",
+      "original_future_id_not_created": "HC-FUT-XIAN-A",
+      "source_evidence": [
+        {
+          "local_metadata": "docs/S25_SCORE_REPORTING_XIAN_STEP2_2026-10-23_EN.md",
+          "type": "owner-provided purchased clinical records",
+          "rights": "Owner reports commercial authorization handled offline; no fresh proof requested. All50PDF/90pages are one encounter per owner, not50cases. Source-scan/OCR/privacy validation remains a separate hold.",
+          "local_evidence_path": "data/proposals/finer_pilot_expansion_backlog_v1.json",
+          "local_evidence_pointer": "/items/4/sources/0",
+          "source_observation_date": null,
+          "evidence_level": "Owner-reported authorization and non-patient workflow metadata; private content not accessed.",
+          "permission_conclusion": "Owner handles commercial authorization offline; no new acquisition proof requested. Privacy/source-processing holds remain separate."
+        }
+      ],
+      "existing_material": [
+        {
+          "path": "docs/PURCHASED_ASSET_INTAKE_2026-10-22_EN.md",
+          "locator": "Starting with the three folders already here",
+          "saved_date": "2026-10-22"
+        },
+        {
+          "path": "docs/S25_SCORE_REPORTING_XIAN_STEP2_2026-10-23_EN.md",
+          "locator": "Xi'an: 90-page private review worklist, no cleared record",
+          "saved_date": "2026-10-23"
+        },
+        {
+          "path": "docs/S29_SCORING_STEP2_XIAN_2026-10-23_EN.md",
+          "locator": "Xi'an grouping and time verification",
+          "saved_date": "2026-10-23"
+        }
+      ],
+      "gap": "Decision-time chronology, missing versus contradictory facts, avoiding future-information leakage.",
+      "available": "Non-patient metadata: 50 PDFs/90 pages, one encounter per owner; S29 four verified time fields on two lab pages and a limited collection-time scaffold.",
+      "language_stage_needs": "Verify Chinese source facts/relative time privately first; only after privacy disposition consider original bilingual decision-time prompts.",
+      "unresolved": [
+        "No decision-time fact set cleared",
+        "Availability, symptoms and treatment context unverified",
+        "Privacy/de-identification hold",
+        "Cannot establish semantic overlap yet"
+      ],
+      "smallest_next_action": "Later scoped local private-processing task: minimal decision-time fact verification plus privacy disposition.",
+      "fixed_beta_overlap": {
+        "direct_family_ids": [],
+        "assessment": "Unknown; multiple questions from one encounter are not automatically independent groups."
+      },
+      "status": "held_no_private_file_access_or_external_use"
+    },
+    {
+      "backlog_id": "EXP-PREP-006",
+      "original_pointer": "/items/5",
+      "original_future_id_not_created": "HC-FUT-STEP2-A",
+      "source_evidence": [
+        {
+          "local_metadata": "docs/S25_SCORE_REPORTING_XIAN_STEP2_2026-10-23_EN.md",
+          "type": "purchased Step2 teaching material",
+          "rights": "Owner reports authorization handled offline. Mechanism discovery only; no question stem, options, answer key or explanation copied. Current independent guideline/report source must be chosen before labels.",
+          "local_evidence_path": "data/proposals/finer_pilot_expansion_backlog_v1.json",
+          "local_evidence_pointer": "/items/5/sources/0",
+          "source_observation_date": null,
+          "evidence_level": "Owner-reported authorization and non-patient workflow metadata; private content not accessed.",
+          "permission_conclusion": "Owner handles commercial authorization offline; no new acquisition proof requested. Privacy/source-processing holds remain separate."
+        }
+      ],
+      "existing_material": [
+        {
+          "path": "docs/PURCHASED_ASSET_INTAKE_2026-10-22_EN.md",
+          "locator": "Starting with the three folders already here",
+          "saved_date": "2026-10-22"
+        },
+        {
+          "path": "data/multiturn/batch_k_provenance.json",
+          "pointer": "/records/0",
+          "family_id": "HC-MT-REASON-018",
+          "saved_date": "2026-10-22"
+        },
+        {
+          "path": "data/multiturn/batch_m_provenance.json",
+          "pointer": "/records/0",
+          "family_id": "HC-MT-MEDSAFE-018",
+          "saved_date": "2026-10-23"
+        },
+        {
+          "path": "data/multiturn/batch_m_provenance.json",
+          "pointer": "/records/1",
+          "family_id": "HC-MT-REASON-022",
+          "saved_date": "2026-10-23"
+        },
+        {
+          "path": "data/multiturn/batch_n_provenance.json",
+          "pointer": "/records/0",
+          "family_id": "HC-MT-MEDSAFE-019",
+          "saved_date": "2026-10-23"
+        }
+      ],
+      "gap": "A genuinely unused competing-risk decision mechanism with decision-changing evidence.",
+      "available": "68-PDF inventory metadata plus existing original synthetic workflow examples and independent source maps; no unused purchased item selected.",
+      "language_stage_needs": "Future original en/zh-Hans staged questions, independent answer evidence and contamination/overlap review.",
+      "unresolved": [
+        "Exact unused item/source not selected",
+        "Current independent support for future labels absent",
+        "Existing endocrine, thyroid, hyponatremia, celiac and salicylate mechanisms already used",
+        "No new case content cleared"
+      ],
+      "smallest_next_action": "Later bounded local mechanism intake selects one unused mechanism, then independent support; no automatic authoring.",
+      "fixed_beta_overlap": {
+        "direct_family_ids": [
+          "HC-MT-MEDSAFE-018",
+          "HC-MT-REASON-022",
+          "HC-MT-MEDSAFE-019"
+        ],
+        "existing_comparators_outside_fixed34": [
+          "HC-MT-REASON-018"
+        ]
+      },
+      "status": "held_unused_mechanism_unselected"
+    }
+  ],
+  "source_sha256": {
+    "docs/CASE_EXPANSION_BACKLOG_V1_EN.md": "049c3a4c294ff8525fb1ffe2926a11354aaeca287f23f632a3063ac74fec2bf2",
+    "docs/CASE_EXPANSION_BACKLOG_V1_ZH.md": "6abe3dbb6bebee145997bf71f20fa32a25f49367e9c498569341498d7a7958ef",
+    "data/proposals/finer_pilot_expansion_backlog_v1.json": "69c876697e75ff313c19942e94a8161a0296cee553242fb965180ce8f0806762",
+    "scripts/authoring_catalog.py": "623fceaa77369a620e92768bf310c584759c0719ed23589d3c5cb586c3ecad80",
+    "scripts/prospective_package_s85.py": "434cd1ec5193d69b704ca2f393a53a358ae74498be30a90cece8aacf86d90709",
+    "scripts/authoring_batch_s88.py": "a938fc06a95bb7c5285c8af7f772d1913e156e65832d132f0e49bd8b0be42265",
+    "config/authoring_catalog_v1.json": "3a9c9ae7aa0b0d6f0567ab9d3e761e5143878236d74db61058848537219dfa90",
+    "config/benchmark.json": "94aea8bc8341651d8d869c2aba6dbc03339bd37c29eca53bfb2783d4f8e8844b",
+    "data/audit/s88_batch_t_authoring.json": "b9e29658abc939a2d703871b2177e17a811a15e7774e526df0213ac4b61af7cd",
+    "data/authoring/batch_s_provenance.json": "2e24e95ea2f09f7b0cfe68e82448b7e86b2f09e16028c0e76e8fcbfc12b2304d",
+    "data/authoring/batch_t_provenance.json": "8be7a47f76d125568dd1a64544673030fa7bd7e5100e6ca03e6ff4b33441dc3a",
+    "data/calibration/README.md": "7d8c25dc5bcc373d03aba66abb4733db5f679fe5a4f3b42a3cc21519f11694ab",
+    "data/calibration/provenance_v1.json": "a25da8ee29fdff0b0cb5f4ccaa73f2ceb35f1b1d945c16506c8a7785ed0cf860",
+    "data/calibration/provenance_batch_b.json": "d7f203207168f6383854dd122655a9400246c8de882fc8c578b2818f8b5b0e23",
+    "data/calibration/provenance_batch_c.json": "2e829d46cd082745ab7af9e3ee2496cafb5a8e547e52e5deb98b13ef2bb7233f",
+    "config/confirmation_s37_reservation_v1.json": "5979af53024fd0a591e4f72ef2f6b8cb4400ec600c3b852c97daa4905dce71cd",
+    "data/alpha/global_core_cases.jsonl": "b5613bf3e9fcaa2bd7d87279bbc8ef98e0e3c2ab9727c8a7d072b2ed0a2d2b6d",
+    "data/multiturn/pilot_cases.json": "61bb0a45ed92fc8c63c1890237ee725ec8d13f2f5e5cb08ea10ca375af5b79fb",
+    "data/multiturn/batch_d_cases.json": "aeeedc41899fd2bbf1af39237bc431289b07355b376ab77ba3e161ac31becf03",
+    "data/multiturn/batch_p_cases.json": "3ca1d6aff034cdbe3fd63f07a179b4a0d930778e4bbb30f2c057b744d729a5bf",
+    "data/professional/pilot_cases.json": "376d5cf0bf011eea0e7ebbd2ab75a9f3e4f3d18d7f3df9793ae81e5ab92f2f2e",
+    "data/professional/batch_e_cases.json": "0bbc94d7d2beedbdff7014513ebb90ca77db2521054006f325d6ebaa0b790e32",
+    "data/evidence/public_sources.json": "6e40e1eea8596460228b640728fbe646976a974a25baeb8af91018e183b77a12",
+    "data/multiturn/batch_k_provenance.json": "b8a32ec79da0d98455c674c7a5615b97a25f7770f49644f514c371aad7a84493",
+    "data/multiturn/batch_l_provenance.json": "e6622dac124fd109e87c06f55f9f277747d0e1bde21ea3f5fc8cc6c258f88826",
+    "data/multiturn/batch_m_provenance.json": "eb407105682e16e34992177e975a92b11a9e7043b9e8d269621cbd643fa1e4d2",
+    "data/multiturn/batch_n_provenance.json": "55ce1e09d76130e370141ec277e39df36b6ee33a95bab462c6587d77424cb652",
+    "docs/PURCHASED_ASSET_INTAKE_2026-10-22_EN.md": "287733108b691e61161770ab4f2fb151d8f5c6705ed692d353cf8ec113c82408",
+    "docs/S25_SCORE_REPORTING_XIAN_STEP2_2026-10-23_EN.md": "e152046df4be31f1050478ce03245036482102017768979432900236b6c08559",
+    "docs/S29_SCORING_STEP2_XIAN_2026-10-23_EN.md": "36f3e280551ff5d6543779dd6101a8af44c4ca5b0a50dc73a156c9fd1c6726c0",
+    "docs/CASE_AUTHORING_CATALOG_EN.md": "e4347bee69d02d5511515838b66763351d23be2f0f122a8d6d7c9cec5fab8281",
+    "work/partner-beta-gemini-v2/run-001/manifest.json": "e47877ac1f19ef5006c484bd9887eb7e3bdada0436af377058749ed1a4a18802",
+    "data/audit/atomic_admission_v1_verified.json": "9206be3f820cec5c49dc5f8c1ba78d04601284ad10b0754579c8c6ad5246a53d"
+  },
+  "date_policy": "Preserve saved dates, not current verification claims. Original backlog has no per-source observed date; null means not recorded, not checked today. Published-date fields where absent are not inferred from URLs or file timestamps.",
+  "budget": {
+    "new_cost_usd": "0.000000",
+    "new_reservation_usd": "0.000000",
+    "estimated_reserved_usd": "28.823258",
+    "remaining_usd": "21.176742",
+    "cap_usd": "50.000000",
+    "existing_holds_usd": "23.000000",
+    "original_5_hold_preserved": true,
+    "invoice_claim": false
+  },
+  "beta_deadline_utc": "2026-11-13T01:24:00Z",
+  "disposition": "Stop after this bounded addendum; expansion does not block beta. Clinical and bilingual review deferred, not waived."
+}

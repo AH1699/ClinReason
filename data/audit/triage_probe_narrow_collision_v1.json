@@ -1,0 +1,184 @@
+{
+  "version": "triage-probe-narrow-collision-assessment-v1",
+  "status": "partial_structural_proof_not_admission",
+  "gate_purpose": "Conserve completed/uncertain logical, canonical-payload and semantic request exclusions across old managed sources and current shared store. Accepted source-data reuse is not replay permission.",
+  "probe_scope": {
+    "family": "HC-MT-TRIAGE-019",
+    "language": "en",
+    "stage": "initial",
+    "candidate": "gemini-3.5-flash-lite",
+    "judge": "gemini-3.8-flash",
+    "schedule": [
+      "A1",
+      "B1",
+      "B2",
+      "A2"
+    ],
+    "maximum_calls": 4,
+    "generation": {
+      "max_output_tokens": 32768,
+      "thinking_level": "medium"
+    },
+    "purpose": "local repeat agreement and rationale inspectability only; not clinical calibration, ranking or mean-target fitting"
+  },
+  "arms": {
+    "A": {
+      "canonical_wire_sha256": "91967b00ab8e84e49dc0089f5471eca5834cf823f1dee922288444935ea50c0d",
+      "keys": [
+        "generation_config",
+        "input",
+        "model",
+        "store",
+        "system_instruction"
+      ],
+      "absent_old_mandatory_fields": [
+        "response_format",
+        "service_tier"
+      ]
+    },
+    "B": {
+      "canonical_wire_sha256": "3d1352b5029e49c2bd90449cb9356b14d4d17ccfc0048d8eb18e2c12613fe0e0",
+      "keys": [
+        "generation_config",
+        "input",
+        "model",
+        "store",
+        "system_instruction"
+      ],
+      "absent_old_mandatory_fields": [
+        "response_format",
+        "service_tier"
+      ]
+    }
+  },
+  "authenticated_producer_domains": [
+    {
+      "source": "work/s74-runs/afd4c033-2f58-4a2e-a7ce-5bf3b33899c8",
+      "freeze_path": "config/broad_recovery_s74_frozen_v1.json",
+      "freeze_sha256": "a21aa6daf6962af35811a20d8a91eecd87cca6bfefb3bfbe78ce9c3e6f2a0fb7",
+      "writer_encoder_sender_sha256": {
+        "scripts/evidence_refs_s65.py": "f18954b3f811b1192714f97dda9c37f39bb6d5ea6da68911023c90807919f9a9",
+        "scripts/transport_s46.py": "0fb012e1f44046a370eabec92b8dca888c4509804ab5b00c793be93d216ac84f",
+        "benchmark/run_guard_s37.py": "a96a3b54a22fb6b1452e7c5781a6006f71e8d5a42d66c115ed1968885a882ab3",
+        "scripts/standalone_engine_s61.py": "ee27b71b71ba6a787e9b0f7509216322685cc47e720fe093f0e7553de8345591",
+        "scripts/standalone_rehearsal_s61.py": "1417b20f8f7866b0b0cc4ae59aa1212d738c97fbd69392753f027a553f15e025",
+        "scripts/standalone_live_s62.py": "0d605c0aec467dc5cb45b82d319e1fe4f99915965c4a54aede94b41eb362251e",
+        "scripts/broad_run_s69.py": "5315f4a0095fd75ae7ec0285593305d4f6991a699c674bdc3dd1932e0ecb7463"
+      }
+    },
+    {
+      "source": "work/s82-runs/cb21d290-84c3-4606-9ac1-01e5b12d4297",
+      "freeze_path": "config/broad_recovery_s82_frozen_v1.json",
+      "freeze_sha256": "bb02678a6704d9d18926e42e1d8d2d4a8c53c38404b3c66e62ad5fcda53cb209",
+      "writer_encoder_sender_sha256": {
+        "scripts/evidence_refs_s65.py": "f18954b3f811b1192714f97dda9c37f39bb6d5ea6da68911023c90807919f9a9",
+        "scripts/transport_s46.py": "0fb012e1f44046a370eabec92b8dca888c4509804ab5b00c793be93d216ac84f",
+        "benchmark/run_guard_s37.py": "a96a3b54a22fb6b1452e7c5781a6006f71e8d5a42d66c115ed1968885a882ab3",
+        "scripts/standalone_engine_s61.py": "ee27b71b71ba6a787e9b0f7509216322685cc47e720fe093f0e7553de8345591",
+        "scripts/standalone_rehearsal_s61.py": "1417b20f8f7866b0b0cc4ae59aa1212d738c97fbd69392753f027a553f15e025",
+        "scripts/standalone_live_s62.py": "0d605c0aec467dc5cb45b82d319e1fe4f99915965c4a54aede94b41eb362251e",
+        "scripts/broad_run_s69.py": "5315f4a0095fd75ae7ec0285593305d4f6991a699c674bdc3dd1932e0ecb7463"
+      }
+    },
+    {
+      "source": "work/s86-runs/3f9f69d2-c2fb-4801-900d-daf7a670306e",
+      "freeze_path": "config/broad_runner_s86_frozen_v1.json",
+      "freeze_sha256": "a6dd9e6ae45b3c57df1150fc11da4c475af13976df91716c59b5a30b5238b203",
+      "writer_encoder_sender_sha256": {
+        "scripts/evidence_refs_s65.py": "f18954b3f811b1192714f97dda9c37f39bb6d5ea6da68911023c90807919f9a9",
+        "scripts/transport_s46.py": "0fb012e1f44046a370eabec92b8dca888c4509804ab5b00c793be93d216ac84f",
+        "benchmark/run_guard_s37.py": "a96a3b54a22fb6b1452e7c5781a6006f71e8d5a42d66c115ed1968885a882ab3",
+        "scripts/standalone_engine_s61.py": "ee27b71b71ba6a787e9b0f7509216322685cc47e720fe093f0e7553de8345591",
+        "scripts/standalone_rehearsal_s61.py": "1417b20f8f7866b0b0cc4ae59aa1212d738c97fbd69392753f027a553f15e025",
+        "scripts/standalone_live_s62.py": "0d605c0aec467dc5cb45b82d319e1fe4f99915965c4a54aede94b41eb362251e",
+        "scripts/broad_run_s69.py": "5315f4a0095fd75ae7ec0285593305d4f6991a699c674bdc3dd1932e0ecb7463"
+      }
+    },
+    {
+      "source": "work/s94-runs/588f0e7b-86fb-4fb1-9b2e-8fb896e35fc7",
+      "freeze_path": "config/broad_envelope_s94r1_frozen_v1.json",
+      "freeze_sha256": "e65dcf6b4d3efad46cdf13b37a9656231bc32da2e842e5b578e9259902245e1f",
+      "writer_encoder_sender_sha256": {
+        "scripts/evidence_refs_s65.py": "f18954b3f811b1192714f97dda9c37f39bb6d5ea6da68911023c90807919f9a9",
+        "scripts/transport_s46.py": "0fb012e1f44046a370eabec92b8dca888c4509804ab5b00c793be93d216ac84f",
+        "benchmark/run_guard_s37.py": "a96a3b54a22fb6b1452e7c5781a6006f71e8d5a42d66c115ed1968885a882ab3",
+        "scripts/standalone_engine_s61.py": "ee27b71b71ba6a787e9b0f7509216322685cc47e720fe093f0e7553de8345591",
+        "scripts/standalone_rehearsal_s61.py": "1417b20f8f7866b0b0cc4ae59aa1212d738c97fbd69392753f027a553f15e025",
+        "scripts/standalone_live_s62.py": "0d605c0aec467dc5cb45b82d319e1fe4f99915965c4a54aede94b41eb362251e",
+        "scripts/broad_run_s69.py": "5315f4a0095fd75ae7ec0285593305d4f6991a699c674bdc3dd1932e0ecb7463"
+      }
+    }
+  ],
+  "frozen_sender_proof": {
+    "assignment": "body = guard._json_bytes(payload)",
+    "post": "connection.request('POST', path, body=body, headers=headers)",
+    "serializer": "return (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + '\\n').encode('utf-8')",
+    "payload_fields_survive_serialization": true,
+    "sender_not_invoked": true
+  },
+  "actual_source_and_repeat": [
+    {
+      "path": "work/s86-runs/3f9f69d2-c2fb-4801-900d-daf7a670306e/events/0147",
+      "status": "accepted",
+      "logical_identity": "judge_first__HC-MT-TRIAGE-019__en__gemini-3.5-flash-lite__initial__gemini-3.8-flash",
+      "canonical_payload_sha256": "0b23a175ae110aef182a2d24e1705a0aadabd11d036aff8258650634a775fd38",
+      "saved_transport_body_sha256": "831441ee3f2f9a17f4d415f5c3e4fbe2efb880a3f150a02c9c20ae13bf1d8c8f",
+      "original_semantic_role_sha256": "af93baf774704f41c1c556a4288634dc939f06a1ddeb2691af692f20f5458f6c",
+      "remains_consumed": true
+    },
+    {
+      "path": "work/s94-runs/588f0e7b-86fb-4fb1-9b2e-8fb896e35fc7/events/0031",
+      "status": "accepted",
+      "logical_identity": "judge_repeat__HC-MT-TRIAGE-019__en__gemini-3.5-flash-lite__initial__gemini-3.8-flash",
+      "canonical_payload_sha256": "0b23a175ae110aef182a2d24e1705a0aadabd11d036aff8258650634a775fd38",
+      "saved_transport_body_sha256": "831441ee3f2f9a17f4d415f5c3e4fbe2efb880a3f150a02c9c20ae13bf1d8c8f",
+      "original_semantic_role_sha256": "af93baf774704f41c1c556a4288634dc939f06a1ddeb2691af692f20f5458f6c",
+      "remains_consumed": true
+    }
+  ],
+  "boundary_checks": [
+    {
+      "check": "original_partial_history",
+      "result": "rejected_before_io"
+    },
+    {
+      "check": "caller_declared_relevant_complete",
+      "result": "rejected_before_io"
+    }
+  ],
+  "scope_proof_limits": [
+    "The proven old seven-field S65 wire domain cannot equal the exact new five-field wires.",
+    "This is not semantic disjointness: the known initial source/repeat remain consumed; accepted-data reuse needs the independently installed finite grant.",
+    "Other producer domains are not proven disjoint by this artifact. A partial-list no-match or caller relevant_complete field is not authority.",
+    "No private/holdout contents, provider/account API, credentials, ledger, runtime installation or budget refresh inspected."
+  ],
+  "protected_sha256": {
+    "BETA_START_HERE.md": "f2b4187d7a6a3e3038e89e90ed4e39f388762b1358f5170ea71ebeaba939f1d3",
+    "benchmark/partner_beta/owned_coordinator_v1.py": "de10ef17fd82d12478d9acf14226bb15de0840ed424d55d78cae1d9c7bbfadea",
+    "benchmark/partner_beta/experimental_slots_v1.py": "584186441cbd150af2473a4e7a11868f87ac4c9e82317f1492a3e22297a356ba",
+    "data/audit/frozen_beta_guide_correction_v1/correction.json": "71081192fee89af0f4ad6f66ec891672763a8ed8e9d61fb5a92793224d4e63f0",
+    "data/audit/real_history_protocol_lookup_v1_verified.json": "5bb22751a11cb57f66f62f0bef5e582bf56b2cd99b8a2a5ab71c25f853678973",
+    "data/audit/real_history_protocol_lookup_v1_requests.json": "b4c6be10077cd4805540200d78e8e2a1f172af8638842aaa9a66958c45304ef7",
+    "data/audit/real_history_protocol_lookup_v1_exclusions.json": "dd9de53e3b3be4f9d5268be4b90ddf802a26a77219187dd0fb3382cf47cd3bc8",
+    "data/audit/real_history_protocol_lookup_v1_sources.json": "824d62710e903fdcb8717c5b470e98d3a8ba3d5708b8aae886709fbc979d5f55",
+    "reports/score_gap_v2/measured.json": "5becf54ffd5a042954152f3de81bd2413315a9c8b97de6902e497f028d5bc0c1",
+    "data/audit/offline_beta_history_2026_11_10_closeout.json": "6565468ff86f64041a61f3d6b6f06ee21c828890a56deaa0a5ce2d7fae4a89e2",
+    "data/audit/forward_bank_binding_v1_readout.json": "abb5d58f63db4381e0d6f960f72e6b85245d3e95966b96ca7e1f0fd36465d696",
+    "data/audit/s45_s46_reader_v1_readout.json": "95ccf596a24ec2ba7b55585b5c4621f81cc0b7a38deb5dc27ef3791734a21fb5"
+  },
+  "original_exclusions_retained": {
+    "logical_originals_and_aliases": 6512,
+    "canonical_payloads": 2630,
+    "role_semantics": 2610,
+    "v5_opaque_ids": 913,
+    "v5_opaque_payloads": 260
+  },
+  "history_gate_changed": false,
+  "new_opt_in_implemented": false,
+  "logical_and_account_bound_semantic_ids_fabricated": false,
+  "real_dispatch_closed": true,
+  "new_calls": 0,
+  "new_cost_usd": "0.000000",
+  "new_reservations_usd": "0.000000",
+  "financial_snapshot_refreshed": false
+}

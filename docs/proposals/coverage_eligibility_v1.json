@@ -1,0 +1,141 @@
+{
+  "version": "coverage-eligibility-proposal-v1",
+  "status": "proposal_pending_owner_threshold_arithmetic_decision",
+  "effective": false,
+  "framework_approved": true,
+  "exact_threshold_approved": false,
+  "paid_calls_authorized": 0,
+  "applies_to_completed_v2": false,
+  "provenance": {
+    "authenticated_user_message_id": "Sentinel_9f158aed113c8191be25f4befdd3bab8",
+    "date_utc": "2026-11-06",
+    "exact_timestamp": null,
+    "coordination_grant": "01a1b203-989b-7821-a990-d52b9f431a29",
+    "relay_thread_id": "01a166f2-5129-756d-82ea-7c82b4b47011",
+    "exact_transcript": "<transcript_evidence>\nAssistant: “For the beta, my recommendation is **limited technical retries, then a coverage-based provisional score**, with no silent replacements. We should set the thresholds and comparison rules before looking at the final results. The judge-format pilot you approved can continue in parallel; this missing-score policy is a separate framework decision.”\nAssistant: “2. **Allow a provisional score when coverage is high.** For example, calculate each category score from its valid cases if at least 90% of the required scoring units in that category are complete. Calculate the overall score using the existing category weights only if every category meets its threshold. Show the number completed and missing for each category, and label the result provisional. The exact threshold should account for how many cases each category has: in a small category, even one missing case could be meaningful.”\nAssistant: “One detail matters: if a case’s score depends on both stages, we should count the case as complete only when both stages are valid, rather than averaging whichever stage happened to work. We should also preserve the intended language balance. The 90% figure is a starting point for discussion, not a statistically proven cutoff.”\nUser: “Agree with your suggested framework, change our plan accordingly afterwards”\n</transcript_evidence>"
+  },
+  "preserved_result": {
+    "delivery_receipt": "data/audit/gemini_primary_v2_delivery_verified.json",
+    "closeout": "data/audit/gemini_primary_v2_closeout.json",
+    "run": "work/partner-beta-gemini-v2/run-001",
+    "registry": "work/partner-beta-gemini-v2/spending.sqlite"
+  },
+  "panel": {
+    "scope_file": "data/audit/s98_beta_scope_decision_v1.json",
+    "scope_sha256": "9d31bc52d254c4d263115327a3f065205b91defb202f90e82dce39f6da7a613e",
+    "families_by_category": {
+      "medication_safety": 13,
+      "clinical_reasoning": 14,
+      "triage": 7
+    },
+    "languages": [
+      "en",
+      "zh-Hans"
+    ],
+    "required_stages": [
+      "initial",
+      "update"
+    ],
+    "planned_conversations": 68
+  },
+  "recommended_bundle": {
+    "id": "per_language_90_equal_language_observed_mean",
+    "threshold": {
+      "numerator": 9,
+      "denominator": 10,
+      "basis": "complete_valid_conversations_in_each_category_and_language",
+      "rounding": "ceiling"
+    },
+    "category_weights": {
+      "triage": "1/3",
+      "medication_safety": "1/3",
+      "clinical_reasoning": "1/3"
+    },
+    "language_weights": {
+      "en": "1/2",
+      "zh-Hans": "1/2"
+    },
+    "aggregation_order": [
+      "unchanged S36 two-stage conversation result",
+      "mean of complete valid conversations within each category-language, using observed count visibly alongside fixed planned count",
+      "equal-language average within category",
+      "existing equal-category average only if every category qualifies"
+    ],
+    "intervals": "include every valid complete original interval as an interval; no midpoint, no exclusion to create a point; a point requires all included original point scores",
+    "overall_gate": "every category meets its approved per-language threshold plus existing validity/safety conditions; no separate 95 percent gate",
+    "missing": "never zero-filled, reweighted into a full-planned-population claim, silently dropped, replaced, or recovered based on score",
+    "comparisons": "same judge/protocol/settings/case versions and common complete family-language subset; same per-language ceiling tests against original planned denominators; report matched planned/observed/point/interval counts; no ranking from different subsets",
+    "finite_recovery": "Only specifically permitted, confirmed-delivered malformed new-judge schema/reference-format recovery: preserve the raw failure, use a distinct linked physical-attempt identity with byte-identical payload, and accept the first valid result. At most one per new malformed logical slot and six across one frozen finite manifest/version, shared across all runtime windows with no reset; tighter existing limits prevail. No resend of any valid result, completed candidate request or old consumed identity; no low-score, disagreement or uncertain-delivery retry. Existing owner-delegated routine-call authority remains sufficient within its scope; this proposed rule adds no manual approval gate and authorizes no calls by itself.",
+    "recovery_limit": {
+      "status": "proposed_not_effective",
+      "per_new_malformed_judge_slot": 1,
+      "total_per_frozen_manifest_version": 6,
+      "runtime_window_reset_allowed": false,
+      "raw_failure_preserved": true,
+      "distinct_linked_attempt_identity": true,
+      "selection": "first_valid_not_best_score",
+      "uncertain_attempts_retain_claim_and_cost_reserve": true,
+      "manual_routine_call_approval_gate_added": false
+    }
+  },
+  "alternatives": [
+    {
+      "id": "complete_case_100",
+      "threshold": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "basis": "each_language",
+      "tradeoff": "Retains current full-panel arithmetic; one missing conversation withholds its category and overall."
+    },
+    {
+      "id": "pooled_90",
+      "threshold": {
+        "numerator": 9,
+        "denominator": 10
+      },
+      "basis": "pooled_languages",
+      "tradeoff": "Allows 13/14 triage and uneven language coverage; pooled-only eligibility does not protect language balance. No recommendation to weight by pooled counts."
+    }
+  ],
+  "count_examples_90": {
+    "medication_safety": {
+      "planned_each_language": 13,
+      "minimum_each_language": 12,
+      "minimum_bilingual_with_language_floor": 24,
+      "planned_bilingual": 26,
+      "minimum_pooled_only": 24
+    },
+    "clinical_reasoning": {
+      "planned_each_language": 14,
+      "minimum_each_language": 13,
+      "minimum_bilingual_with_language_floor": 26,
+      "planned_bilingual": 28,
+      "minimum_pooled_only": 26
+    },
+    "triage": {
+      "planned_each_language": 7,
+      "minimum_each_language": 7,
+      "minimum_bilingual_with_language_floor": 14,
+      "planned_bilingual": 14,
+      "minimum_pooled_only": 13
+    }
+  },
+  "pending_owner_decision": "Adopt or revise the single recommended threshold-and-arithmetic bundle, including interval handling and common-case comparison rules, for future separately versioned runs only.",
+  "unchanged_budget": {
+    "aggregate_cap_usd": "50.000000",
+    "estimated_reserved_exposure_usd": "28.708905",
+    "remaining_usd": "21.291095",
+    "historical_holds_usd": "23.000000",
+    "original_reservation_included_usd": "5.000000",
+    "invoice_verified": false
+  },
+  "source_sha256": {
+    "benchmark/scoring_s36.py": "c6bf345cadd1afd9aea25ecb89069159cd084fdb6b540f9dd25f4299495dbe03",
+    "scripts/beta_report_s99.py": "4f2515035edf5f3c4b5bbf4228b38563f3d60a52bf42a1f75ea218e95141ddc5",
+    "docs/PARTNER_BETA_PLAN_EN.md": "3a27372e0230ede4835218e54b888c591eb5d52842d3400138ad28734e669c87",
+    "docs/PARTNER_BETA_PLAN_ZH.md": "cdbbf5cfd5d59628c340ac2d6fa302639521cd82ad6c75d129edec79c4f4a77b",
+    "docs/COVERAGE_ROADMAP_EN.md": "a195d2379b1a942ef1935328e65358d51748c90a2261b864daa0361f5c6837ac",
+    "docs/COVERAGE_ROADMAP_ZH.md": "9b2aa0c2f4661c9bc3f844ec2a939aff4ba1b9bdad9196c0a0be46a9694da495"
+  }
+}
